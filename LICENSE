@@ -19,3 +19,17 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+The Industrieh logo is not covered by the license above.
+
+The logo is the visor skull, alone or with a name next to it, in every form:
+the files of `brand/`, the drawing in `packages/ui-react/src/components/logo.tsx`,
+and its copies in the published packages.
+
+Copyright (c) 2026 Industrieh. All rights reserved.
+
+The logo may be copied only as part of a copy of this repository or of its
+packages. Any other use, such as showing it in another product, needs written
+permission.

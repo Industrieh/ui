@@ -129,4 +129,6 @@ The repository is in pre-release mode ([`.changeset/pre.json`](.changeset/pre.js
 
 ## License
 
-[MIT](LICENSE). The Barlow font is under the [SIL Open Font License](packages/ui-styles/fonts/OFL.txt).
+[MIT](LICENSE), **except the logo**: the visor skull belongs to Industrieh, all rights reserved. The terms are at the end of the [license](LICENSE).
+
+The Barlow font is under the [SIL Open Font License](packages/ui-styles/fonts/OFL.txt).

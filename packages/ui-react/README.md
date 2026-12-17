@@ -60,4 +60,4 @@ The design rules, the gallery, accents and HeroUI themes are in [the repository]
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), **except the logo**: the visor skull belongs to Industrieh, all rights reserved. `Logo`, `AppBar` and `WindowBar` show it. The terms are at the end of the [license](LICENSE).

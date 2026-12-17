@@ -11,3 +11,7 @@ The smooth visor skull with its red eye. Never the pixel version.
 | `favicon.*`, `icon-*.png`, `apple-touch-icon.png`, `site.webmanifest` | A website                                              |
 
 In an interface, use the `Logo` component from `@industrieh/ui-react`: it follows the theme.
+
+## License
+
+The logo is not under the MIT license of the rest of the repository. It belongs to Industrieh, all rights reserved: [the terms](../LICENSE).
