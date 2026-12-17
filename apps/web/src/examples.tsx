@@ -1,5 +1,6 @@
 import {
   Accordion,
+  AppBar,
   Avatar,
   Board,
   Box,
@@ -700,6 +701,28 @@ export const groups: Group[] = [
             <Logo name="orbit" />
           </Row>
         ),
+      },
+      {
+        name: 'Another logo',
+        use: 'AppBar and WindowBar take the logo of any app. It gets the height of the skull.',
+        Demo: () => {
+          const logo = (
+            <svg viewBox="0 0 40 24" fill="currentColor" aria-hidden>
+              <path d="M0 24 14 0l8 14 4-6 14 16Z" />
+            </svg>
+          )
+          return (
+            <div className="flex flex-col gap-4">
+              <AppBar name="acme" logo={logo} />
+              <WindowBar
+                logo={logo}
+                addLabel="Open a project"
+                value="shop"
+                tabs={[{ id: 'shop', label: 'shop' }]}
+              />
+            </div>
+          )
+        },
       },
       {
         name: 'Icon',
