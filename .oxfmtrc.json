@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "singleQuote": true,
+  "printWidth": 100,
+  "sortImports": true,
+  "ignorePatterns": ["packages/ui-styles/src/components.css", "packages/ui-styles/tokens.json"],
+  "overrides": [{ "files": ["**/*.css"], "options": { "singleQuote": false } }]
+}

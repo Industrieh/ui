@@ -1,0 +1,31 @@
+{
+  "name": "@industrieh/ui-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --filter '@industrieh/ui-styles' build && bun run --filter '@industrieh/gallery' dev",
+    "build": "bun run --filter './packages/*' build",
+    "build:gallery": "bun run --filter '@industrieh/gallery' build",
+    "test": "bun run --filter './packages/*' test",
+    "typecheck": "bun run --filter '*' typecheck && tsc -p .claude --noEmit",
+    "lint": "oxlint --deny-warnings",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "check": "bun run build && bun run fmt:check && bun run lint && bun run typecheck && bun run test",
+    "changeset": "changeset",
+    "changeset:version": "changeset version && oxfmt",
+    "release": "bun run build && bun publish --filter './packages/*' --tolerate-republish && changeset tag"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.1",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.2.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "typescript": "^7.0.2"
+  }
+}

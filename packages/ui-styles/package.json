@@ -1,0 +1,41 @@
+{
+  "name": "@industrieh/ui-styles",
+  "version": "0.0.0",
+  "description": "Couleurs, police et CSS des composants Industrieh, sans React.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Industrieh/ui.git",
+    "directory": "packages/ui-styles"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./styles.css": "./dist/styles.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./heroui.css": "./dist/heroui.css",
+    "./heroui.*.css": "./dist/heroui.*.css",
+    "./heroui-native.css": "./dist/heroui-native.css",
+    "./heroui-native.*.css": "./dist/heroui-native.*.css",
+    "./accents/*.css": "./dist/accents/*.css",
+    "./tokens.json": "./dist/tokens.json"
+  },
+  "publishConfig": {
+    "@industrieh:registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.2.0"
+  }
+}

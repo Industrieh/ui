@@ -1,0 +1,17 @@
+{
+  "violet": {
+    "usage": "WargameApp et son back-office.",
+    "dark": {
+      "action": "#8545FF",
+      "action-hover": "#7438EB",
+      "on-action": "#FFFFFF",
+      "accent": "#A291FF"
+    },
+    "light": {
+      "action": "#8545FF",
+      "action-hover": "#7438EB",
+      "on-action": "#FFFFFF",
+      "accent": "#6732E0"
+    }
+  }
+}

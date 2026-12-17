@@ -1,0 +1,60 @@
+{
+  "name": "@industrieh/ui-react",
+  "version": "0.0.0",
+  "description": "Composants web Industrieh pour React, et leur partie bureau pour Tauri.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Industrieh/ui.git",
+    "directory": "packages/ui-react"
+  },
+  "files": [
+    "dist",
+    "styles.css"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./desktop": {
+      "types": "./dist/desktop.d.ts",
+      "default": "./dist/desktop.js"
+    },
+    "./styles.css": "./styles.css"
+  },
+  "publishConfig": {
+    "@industrieh:registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@industrieh/ui-styles": "workspace:^",
+    "@internationalized/date": "^3.12.4",
+    "react-aria-components": "^1.23.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsdown": "^0.23.10",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "react": ">=19.2",
+    "react-dom": ">=19.2"
+  }
+}

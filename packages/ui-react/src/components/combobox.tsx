@@ -1,0 +1,92 @@
+import * as React from 'react'
+import {
+  Button as AriaButton,
+  ComboBox,
+  Input,
+  Label,
+  ListBox,
+  ListBoxItem,
+  Text,
+} from 'react-aria-components'
+
+import { cx } from '../lib/cx'
+import { useLabels } from '../lib/labels'
+import { Icon } from './icon'
+import { Popover } from './popover'
+import { type Option, OptionContent, type SelectProps, toOption } from './select'
+
+export interface ComboboxProps extends Omit<SelectProps, 'onChange' | 'value' | 'defaultValue'> {
+  value?: string | null
+  defaultValue?: string | null
+  /** null quand le champ est vidé. */
+  onChange?: (value: string | null) => void
+  hint?: string
+  /** Remplace l'aide et dit comment corriger. */
+  error?: string
+}
+
+/** Un choix dans une longue liste, en tapant les premières lettres. */
+export function Combobox({
+  label,
+  hideLabel,
+  options,
+  value,
+  defaultValue,
+  onChange,
+  placeholder,
+  hint,
+  error,
+  disabled,
+  name,
+  className,
+}: ComboboxProps): React.JSX.Element {
+  const labels = useLabels()
+  const frame = React.useRef<HTMLDivElement>(null)
+  const list: Option[] = options.map(toOption)
+  const note = error ?? hint
+  return (
+    <ComboBox
+      className={cx('ih-field', error && 'ih-field--error', className)}
+      value={value}
+      defaultValue={defaultValue}
+      onChange={(key) => onChange?.(key === null ? null : String(key))}
+      isDisabled={disabled}
+      isInvalid={error !== undefined}
+      name={name}
+      menuTrigger="focus"
+      allowsEmptyCollection
+    >
+      <Label className={hideLabel ? 'ih-hidden' : undefined}>{label}</Label>
+      <div ref={frame} className="ih-input ih-input--combo">
+        <Input placeholder={placeholder} />
+        <AriaButton aria-label={labels.showAll} className="ih-input__open">
+          <Icon name="chevron-down" />
+        </AriaButton>
+      </div>
+      {note && (
+        <Text slot="description" className="ih-field__note">
+          {error && <Icon name="error" />}
+          {note}
+        </Text>
+      )}
+      <Popover triggerRef={frame} className="ih-pop--combo">
+        <ListBox
+          className="ih-options"
+          renderEmptyState={() => <p className="ih-options__empty">{labels.noResult}</p>}
+        >
+          {list.map((option) => (
+            <ListBoxItem
+              key={option.value}
+              id={option.value}
+              textValue={option.label}
+              isDisabled={option.disabled}
+              className="ih-option"
+            >
+              <OptionContent option={option} />
+            </ListBoxItem>
+          ))}
+        </ListBox>
+      </Popover>
+    </ComboBox>
+  )
+}

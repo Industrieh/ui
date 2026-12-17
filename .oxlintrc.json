@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "oxc", "unicorn", "import", "promise", "react", "jsx-a11y"],
+  "categories": { "correctness": "error", "suspicious": "warn", "perf": "warn" },
+  "env": { "es2024": true, "browser": true },
+  "ignorePatterns": ["**/dist"],
+  "rules": {
+    // Le JSX automatique importe React tout seul.
+    "react/react-in-jsx-scope": "off",
+    // Les motifs ARIA de ces composants (groupe, onglets, image dessinée en SVG) n'ont
+    // pas de balise équivalente avec la même apparence ou le même clavier.
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "jsx-a11y/interactive-supports-focus": "off",
+    "jsx-a11y/no-noninteractive-element-interactions": "off",
+    // Des traits et des points dessinés dans l'ordre : leur rang est leur identité.
+    "react/no-array-index-key": "off",
+    // Un nouvel objet est justement ce que React attend.
+    "oxc/no-map-spread": "off",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }]
+  }
+}
