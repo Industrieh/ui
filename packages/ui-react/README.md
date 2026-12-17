@@ -1,0 +1,63 @@
+# @industrieh/ui-react
+
+The components of the Industrieh design system, for React. Two themes, English and French, behavior from [React Aria](https://react-spectrum.adobe.com/react-aria/).
+
+## Install
+
+```sh
+bun add @industrieh/ui-react @industrieh/ui-styles
+# or
+npm install @industrieh/ui-react @industrieh/ui-styles
+```
+
+It needs React 19.2 or later.
+
+## Use it
+
+```css
+/* With Tailwind 4 */
+@import 'tailwindcss';
+@import '@industrieh/ui-react/styles.css';
+@import '@industrieh/ui-styles/tailwind.css';
+```
+
+Without Tailwind, `@industrieh/ui-react/styles.css` is enough.
+
+```html
+<html data-theme="dark">
+  <body class="ih-root">
+```
+
+```tsx
+import { Box, Button, Page, UiProvider } from '@industrieh/ui-react'
+
+export function App() {
+  return (
+    <UiProvider locale="en-GB">
+      <Page title="Tickets" action={<Button variant="primary">Create a ticket</Button>}>
+        <Box title="Sprint 1">…</Box>
+      </Page>
+    </UiProvider>
+  )
+}
+```
+
+- **Theme**: `data-theme="dark"` or `"light"` on `<html>`. Without it, the app follows the computer.
+- **Language**: `UiProvider` sets the words of the components and the format of dates and numbers.
+- **`onChange` gives the value**, not the event. `Field` and `Checkbox` are the exception: they follow `<input>`.
+
+### Desktop apps
+
+`@industrieh/ui-react/desktop` adds the window bar and the launch screen of a [Tauri](https://tauri.app) app. It does not depend on Tauri.
+
+```tsx
+import { Launch, WindowBar } from '@industrieh/ui-react/desktop'
+```
+
+## Going further
+
+The design rules, the gallery, accents and HeroUI themes are in [the repository](https://github.com/Industrieh/ui).
+
+## License
+
+[MIT](LICENSE)

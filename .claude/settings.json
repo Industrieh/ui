@@ -17,7 +17,9 @@
     "deny": [
       "Bash(bun publish*)",
       "Bash(bun run release*)",
+      "Bash(bun run scripts/publish.ts*)",
       "Bash(npm publish*)",
+      "Bash(gh release create*)",
       "Bash(git push --force*)",
       "Bash(git push -f*)"
     ]

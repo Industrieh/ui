@@ -1,4 +1,18 @@
-# Updates the actions, pinned to a commit, in one pull request a week.
+# Keeps the GitHub Actions of `.github/workflows/` up to date.
+#
+# Every action there is pinned to a full commit SHA, with its version in a
+# comment: a tag can be moved to point at other code, a commit cannot. The price
+# of pinning is that nothing updates by itself any more, and this file pays it.
+# Dependabot reads the `@<sha> # vX.Y.Z` form and bumps the SHA and the comment
+# together, in a single weekly pull request.
+#
+# Actions only. The npm dependencies follow `bun.lock`, which is a decision of
+# its own (see `scripts/relock.ts`).
+#
+# One action is held at its major: `changesets/action` v2 requires Changesets
+# CLI v3, and this repo is on `@changesets/cli` v2. Bumping it alone broke the
+# Version workflow ("Changesets CLI v2 is not supported"). Upgrade the CLI and
+# the action in the same pull request, then drop the `ignore` entry.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -6,9 +20,10 @@ updates:
     schedule:
       interval: weekly
     ignore:
-      # v2 needs Changesets 3: upgrade both together.
       - dependency-name: changesets/action
         update-types: ['version-update:semver-major']
     groups:
       github-actions:
         patterns: ['*']
+    commit-message:
+      prefix: chore(ci)

@@ -1,0 +1,125 @@
+/**
+ * Smoke test of the packages **as npm users receive them**.
+ *
+ * The other tests check the TypeScript sources. What gets installed is something
+ * else: a tarball holding the bundled `dist/`, whose internal dependency Bun
+ * rewrote at pack time. A file missing from `files`, or a wrong path in
+ * `exports`, passes every test and breaks there.
+ *
+ * So this file is plain JavaScript, and it imports the packages **by name**, as
+ * an application does. It does not run from the repository itself.
+ *
+ * CI (the `node` job of `.github/workflows/ci.yml`) packs both packages,
+ * installs the tarballs into an empty project with npm, and runs this file
+ * there, once per Node version. By hand:
+ *
+ * ```bash
+ * bun run build
+ * (cd packages/ui-styles && bun pm pack --destination /tmp/packs)
+ * (cd packages/ui-react && bun pm pack --destination /tmp/packs)
+ * mkdir /tmp/consumer && cd /tmp/consumer
+ * npm init --yes && npm install /tmp/packs/*.tgz react react-dom
+ * cp <repo>/scripts/smoke.mjs . && node smoke.mjs
+ * ```
+ *
+ * It checks that things load, not how they look.
+ */
+
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { dirname, join } from 'node:path'
+
+import * as ui from '@industrieh/ui-react'
+import * as desktop from '@industrieh/ui-react/desktop'
+import { createElement as h } from 'react'
+import { renderToString } from 'react-dom/server'
+
+const require = createRequire(import.meta.url)
+
+/** A page with a bit of everything, drawn the way a server does. */
+const page = (locale) =>
+  renderToString(
+    h(
+      ui.UiProvider,
+      { locale },
+      h(desktop.WindowBar, {
+        tabs: [{ id: 'a', label: 'shop' }],
+        value: 'a',
+        addLabel: 'Open',
+        onClose: () => {},
+      }),
+      h(ui.AppBar, { name: 'smoke' }),
+      h(
+        ui.Page,
+        { title: 'Smoke' },
+        h(ui.Figure, { value: 12480, label: 'visits' }),
+        h(ui.Select, { label: 'Status', options: ['To do', 'Done'], defaultValue: 'Done' }),
+        h(ui.Combobox, { label: 'Branch', options: ['main'] }),
+        h(ui.DateField, { label: 'End', defaultValue: '2026-12-27' }),
+        h(ui.Button, { variant: 'primary' }, 'Create'),
+      ),
+    ),
+  )
+
+const checks = {
+  'the two tarballs fit together': () => {
+    // npm installs a second, nested copy of `ui-styles` when the range written
+    // into `ui-react` does not accept the one packed next to it.
+    const nested = join('node_modules', '@industrieh', 'ui-react', 'node_modules', '@industrieh')
+    assert.ok(!existsSync(nested), 'ui-react brought its own copy of ui-styles')
+  },
+
+  'every stylesheet is there, with the files it points at': () => {
+    const sheets = [
+      '@industrieh/ui-styles/styles.css',
+      '@industrieh/ui-styles/tailwind.css',
+      '@industrieh/ui-styles/heroui.css',
+      '@industrieh/ui-styles/heroui.violet.css',
+      '@industrieh/ui-styles/heroui-native.css',
+      '@industrieh/ui-styles/heroui-native.violet.css',
+      '@industrieh/ui-styles/accents/violet.css',
+    ]
+    const seen = new Set()
+    const visit = (file) => {
+      if (seen.has(file)) return
+      seen.add(file)
+      const css = readFileSync(file, 'utf8')
+      assert.ok(css.length > 0, `${file} is empty`)
+      for (const [, target] of css.matchAll(/(?:@import |url\()"(\.[^"]+)"/g)) {
+        const next = join(dirname(file), target)
+        assert.ok(existsSync(next), `${file} points at ${target}, which is missing`)
+        if (next.endsWith('.css')) visit(next)
+      }
+    }
+    for (const sheet of sheets) visit(require.resolve(sheet))
+    assert.ok(
+      readFileSync(require.resolve('@industrieh/ui-react/styles.css'), 'utf8').includes(sheets[0]),
+    )
+    assert.ok(require('@industrieh/ui-styles/tokens.json').color.tokens.length > 0)
+  },
+
+  'the components render on a server, in both languages': () => {
+    const en = page('en-GB')
+    for (const text of ['ih-btn--primary', 'Create', '12,480', 'Close shop']) {
+      assert.ok(en.includes(text), `"${text}" is missing from the page`)
+    }
+    assert.ok(page('fr-FR').includes('Fermer shop'), 'the French words are missing')
+  },
+}
+
+let failed = 0
+for (const [name, run] of Object.entries(checks)) {
+  try {
+    run()
+    console.log(`✓ ${name}`)
+  } catch (error) {
+    failed += 1
+    console.error(`✗ ${name}\n  ${error.message}`)
+  }
+}
+
+console.log(
+  failed > 0 ? `\n✗ ${failed} check(s) failed` : `\n✦ all good on Node ${process.version}`,
+)
+process.exit(failed > 0 ? 1 : 0)

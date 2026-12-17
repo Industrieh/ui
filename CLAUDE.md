@@ -28,9 +28,14 @@ Every session that changes the repository leaves a trace, together with the chan
 
 The `.claude/hooks/log-reminder.ts` hook sends Claude Code back once when it finishes without touching the log.
 
-## Nothing is published for now
+## Publishing belongs to the user
 
-Do not run `bun publish`, `bun run release` or the Release workflow unless the user asks for it. Every change an app can see still gets its changeset.
+The packages go to npm, in public, the same way as starmap ([how a release happens](README.md#how-a-release-happens)). Nothing is online yet.
+
+- Never run `bun publish`, `bun run release:publish` or `scripts/publish.ts`, and never create a GitHub release, unless the user asks for it: **a published GitHub release sends the packages to npm**, and a version on npm cannot be taken back.
+- Every change an app can see gets its changeset.
+- The workflows and the scripts of `scripts/` follow the ones of starmap. A fix made here probably belongs there too: say so.
+- This repository is meant to be public: nothing private in the docs, the log or the commits.
 
 ## Where things go
 
@@ -45,6 +50,7 @@ Do not run `bun publish`, `bun run release` or the Release workflow unless the u
 | `apps/web/src/examples.tsx`                    | One example per component, in the gallery    |
 | `brand/`                                       | The logo and the icons                       |
 | `docs/`                                        | Guidelines, log, decisions, method           |
+| `scripts/`                                     | Versions, publishing, test of the packages   |
 | `tests/`                                       | Checks on the repository as a whole          |
 
 `packages/ui-native` does not exist yet: it will come with WargameApp, on HeroUI Native.

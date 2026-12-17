@@ -2,6 +2,24 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-17: public packages, on npm
+
+**The packages are public, on npm, and the repository becomes public.** It replaces "GitHub Packages" and "Nothing is published for now", below. An app installs them with one command, without a key or an `.npmrc`, and can take starmap and `ui-react` together: the limit of GitHub Packages is gone. Nothing is published yet: the first release waits for the user.
+
+**Published the same way as starmap.** Same workflows (CI, Version, Release), same scripts, same names of commands, same Changesets configuration, same MIT license. One way to release to learn and to fix. It replaces "`bun publish` without a script", below: that choice was sound for this repository alone, but two ways of releasing cost more than one script. The pull request of starmap that changes how it publishes is left out, on request: it will come later.
+
+What follows from it:
+
+- **Beta first**, as in starmap: versions come out as `0.1.0-beta.N` until `bunx changeset pre exit`.
+- **Each package has its own version.** They used to move together. A change of CSS alone no longer releases `ui-react`, unless its version of `ui-styles` goes out of range.
+
+What differs from starmap, and why:
+
+- **Bun 1.4.5**, already the version of this repository, where starmap is on 1.3.11.
+- **The build comes first in the CI.** The types and tests of `ui-react` read the `dist/` of `ui-styles`.
+- **Node 20 and up**, where starmap starts at 18: the components use `toSorted()`.
+- **React is installed for the test of the packages**, which draws a page on a server.
+
 ## 2026-12-17: everything in English
 
 **The whole repository is in English:** docs, comments, code, tests, file names, gallery, commit messages. It replaces the first choice, docs and comments in French with code in English. `bun run check` fails on text with French characters (`tests/english.test.ts`).

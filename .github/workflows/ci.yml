@@ -1,6 +1,16 @@
-# The checks: format, lint, types, tests and build.
+# The check suite: build, format, lint, types, tests — plus the runtime check no
+# type checker can make: the packages npm users install actually load, and
+# render on a server, on every Node version listed below.
 #
-# `release.yml` calls this same file: nothing is published without going through it.
+# It runs on every push to `main`, on every pull request, and — through
+# `workflow_call` — as the gate the release workflow has to pass before anything
+# reaches npm, and on the "Version packages" branch (see `version.yml`). One
+# definition, several triggers: a release can never be published by a laxer set
+# of checks than a pull request had to satisfy.
+#
+# Every action is pinned to a full commit SHA, with the version it stands for in
+# a comment. A tag can be moved to point at other code; a commit cannot.
+# Dependabot (`.github/dependabot.yml`) bumps the SHA and the comment together.
 name: CI
 
 on:
@@ -8,20 +18,139 @@ on:
     branches: [main]
   pull_request:
   workflow_call:
+    inputs:
+      ref:
+        description: Branch, tag or SHA to check, instead of the one that triggered the caller.
+        type: string
+        required: false
+        default: ''
+
+# A new push to a branch makes the previous run pointless — cancel it. `main` is
+# left alone: its history is what the release workflow reuses. A run called with
+# a `ref` gets a group of its own, so checking the version branch never queues
+# behind — or cancels — the run of the `main` commit that produced it.
+concurrency:
+  group: ci-${{ inputs.ref || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
 
 jobs:
   check:
+    name: build · format · lint · types · tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
     steps:
-      # Actions are pinned to a commit: a tag can be moved.
+      # `ref` is empty unless a caller passed one, and an empty `ref` means "the
+      # commit that triggered the run".
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.4.5
-      - run: bun install --frozen-lockfile
-      - run: bun run check
-      - run: bun run build:gallery
+
+      # `--frozen-lockfile` makes an out-of-date `bun.lock` a failure rather
+      # than something CI silently fixes for you.
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      # First, unlike in starmap: the types and the tests of `ui-react` and of the
+      # gallery read the `dist/` of `ui-styles`.
+      - name: Build
+        run: bun run build
+
+      # Every step below runs even if an earlier one failed: one push should
+      # report every problem it introduced, not just the first.
+      - name: Format
+        if: ${{ !cancelled() }}
+        run: bun run fmt:check
+
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: bun run lint
+
+      - name: Types
+        if: ${{ !cancelled() }}
+        run: bun run typecheck
+
+      - name: Tests
+        if: ${{ !cancelled() }}
+        run: bun run test
+
+      - name: Build the gallery
+        if: ${{ !cancelled() }}
+        run: bun run build:gallery
+
+  # The tests above check the TypeScript sources, on one runtime. What npm users
+  # get is something else: a tarball holding the bundled `dist/`, whose internal
+  # dependency Bun rewrote at pack time, loaded by their bundler — and by Node
+  # when a framework such as Next.js renders the page on the server.
+  #
+  # So this job packs the two packages the way `bun publish` does, installs the
+  # tarballs into an empty project with npm, and runs `scripts/smoke.mjs` there,
+  # once per Node version.
+  node:
+    name: Node ${{ matrix.node }} · packed packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # The first entry is the floor promised by `engines.node` in
+        # `packages/*/package.json`. Move them together.
+        node: [20, 22, 24]
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+
+      # The build tools — tsdown, TypeScript 7 — need a current Node, whatever
+      # the matrix says. The Node under test only arrives for the smoke test.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Build the packages
+        run: bun run --filter './packages/*' build
+
+      # `bun pm pack` is what `bun publish` uploads: the `files` of each
+      # package, with its `workspace:` ranges rewritten.
+      - name: Pack them
+        run: |
+          mkdir -p "$RUNNER_TEMP/packs"
+          for dir in packages/*/; do
+            (cd "$dir" && bun pm pack --destination "$RUNNER_TEMP/packs" --quiet)
+          done
+          ls -l "$RUNNER_TEMP/packs"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+
+      # Nothing from the workspace leaks in: an empty project, the tarballs, and
+      # npm — the way a user would install them.
+      - name: Install the tarballs in an empty project
+        run: |
+          mkdir -p "$RUNNER_TEMP/consumer"
+          cd "$RUNNER_TEMP/consumer"
+          npm init --yes > /dev/null
+          npm install --no-audit --no-fund "$RUNNER_TEMP"/packs/*.tgz react react-dom
+
+      - name: Smoke test
+        run: |
+          cp scripts/smoke.mjs "$RUNNER_TEMP/consumer/"
+          cd "$RUNNER_TEMP/consumer"
+          node smoke.mjs
