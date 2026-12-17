@@ -11,7 +11,7 @@ export interface LogoProps {
   label?: string
 }
 
-/** The visor skull. Its ink follows the theme. */
+/** The visor skull. Its ink follows the theme. Not under the MIT license: see `LICENSE`. */
 export function Logo({ size = 26, name, label = 'industrieh' }: LogoProps): React.JSX.Element {
   const skull = (
     <svg

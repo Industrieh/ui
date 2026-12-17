@@ -25,6 +25,12 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 
 ## 2026-12-17
 
+### Before going public
+
+- **Request:** remove the links that only their owner can open, leaving the git history as it is. Keep the logo out of the license, since it is not free to use.
+- **Done:** list of mockups removed from this log. Logo excluded from the MIT license, in the repository and in `ui-react`, which contains its drawing.
+- **Checked:** `bun run check`, and that the license shipped in `ui-react` carries the exclusion.
+
 ### Ready to publish on npm
 
 - **Request:** make the repository and the packages public, on npm, the way starmap does it today, with the same GitHub Actions and Changesets. Prepare everything, publish nothing, in a pull request. Leave out the open pull request of starmap that changes how it publishes.
@@ -75,13 +81,3 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 ### Orbit
 
 - **Done:** mockups of the launch screen, the tree, Overview, the sprint tickets and the project settings. They brought 19 components to the guidelines, among them Tree, Board, Drawer, WindowBar and Launch.
-
-## Mockups
-
-They are on claude.ai, visible only to their owner.
-
-| Mockup                                                       | Link                                                |
-| ------------------------------------------------------------ | --------------------------------------------------- |
-| Industrieh design system                                     | <https://claude.ai/artifact/7HzMYgCD7k4SBtNs32B6Fc> |
-| Orbit                                                        | <https://claude.ai/artifact/4KpXHiYLxnxDHkHz3mzmtk> |
-| calc40k and kteam, proposed on December 17, not approved yet | <https://claude.ai/artifact/V1fnid5gXLUbHRkaqRdimJ> |

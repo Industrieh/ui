@@ -2,6 +2,12 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-17: the logo is not under the MIT license
+
+**The code is free to use, the logo is not.** The visor skull belongs to Industrieh, all rights reserved. Copying it along with the repository or a package is allowed, because cloning and installing do it. Showing it in another product is not. The terms are at the end of `LICENSE`, at the root and in `ui-react`: that is the file people read, and the one npm ships. `ui-styles` holds no drawing of the logo, its license does not change.
+
+The `license` field of `ui-react` stays `MIT`, which is true for its code.
+
 ## 2026-12-17: public packages, on npm
 
 **The packages are public, on npm, and the repository becomes public.** It replaces "GitHub Packages" and "Nothing is published for now", below. An app installs them with one command, without a key or an `.npmrc`, and can take starmap and `ui-react` together: the limit of GitHub Packages is gone. Nothing is published yet: the first release waits for the user.
