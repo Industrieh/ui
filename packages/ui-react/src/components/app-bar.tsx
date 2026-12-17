@@ -2,9 +2,9 @@ import * as React from 'react'
 
 import { type IconName } from '../icons'
 import { useLabels } from '../lib/labels'
+import { Brand } from './brand'
 import { Counter } from './counter'
 import { Icon } from './icon'
-import { Logo } from './logo'
 
 export interface NavItem {
   label: string
@@ -16,6 +16,11 @@ export interface NavItem {
 }
 export interface AppBarProps {
   name?: string
+  /**
+   * Another logo in place of the skull, an `<svg>` or an `<img>`: it takes the height of the skull.
+   * With `name` next to it, give it `alt=""` or `aria-hidden`. `null`: no logo.
+   */
+  logo?: React.ReactNode
   homeHref?: string
   nav?: NavItem[]
   /** A single row, without the logo: below a WindowBar, which already has it. */
@@ -26,6 +31,7 @@ export interface AppBarProps {
 /** The header, the same in every app: logo, name, actions, then tabs. */
 export function AppBar({
   name = 'industrieh',
+  logo,
   homeHref = '/',
   nav,
   compact,
@@ -59,7 +65,7 @@ export function AppBar({
     <header className="ih-appbar">
       <div className="ih-appbar__top">
         <a href={homeHref} className="ih-appbar__home">
-          <Logo name={name} />
+          <Brand size={26} name={name} logo={logo} />
         </a>
         <div className="ih-appbar__actions">{children}</div>
       </div>

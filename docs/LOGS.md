@@ -25,6 +25,12 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 
 ## 2026-12-17
 
+### Another logo in the bars
+
+- **Request:** an option to put another logo in `AppBar` and `WindowBar`.
+- **Done:** `logo` on both, with an example in the gallery, a test and a section in the README of `ui-react`.
+- **Checked:** `bun run check`. In the gallery: dark with the bone accent, light with the violet one, and 390px wide in dark. An `<img>` of 300 by 100 comes out at the height of the skull, with its proportions.
+
 ### Before going public
 
 - **Request:** remove the links that only their owner can open, leaving the git history as it is. Keep the logo out of the license, since it is not free to use.

@@ -6,6 +6,7 @@ import { expect, test, vi } from 'vitest'
 
 import { WindowBar } from '../src/desktop'
 import {
+  AppBar,
   Board,
   Button,
   Combobox,
@@ -132,6 +133,27 @@ test('the words of the components follow the locale', () => {
   unmount()
   show(bar, 'fr-FR')
   expect(screen.getByRole('button', { name: 'Fermer shop' })).toBeTruthy()
+})
+
+const bars = (logo?: React.ReactNode) => (
+  <>
+    <AppBar name="acme" logo={logo} />
+    <WindowBar tabs={[]} value={null} addLabel="Open" logo={logo} />
+  </>
+)
+const count = (selector: string) => document.querySelectorAll(selector).length
+
+test('AppBar and WindowBar: another logo replaces the skull, null removes it', () => {
+  const { unmount } = show(bars())
+  expect([count('.ih-logo'), count('.ih-mark')]).toEqual([2, 0])
+  unmount()
+  const other = show(bars(<img src="/acme.svg" alt="" />))
+  expect([count('.ih-logo'), count('.ih-mark img')]).toEqual([0, 2])
+  expect(screen.getByRole('link', { name: 'acme' })).toBeTruthy()
+  other.unmount()
+  show(bars(null))
+  expect([count('.ih-logo'), count('.ih-mark')]).toEqual([0, 0])
+  expect(screen.getByRole('link', { name: 'acme' })).toBeTruthy()
 })
 
 test('numbers follow the locale', () => {

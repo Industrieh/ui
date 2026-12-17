@@ -2,6 +2,12 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-17: another logo in the bars
+
+**`AppBar` and `WindowBar` take a `logo`.** The skull is not free to use, and both bars always showed it: nobody else could have used them. The skull stays the default, so nothing changes for the Industrieh apps. Any other logo gets the height of the skull, so the bars keep their proportions. `null` shows none.
+
+Ruled out: an option on `Logo` itself. `Logo` is the skull, and stays only that.
+
 ## 2026-12-17: the logo is not under the MIT license
 
 **The code is free to use, the logo is not.** The visor skull belongs to Industrieh, all rights reserved. Copying it along with the repository or a package is allowed, because cloning and installing do it. Showing it in another product is not. The terms are at the end of `LICENSE`, at the root and in `ui-react`: that is the file people read, and the one npm ships. `ui-styles` holds no drawing of the logo, its license does not change.

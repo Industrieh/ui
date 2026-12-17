@@ -10,6 +10,7 @@
 .ih-root :is(h1,h2,p,ul){margin:0}
 .ih-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ih-icon,.ih-logo{display:block;flex:none}
+.ih-mark{display:flex;flex:none}.ih-mark>img,.ih-mark>svg{display:block;flex:none;width:auto;height:100%}
 .ih-brand{display:inline-flex;align-items:center;font-weight:600;line-height:1;letter-spacing:-.005em;white-space:nowrap}
 .ih-ok{color:var(--ih-ok)}.ih-warn{color:var(--ih-warn)}.ih-danger{color:var(--ih-danger)}.ih-info{color:var(--ih-ink)}.ih-muted{color:var(--ih-muted)}
 

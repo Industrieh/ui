@@ -54,10 +54,20 @@ export function App() {
 import { Launch, WindowBar } from '@industrieh/ui-react/desktop'
 ```
 
+### Your own logo
+
+`AppBar` and `WindowBar` show the Industrieh skull, which is [not free to use](#license). Give them yours with `logo`: an `<svg>` or an `<img>`, sized for you.
+
+```tsx
+<AppBar name="acme" logo={<img src="/acme.svg" alt="" />} />
+```
+
+`logo={null}` shows no logo at all.
+
 ## Going further
 
 The design rules, the gallery, accents and HeroUI themes are in [the repository](https://github.com/Industrieh/ui).
 
 ## License
 
-[MIT](LICENSE), **except the logo**: the visor skull belongs to Industrieh, all rights reserved. `Logo`, `AppBar` and `WindowBar` show it. The terms are at the end of the [license](LICENSE).
+[MIT](LICENSE), **except the logo**: the visor skull belongs to Industrieh, all rights reserved. `Logo` shows it, and so do `AppBar` and `WindowBar` unless you give them [your own](#your-own-logo). The terms are at the end of the [license](LICENSE).

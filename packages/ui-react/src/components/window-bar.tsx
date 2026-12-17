@@ -2,8 +2,8 @@ import * as React from 'react'
 
 import { cx } from '../lib/cx'
 import { useLabels } from '../lib/labels'
+import { Brand } from './brand'
 import { Icon } from './icon'
-import { Logo } from './logo'
 
 export interface WindowTab {
   id: string
@@ -22,13 +22,18 @@ export interface WindowBarProps {
   onAdd?: () => void
   /** The verb and the object: "Open a project". */
   addLabel: string
+  /**
+   * Another logo in place of the skull, an `<svg>` or an `<img>`: it takes the height of the skull.
+   * Describe it with `alt` or `aria-label`. `null`: no logo.
+   */
+  logo?: React.ReactNode
   /** macOS: leaves room for the three window buttons. */
   lights?: boolean
   /** On the right: the settings. */
   children?: React.ReactNode
 }
 
-/** The bar of a desktop app: the skull, one tab per open project, the settings. It drags the window. */
+/** The bar of a desktop app: the logo, one tab per open project, the settings. It drags the window. */
 export function WindowBar({
   tabs,
   value,
@@ -36,6 +41,7 @@ export function WindowBar({
   onClose,
   onAdd,
   addLabel,
+  logo,
   lights,
   children,
 }: WindowBarProps): React.JSX.Element {
@@ -45,7 +51,7 @@ export function WindowBar({
       className={cx('ih-window__bar', lights && 'ih-window__bar--lights')}
       data-tauri-drag-region=""
     >
-      <Logo size={19} />
+      <Brand size={19} logo={logo} />
       <nav aria-label={labels.opened}>
         {tabs.map((t) => (
           <span
