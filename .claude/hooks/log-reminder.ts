@@ -1,12 +1,12 @@
 /**
- * Rappelle le journal quand Claude termine.
+ * Reminds Claude of the log when it finishes.
  *
- * S'il a modifié le dépôt sans écrire dans `docs/LOGS.md`, il est relancé une fois
- * pour le faire. Ce script lit l'état de git et n'écrit rien.
+ * If it changed the repository without writing in `docs/LOGS.md`, it is sent back once
+ * to do so. This script reads the state of git and writes nothing.
  */
 const input = (await Bun.stdin.json().catch(() => ({}))) as { stop_hook_active?: boolean }
 
-// Déjà rappelé : ne pas tourner en rond.
+// Already reminded: do not loop.
 if (input.stop_hook_active) process.exit(0)
 
 const root = process.env.CLAUDE_PROJECT_DIR ?? process.cwd()
@@ -26,7 +26,7 @@ if (changed.length > 0 && !changed.includes('docs/LOGS.md')) {
     JSON.stringify({
       decision: 'block',
       reason:
-        'Des fichiers ont changé sans trace dans docs/LOGS.md. Ajoute une entrée datée en haut du journal (demande, ce qui a été fait, vérifié, reste à faire). Si un choix a été fait, ajoute-le à docs/decisions.md. Si le changement ne mérite pas de trace, dis-le en une phrase.',
+        'Files changed without a trace in docs/LOGS.md. Add a dated entry at the top of the log, in English (request, what was done, what was checked, what is left). If a choice was made, add it to docs/decisions.md. If the change does not deserve a trace, say so in one sentence.',
     }),
   )
 }

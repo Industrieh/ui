@@ -1,7 +1,7 @@
 import * as React from 'react'
 
 export interface HealthBarsProps {
-  /** Du plus ancien au plus récent. */
+  /** From oldest to newest. */
   days: ('ok' | 'warn' | 'danger' | 'none')[]
   label: string
 }

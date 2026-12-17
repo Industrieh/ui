@@ -26,16 +26,16 @@ import { Popover } from './popover'
 export interface DateFieldProps {
   label: string
   hideLabel?: boolean
-  /** Au format « 2026-12-31 », sans heure ni fuseau. */
+  /** As "2026-12-31", without a time or time zone. */
   value?: string | null
   defaultValue?: string | null
-  /** null quand le champ est vidé. */
+  /** null when the field is cleared. */
   onChange?: (value: string | null) => void
-  /** Premier et dernier jour possibles. */
+  /** First and last allowed days. */
   min?: string
   max?: string
   hint?: string
-  /** Remplace l'aide et dit comment corriger. */
+  /** Replaces the hint and says how to fix it. */
   error?: string
   disabled?: boolean
   name?: string
@@ -45,7 +45,7 @@ export interface DateFieldProps {
 const toDate = (value: string | null | undefined) =>
   value ? parseDate(value) : value === undefined ? undefined : null
 
-/** Une date, tapée au clavier ou choisie dans un calendrier. L'ordre jour, mois, année suit la langue. */
+/** A date, typed or picked in a calendar. The order of day, month and year follows the locale. */
 export function DateField({
   label,
   hideLabel,

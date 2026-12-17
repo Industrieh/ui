@@ -4,11 +4,11 @@ import { cx } from '../lib/cx'
 import { useLabels } from '../lib/labels'
 
 export interface AvatarProps {
-  /** Vide : personne, un cercle en pointillé. */
+  /** Empty: nobody, a dashed circle. */
   name?: string
 }
 
-/** Une personne, par ses initiales. Jamais de couleur au hasard. */
+/** A person, by their initials. Never a random color. */
 export function Avatar({ name }: AvatarProps): React.JSX.Element {
   const labels = useLabels()
   return (

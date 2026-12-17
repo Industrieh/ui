@@ -1,20 +1,18 @@
-# Prépare puis publie les versions. À la main seulement : rien n'est publié pour le moment
+# Prepares then publishes the versions. By hand only: nothing is published for now
 # (docs/decisions.md, 2026-12-17).
 #
-# Onglet Actions → Release → « Run workflow » :
+# Actions tab → Release → "Run workflow":
 #
-# 1. S'il y a des fichiers dans `.changeset/`, il ouvre la pull request « Nouvelle
-#    version » : numéros de version et CHANGELOG.
-# 2. Une fois cette pull request fusionnée, le relancer : les paquets partent sur
-#    GitHub Packages.
+# 1. If there are files in `.changeset/`, it opens the "Version packages" pull request:
+#    version numbers and CHANGELOG.
+# 2. Once that pull request is merged, run it again: the packages go to GitHub Packages.
 #
-# Pour publier tout seul à chaque arrivée sur `main`, ajouter `push: branches: [main]`
-# sous `on:`.
+# To publish on every push to `main`, add `push: branches: [main]` under `on:`.
 #
-# Aucun secret à créer : `GITHUB_TOKEN` suffit, avec `packages: write`.
+# No secret to create: `GITHUB_TOKEN` is enough, with `packages: write`.
 #
-# Réglage à faire une fois : Settings → Actions → General → « Allow GitHub Actions to
-# create and approve pull requests », dans l'organisation puis dans le dépôt.
+# One-time setting: Settings → Actions → General → "Allow GitHub Actions to create and
+# approve pull requests", in the organization, then in the repository.
 name: Release
 
 on:
@@ -45,13 +43,13 @@ jobs:
         with:
           bun-version: 1.4.5
       - run: bun install --frozen-lockfile
-      # v1 : la v2 de cette action demande Changesets 3, comme dans starmap.
+      # v1: v2 of this action needs Changesets 3.
       - uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
         with:
           version: bun run changeset:version
           publish: bun run release
-          title: Nouvelle version
+          title: Version packages
           commit: 'chore: version packages'
         env:
-          # Sert à ouvrir la pull request, et à `bun publish` par le fichier `.npmrc`.
+          # Opens the pull request, and authenticates `bun publish` through `.npmrc`.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

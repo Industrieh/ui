@@ -12,7 +12,7 @@ export interface FiltersProps {
   onChange?: (v: string | null) => void
 }
 
-/** Résume des états et permet d'en éclairer un. Un second clic l'éteint. */
+/** Sums up states and lets you highlight one. A second click turns it off. */
 export function Filters({ label, options, value, onChange }: FiltersProps): React.JSX.Element {
   const [cur, set] = useValue<string | null>(value, null, onChange)
   return (

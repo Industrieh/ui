@@ -4,11 +4,11 @@ import { Popover as AriaPopover, type PopoverProps } from 'react-aria-components
 import { cx } from '../lib/cx'
 
 /**
- * Ce qui s'ouvre au-dessus de la page. Interne : Menu, Select, Combobox et
- * DateField l'utilisent.
+ * What opens above the page. Internal: Menu, Select, Combobox and
+ * DateField use it.
  *
- * Il est rendu à la fin de `<body>`, hors de `.ih-root` si l'app l'a posé plus
- * bas : il porte donc la classe lui-même.
+ * It is rendered at the end of `<body>`, outside `.ih-root` when the app set that
+ * class further down, so it carries the class itself.
  */
 export function Popover({
   className,

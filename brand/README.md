@@ -1,13 +1,13 @@
-# Logo et icônes
+# Logo and icons
 
-Le crâne lisse à visière, œil rouge. Jamais la version pixel.
+The smooth visor skull with its red eye. Never the pixel version.
 
-| Fichier                                                               | Pour                                                      |
-| --------------------------------------------------------------------- | --------------------------------------------------------- |
-| `logo/crane-os.svg`, `logo/crane-noir.svg`                            | Le crâne seul, sur fond sombre ou clair                   |
-| `logo/signature-os.svg`, `logo/signature-noir.svg`                    | Le crâne avec le nom                                      |
-| `logo/crane-une-encre.svg`                                            | Une seule couleur : impression, gravure                   |
-| `icon-1024.png`                                                       | La base des icônes d'app : `bun tauri icon icon-1024.png` |
-| `favicon.*`, `icon-*.png`, `apple-touch-icon.png`, `site.webmanifest` | Un site                                                   |
+| File                                                                  | For                                                    |
+| --------------------------------------------------------------------- | ------------------------------------------------------ |
+| `logo/skull-bone.svg`, `logo/skull-black.svg`                         | The skull alone, on a dark or light background         |
+| `logo/signature-bone.svg`, `logo/signature-black.svg`                 | The skull with the name                                |
+| `logo/skull-one-ink.svg`                                              | A single color: print, engraving                       |
+| `icon-1024.png`                                                       | The base for app icons: `bun tauri icon icon-1024.png` |
+| `favicon.*`, `icon-*.png`, `apple-touch-icon.png`, `site.webmanifest` | A website                                              |
 
-Dans une interface, prendre le composant `Logo` de `@industrieh/ui-react` : il suit le thème.
+In an interface, use the `Logo` component from `@industrieh/ui-react`: it follows the theme.

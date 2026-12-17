@@ -10,11 +10,11 @@ export interface DrawerProps {
   title: React.ReactNode
   children: React.ReactNode
   footer?: React.ReactNode
-  /** Rendu dans la page, pour les aperçus. */
+  /** Rendered in the page, for previews. */
   inline?: boolean
 }
 
-/** Le détail d'un élément, à droite, sans quitter la page. Rien n'est bloqué derrière. */
+/** The details of an item, on the right, without leaving the page. Nothing behind it is blocked. */
 export function Drawer({
   open,
   onClose,

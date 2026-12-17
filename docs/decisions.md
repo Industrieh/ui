@@ -1,43 +1,51 @@
-# Décisions
+# Decisions
 
-Ce qui a été choisi, ce qui a été écarté, et pourquoi. Une décision ne se réécrit pas : une nouvelle la remplace, avec sa date. La plus récente est en haut.
+What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
-## 2026-12-17 : ce dépôt est la source de vérité du design
+## 2026-12-17: everything in English
 
-**Le design se change ici, et nulle part ailleurs.** Les couleurs dans `tokens.json`, les règles dans `docs/charte.md`, les composants dans `packages/`, le logo dans `brand/`. La charte de claude.ai devient une copie, utile pour dessiner des maquettes : si elle contredit ce dépôt, ce dépôt a raison. Remplace la règle d'avant, où la charte de claude.ai faisait foi.
+**The whole repository is in English:** docs, comments, code, tests, file names, gallery, commit messages. It replaces the first choice, docs and comments in French with code in English. `bun run check` fails on text with French characters (`tests/english.test.ts`).
 
-**Rien n'est publié pour le moment.** `release.yml` ne part qu'à la main. Les changements s'accumulent dans `.changeset/` : la première version publiée, 0.1.0, les contiendra tous.
+One exception, because it is what the product does: `packages/ui-react/src/lib/labels.ts` holds the French translation of the words written by the components, for apps in French.
 
-**Une trace de tout.** Ce qui est fait va dans `docs/LOGS.md`, ce qui est choisi va ici. Claude Code est relancé s'il termine un changement sans l'avoir noté (`.claude/hooks/journal.ts`).
+**Numbers follow the language too.** 12,480 and 40% in English, 12 480 and 40 % in French (`lib/format.ts`). They were always written the French way before.
 
-## 2026-12-17 : le socle
+## 2026-12-17: this repository is the source of truth for the design
 
-**Notre design, sur React Aria.** L'apparence existait déjà dans la charte. Il manquait le comportement des listes, calendriers et menus. React Aria l'apporte sans style, et couvre aussi les tableaux et les arbres. Écartés : HeroUI web, dont il faudrait suivre le rendu à chaque mise à jour ; Base UI, sans calendrier ni tableau ; tout écrire nous-mêmes, pour le clavier et l'accessibilité.
+**The design changes here, and nowhere else.** Colors in `tokens.json`, rules in `docs/guidelines.md`, components in `packages/`, logo in `brand/`. The design system on claude.ai becomes a copy, useful for drawing mockups: when it contradicts this repository, this repository is right. It replaces the earlier rule, where the design system on claude.ai was the reference.
 
-**HeroUI Native sur mobile.** WargameApp l'utilise et il convient. Il reçoit les couleurs de la charte par un thème. `ui-native` sera créé quand WargameApp en aura besoin.
+**Nothing is published for now.** `release.yml` only runs by hand. Changes pile up in `.changeset/`: the first published version, 0.1.0, will hold all of them.
 
-**Pas de paquet pour Tauri.** Une app Tauri affiche une page web : elle prend les composants web. Les deux seuls qui n'ont de sens que là, `WindowBar` et `Launch`, sont dans `ui-react/desktop`.
+**A trace of everything.** What is done goes into `docs/LOGS.md`, what is chosen goes here. Claude Code is sent back when it finishes a change without logging it (`.claude/hooks/log-reminder.ts`).
 
-**Le style dans un paquet sans React.** Une autre librairie (Vue, Svelte) pourra reprendre les mêmes classes.
+## 2026-12-17: the foundation
 
-**Un accent par app.** WargameApp garde son violet. Un accent change quatre couleurs : `action`, `action-hover`, `on-action`, `accent`. Les couleurs d'état ne bougent jamais.
+**Our design, on React Aria.** The look already existed in the guidelines. What was missing was the behavior of lists, calendars and menus. React Aria brings it without any style, and also covers tables and trees. Ruled out: HeroUI web, whose look we would have to follow at every update; Base UI, with no calendar or table; writing it all ourselves, because of the keyboard and accessibility.
 
-**GitHub Packages.** Gratuit et privé. Limite acceptée : le nom `@industrieh` pointe vers un seul registre par app, donc une app ne peut pas prendre `ui-react` ici et `starmap` sur npm. Si le cas arrive, publier aussi starmap sur GitHub Packages, ou passer à npm privé.
+**HeroUI Native on mobile.** WargameApp uses it and it works well. It gets the colors of the guidelines through a theme. `ui-native` will be created when WargameApp needs it.
 
-**`bun publish` sans script.** Depuis Bun 1.4, `bun publish --filter` publie dans l'ordre des dépendances, écrit les bonnes versions à la place de `workspace:` et saute ce qui est déjà en ligne. Les scripts de starmap ne sont pas nécessaires ici. La clé passe par `.npmrc` : `NPM_CONFIG_TOKEN` ne s'applique pas à un registre choisi par nom, vérifié sur Bun 1.4.5.
+**No package for Tauri.** A Tauri app shows a web page: it uses the web components. The only two that make sense nowhere else, `WindowBar` and `Launch`, are in `ui-react/desktop`.
 
-## 2026-12-16 : le design
+**Styles in a package without React.** Another library (Vue, Svelte) will be able to reuse the same classes.
 
-**Sobre et net, sans pixels.** Écarté : le style pixel du premier logo. La demande est une interface sobre, ultra nette et agréable à utiliser. La référence est la propreté de GitHub, avec la douceur des blocs de la direction « Habitacle » et l'horizon comme signature.
+**One accent per app.** WargameApp keeps its violet. An accent changes four colors: `action`, `action-hover`, `on-action`, `accent`. State colors never move.
 
-**La couleur signale, elle ne décore pas.** Quand tout va bien, rien n'est vif. Vert, ambre et rouge disent un état, toujours avec un mot ou une icône.
+**GitHub Packages.** Free and private. Accepted limit: the `@industrieh` scope points to a single registry per app, so an app cannot take `ui-react` from there and `starmap` from npm. If that happens, publish starmap on GitHub Packages as well, or move to private npm.
 
-**La forme dit la sorte d'objet, la couleur dit son état.** Dans Orbit, chaque sorte de branche avait sa couleur, en concurrence avec celles des états.
+**`bun publish` without a script.** Since Bun 1.4, `bun publish --filter` publishes in dependency order, writes the right versions in place of `workspace:` and skips what is already online. The scripts of starmap are not needed here. The key goes through `.npmrc`: `NPM_CONFIG_TOKEN` does not apply to a registry chosen by scope, checked on Bun 1.4.5.
 
-**Annuler plutôt que confirmer.** Un geste réversible se fait tout de suite. Seule une suppression définitive demande une confirmation.
+## 2026-12-16: the design
 
-## Choix propres à une app
+**Plain and clean, without pixels.** Ruled out: the pixel style of the first logo. The request is a plain, very clean interface that is pleasant to use. The reference is the cleanliness of GitHub, with the softness of the boxes from the "Habitacle" direction and the horizon as a signature.
 
-Ils ne font pas partie du design system.
+**Color signals, it does not decorate.** When all is well, nothing is bright. Green, amber and red tell a state, always with a word or an icon.
 
-- **Orbit** : la couleur d'un statut ou d'un type de ticket est réglable, parmi gris, accent, vert, ambre et rouge (2026-12-17). Textes en anglais.
+**The shape tells the kind of object, the color tells its state.** In Orbit, every kind of branch had its own color, competing with those of the states.
+
+**Undo rather than confirm.** A reversible action happens right away. Only a permanent deletion asks for confirmation.
+
+## Choices that belong to one app
+
+They are not part of the design system.
+
+- **Orbit**: the color of a ticket status or type can be set, among gray, accent, green, amber and red (2026-12-17).

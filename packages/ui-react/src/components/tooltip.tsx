@@ -5,16 +5,16 @@ import { Kbd } from './kbd'
 import { Pressable } from './pressable'
 
 export interface TooltipProps {
-  /** Quelques mots. Jamais la seule façon d'apprendre quelque chose d'important. */
+  /** A few words. Never the only way to learn something important. */
   text: string
-  /** La touche qui fait la même chose. */
+  /** The key that does the same thing. */
   shortcut?: string
   side?: 'top' | 'bottom' | 'left' | 'right'
-  /** Un seul élément qui prend le focus : un Button, un lien. */
+  /** A single focusable element: a Button, a link. */
   children: React.ComponentProps<typeof Pressable>['children']
 }
 
-/** Le nom d'un bouton sans texte, au survol et au focus. */
+/** The name of a button without text, on hover and focus. */
 export function Tooltip({
   text,
   shortcut,

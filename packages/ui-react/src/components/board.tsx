@@ -10,7 +10,7 @@ import { Icon } from './icon'
 export interface BoardColumn {
   id: string
   label: string
-  /** Colorée seulement si l'étape veut dire quelque chose : bloqué, prêt. */
+  /** Colored only when the step means something: blocked, ready. */
   tone?: Tone
   icon?: IconName
   aside?: React.ReactNode
@@ -20,10 +20,10 @@ export interface BoardCard {
   column: string
   title: string
   icon?: IconName
-  /** Son numéro, en haut. */
+  /** Its number, at the top. */
   code?: string
   aside?: React.ReactNode
-  /** Vide : personne encore. Absent : pas d'avatar. */
+  /** Empty: nobody yet. Missing: no avatar. */
   who?: string
   note?: React.ReactNode
   noteTone?: Tone
@@ -34,12 +34,12 @@ export interface BoardProps {
   cards: BoardCard[]
   selected?: string | null
   onSelect?: (id: string) => void
-  /** La carte a changé de colonne, à la souris ou avec les flèches. */
+  /** The card moved to another column, with the mouse or the arrow keys. */
   onMove?: (id: string, column: string) => void
   empty?: string
 }
 
-/** Des cartes rangées par étape. On les glisse, ou on les déplace avec les flèches gauche et droite. */
+/** Cards sorted by step. Drag them, or move them with the left and right arrow keys. */
 export function Board({
   label,
   columns,

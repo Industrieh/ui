@@ -7,8 +7,8 @@ const config: UserConfig = defineConfig({
   dts: true,
   clean: true,
   sourcemap: true,
-  // Les composants tiennent un état : Next.js doit les charger côté navigateur.
-  // Une page serveur peut les utiliser sans rien écrire.
+  // The components hold state: Next.js has to load them in the browser.
+  // A server page can use them without adding anything.
   banner: { js: "'use client'" },
 })
 

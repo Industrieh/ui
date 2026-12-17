@@ -7,14 +7,14 @@ export interface SideNavProps {
     items: {
       id: string
       label: string
-      /** La valeur en cours : on lit tout sans ouvrir. */ value?: React.ReactNode
+      /** The current value: everything can be read without opening. */ value?: React.ReactNode
     }[]
   }[]
   value: string
   onSelect: (id: string) => void
 }
 
-/** Le sommaire d'une page de réglages, à gauche. */
+/** The table of contents of a settings page, on the left. */
 export function SideNav({ label, groups, value, onSelect }: SideNavProps): React.JSX.Element {
   return (
     <nav className="ih-side" aria-label={label}>

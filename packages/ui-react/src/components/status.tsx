@@ -7,12 +7,12 @@ import { Icon } from './icon'
 
 export interface StatusProps {
   tone: Tone
-  /** Remplace l'icône de la tonalité. */
+  /** Replaces the icon of the tone. */
   icon?: IconName
   children: React.ReactNode
 }
 
-/** Un état en un ou deux mots, toujours avec son icône. */
+/** A state in one or two words, always with its icon. */
 export function Status({ tone, icon, children }: StatusProps): React.JSX.Element {
   return (
     <span className={cx('ih-status', `ih-${tone}`)}>

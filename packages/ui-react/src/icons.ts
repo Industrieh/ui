@@ -1,4 +1,4 @@
-/** Icônes sur une grille de 16, trait de 1,5. */
+/** Icons on a 16px grid, with a 1.5 stroke. */
 export const icons = {
   'check-circle': 'M8 1.75a6.25 6.25 0 1 0 0 12.5a6.25 6.25 0 0 0 0-12.5M5.25 8.2l1.9 1.9l3.6-4',
   warning: 'M8 2.2L14.4 13.4H1.6ZM8 6.4v3M8 11.4v.01',
@@ -54,6 +54,6 @@ export const icons = {
   'shape-dot': 'M8 4.2a3.8 3.8 0 1 0 0 7.6a3.8 3.8 0 0 0 0-7.6',
   'shape-diamond': 'M8 2L14 8L8 14L2 8ZM8 7.2a.8.8 0 1 0 0 1.6a.8.8 0 0 0 0-1.6',
 } as const
-/** Formes pleines : elles disent la sorte d'un objet, sans couleur. */
+/** Solid shapes: they tell what kind of object it is, without color. */
 export const solid: readonly string[] = ['shape-triangle', 'shape-star', 'shape-dot']
 export type IconName = keyof typeof icons

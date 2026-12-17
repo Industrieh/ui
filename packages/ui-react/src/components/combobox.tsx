@@ -18,14 +18,14 @@ import { type Option, OptionContent, type SelectProps, toOption } from './select
 export interface ComboboxProps extends Omit<SelectProps, 'onChange' | 'value' | 'defaultValue'> {
   value?: string | null
   defaultValue?: string | null
-  /** null quand le champ est vidé. */
+  /** null when the field is cleared. */
   onChange?: (value: string | null) => void
   hint?: string
-  /** Remplace l'aide et dit comment corriger. */
+  /** Replaces the hint and says how to fix it. */
   error?: string
 }
 
-/** Un choix dans une longue liste, en tapant les premières lettres. */
+/** A choice in a long list, by typing the first letters. */
 export function Combobox({
   label,
   hideLabel,

@@ -23,7 +23,7 @@ function contrast(a: string, b: string): number {
   return (light + 0.05) / (dark + 0.05)
 }
 
-describe.each(THEMES)('thème %s', (theme) => {
+describe.each(THEMES)('%s theme', (theme) => {
   describe.each(ACCENTS)('accent %s', (accent) => {
     const c = palette(theme, accent)
 
@@ -40,11 +40,11 @@ describe.each(THEMES)('thème %s', (theme) => {
       ['warn', 'block'],
       ['danger', 'block'],
       ['on-danger', 'danger'],
-    ])('%s se lit sur %s', (text, ground) => {
+    ])('%s is readable on %s', (text, ground) => {
       expect(contrast(c[text]!, c[ground]!)).toBeGreaterThanOrEqual(4.5)
     })
 
-    test('le contour des champs se voit', () => {
+    test('field outlines are visible', () => {
       expect(contrast(c.control!, c.well!)).toBeGreaterThanOrEqual(3)
     })
 
@@ -57,34 +57,34 @@ describe.each(THEMES)('thème %s', (theme) => {
       'surface',
       'overlay',
       'segment',
-    ])('HeroUI : le texte se lit sur %s', (name) => {
+    ])('HeroUI: text is readable on %s', (name) => {
       const h = herouiColors(theme, accent)
       expect(contrast(h[`${name}-foreground`]!, h[name]!)).toBeGreaterThanOrEqual(4.5)
     })
   })
 })
 
-test('les composants n’écrivent aucune couleur en dur, sauf les ombres et le voile d’un dialogue', () => {
+test('components hard-code no color, except shadows and the dialog backdrop', () => {
   const css = readFileSync(join(import.meta.dir, '../src/components.css'), 'utf8')
   expect(css.match(/#[0-9a-f]{3,8}\b/gi) ?? []).toEqual([])
   const shadows = css.match(/[^;{]*rgb\([^;}]*/g) ?? []
   expect(shadows.filter((rule) => !/^(box-shadow|background:rgb\(6 8 10)/.test(rule))).toEqual([])
 })
 
-test('toutes les variables utilisées existent', () => {
+test('every variable in use exists', () => {
   const css = readFileSync(join(import.meta.dir, '../src/components.css'), 'utf8')
   const defined = tokensCss()
   const used = new Set([...css.matchAll(/var\((--ih-[\w-]+)/g)].map((m) => m[1]!))
   expect([...used].filter((name) => !defined.includes(`${name}:`))).toEqual([])
 })
 
-test('un accent ne touche jamais aux couleurs d’état', () => {
+test('an accent never touches the state colors', () => {
   for (const { dark, light } of Object.values(accents)) {
     const names = new Set([...Object.keys(dark), ...Object.keys(light)])
     expect([...names].toSorted()).toEqual(['accent', 'action', 'action-hover', 'on-action'])
   }
 })
 
-test('le thème HeroUI d’une app garde son accent', () => {
+test('the HeroUI theme of an app keeps its accent', () => {
   expect(heroui('violet')).toContain(`--accent: ${accents.violet!.dark.action}`)
 })

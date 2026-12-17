@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { useFormat } from '../lib/format'
 import { f, rad } from '../lib/geometry'
 import { useLabels } from '../lib/labels'
 import { Button } from './button'
@@ -13,11 +14,11 @@ export interface DialProps {
   max?: number
   step?: number
   onChange?: (v: number) => void
-  /** Boutons moins et plus sous le cadran. */
+  /** Minus and plus buttons below the dial. */
   buttons?: boolean
 }
 
-/** Un réglage important : on le tourne à la souris, au doigt ou au clavier. */
+/** An important setting, turned with the mouse, a finger or the keyboard. */
 export function Dial({
   label,
   unit = '',
@@ -29,6 +30,7 @@ export function Dial({
   onChange,
   buttons = true,
 }: DialProps): React.JSX.Element {
+  const { withUnit } = useFormat()
   const labels = useLabels()
   const [own, set] = React.useState(defaultValue),
     v = value ?? own,
@@ -53,7 +55,7 @@ export function Dial({
         <input
           type="range"
           aria-label={label}
-          aria-valuetext={`${v} ${unit}`.trim()}
+          aria-valuetext={withUnit(v, unit)}
           min={min}
           max={max}
           step={step}

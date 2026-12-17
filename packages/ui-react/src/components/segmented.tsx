@@ -9,11 +9,11 @@ export interface SegmentedProps {
   value?: string
   defaultValue?: string
   onChange?: (v: string) => void
-  /** plain : sans cadre, dans un en-tête de bloc. filter : texte seul, pour filtrer une liste. */
+  /** plain: no frame, in the header of a box. filter: text only, to filter a list. */
   variant?: 'framed' | 'plain' | 'filter'
 }
 
-/** Deux à quatre choix courts, dont un toujours actif. */
+/** Two to four short choices, one of them always on. */
 export function Segmented({
   label,
   options,

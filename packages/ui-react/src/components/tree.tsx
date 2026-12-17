@@ -6,17 +6,17 @@ import { Icon } from './icon'
 
 export interface TreeNode {
   id: string
-  /** null : une racine. */
+  /** null: a root. */
   parent: string | null
-  /** Position dans `columns`. Toujours à droite de son parent. */
+  /** Index in `columns`. Always to the right of its parent. */
   column: number
-  /** Une forme par sorte : shape-star, shape-dot… */
+  /** One shape per kind: shape-star, shape-dot… */
   icon?: IconName
-  /** Début du nom, en gris : « feat/ ». */
+  /** Start of the name, in gray: "feat/". */
   prefix?: string
   title: string
   tag?: React.ReactNode
-  /** Deuxième ligne : un Status, ou un texte. */
+  /** Second row: a Status, or some text. */
   detail?: React.ReactNode
   aside?: React.ReactNode
 }
@@ -26,9 +26,9 @@ export interface TreeProps {
   nodes: TreeNode[]
   selected?: string | null
   onSelect?: (id: string | null) => void
-  /** Les nœuds à atténuer : hors d'un filtre ou d'une recherche. */
+  /** The nodes to dim: outside a filter or a search. */
   dim?: (n: TreeNode) => boolean
-  /** 100 par défaut. */
+  /** 100 by default. */
   zoom?: number
 }
 const NW = 184,
@@ -36,7 +36,7 @@ const NW = 184,
   ROW = 78,
   GAP = 34,
   HEAD = 44
-/** Des objets attachés les uns aux autres, rangés par niveau. Survoler un nœud éclaire sa lignée. À placer dans une Box screen. */
+/** Objects attached to each other, sorted by level. Hovering a node lights up its lineage. Goes in a Box screen. */
 export function Tree({
   label,
   columns,
@@ -98,8 +98,8 @@ export function Tree({
     lit = new Set<string>()
   if (focus) {
     for (let a: string | undefined = focus; a; a = up.get(a)) lit.add(a)
-    // Seulement les nœuds posés : deux nœuds parents l'un de l'autre ne le sont pas,
-    // et remonter leur lignée ne finirait jamais.
+    // Placed nodes only: two nodes that are each other's parent are never placed,
+    // and walking up their lineage would never end.
     for (const id of at.keys()) {
       for (let a: string | undefined = id; a; a = up.get(a)) {
         if (a === focus) {

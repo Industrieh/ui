@@ -1,7 +1,7 @@
 {
   "name": "@industrieh/ui-react",
   "version": "0.0.0",
-  "description": "Composants web Industrieh pour React, et leur partie bureau pour Tauri.",
+  "description": "Industrieh web components for React, and their desktop part for Tauri.",
   "license": "UNLICENSED",
   "repository": {
     "type": "git",

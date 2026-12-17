@@ -15,7 +15,7 @@ export interface ListRowProps extends Omit<React.LiHTMLAttributes<HTMLLIElement>
   aside?: React.ReactNode
 }
 
-/** Une ligne : état, titre, étiquettes, détail, puis date ou valeur à droite. */
+/** A row: state, title, tags, detail, then a date or a value on the right. */
 export function ListRow({
   tone,
   icon,
@@ -50,7 +50,7 @@ export function ListRow({
   )
 }
 
-/** À placer dans une Box flush. */
+/** Goes in a flush Box. */
 export function List({ children }: { children: React.ReactNode }): React.JSX.Element {
   return <ul className="ih-list">{children}</ul>
 }

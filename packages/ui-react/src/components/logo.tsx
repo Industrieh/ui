@@ -4,14 +4,14 @@ const SKULL =
   'M100 38C64 38 42 62 42 95V112A14 14 0 0 0 56 126H66V148A12 12 0 0 0 78 160H85V138H92V160H108V138H115V160H122A12 12 0 0 0 134 148V126H144A14 14 0 0 0 158 112V95C158 62 136 38 100 38ZM71 80H129A15 15 0 0 1 129 110H71A15 15 0 0 1 71 80Z'
 
 export interface LogoProps {
-  /** Hauteur du crâne en pixels. */
+  /** Height of the skull in pixels. */
   size?: number
-  /** Ajoute le nom à droite du crâne. */
+  /** Adds the name to the right of the skull. */
   name?: string
   label?: string
 }
 
-/** Le crâne à visière. L'encre suit le thème. */
+/** The visor skull. Its ink follows the theme. */
 export function Logo({ size = 26, name, label = 'industrieh' }: LogoProps): React.JSX.Element {
   const skull = (
     <svg

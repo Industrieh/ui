@@ -9,16 +9,16 @@ import { Icon } from './icon'
 export interface ToastProps {
   children: React.ReactNode
   tone?: 'ok' | 'warn' | 'danger'
-  /** Le plus souvent « Annuler ». */
+  /** Most often "Undo". */
   action?: { label: string; onSelect: () => void }
   onClose: () => void
-  /** Durée en millisecondes. Le survol et le focus l'arrêtent. Sans elle, le message reste. */
+  /** Duration in milliseconds. Hover and focus pause it. Without it, the message stays. */
   duration?: number
-  /** Placé dans la page au lieu de flotter en bas. */
+  /** Placed in the page instead of floating at the bottom. */
   inline?: boolean
 }
 
-/** Confirme ce qui vient d'être fait et permet de revenir en arrière. */
+/** Confirms what was just done and lets you undo it. */
 export function Toast({
   children,
   tone = 'ok',
@@ -34,7 +34,7 @@ export function Toast({
     if (!duration || held) return
     const t = setTimeout(() => close(), duration)
     return () => clearTimeout(t)
-    // Un nouveau message repart pour toute la durée.
+    // A new message starts the full duration again.
     // oxlint-disable-next-line react/exhaustive-effect-dependencies
   }, [duration, held, children])
   return (

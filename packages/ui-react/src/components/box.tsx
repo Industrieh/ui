@@ -6,16 +6,16 @@ import { Counter } from './counter'
 export interface BoxProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
   title?: React.ReactNode
   count?: React.ReactNode
-  /** À droite de l'en-tête : un bouton, un lien ou un filtre. */
+  /** Right side of the header: a button, a link or a filter. */
   aside?: React.ReactNode
-  /** Retire la marge intérieure, pour une liste ou un tableau. */
+  /** Removes the inner padding, for a list or a table. */
   flush?: boolean
-  /** Écran de bord : reste sombre dans les deux thèmes. Un par page. */
+  /** Dashboard screen: stays dark in both themes. One per page. */
   screen?: boolean
   footer?: React.ReactNode
 }
 
-/** Le bloc : un trait fin, un en-tête, un contenu. */
+/** The box: a thin line, a header, some content. */
 export function Box({
   title,
   count,

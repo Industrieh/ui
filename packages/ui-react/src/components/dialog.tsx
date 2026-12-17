@@ -9,11 +9,11 @@ export interface DialogProps {
   title: string
   actions: React.ReactNode
   children?: React.ReactNode
-  /** Rendu dans la page, pour les aperçus. */
+  /** Rendered in the page, for previews. */
   inline?: boolean
 }
 
-/** Une décision qui bloque la suite. */
+/** A decision that blocks what comes next. */
 export function Dialog({
   open,
   onClose,

@@ -3,11 +3,11 @@ import * as React from 'react'
 export interface SettingProps {
   title: string
   hint?: React.ReactNode
-  /** Le contrôle, à droite. */
+  /** The control, on the right. */
   children: React.ReactNode
 }
 
-/** Une ligne de réglage : ce que c'est à gauche, le contrôle à droite. Dans une Box flush. */
+/** A settings row: what it is on the left, the control on the right. Goes in a flush Box. */
 export function Setting({ title, hint, children }: SettingProps): React.JSX.Element {
   return (
     <div className="ih-set">

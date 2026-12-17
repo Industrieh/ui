@@ -4,8 +4,8 @@
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "jsx": "react-jsx",
     "types": ["vite/client"],
-    // Chaque export porte son type : l'API publique ne change jamais par accident,
-    // et tsdown écrit les .d.ts sans lancer TypeScript.
+    // Every export carries its type: the public API never changes by accident,
+    // and tsdown writes the .d.ts files without running TypeScript.
     "declaration": true,
     "isolatedDeclarations": true
   },

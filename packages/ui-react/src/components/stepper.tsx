@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { useFormat } from '../lib/format'
 import { useLabels } from '../lib/labels'
 import { useValue } from '../lib/use-value'
 import { Button } from './button'
@@ -12,13 +13,13 @@ export interface StepperProps {
   max?: number
   step?: number
   unit?: string
-  /** Ajoute un bouton qui revient à cette valeur. */
+  /** Adds a button that goes back to this value. */
   reset?: number
   resetLabel?: string
   onChange?: (v: number) => void
 }
 
-/** Une valeur qu'on ajuste cran par cran : zoom, quantité. */
+/** A value adjusted step by step: zoom, quantity. */
 export function Stepper({
   label,
   value,
@@ -31,6 +32,7 @@ export function Stepper({
   resetLabel,
   onChange,
 }: StepperProps): React.JSX.Element {
+  const { withUnit } = useFormat()
   const labels = useLabels()
   const [v, set] = useValue(value, defaultValue, onChange),
     to = (n: number) => set(Math.max(min, Math.min(max, n)))
@@ -44,10 +46,7 @@ export function Stepper({
         disabled={v <= min}
         onClick={() => to(v - step)}
       />
-      <output>
-        {v}
-        {unit && `\u00a0${unit}`}
-      </output>
+      <output>{withUnit(v, unit)}</output>
       <Button
         variant="ghost"
         size="small"

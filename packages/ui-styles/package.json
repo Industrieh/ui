@@ -1,7 +1,7 @@
 {
   "name": "@industrieh/ui-styles",
   "version": "0.0.0",
-  "description": "Couleurs, police et CSS des composants Industrieh, sans React.",
+  "description": "Colors, font and CSS of the Industrieh components, without React.",
   "license": "UNLICENSED",
   "repository": {
     "type": "git",

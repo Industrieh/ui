@@ -8,15 +8,15 @@ import { Kbd } from './kbd'
 export interface FieldProps extends React.ComponentProps<'input'> {
   label: string
   hint?: string
-  /** Remplace l'aide et dit comment corriger. */
+  /** Replaces the hint and says how to fix it. */
   error?: string
   hideLabel?: boolean
   icon?: IconName
-  /** Touche qui mène au champ, affichée à droite. L'app écoute la touche. */
+  /** Key that jumps to the field, shown on the right. The app listens for the key. */
   shortcut?: string
 }
 
-/** Un texte à saisir, avec son aide ou son erreur. */
+/** A text to type, with its hint or its error. */
 export function Field({
   label,
   hint,

@@ -5,16 +5,16 @@
   "env": { "es2024": true, "browser": true },
   "ignorePatterns": ["**/dist"],
   "rules": {
-    // Le JSX automatique importe React tout seul.
+    // The automatic JSX runtime imports React by itself.
     "react/react-in-jsx-scope": "off",
-    // Les motifs ARIA de ces composants (groupe, onglets, image dessinée en SVG) n'ont
-    // pas de balise équivalente avec la même apparence ou le même clavier.
+    // The ARIA patterns of these components (group, tabs, image drawn in SVG) have no
+    // equivalent tag with the same look or the same keyboard behavior.
     "jsx-a11y/prefer-tag-over-role": "off",
     "jsx-a11y/interactive-supports-focus": "off",
     "jsx-a11y/no-noninteractive-element-interactions": "off",
-    // Des traits et des points dessinés dans l'ordre : leur rang est leur identité.
+    // Lines and dots drawn in order: their rank is their identity.
     "react/no-array-index-key": "off",
-    // Un nouvel objet est justement ce que React attend.
+    // A new object is exactly what React expects.
     "oxc/no-map-spread": "off",
     "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }]
   }

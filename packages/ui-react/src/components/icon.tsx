@@ -4,9 +4,9 @@ import { icons, solid, type IconName } from '../icons'
 
 export interface IconProps {
   name: IconName
-  /** 16 par défaut, 24 au plus. */
+  /** 16 by default, 24 at most. */
   size?: number
-  /** Obligatoire si l'icône est seule. */
+  /** Required when the icon stands alone. */
   label?: string
 }
 export function Icon({ name, size = 16, label }: IconProps): React.JSX.Element {

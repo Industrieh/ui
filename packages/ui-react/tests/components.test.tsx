@@ -10,17 +10,20 @@ import {
   Button,
   Combobox,
   DateField,
+  Figure,
   Menu,
   Select,
+  Slider,
   Toast,
   Tooltip,
   Tree,
   UiProvider,
 } from '../src/index'
 
-const fr = (node: React.ReactNode) => render(<UiProvider locale="fr-FR">{node}</UiProvider>)
+const show = (node: React.ReactNode, locale = 'en-GB') =>
+  render(<UiProvider locale={locale}>{node}</UiProvider>)
 
-test('les couleurs écrites dans les composants existent dans ui-styles', () => {
+test('colors used in the components exist in ui-styles', () => {
   const files = import.meta.glob<string>('../src/**/*.tsx', {
     query: '?raw',
     import: 'default',
@@ -34,17 +37,17 @@ test('les couleurs écrites dans les composants existent dans ui-styles', () => 
   expect(names.filter((name) => !known.has(name))).toEqual([])
 })
 
-test('Menu : s’ouvre au clavier, se parcourt et rend le focus', async () => {
+test('Menu: opens with the keyboard, moves through items and gives the focus back', async () => {
   const user = userEvent.setup()
   const rename = vi.fn()
-  fr(
+  show(
     <Menu
       label="Actions"
       items={[
-        { label: 'Ouvrir' },
-        { label: 'Renommer', onSelect: rename },
+        { label: 'Open' },
+        { label: 'Rename', onSelect: rename },
         'separator',
-        { label: 'Supprimer', danger: true },
+        { label: 'Delete', danger: true },
       ]}
     />,
   )
@@ -58,101 +61,118 @@ test('Menu : s’ouvre au clavier, se parcourt et rend le focus', async () => {
   await vi.waitFor(() => expect(document.activeElement).toBe(button))
 })
 
-test('Select : donne la valeur choisie, pas un événement', async () => {
+test('Select: gives the chosen value, not an event', async () => {
   const user = userEvent.setup()
   const onChange = vi.fn()
-  fr(
+  show(
     <Select
-      label="Statut"
+      label="Status"
       defaultValue="todo"
       onChange={onChange}
       options={[
-        { value: 'todo', label: 'À faire', icon: 'circle' },
-        { value: 'blocked', label: 'Bloqué', icon: 'warning', tone: 'warn' },
+        { value: 'todo', label: 'To do', icon: 'circle' },
+        { value: 'blocked', label: 'Blocked', icon: 'warning', tone: 'warn' },
       ]}
     />,
   )
-  const button = screen.getByRole('button', { name: /Statut/ })
-  expect(within(button).getByText('À faire')).toBeTruthy()
+  const button = screen.getByRole('button', { name: /Status/ })
+  expect(within(button).getByText('To do')).toBeTruthy()
   await user.click(button)
-  await user.click(await screen.findByRole('option', { name: 'Bloqué' }))
+  await user.click(await screen.findByRole('option', { name: 'Blocked' }))
   expect(onChange).toHaveBeenCalledWith('blocked')
-  expect(within(button).getByText('Bloqué')).toBeTruthy()
+  expect(within(button).getByText('Blocked')).toBeTruthy()
 })
 
-test('Combobox : filtre en tapant, et dit quand rien ne correspond', async () => {
+test('Combobox: filters as you type, and says when nothing matches', async () => {
   const user = userEvent.setup()
   const onChange = vi.fn()
-  fr(
+  show(
     <Combobox
-      label="Branche"
+      label="Branch"
       options={['main', 'feat/checkout', 'feat/search']}
       onChange={onChange}
     />,
   )
-  const input = screen.getByRole('combobox', { name: 'Branche' })
+  const input = screen.getByRole('combobox', { name: 'Branch' })
   await user.type(input, 'check')
   expect(screen.getAllByRole('option')).toHaveLength(1)
   await user.keyboard('{ArrowDown}{Enter}')
   expect(onChange).toHaveBeenCalledWith('feat/checkout')
   await user.clear(input)
   await user.type(input, 'zzz')
-  expect(screen.getByText('Aucun résultat')).toBeTruthy()
+  expect(screen.getByText('No result')).toBeTruthy()
 })
 
-test('DateField : donne une date sans heure, dans l’ordre de la langue', async () => {
+test('DateField: gives a date without a time, in the order of the locale', async () => {
   const user = userEvent.setup()
   const onChange = vi.fn()
-  fr(<DateField label="Fin" defaultValue="2026-12-27" onChange={onChange} />)
+  show(<DateField label="End" defaultValue="2026-12-27" onChange={onChange} />)
   expect(screen.getAllByRole('spinbutton').map((s) => s.textContent)).toEqual(['27', '12', '2026'])
-  await user.click(screen.getByRole('button', { name: /Ouvrir le calendrier/ }))
-  await user.click(await screen.findByRole('button', { name: /30 décembre 2026/ }))
+  await user.click(screen.getByRole('button', { name: /Open the calendar/ }))
+  await user.click(await screen.findByRole('button', { name: /30 December 2026/ }))
   expect(onChange).toHaveBeenCalledWith('2026-12-30')
 })
 
-test('Tooltip : nomme un bouton au focus', async () => {
+test('Tooltip: names a button on focus', async () => {
   const user = userEvent.setup()
-  fr(
-    <Tooltip text="Tout récupérer" shortcut="R">
-      <Button icon="refresh" label="Récupérer" />
+  show(
+    <Tooltip text="Fetch everything" shortcut="R">
+      <Button icon="refresh" label="Fetch" />
     </Tooltip>,
   )
   await user.tab()
-  expect((await screen.findByRole('tooltip')).textContent).toContain('Tout récupérer')
+  expect((await screen.findByRole('tooltip')).textContent).toContain('Fetch everything')
 })
 
-test('les mots des composants suivent la langue', () => {
+test('the words of the components follow the locale', () => {
   const tabs = [{ id: 'a', label: 'shop' }]
   const bar = <WindowBar tabs={tabs} value="a" addLabel="Open" onClose={() => {}} />
-  const { unmount } = render(<UiProvider locale="en-GB">{bar}</UiProvider>)
+  const { unmount } = show(bar)
   expect(screen.getByRole('button', { name: 'Close shop' })).toBeTruthy()
   unmount()
-  fr(bar)
+  show(bar, 'fr-FR')
   expect(screen.getByRole('button', { name: 'Fermer shop' })).toBeTruthy()
 })
 
-test('Board : une carte change de colonne avec les flèches', async () => {
+test('numbers follow the locale', () => {
+  const numbers = (
+    <>
+      <Figure value={12480} label="visits" />
+      <Slider label="Volume" defaultValue={40} unit="%" />
+      <Slider label="Range" defaultValue={40} unit="km" />
+    </>
+  )
+  const { unmount } = show(numbers)
+  expect(screen.getByText('12,480')).toBeTruthy()
+  expect(screen.getAllByRole('status').map((o) => o.textContent)).toEqual(['40%', '40\u00A0km'])
+  unmount()
+  show(numbers, 'fr-FR')
+  expect(screen.getByText(/^12\s480$/)).toBeTruthy()
+  expect(screen.getAllByRole('status')[0]!.textContent).toBe('40\u00A0%')
+})
+
+test('Board: a card changes column with the arrow keys', async () => {
   const user = userEvent.setup()
   const onMove = vi.fn()
-  fr(
+  show(
     <Board
       label="Tickets"
       columns={[
-        { id: 'todo', label: 'À faire' },
-        { id: 'done', label: 'Terminé' },
+        { id: 'todo', label: 'To do' },
+        { id: 'done', label: 'Done' },
       ]}
-      cards={[{ id: '1', column: 'todo', title: 'Payer' }]}
+      cards={[{ id: '1', column: 'todo', title: 'Pay' }]}
       onMove={onMove}
     />,
   )
-  screen.getByRole('button', { name: /Payer/ }).focus()
+  screen.getByRole('button', { name: /Pay/ }).focus()
   await user.keyboard('{ArrowRight}')
   expect(onMove).toHaveBeenCalledWith('1', 'done')
 })
 
-test('Tree : deux nœuds parents l’un de l’autre ne bloquent pas la page', async () => {
+test('Tree: two nodes that are each other’s parent do not freeze the page', async () => {
   const user = userEvent.setup()
-  fr(
+  show(
     <Tree
       label="Branches"
       columns={['Main', 'Feature']}
@@ -167,13 +187,13 @@ test('Tree : deux nœuds parents l’un de l’autre ne bloquent pas la page', a
   expect(screen.getAllByRole('button')).toHaveLength(1)
 })
 
-test('Toast : se ferme seul, et attend tant qu’on le survole', async () => {
+test('Toast: closes by itself, and waits while hovered', async () => {
   vi.useFakeTimers()
   try {
     const onClose = vi.fn()
-    fr(
+    show(
       <Toast onClose={onClose} duration={1000}>
-        Ticket déplacé
+        Ticket moved
       </Toast>,
     )
     const toast = screen.getByRole('status')

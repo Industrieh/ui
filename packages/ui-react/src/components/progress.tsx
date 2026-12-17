@@ -1,17 +1,17 @@
 import * as React from 'react'
 
 export interface ProgressProps {
-  /** Dit le total en mots : « 8 points sur 25 ». */
+  /** Says the total in words: "8 points out of 25". */
   label: string
   total: number
-  /** Dans l'ordre d'affichage. muted : commencé, sans plus. */
+  /** In display order. muted: started, nothing more. */
   parts: {
     value: number
     tone: 'ok' | 'warn' | 'danger' | 'muted'
   }[]
 }
 
-/** Une avancée en une barre, avec le détail des états. Toujours à côté du chiffre. */
+/** Progress in a single bar, split by state. Always next to the number. */
 export function Progress({ label, total, parts }: ProgressProps): React.JSX.Element {
   return (
     <div className="ih-progress" role="img" aria-label={label}>

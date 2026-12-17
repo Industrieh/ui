@@ -10,7 +10,7 @@ export interface StatsProps {
   items: { label: string; value: React.ReactNode; tone?: Tone; icon?: IconName; href?: string }[]
 }
 
-/** Deux à six nombres de même nature, côte à côte dans un seul bloc. */
+/** Two to six numbers of the same kind, side by side in a single box. */
 export function Stats({ label, items }: StatsProps): React.JSX.Element {
   return (
     <ul className="ih-box ih-stats" aria-label={label}>

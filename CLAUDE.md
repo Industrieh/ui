@@ -1,67 +1,75 @@
 # CLAUDE.md
 
-Le design system des apps Industrieh. **Ce dépôt est la source de vérité du design** : couleurs, règles, logo, composants. La charte de claude.ai et la skill `industrieh` n'en sont que des copies. Si elles le contredisent, ce dépôt a raison.
+The design system of the Industrieh apps. **This repository is the source of truth for the design**: colors, rules, logo, components. The design system on claude.ai and the `industrieh` skill are only copies. When they contradict this repository, this repository is right.
 
-Avant de commencer, lire :
+Before starting, read:
 
-1. [docs/LOGS.md](docs/LOGS.md), « Où on en est » et les dernières entrées ;
-2. [docs/decisions.md](docs/decisions.md), pour ne pas rouvrir un choix déjà fait ;
-3. [docs/charte.md](docs/charte.md), avant de dessiner quoi que ce soit.
+1. [docs/LOGS.md](docs/LOGS.md), "Where things stand" and the latest entries;
+2. [docs/decisions.md](docs/decisions.md), so as not to reopen a choice already made;
+3. [docs/guidelines.md](docs/guidelines.md), before drawing anything.
 
-## Garder la trace
+## Everything is in English
 
-Chaque séance qui change le dépôt laisse une trace, en même temps que le changement.
+Absolutely everything in this repository: docs, comments, code, names of files and variables, tests, gallery, log entries, changesets, commit messages, pull requests. This holds even when the user writes in French: answer them in French, write the files in English.
 
-- **[docs/LOGS.md](docs/LOGS.md)**, toujours. Une entrée sous la date du jour, en haut : la demande, ce qui a été fait, ce qui a été vérifié et comment, ce qui ne l'a pas été. Mettre à jour « Où on en est » et « À faire ».
-- **[docs/decisions.md](docs/decisions.md)**, pour chaque choix : ce qui est retenu, ce qui est écarté, pourquoi. Une décision ancienne ne se réécrit pas, une nouvelle la remplace.
-- Noter aussi ce que l'utilisateur a refusé, avec ses raisons : c'est ce qui évite de le reproposer.
-- Écrire ce qui s'est vraiment passé. Un test non lancé se dit « pas vérifié ».
-- Jamais de clé, de mot de passe ni de donnée personnelle dans ces fichiers.
+The only exception is the `fr` object in `packages/ui-react/src/lib/labels.ts`, the French translation shown by apps in French, and the tests that check it. `tests/english.test.ts` fails on any other text with French characters. It cannot see French without accents: reread what you write.
 
-Le hook `.claude/hooks/journal.ts` relance Claude Code une fois s'il termine sans avoir touché au journal.
+American spelling: color, gray, center.
 
-## Rien n'est publié pour le moment
+## Keep a trace
 
-Ne pas lancer `bun publish`, `bun run release` ni le workflow Release sans que l'utilisateur le demande. Chaque changement visible par une app reçoit quand même son changeset.
+Every session that changes the repository leaves a trace, together with the change.
 
-## Où vont les choses
+- **[docs/LOGS.md](docs/LOGS.md)**, always. An entry under today's date, at the top: the request, what was done, what was checked and how, what was not. Update "Where things stand" and "To do".
+- **[docs/decisions.md](docs/decisions.md)**, for every choice: what is kept, what is ruled out, why. An old decision is never rewritten, a new one replaces it.
+- Also note what the user turned down, with their reasons: it avoids suggesting it again.
+- Write what really happened. A test that was not run is "not checked".
+- Never a key, a password or personal data in these files.
 
-| Dossier                                        | Contient                                          |
-| ---------------------------------------------- | ------------------------------------------------- |
-| `packages/ui-styles/tokens.json`               | La seule source des couleurs, tailles et arrondis |
-| `packages/ui-styles/accents.json`              | L'accent propre à une app                         |
-| `packages/ui-styles/src/components.css`        | Le style de tous les composants, classes `ih-…`   |
-| `packages/ui-styles/scripts/themes.ts`         | Ce qui est généré : CSS, Tailwind, HeroUI         |
-| `packages/ui-react/src/components/`            | Un fichier par composant                          |
-| `packages/ui-react/src/index.ts`, `desktop.ts` | Ce qui est exporté                                |
-| `apps/web/src/examples.tsx`                    | Un exemple par composant, dans la galerie         |
-| `brand/`                                       | Le logo et les icônes                             |
-| `docs/`                                        | Charte, journal, décisions, méthode               |
+The `.claude/hooks/log-reminder.ts` hook sends Claude Code back once when it finishes without touching the log.
 
-`packages/ui-native` n'existe pas encore : il viendra avec WargameApp, sur HeroUI Native.
+## Nothing is published for now
 
-## Commandes
+Do not run `bun publish`, `bun run release` or the Release workflow unless the user asks for it. Every change an app can see still gets its changeset.
 
-Bun 1.4.5, jamais npm ni yarn.
+## Where things go
+
+| Folder                                         | Holds                                        |
+| ---------------------------------------------- | -------------------------------------------- |
+| `packages/ui-styles/tokens.json`               | The only source of colors, sizes and radii   |
+| `packages/ui-styles/accents.json`              | The accent of one app                        |
+| `packages/ui-styles/src/components.css`        | The style of every component, `ih-…` classes |
+| `packages/ui-styles/scripts/themes.ts`         | What is generated: CSS, Tailwind, HeroUI     |
+| `packages/ui-react/src/components/`            | One file per component                       |
+| `packages/ui-react/src/index.ts`, `desktop.ts` | What is exported                             |
+| `apps/web/src/examples.tsx`                    | One example per component, in the gallery    |
+| `brand/`                                       | The logo and the icons                       |
+| `docs/`                                        | Guidelines, log, decisions, method           |
+| `tests/`                                       | Checks on the repository as a whole          |
+
+`packages/ui-native` does not exist yet: it will come with WargameApp, on HeroUI Native.
+
+## Commands
+
+Bun 1.4.5, never npm or yarn.
 
 ```sh
-bun run dev      # la galerie
-bun run check    # construction, format, code, types, tests
+bun run dev      # the gallery
+bun run check    # build, format, lint, types, tests
 bun run changeset
 ```
 
-Un changement est fini quand `bun run check` passe et que le rendu a été regardé dans la galerie : thèmes sombre et clair, accents os et violet, et 390px de large.
+A change is done when `bun run check` passes and the result was looked at in the gallery: dark and light themes, bone and violet accents, and 390px wide.
 
-## Règles
+## Rules
 
-- **Le comportement vient de React Aria** dès qu'il y a une liste, un calendrier ou quelque chose qui s'ouvre. Ne pas réécrire le clavier ou le focus à la main.
-- **Aucune couleur en dur**, ni en CSS ni en TSX : `var(--ih-…)`. Un test le vérifie.
-- **Le préfixe `--ih-` est obligatoire.** Sans lui, `--accent` ou `--muted` changeraient les couleurs d'une app sur HeroUI ou shadcn.
-- **Le CSS reste dans `@layer components`**, pour que les classes Tailwind d'une app passent devant.
-- **Aucun mot écrit dans un composant** : passer par `useLabels()`, en français et en anglais.
-- **`onChange` donne la valeur**, jamais l'événement. Exception : `Field` et `Checkbox`, qui suivent `<input>`.
-- **Un composant propre au bureau** va dans `desktop.ts`. Le paquet ne dépend jamais de Tauri.
-- **Un nouveau composant** vient avec son style, son export, son exemple dans la galerie, un test s'il réagit à quelque chose, et un changeset.
-- **Retirer ou renommer une propriété** casse les apps : changeset `minor` tant qu'on est en 0.x, avec la marche à suivre dans le texte.
-- Documentation et commentaires en français, noms du code et messages de commit en anglais.
-- Pas de commit ni de push sans demande.
+- **Behavior comes from React Aria** as soon as there is a list, a calendar or something that opens. Do not rewrite the keyboard or the focus by hand.
+- **No hard-coded color**, in CSS or in TSX: `var(--ih-…)`. A test checks it.
+- **The `--ih-` prefix is required.** Without it, `--accent` or `--muted` would change the colors of an app on HeroUI or shadcn.
+- **CSS stays in `@layer components`**, so that the Tailwind classes of an app win.
+- **No word written in a component**: go through `useLabels()`, in English and French. Numbers go through `useFormat()`.
+- **`onChange` gives the value**, never the event. Exception: `Field` and `Checkbox`, which follow `<input>`.
+- **A desktop-only component** goes in `desktop.ts`. The package never depends on Tauri.
+- **A new component** comes with its style, its export, its example in the gallery, a test if it reacts to something, and a changeset.
+- **Removing or renaming a prop** breaks the apps: `minor` changeset while in 0.x, with the steps to follow in its text.
+- No commit or push unless asked.

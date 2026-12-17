@@ -5,11 +5,11 @@ import { cx } from '../lib/cx'
 export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
   label: string
   hideLabel?: boolean
-  /** Une partie seulement est cochée. */
+  /** Only some of them are checked. */
   partial?: boolean
 }
 
-/** Choisir des lignes, ou accepter. Pour un réglage immédiat, prendre Switch. */
+/** To select rows, or to accept. For a setting that applies right away, use Switch. */
 export function Checkbox({
   label,
   hideLabel,
@@ -18,7 +18,7 @@ export function Checkbox({
   ...p
 }: CheckboxProps): React.JSX.Element {
   const ref = React.useRef<HTMLInputElement>(null)
-  // À chaque rendu : le navigateur efface cet état dès qu'on clique.
+  // On every render: the browser clears this state on click.
   React.useEffect(() => {
     if (ref.current) ref.current.indeterminate = !!partial
   })

@@ -1,3 +1,3 @@
-/** Propre aux apps de bureau : la barre de fenêtre et l'écran d'ouverture. */
+/** Desktop apps only: the window bar and the launch screen. */
 export * from './components/launch'
 export * from './components/window-bar'

@@ -1,10 +1,10 @@
 # Documentation
 
-| Page                         | À lire pour                                                |
-| ---------------------------- | ---------------------------------------------------------- |
-| [charte.md](charte.md)       | Les règles de design : couleur, texte, formes, ton, écrans |
-| [LOGS.md](LOGS.md)           | Où on en est, et ce qui a été fait, jour par jour          |
-| [decisions.md](decisions.md) | Ce qui a été choisi, ce qui a été écarté, et pourquoi      |
-| [methode.md](methode.md)     | Comment travailler un écran avec Claude                    |
+| Page                           | Read it for                                           |
+| ------------------------------ | ----------------------------------------------------- |
+| [guidelines.md](guidelines.md) | The design rules: color, text, shapes, voice, screens |
+| [LOGS.md](LOGS.md)             | Where things stand, and what was done, day by day     |
+| [decisions.md](decisions.md)   | What was chosen, what was ruled out, and why          |
+| [method.md](method.md)         | How to work on a screen with Claude                   |
 
-Les valeurs (couleurs, tailles, arrondis) ne sont pas dans ces pages mais dans [`tokens.json`](../packages/ui-styles/tokens.json). Le logo est dans [`brand/`](../brand/README.md).
+The values (colors, sizes, radii) are not in these pages but in [`tokens.json`](../packages/ui-styles/tokens.json). The logo is in [`brand/`](../brand/README.md).

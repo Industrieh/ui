@@ -1,68 +1,76 @@
-# Journal
+# Log
 
-Ce qui a été fait, jour par jour, le plus récent en haut. Les choix et leurs raisons sont dans [decisions.md](decisions.md).
+What was done, day by day, the most recent at the top. Choices and their reasons are in [decisions.md](decisions.md).
 
-## Où on en est
+## Where things stand
 
-| Sujet                   | État                                     |
+| Topic                   | State                                    |
 | ----------------------- | ---------------------------------------- |
-| Charte                  | Validée, version nette et pastel         |
-| `ui-styles`, `ui-react` | Prêts et testés, **pas publiés**         |
-| `ui-native`             | Pas commencé, seul son thème existe      |
-| Orbit                   | Maquettes faites, code pas encore changé |
-| Autres apps             | Pas commencé                             |
+| Guidelines              | Approved, in their clean, pastel version |
+| `ui-styles`, `ui-react` | Ready and tested, **not published**      |
+| `ui-native`             | Not started, only its theme exists       |
+| Orbit                   | Mockups done, code not changed yet       |
+| Other apps              | Not started                              |
 
-### À faire
+### To do
 
-- [ ] Passer Orbit sur `@industrieh/ui-react`. Choisir d'abord comment l'installer tant que rien n'est publié.
-- [ ] Dessiner la page Releases d'Orbit.
-- [ ] Essayer les composants dans une vraie fenêtre Tauri.
-- [ ] Remettre la charte de claude.ai à jour depuis ce dépôt : il lui manque Combobox, DateField, Tooltip, le nouveau Select et l'accent violet.
-- [ ] Créer `ui-native` avec WargameApp. Les boutons HeroUI y gardent leur forme en pilule : à régler à ce moment-là.
-- [ ] Rouvrir la publication quand une app en a besoin.
+- [ ] Move Orbit to `@industrieh/ui-react`. First choose how to install it while nothing is published.
+- [ ] Draw the Releases page of Orbit.
+- [ ] Try the components in a real Tauri window.
+- [ ] Update the design system on claude.ai from this repository: it lacks Combobox, DateField, Tooltip, the new Select and the violet accent, and it is still in French.
+- [ ] Create `ui-native` with WargameApp. HeroUI buttons keep their pill shape there: to be settled then.
+- [ ] Turn publishing back on when an app needs it.
 
 ## 2026-12-17
 
-### Le dépôt
+### Everything in English
 
-- **Demande :** un dépôt pour partager les composants entre toutes les apps, en monorepo avec Bun : web en React d'abord, mobile ensuite, paquets privés.
-- **Fait :** lecture des cinq apps. Chacune avait sa base : HeroUI Native (wargame-app), HeroUI web (wargame-admin), shadcn avec Radix (calc40k), shadcn avec Base UI (docs de starmap), composants maison (Orbit). Toutes sont en React 19 et Tailwind 4.
-- **Fait :** l'ancien kit découpé en un fichier par composant dans `ui-react`, le style et les couleurs dans `ui-styles`, une galerie dans `apps/web`.
-- **Ajouté, sur React Aria :** Combobox, DateField, Tooltip, et Menu et Select réécrits. Textes en français et en anglais par `UiProvider`.
-- **Ajouté :** accent violet, thème Tailwind, thèmes HeroUI web et mobile.
-- **Corrigé au passage :** l'arbre pouvait bloquer la page si deux nœuds étaient parents l'un de l'autre.
-- **Vérifié :** contrastes de chaque thème et accent, clavier des composants, rendu en clair, en sombre et à 390px de large. Publication répétée sur un registre local, puis installation avec `bun add` et rendu dans Next.js et dans une page construite par Bun. Une copie de wargame-app se construit avec le thème mobile.
-- **Pas vérifié :** une fenêtre Tauri, un vrai téléphone, GitHub Packages, l'installation avec `npm add`.
-- **Ensuite :** publication mise en pause, dépôt déclaré source de vérité du design, ajout de ce journal et de la configuration Claude.
+- **Request:** the whole project in English, docs and comments included, with the rule files updated.
+- **Done:** translated the docs, comments, tests, token descriptions, gallery, workflows and messages. Renamed `charte.md` to `guidelines.md`, `methode.md` to `method.md`, the logo files, and the `tailles` and `temps` groups of `tokens.json` to `sizes` and `durations`.
+- **Added:** the rule in `CLAUDE.md`, and a test that fails on French text.
+- **Fixed along the way:** numbers were always written the French way. They now follow the language of `UiProvider`.
+- **Checked:** `bun run check`, and the gallery in both themes and at 390px wide.
+
+### The repository
+
+- **Request:** a repository to share components between all the apps, as a monorepo with Bun: web in React first, mobile next, private packages.
+- **Done:** read the five apps. Each had its own base: HeroUI Native (wargame-app), HeroUI web (wargame-admin), shadcn with Radix (calc40k), shadcn with Base UI (starmap docs), homemade components (Orbit). All of them use React 19 and Tailwind 4.
+- **Done:** split the former kit into one file per component in `ui-react`, styles and colors in `ui-styles`, a gallery in `apps/web`.
+- **Added, on React Aria:** Combobox, DateField, Tooltip, and Menu and Select rewritten. Texts in French and English through `UiProvider`.
+- **Added:** violet accent, Tailwind theme, HeroUI themes for web and mobile.
+- **Fixed along the way:** the tree could freeze the page when two nodes were each other's parent.
+- **Checked:** contrast of every theme and accent, keyboard of the components, look in light, in dark and at 390px wide. Publishing rehearsed on a local registry, then installation with `bun add` and rendering in Next.js and in a page built by Bun. A copy of wargame-app builds with the mobile theme.
+- **Not checked:** a Tauri window, a real phone, GitHub Packages, installation with `npm add`.
+- **Then:** publishing paused, repository declared the source of truth for the design, this log and the Claude configuration added.
 
 ### Orbit
 
-- **Demande :** garder la couleur d'un statut réglable, et dessiner la vue Cards, qui est utilisée.
-- **Fait :** choix limité aux couleurs de base dans les réglages ; vue Cards avec les branches à droite pour lier un ticket.
+- **Request:** keep the color of a status configurable, and draw the Cards view, which is in use.
+- **Done:** choice limited to the base colors in the settings; Cards view with the branches on the right to link a ticket.
 
 ### Claude
 
-- **Fait :** skill `industrieh` enregistrée sur le compte, pour que chaque conversation connaisse la charte.
+- **Done:** `industrieh` skill saved on the account, so that every conversation knows the guidelines.
 
 ## 2026-12-16
 
-### Le design
+### The design
 
-- **Écarté :** le style pixel du premier logo. L'interface doit rester sobre et très propre, comme un vaisseau spatial agréable à utiliser.
-- **Retenu :** la direction « Horizon » mélangée à « Habitacle », avec ses blocs doux, puis poussée vers la netteté de GitHub. Ajout du vert. Couleurs pastel gardées.
-- **Retenu :** le crâne lisse à visière comme logo.
-- **Fait :** la charte et un premier kit de composants.
+- **Ruled out:** the pixel style of the first logo. The interface has to stay plain and very clean, like a spaceship that is pleasant to use.
+- **Kept:** the "Horizon" direction mixed with "Habitacle" and its soft boxes, then pushed towards the cleanliness of GitHub. Green added. Pastel colors kept.
+- **Kept:** the smooth visor skull as the logo.
+- **Done:** the guidelines and a first kit of components.
 
 ### Orbit
 
-- **Fait :** maquettes de l'ouverture, de l'arbre, d'Overview, des tickets du sprint et de la configuration du projet. Elles ont apporté 19 composants à la charte, dont Tree, Board, Drawer, WindowBar et Launch.
+- **Done:** mockups of the launch screen, the tree, Overview, the sprint tickets and the project settings. They brought 19 components to the guidelines, among them Tree, Board, Drawer, WindowBar and Launch.
 
-## Les maquettes
+## Mockups
 
-Elles sont sur claude.ai, visibles seulement par leur propriétaire.
+They are on claude.ai, visible only to their owner.
 
-| Maquette                                                        | Lien                                                |
-| --------------------------------------------------------------- | --------------------------------------------------- |
-| Charte Industrieh                                               | <https://claude.ai/artifact/7HzMYgCD7k4SBtNs32B6Fc> |
-| Orbit                                                           | <https://claude.ai/artifact/4KpXHiYLxnxDHkHz3mzmtk> |
-| calc40k et kteam, proposées le 17 décembre, pas encore validées | <https://claude.ai/artifact/V1fnid5gXLUbHRkaqRdimJ> |
+| Mockup                                                       | Link                                                |
+| ------------------------------------------------------------ | --------------------------------------------------- |
+| Industrieh design system                                     | <https://claude.ai/artifact/7HzMYgCD7k4SBtNs32B6Fc> |
+| Orbit                                                        | <https://claude.ai/artifact/4KpXHiYLxnxDHkHz3mzmtk> |
+| calc40k and kteam, proposed on December 17, not approved yet | <https://claude.ai/artifact/V1fnid5gXLUbHRkaqRdimJ> |

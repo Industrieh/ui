@@ -6,12 +6,12 @@ export interface SwitchProps {
   checked?: boolean
   defaultChecked?: boolean
   onChange?: (on: boolean) => void
-  /** Sans le texte à l'écran, dans un Setting. Il reste lu. */
+  /** Without the text on screen, inside a Setting. Screen readers still read it. */
   bare?: boolean
   children: React.ReactNode
 }
 
-/** Un réglage qui s'applique tout de suite. */
+/** A setting that applies right away. */
 export function Switch({
   checked,
   defaultChecked = false,

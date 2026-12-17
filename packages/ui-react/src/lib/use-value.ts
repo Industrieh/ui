@@ -1,6 +1,6 @@
 import * as React from 'react'
 
-/** Une valeur tenue par l'app si elle la donne, sinon par le composant. */
+/** A value held by the app when it provides one, otherwise by the component. */
 export function useValue<T>(
   value: T | undefined,
   initial: T,

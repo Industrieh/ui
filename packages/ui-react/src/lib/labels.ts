@@ -43,10 +43,10 @@ const en: typeof fr = {
 }
 
 /**
- * Les mots que les composants écrivent eux-mêmes, en français ou en anglais.
+ * The words the components write themselves, in English or French.
  *
- * La langue vient de `UiProvider`, ou de celle du navigateur. Toute autre langue
- * que le français donne l'anglais.
+ * The language comes from `UiProvider`, or from the browser. Any language other
+ * than French falls back to English.
  */
 export function useLabels(): typeof fr {
   return useLocale().locale.startsWith('fr') ? fr : en

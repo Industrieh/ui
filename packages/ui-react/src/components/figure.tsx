@@ -1,6 +1,6 @@
 import * as React from 'react'
 
-import { nf } from '../lib/geometry'
+import { useFormat } from '../lib/format'
 
 export interface FigureProps {
   value: number | string
@@ -9,13 +9,12 @@ export interface FigureProps {
   trendTone?: 'ok' | 'warn' | 'muted'
 }
 
-/** Le chiffre que l'écran est venu donner. */
+/** The number the screen is there to give. */
 export function Figure({ value, label, trend, trendTone = 'ok' }: FigureProps): React.JSX.Element {
+  const { number } = useFormat()
   return (
     <div className="ih-figure">
-      <div className="ih-figure__n">
-        {typeof value === 'number' ? nf(value).replace(/ /g, ' ') : value}
-      </div>
+      <div className="ih-figure__n">{typeof value === 'number' ? number(value) : value}</div>
       <p>{label}</p>
       {trend && <p className={`ih-${trendTone}`}>{trend}</p>}
     </div>

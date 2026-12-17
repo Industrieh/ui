@@ -9,7 +9,7 @@ const source = (path: string) => fileURLToPath(new URL(`../../packages/${path}`,
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
-    // La galerie lit les sources : une modification se voit sans reconstruire.
+    // The gallery reads the sources: a change shows without rebuilding.
     alias: [
       { find: /^@industrieh\/ui-react$/, replacement: source('ui-react/src/index.ts') },
       { find: /^@industrieh\/ui-react\/desktop$/, replacement: source('ui-react/src/desktop.ts') },

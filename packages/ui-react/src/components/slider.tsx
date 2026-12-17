@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { useFormat } from '../lib/format'
 import { useValue } from '../lib/use-value'
 
 export interface SliderProps {
@@ -22,16 +23,14 @@ export function Slider({
   unit = '',
   onChange,
 }: SliderProps): React.JSX.Element {
+  const { withUnit } = useFormat()
   const [v, set] = useValue(value, defaultValue, onChange),
     id = React.useId()
   return (
     <div className="ih-slider">
       <div>
         <label htmlFor={id}>{label}</label>
-        <output htmlFor={id}>
-          {v}
-          {unit && ` ${unit}`}
-        </output>
+        <output htmlFor={id}>{withUnit(v, unit)}</output>
       </div>
       <input
         id={id}

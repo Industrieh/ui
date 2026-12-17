@@ -1,4 +1,4 @@
-/** Composants web. Ceux des apps de bureau sont dans `@industrieh/ui-react/desktop`. */
+/** Web components. The desktop-only ones are in `@industrieh/ui-react/desktop`. */
 export * from './components/accordion'
 export * from './components/app-bar'
 export * from './components/avatar'

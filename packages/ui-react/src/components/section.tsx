@@ -5,7 +5,7 @@ export interface SectionProps {
   children: React.ReactNode
 }
 
-/** Une partie d'un bloc flush, séparée par un trait. */
+/** A part of a flush box, separated by a line. */
 export function Section({ title, children }: SectionProps): React.JSX.Element {
   return (
     <section className="ih-section">

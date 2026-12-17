@@ -1,4 +1,4 @@
-# Met à jour les actions, fixées à un commit, en une pull request par semaine.
+# Updates the actions, pinned to a commit, in one pull request a week.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -6,7 +6,7 @@ updates:
     schedule:
       interval: weekly
     ignore:
-      # La v2 demande Changesets 3 : monter les deux ensemble.
+      # v2 needs Changesets 3: upgrade both together.
       - dependency-name: changesets/action
         update-types: ['version-update:semver-major']
     groups:

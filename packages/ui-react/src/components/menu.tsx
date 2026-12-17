@@ -17,12 +17,12 @@ import { Pressable } from './pressable'
 export interface MenuItem {
   label: string
   icon?: IconName
-  /** Ce qui supprime ou casse quelque chose. */
+  /** Something that deletes or breaks. */
   danger?: boolean
   disabled?: boolean
-  /** La touche qui fait la même chose, affichée à droite. */
+  /** The key that does the same thing, shown on the right. */
   shortcut?: string
-  /** Un lien au lieu d'une action. */
+  /** A link instead of an action. */
   href?: string
   onSelect?: () => void
 }
@@ -31,16 +31,16 @@ export interface MenuProps {
   label: string
   items: (MenuItem | 'separator')[]
   icon?: IconName
-  /** Texte du bouton. Sans lui, seule l'icône s'affiche. */
+  /** Button text. Without it, only the icon shows. */
   children?: React.ReactNode
   defaultOpen?: boolean
-  /** Le côté du bouton sur lequel la liste s'aligne. */
+  /** The side of the button the list aligns with. */
   align?: 'start' | 'end'
   variant?: ButtonProps['variant']
   size?: ButtonProps['size']
 }
 
-/** Les actions secondaires d'un élément, derrière un bouton. */
+/** The secondary actions of an item, behind a button. */
 export function Menu({
   label,
   items,

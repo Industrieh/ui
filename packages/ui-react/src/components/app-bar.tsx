@@ -18,12 +18,12 @@ export interface AppBarProps {
   name?: string
   homeHref?: string
   nav?: NavItem[]
-  /** Une seule ligne, sans logo : sous une WindowBar, qui le porte déjà. */
+  /** A single row, without the logo: below a WindowBar, which already has it. */
   compact?: boolean
   children?: React.ReactNode
 }
 
-/** L'en-tête, identique dans toutes les apps : logo, nom, actions, puis onglets. */
+/** The header, the same in every app: logo, name, actions, then tabs. */
 export function AppBar({
   name = 'industrieh',
   homeHref = '/',

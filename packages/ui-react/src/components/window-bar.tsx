@@ -8,27 +8,27 @@ import { Logo } from './logo'
 export interface WindowTab {
   id: string
   label: string
-  /** Texte au survol : un chemin, par exemple. */
+  /** Hover text: a path, for example. */
   title?: string
-  /** Rien quand tout va bien. */
+  /** Nothing when all is well. */
   state?: 'busy' | 'error'
 }
 export interface WindowBarProps {
   tabs: WindowTab[]
-  /** null : l'écran d'ouverture. */
+  /** null: the launch screen. */
   value: string | null
   onSelect?: (id: string) => void
   onClose?: (id: string) => void
   onAdd?: () => void
-  /** Le verbe et l'objet : « Ouvrir un projet ». */
+  /** The verb and the object: "Open a project". */
   addLabel: string
-  /** macOS : laisse la place des trois boutons de la fenêtre. */
+  /** macOS: leaves room for the three window buttons. */
   lights?: boolean
-  /** À droite : les réglages. */
+  /** On the right: the settings. */
   children?: React.ReactNode
 }
 
-/** La barre d'une app de bureau : le crâne, un onglet par projet ouvert, les réglages. Elle déplace la fenêtre. */
+/** The bar of a desktop app: the skull, one tab per open project, the settings. It drags the window. */
 export function WindowBar({
   tabs,
   value,

@@ -1,17 +1,18 @@
 import * as React from 'react'
 
-import { f, nf, rad } from '../lib/geometry'
+import { useFormat } from '../lib/format'
+import { f, rad } from '../lib/geometry'
 
 export interface HorizonPoint {
-  /** Court : « Lun ». */
+  /** Short: "Mon". */
   label: string
-  /** Lu par les lecteurs d'écran : « Lundi ». */
+  /** Read by screen readers: "Monday". */
   name?: string
   value: number
 }
 export interface HorizonProps {
   data: HorizonPoint[]
-  /** Nom de ce qui est compté : « visites ». */
+  /** Name of what is counted: "visits". */
   unit: string
   selected?: number
   defaultSelected?: number
@@ -107,15 +108,16 @@ function Arc({
   )
 }
 
-/** Trois à neuf valeurs sur une ligne d'horizon. À placer dans une Box screen. La longueur part de zéro. */
+/** Three to nine values on a horizon line. Goes in a Box screen. Lengths start from zero. */
 export function Horizon({
   data,
   unit,
   selected,
   defaultSelected,
   onSelect,
-  format = nf,
+  format,
 }: HorizonProps): React.JSX.Element {
+  const { number } = useFormat()
   const best = data.reduce((m, d, i) => (d.value > data[m].value ? i : m), 0)
   const [own, set] = React.useState(defaultSelected ?? best),
     sel = Math.min(selected ?? own, data.length - 1)
@@ -123,7 +125,7 @@ export function Horizon({
     set(i)
     onSelect?.(i)
   }
-  const p = { data, unit, sel, pick, format }
+  const p = { data, unit, sel, pick, format: format ?? number }
   return (
     <div className="ih-horizon">
       <Arc {...p} className="ih-horizon__wide" geo={[820, 300, 1000, 206, 17, 150, 30]} />

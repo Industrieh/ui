@@ -2,14 +2,14 @@ import * as React from 'react'
 import { I18nProvider, RouterProvider } from 'react-aria-components'
 
 export interface UiProviderProps {
-  /** Langue des composants et format des dates : « fr-FR », « en-GB ». Par défaut, celle du navigateur. */
+  /** Language of the components and format of dates and numbers: "en-GB", "fr-FR". Defaults to the browser's. */
   locale?: string
-  /** Navigation de l'app (React Router, Next.js), pour les liens des menus. */
+  /** The app's navigation (React Router, Next.js), for links in menus. */
   navigate?: (path: string) => void
   children: React.ReactNode
 }
 
-/** Autour de l'app, une seule fois. Utile dès que la langue est choisie par l'app. */
+/** Around the app, once. Needed as soon as the app chooses the language. */
 export function UiProvider({ locale, navigate, children }: UiProviderProps): React.JSX.Element {
   const inner = navigate ? (
     <RouterProvider navigate={navigate}>{children}</RouterProvider>

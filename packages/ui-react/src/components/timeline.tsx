@@ -3,22 +3,22 @@ import * as React from 'react'
 import { f, rad } from '../lib/geometry'
 
 export interface TimelineDay {
-  /** Court : « 16 ». */
+  /** Short: "16". */
   label: string
-  /** Combien ce jour-là. null : pas encore arrivé. */
+  /** How many that day. null: not there yet. */
   value: number | null
 }
 export interface TimelineProps {
   days: TimelineDay[]
-  /** Position du jour en cours. */
+  /** Index of the current day. */
   today: number
-  /** Au-dessus du jour en cours : « Aujourd'hui, 2 terminés ». */
+  /** Above the current day: "Today, 2 done". */
   caption: string
-  /** Le tout en une phrase, pour les lecteurs d'écran. */
+  /** The whole thing in one sentence, for screen readers. */
   label: string
 }
 
-/** Une période posée sur l'horizon : ce qui est fait, où on en est, ce qui reste. Dans une Box screen. */
+/** A period laid on the horizon: what is done, where things stand, what is left. Goes in a Box screen. */
 export function Timeline({ days, today, caption, label }: TimelineProps): React.JSX.Element {
   const n = days.length,
     max = Math.max(...days.map((d) => d.value ?? 0), 1)

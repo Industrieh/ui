@@ -15,7 +15,7 @@ export interface AccordionProps {
   onChange?: (id: string | null) => void
 }
 
-/** Une liste dont une ligne s'ouvre à la fois, pour agir sans changer d'écran. */
+/** A list where one row opens at a time, to act without changing screens. */
 export function Accordion({
   items,
   value,

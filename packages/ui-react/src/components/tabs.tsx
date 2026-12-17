@@ -12,7 +12,7 @@ export interface TabsProps {
   value?: string
   defaultValue?: string
   onChange?: (id: string) => void
-  /** Les onglets deviennent l'en-tête d'un bloc flush. */
+  /** The tabs become the header of a flush box. */
   boxed?: boolean
 }
 export function Tabs({

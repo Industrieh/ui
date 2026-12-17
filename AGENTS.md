@@ -1,3 +1,3 @@
 # AGENTS.md
 
-Toutes les consignes pour les agents sont dans [CLAUDE.md](CLAUDE.md). Le lire en premier : il mène au reste de la documentation, dans [docs/](docs/README.md).
+All agent instructions for this repository live in [CLAUDE.md](CLAUDE.md). Read it first: it leads to the rest of the documentation, in [docs/](docs/README.md).

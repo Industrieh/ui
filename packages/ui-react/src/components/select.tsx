@@ -17,7 +17,7 @@ import { Popover } from './popover'
 export interface Option {
   value: string
   label: string
-  /** La forme dit la sorte, `tone` dit l'état. */
+  /** The shape tells the kind, `tone` tells the state. */
   icon?: IconName
   tone?: Tone
   disabled?: boolean
@@ -30,10 +30,10 @@ export interface SelectProps {
   value?: string
   defaultValue?: string
   onChange?: (value: string) => void
-  /** Affiché tant que rien n'est choisi. */
+  /** Shown until something is chosen. */
   placeholder?: string
   disabled?: boolean
-  /** Pour envoyer la valeur avec un formulaire. */
+  /** To submit the value with a form. */
   name?: string
   className?: string
 }
@@ -42,7 +42,7 @@ export function toOption(option: string | Option): Option {
   return typeof option === 'string' ? { value: option, label: option } : option
 }
 
-/** L'intérieur d'une ligne : icône, texte, puis la coche du choix en cours. Interne. */
+/** The inside of a row: icon, text, then the check mark of the current choice. Internal. */
 export function OptionContent({ option }: { option: Option }): React.JSX.Element {
   return (
     <>
@@ -59,7 +59,7 @@ export function OptionContent({ option }: { option: Option }): React.JSX.Element
   )
 }
 
-/** Un choix dans une liste courte. Au-delà d'une dizaine, prendre Combobox. */
+/** A choice in a short list. Beyond ten or so, use Combobox. */
 export function Select({
   label,
   hideLabel,

@@ -1,3 +1,3 @@
 # Changesets
 
-Un fichier par changement à publier, créé par `bun run changeset`. Voir « Publier une version » dans le README.
+One file per change to publish, created by `bun run changeset`. See "Publishing a version" in the README.

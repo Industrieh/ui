@@ -11,7 +11,7 @@ export interface NoticeProps {
   children?: React.ReactNode
 }
 
-/** Message dans la page : ce qui se passe, puis quoi faire. */
+/** A message in the page: what is happening, then what to do. */
 export function Notice({ tone = 'info', title, action, children }: NoticeProps): React.JSX.Element {
   return (
     <div

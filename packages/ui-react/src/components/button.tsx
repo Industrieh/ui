@@ -5,14 +5,14 @@ import { cx } from '../lib/cx'
 import { Icon } from './icon'
 
 type ButtonOwn = {
-  /** primary : un seul par écran. */
+  /** primary: one per screen. */
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'danger-solid'
   icon?: IconName
-  /** small : 32px, dans un en-tête ou un pied de bloc. */
+  /** small: 32px, in the header or footer of a box. */
   size?: 'normal' | 'small'
-  /** Nom lu par les lecteurs d'écran. Obligatoire sans texte. */
+  /** Name read by screen readers. Required without text. */
   label?: string
-  /** Action en cours : le bouton reste lisible mais ne répond plus. */
+  /** Action in progress: the button stays readable but no longer responds. */
   busy?: boolean
 }
 export type ButtonProps = ButtonOwn &

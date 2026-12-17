@@ -3,17 +3,17 @@ import * as React from 'react'
 import { cx } from '../lib/cx'
 
 export interface PageProps {
-  /** Vide : la page pose son propre titre (Launch, réglages). */
+  /** Empty: the page sets its own title (Launch, settings). */
   title: string
-  /** À droite du titre, en gris : un chemin, une date. */
+  /** Right of the title, in gray: a path, a date. */
   note?: React.ReactNode
-  /** Espace de travail : toute la largeur, et le contenu remplit la hauteur. */
+  /** Workspace: full width, and the content fills the height. */
   wide?: boolean
   action?: React.ReactNode
   children: React.ReactNode
 }
 
-/** Le corps de page : largeur, marges, titre et action principale. */
+/** The page body: width, margins, title and main action. */
 export function Page({ title, note, wide, action, children }: PageProps): React.JSX.Element {
   return (
     <main className={cx('ih-page', wide && 'ih-page--wide')}>

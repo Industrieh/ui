@@ -48,7 +48,7 @@ import { type ReactNode, useState } from 'react'
 
 interface Example {
   name: string
-  /** Quand le prendre. */
+  /** When to use it. */
   use: string
   Demo: () => ReactNode
 }
@@ -77,34 +77,34 @@ const BRANCHES = [
 ]
 
 function MenuDemo() {
-  const [last, setLast] = useState('rien')
+  const [last, setLast] = useState('nothing')
   return (
     <Row>
       <Menu
-        label="Actions du ticket"
+        label="Ticket actions"
         align="start"
         items={[
           {
-            label: 'Ouvrir',
+            label: 'Open',
             icon: 'arrow-right',
             shortcut: 'o',
-            onSelect: () => setLast('Ouvrir'),
+            onSelect: () => setLast('Open'),
           },
-          { label: 'Attacher à une branche', icon: 'branch', onSelect: () => setLast('Attacher') },
-          { label: 'Fusionner', icon: 'merge', disabled: true },
+          { label: 'Attach to a branch', icon: 'branch', onSelect: () => setLast('Attach') },
+          { label: 'Merge', icon: 'merge', disabled: true },
           'separator',
-          { label: 'Supprimer', icon: 'trash', danger: true, onSelect: () => setLast('Supprimer') },
+          { label: 'Delete', icon: 'trash', danger: true, onSelect: () => setLast('Delete') },
         ]}
       />
       <Menu
-        label="Trier"
+        label="Sort"
         align="start"
         icon="chevron-down"
-        items={[{ label: 'Par date' }, { label: 'Par nom' }]}
+        items={[{ label: 'By date' }, { label: 'By name' }]}
       >
-        Trier
+        Sort
       </Menu>
-      <span className="text-muted">Dernier choix : {last}</span>
+      <span className="text-muted">Last choice: {last}</span>
     </Row>
   )
 }
@@ -115,23 +115,23 @@ function DialogDemo() {
     <>
       <Row>
         <Button variant="danger" icon="trash" onClick={() => setOpen(true)}>
-          Supprimer le projet
+          Delete the project
         </Button>
       </Row>
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
-        title="Supprimer shop ?"
+        title="Delete shop?"
         actions={
           <>
-            <Button onClick={() => setOpen(false)}>Garder</Button>
+            <Button onClick={() => setOpen(false)}>Keep</Button>
             <Button variant="danger-solid" onClick={() => setOpen(false)}>
-              Supprimer
+              Delete
             </Button>
           </>
         }
       >
-        Les étiquettes des branches seront perdues. Le dépôt git ne change pas.
+        The branch tags will be lost. The git repository does not change.
       </Dialog>
     </>
   )
@@ -141,14 +141,14 @@ function ToastDemo() {
   const [shown, setShown] = useState(false)
   return (
     <Row>
-      <Button onClick={() => setShown(true)}>Déplacer le ticket</Button>
+      <Button onClick={() => setShown(true)}>Move the ticket</Button>
       {shown && (
         <Toast
           duration={6000}
           onClose={() => setShown(false)}
-          action={{ label: 'Annuler', onSelect: () => setShown(false) }}
+          action={{ label: 'Undo', onSelect: () => setShown(false) }}
         >
-          shop#44 est passé dans En cours
+          shop#44 moved to In progress
         </Toast>
       )}
     </Row>
@@ -159,15 +159,15 @@ function DrawerDemo() {
   return (
     <div className="max-w-[400px]">
       <Drawer open inline onClose={() => {}} title="shop#38">
-        <Setting title="Statut">
+        <Setting title="Status">
           <Select
-            label="Statut"
+            label="Status"
             hideLabel
             defaultValue="blocked"
             options={[
-              { value: 'progress', label: 'En cours', icon: 'clock' },
-              { value: 'blocked', label: 'Bloqué', icon: 'warning', tone: 'warn' },
-              { value: 'done', label: 'Terminé', icon: 'check-circle', tone: 'ok' },
+              { value: 'progress', label: 'In progress', icon: 'clock' },
+              { value: 'blocked', label: 'Blocked', icon: 'warning', tone: 'warn' },
+              { value: 'done', label: 'Done', icon: 'check-circle', tone: 'ok' },
             ]}
           />
         </Setting>
@@ -180,24 +180,24 @@ function DrawerDemo() {
 }
 
 const START = [
-  { id: '44', code: 'shop#44', column: 'todo', title: 'Afficher la date de livraison', who: '' },
+  { id: '44', code: 'shop#44', column: 'todo', title: 'Show the delivery date', who: '' },
   {
     id: '41',
     code: 'shop#41',
     column: 'progress',
-    title: 'Payer avec une carte',
-    who: 'Camille Martin',
+    title: 'Pay with a saved card',
+    who: 'Maya Chen',
   },
   {
     id: '38',
     code: 'shop#38',
     column: 'blocked',
-    title: 'Chercher dans le catalogue',
-    who: 'Camille Martin',
-    note: 'Attend un accès',
+    title: 'Search the catalog',
+    who: 'Maya Chen',
+    note: 'Waiting for access',
     noteTone: 'warn' as const,
   },
-  { id: '35', code: 'shop#35', column: 'done', title: 'Pastille du panier', who: 'Noah Petit' },
+  { id: '35', code: 'shop#35', column: 'done', title: 'Cart badge', who: 'Noah Reed' },
 ]
 
 function BoardDemo() {
@@ -206,10 +206,10 @@ function BoardDemo() {
     <Board
       label="Tickets"
       columns={[
-        { id: 'todo', label: 'À faire' },
-        { id: 'progress', label: 'En cours', icon: 'clock' },
-        { id: 'blocked', label: 'Bloqué', tone: 'warn' },
-        { id: 'done', label: 'Terminé', tone: 'ok' },
+        { id: 'todo', label: 'To do' },
+        { id: 'progress', label: 'In progress', icon: 'clock' },
+        { id: 'blocked', label: 'Blocked', tone: 'warn' },
+        { id: 'done', label: 'Done', tone: 'ok' },
       ]}
       cards={cards}
       onMove={(id, column) => setCards(cards.map((c) => (c.id === id ? { ...c, column } : c)))}
@@ -243,7 +243,7 @@ function TreeDemo() {
             icon: 'shape-star',
             prefix: 'feat/',
             title: 'checkout',
-            detail: <Status tone="ok">Prête</Status>,
+            detail: <Status tone="ok">Ready</Status>,
           },
           {
             id: 'b',
@@ -252,7 +252,7 @@ function TreeDemo() {
             icon: 'shape-diamond',
             prefix: 'fix/',
             title: 'cart-total',
-            detail: <Status tone="warn">En retard</Status>,
+            detail: <Status tone="warn">Behind</Status>,
           },
         ]}
       />
@@ -267,56 +267,56 @@ export const groups: Group[] = [
     examples: [
       {
         name: 'Button',
-        use: 'Commence par un verbe. Un seul primary par écran, jamais vert.',
+        use: 'Starts with a verb. One primary per screen, never green.',
         Demo: () => (
           <Row>
             <Button variant="primary" icon="plus">
-              Créer un ticket
+              Create a ticket
             </Button>
-            <Button icon="refresh">Synchroniser</Button>
-            <Button variant="ghost">Annuler</Button>
-            <Button variant="danger">Supprimer</Button>
+            <Button icon="refresh">Sync</Button>
+            <Button variant="ghost">Cancel</Button>
+            <Button variant="danger">Delete</Button>
             <Button busy icon="refresh">
-              Envoi en cours
+              Sending
             </Button>
-            <Button disabled>Indisponible</Button>
+            <Button disabled>Unavailable</Button>
           </Row>
         ),
       },
       {
         name: 'Tooltip',
-        use: 'Le nom d’un bouton sans texte, et sa touche. Jamais une information importante.',
+        use: 'The name of a button without text, and its key. Never important information.',
         Demo: () => (
           <Row>
-            <Tooltip text="Tout récupérer" shortcut="R">
-              <Button icon="refresh" label="Tout récupérer" />
+            <Tooltip text="Fetch everything" shortcut="R">
+              <Button icon="refresh" label="Fetch everything" />
             </Tooltip>
-            <Tooltip text="Revenir en arrière" shortcut="z">
-              <Button icon="undo" label="Revenir en arrière" />
+            <Tooltip text="Undo" shortcut="z">
+              <Button icon="undo" label="Undo" />
             </Tooltip>
           </Row>
         ),
       },
-      { name: 'Menu', use: 'Les actions secondaires d’un élément.', Demo: MenuDemo },
+      { name: 'Menu', use: 'The secondary actions of an item.', Demo: MenuDemo },
       {
         name: 'Segmented',
-        use: 'Deux à quatre choix courts, dont un toujours actif.',
+        use: 'Two to four short choices, one of them always on.',
         Demo: () => (
           <Row>
             <Segmented
-              label="Vue"
+              label="View"
               options={[
-                { value: 'cards', label: 'Cartes' },
-                { value: 'board', label: 'Tableau' },
-                { value: 'table', label: 'Liste' },
+                { value: 'cards', label: 'Cards' },
+                { value: 'board', label: 'Board' },
+                { value: 'table', label: 'Table' },
               ]}
             />
             <Segmented
-              label="Filtrer"
+              label="Filter"
               variant="filter"
               options={[
-                { value: 'all', label: 'Tous', count: 12 },
-                { value: 'free', label: 'Sans branche', count: 8 },
+                { value: 'all', label: 'All', count: 12 },
+                { value: 'free', label: 'No branch', count: 8 },
               ]}
             />
           </Row>
@@ -324,13 +324,13 @@ export const groups: Group[] = [
       },
       {
         name: 'Filters',
-        use: 'Résume des états et permet d’en éclairer un.',
+        use: 'Sums up states and lets you highlight one.',
         Demo: () => (
           <Filters
-            label="États"
+            label="States"
             options={[
-              { value: 'ok', label: '2 prêtes', tone: 'ok' },
-              { value: 'warn', label: '1 en retard', tone: 'warn' },
+              { value: 'ok', label: '2 ready', tone: 'ok' },
+              { value: 'warn', label: '1 behind', tone: 'warn' },
             ]}
           />
         ),
@@ -338,82 +338,78 @@ export const groups: Group[] = [
     ],
   },
   {
-    id: 'champs',
-    title: 'Champs',
+    id: 'fields',
+    title: 'Fields',
     examples: [
       {
         name: 'Field',
-        use: 'Un texte à saisir. L’erreur remplace l’aide et dit comment corriger.',
+        use: 'A text to type. The error replaces the hint and says how to fix it.',
         Demo: () => (
           <Fields>
-            <Field label="Nom du projet" hint="Visible dans l’onglet." defaultValue="shop" />
-            <Field
-              label="Domaine"
-              error="Ajoute une extension, comme .fr"
-              defaultValue="wargameapp"
-            />
-            <Field label="Rechercher" icon="search" shortcut="/" placeholder="Trouver un ticket" />
+            <Field label="Project name" hint="Shown in the tab." defaultValue="shop" />
+            <Field label="Domain" error="Add an extension, like .com" defaultValue="wargameapp" />
+            <Field label="Search" icon="search" shortcut="/" placeholder="Find a ticket" />
           </Fields>
         ),
       },
       {
         name: 'Select',
-        use: 'Un choix dans une liste courte. L’icône dit la sorte ou l’état.',
+        use: 'A choice in a short list. The icon tells the kind or the state.',
         Demo: () => (
           <Fields>
             <Select
-              label="Statut"
+              label="Status"
               defaultValue="blocked"
               options={[
-                { value: 'todo', label: 'À faire', icon: 'circle', tone: 'muted' },
-                { value: 'blocked', label: 'Bloqué', icon: 'warning', tone: 'warn' },
-                { value: 'done', label: 'Terminé', icon: 'check-circle', tone: 'ok' },
+                { value: 'todo', label: 'To do', icon: 'circle', tone: 'muted' },
+                { value: 'blocked', label: 'Blocked', icon: 'warning', tone: 'warn' },
+                { value: 'done', label: 'Done', icon: 'check-circle', tone: 'ok' },
               ]}
             />
-            <Select label="Équipe" placeholder="Choisir une équipe" options={['Web', 'Mobile']} />
+            <Select label="Team" placeholder="Choose a team" options={['Web', 'Mobile']} />
           </Fields>
         ),
       },
       {
         name: 'Combobox',
-        use: 'Un choix dans une longue liste, en tapant les premières lettres.',
+        use: 'A choice in a long list, by typing the first letters.',
         Demo: () => (
           <Fields>
             <Combobox
-              label="Branche"
+              label="Branch"
               options={BRANCHES}
               placeholder="feat/…"
-              hint="Parmi 6 branches."
+              hint="Out of 6 branches."
             />
-            <Combobox label="Parent" options={BRANCHES} error="Choisis une branche de release." />
+            <Combobox label="Parent" options={BRANCHES} error="Choose a release branch." />
           </Fields>
         ),
       },
       {
         name: 'DateField',
-        use: 'Une date tapée au clavier ou choisie dans un calendrier.',
+        use: 'A date, typed or picked in a calendar.',
         Demo: () => (
           <Fields>
-            <DateField label="Fin du sprint" defaultValue="2026-12-27" min="2026-12-14" />
-            <DateField label="Livraison" hint="Vide tant qu’elle n’est pas connue." />
+            <DateField label="Sprint end" defaultValue="2026-12-27" min="2026-12-14" />
+            <DateField label="Delivery" hint="Empty until it is known." />
           </Fields>
         ),
       },
       {
-        name: 'Checkbox et Switch',
-        use: 'Checkbox pour choisir, Switch pour un réglage qui s’applique tout de suite.',
+        name: 'Checkbox and Switch',
+        use: 'Checkbox to select, Switch for a setting that applies right away.',
         Demo: () => (
           <div className="flex max-w-[420px] flex-col gap-3">
             <Checkbox label="shop#44" defaultChecked />
-            <Checkbox label="Tout le sprint" partial />
-            <Switch defaultChecked>Récupérer toutes les 5 minutes</Switch>
-            <Switch>Publier les notes de version</Switch>
+            <Checkbox label="The whole sprint" partial />
+            <Switch defaultChecked>Fetch every 5 minutes</Switch>
+            <Switch>Publish release notes</Switch>
           </div>
         ),
       },
       {
-        name: 'Slider et Stepper',
-        use: 'Slider pour un réglage continu, Stepper pour avancer cran par cran.',
+        name: 'Slider and Stepper',
+        use: 'Slider for a continuous setting, Stepper to move step by step.',
         Demo: () => (
           <div className="flex max-w-[420px] flex-col gap-4">
             <Slider label="Volume" defaultValue={40} unit="%" />
@@ -438,62 +434,55 @@ export const groups: Group[] = [
     title: 'Messages',
     examples: [
       {
-        name: 'Status et Tag',
-        use: 'Un état en un ou deux mots. La couleur ne vient jamais seule.',
+        name: 'Status and Tag',
+        use: 'A state in one or two words. Color never comes alone.',
         Demo: () => (
           <Row>
-            <Status tone="ok">En ligne</Status>
-            <Status tone="warn">À vérifier</Status>
-            <Status tone="danger">En panne</Status>
-            <Status tone="muted">À faire</Status>
+            <Status tone="ok">Online</Status>
+            <Status tone="warn">To check</Status>
+            <Status tone="danger">Down</Status>
+            <Status tone="muted">To do</Status>
             <Tag>v2.4.0</Tag>
-            <Tag tone="ok">Publié</Tag>
+            <Tag tone="ok">Published</Tag>
             <Counter>12</Counter>
             <Kbd>z</Kbd>
-            <Avatar name="Camille Martin" />
+            <Avatar name="Maya Chen" />
             <Avatar />
           </Row>
         ),
       },
       {
         name: 'Notice',
-        use: 'Dans la page : ce qui se passe, puis quoi faire. Un seul par écran.',
+        use: 'In the page: what is happening, then what to do. One per screen.',
         Demo: () => (
           <div className="flex flex-col gap-3">
-            <Notice
-              tone="warn"
-              title="2 branches sont en retard."
-              action={<Button>Rebaser</Button>}
-            >
-              release/2.4 a avancé depuis hier.
+            <Notice tone="warn" title="2 branches are behind." action={<Button>Rebase</Button>}>
+              release/2.4 has moved since yesterday.
             </Notice>
-            <Notice tone="danger" title="Le dépôt ne répond pas.">
-              Vérifie ta connexion, puis relance la récupération.
+            <Notice tone="danger" title="The repository does not answer.">
+              Check your connection, then fetch again.
             </Notice>
           </div>
         ),
       },
-      { name: 'Toast', use: 'Confirme un geste et permet de l’annuler.', Demo: ToastDemo },
-      { name: 'Dialog', use: 'Seulement pour une suppression définitive.', Demo: DialogDemo },
+      { name: 'Toast', use: 'Confirms an action and lets you undo it.', Demo: ToastDemo },
+      { name: 'Dialog', use: 'Only for a permanent deletion.', Demo: DialogDemo },
       {
         name: 'SaveBar',
-        use: 'Apparaît au premier changement d’une page de réglages.',
+        use: 'Appears on the first change in a settings page.',
         Demo: () => (
           <SaveBar onDiscard={() => {}} onSave={() => {}}>
-            2 changements non enregistrés
+            2 unsaved changes
           </SaveBar>
         ),
       },
       {
         name: 'EmptyState',
-        use: 'Dit qu’il n’y a rien, puis la première chose à faire.',
+        use: 'Says there is nothing, then the first thing to do.',
         Demo: () => (
           <Box>
-            <EmptyState
-              title="Aucun ticket pour l’instant"
-              action={<Button>Créer un ticket</Button>}
-            >
-              Les tickets de GitHub apparaîtront ici.
+            <EmptyState title="No tickets yet" action={<Button>Create a ticket</Button>}>
+              GitHub tickets will show up here.
             </EmptyState>
           </Box>
         ),
@@ -501,35 +490,30 @@ export const groups: Group[] = [
     ],
   },
   {
-    id: 'blocs',
-    title: 'Blocs et listes',
+    id: 'boxes',
+    title: 'Boxes and lists',
     examples: [
       {
-        name: 'Box et List',
-        use: 'Un trait fin, un en-tête, un contenu. Jamais un bloc dans un bloc.',
+        name: 'Box and List',
+        use: 'A thin line, a header, some content. Never a box inside a box.',
         Demo: () => (
-          <Box title="Systèmes" count={3} flush aside={<Button size="small">Tout relancer</Button>}>
+          <Box title="Systems" count={3} flush aside={<Button size="small">Restart all</Button>}>
             <List>
               <ListRow
                 tone="ok"
-                title="Site"
-                href="#blocs"
-                detail="Répond en 120 ms"
-                aside="Il y a 2 min"
+                title="Website"
+                href="#boxes"
+                detail="Answers in 120 ms"
+                aside="2 min ago"
               />
-              <ListRow
-                tone="warn"
-                title="E-mails"
-                detail="2 envois à relancer"
-                aside="Il y a 5 min"
-              />
+              <ListRow tone="warn" title="Email" detail="2 messages to resend" aside="5 min ago" />
               <ListRow
                 tone="ok"
-                title="Base de données"
+                title="Database"
                 tags={<Tag>Paris</Tag>}
-                detail="Sauvegardée cette nuit"
+                detail="Backed up last night"
                 aside={
-                  <HealthBars label="7 jours" days={['ok', 'ok', 'ok', 'warn', 'ok', 'ok', 'ok']} />
+                  <HealthBars label="7 days" days={['ok', 'ok', 'ok', 'warn', 'ok', 'ok', 'ok']} />
                 }
               />
             </List>
@@ -537,20 +521,20 @@ export const groups: Group[] = [
         ),
       },
       {
-        name: 'Stats et Progress',
-        use: 'Deux à six nombres de même nature. La barre accompagne toujours un chiffre.',
+        name: 'Stats and Progress',
+        use: 'Two to six numbers of the same kind. The bar always comes with a number.',
         Demo: () => (
           <div className="flex flex-col gap-4">
             <Stats
               label="Tickets"
               items={[
-                { label: 'À faire', value: 5 },
-                { label: 'Bloqués', value: 1, tone: 'warn' },
-                { label: 'Terminés', value: 2, tone: 'ok' },
+                { label: 'To do', value: 5 },
+                { label: 'Blocked', value: 1, tone: 'warn' },
+                { label: 'Done', value: 2, tone: 'ok' },
               ]}
             />
             <Progress
-              label="8 points sur 25"
+              label="8 points out of 25"
               total={25}
               parts={[
                 { value: 5, tone: 'ok' },
@@ -563,20 +547,20 @@ export const groups: Group[] = [
       },
       {
         name: 'Tabs',
-        use: 'Des contenus de même niveau, un seul visible à la fois.',
+        use: 'Contents of the same level, one visible at a time.',
         Demo: () => (
           <Tabs
-            label="Branche"
+            label="Branch"
             items={[
-              { id: 'commits', label: 'Commits', count: 4, content: <p>4 commits à fusionner.</p> },
-              { id: 'tickets', label: 'Tickets', count: 1, content: <p>shop#41 est lié.</p> },
+              { id: 'commits', label: 'Commits', count: 4, content: <p>4 commits to merge.</p> },
+              { id: 'tickets', label: 'Tickets', count: 1, content: <p>shop#41 is linked.</p> },
             ]}
           />
         ),
       },
       {
         name: 'Accordion',
-        use: 'Une liste dont une ligne s’ouvre à la fois.',
+        use: 'A list where one row opens at a time.',
         Demo: () => (
           <Box flush>
             <Accordion
@@ -586,13 +570,13 @@ export const groups: Group[] = [
                   id: 'a',
                   title: 'feat/search',
                   aside: '3 commits',
-                  content: <Button>Rebaser</Button>,
+                  content: <Button>Rebase</Button>,
                 },
                 {
                   id: 'b',
                   title: 'fix/footer',
                   aside: '1 commit',
-                  content: <Button>Rebaser</Button>,
+                  content: <Button>Rebase</Button>,
                 },
               ]}
             />
@@ -601,7 +585,7 @@ export const groups: Group[] = [
       },
       {
         name: 'Drawer',
-        use: 'Le détail d’un élément, à droite, sans quitter la page.',
+        use: 'The details of an item, on the right, without leaving the page.',
         Demo: DrawerDemo,
       },
     ],
@@ -611,21 +595,21 @@ export const groups: Group[] = [
     title: 'Instruments',
     examples: [
       {
-        name: 'Horizon et Figure',
-        use: 'Trois à neuf valeurs dans le temps. Un seul par écran, dans une Box screen.',
+        name: 'Horizon and Figure',
+        use: 'Three to nine values over time. One per screen, in a Box screen.',
         Demo: () => (
-          <Box screen title="Visites">
-            <Figure value={12480} label="visites cette semaine" trend="8 % de plus qu’avant" />
+          <Box screen title="Visits">
+            <Figure value={12480} label="visits this week" trend="Up 8% on last week" />
             <Horizon
-              unit="visites"
+              unit="visits"
               data={[
-                { label: 'Lun', value: 1640 },
-                { label: 'Mar', value: 1720 },
-                { label: 'Mer', value: 1980 },
-                { label: 'Jeu', value: 1510 },
-                { label: 'Ven', value: 2240 },
-                { label: 'Sam', value: 1890 },
-                { label: 'Dim', value: 1500 },
+                { label: 'Mon', value: 1640 },
+                { label: 'Tue', value: 1720 },
+                { label: 'Wed', value: 1980 },
+                { label: 'Thu', value: 1510 },
+                { label: 'Fri', value: 2240 },
+                { label: 'Sat', value: 1890 },
+                { label: 'Sun', value: 1500 },
               ]}
             />
           </Box>
@@ -633,12 +617,12 @@ export const groups: Group[] = [
       },
       {
         name: 'Timeline',
-        use: 'Une période posée sur l’horizon : fait, en cours, à venir.',
+        use: 'A period laid on the horizon: done, in progress, to come.',
         Demo: () => (
           <Box screen title="Sprint 1">
             <Timeline
-              label="Sprint 1, jour 4 sur 10, 5 tickets terminés"
-              caption="Aujourd’hui, 2 terminés"
+              label="Sprint 1, day 4 of 10, 5 tickets done"
+              caption="Today, 2 done"
               today={3}
               days={[1, 0, 2, 2, null, null, null, null, null, null].map((value, i) => ({
                 label: String(14 + i),
@@ -650,26 +634,26 @@ export const groups: Group[] = [
       },
       {
         name: 'Dial',
-        use: 'Le réglage important d’un écran.',
+        use: 'The important setting of a screen.',
         Demo: () => (
           <div className="max-w-[260px]">
-            <Dial label="Portée" unit="km" defaultValue={40} />
+            <Dial label="Range" unit="km" defaultValue={40} />
           </div>
         ),
       },
     ],
   },
   {
-    id: 'bureau',
-    title: 'Bureau',
+    id: 'desktop',
+    title: 'Desktop',
     examples: [
       {
         name: 'WindowBar',
-        use: 'La barre d’une fenêtre Tauri : un onglet par projet. Dans ui-react/desktop.',
+        use: 'The bar of a Tauri window: one tab per project. In ui-react/desktop.',
         Demo: () => (
           <WindowBar
             lights
-            addLabel="Ouvrir un projet"
+            addLabel="Open a project"
             value="shop"
             onClose={() => {}}
             tabs={[
@@ -681,35 +665,35 @@ export const groups: Group[] = [
       },
       {
         name: 'Launch',
-        use: 'L’écran d’ouverture d’une app. Dans ui-react/desktop.',
+        use: 'The launch screen of an app. In ui-react/desktop.',
         Demo: () => (
           <Launch
             hero
             title="orbit"
-            text="Range tes branches."
+            text="Keep your branches tidy."
             points={['shop', 'calc40k', 'starmap']}
           >
             <Button variant="primary" icon="folder">
-              Ouvrir un projet
+              Open a project
             </Button>
           </Launch>
         ),
       },
       {
         name: 'Board',
-        use: 'Des cartes rangées par étape, à glisser ou à déplacer au clavier.',
+        use: 'Cards sorted by step, moved by dragging or with the keyboard.',
         Demo: BoardDemo,
       },
-      { name: 'Tree', use: 'Des objets attachés les uns aux autres.', Demo: TreeDemo },
+      { name: 'Tree', use: 'Objects attached to each other.', Demo: TreeDemo },
     ],
   },
   {
     id: 'logo',
-    title: 'Logo et icônes',
+    title: 'Logo and icons',
     examples: [
       {
         name: 'Logo',
-        use: 'Le crâne à visière, à côté du nom de l’app.',
+        use: 'The visor skull, next to the name of the app.',
         Demo: () => (
           <Row>
             <Logo size={64} />
@@ -719,7 +703,7 @@ export const groups: Group[] = [
       },
       {
         name: 'Icon',
-        use: 'Grille de 16, trait de 1,5. Les formes pleines disent la sorte d’un objet.',
+        use: 'A 16px grid, with a 1.5 stroke. Solid shapes tell the kind of an object.',
         Demo: () => (
           <ul className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2">
             {(Object.keys(icons) as IconName[]).map((name) => (

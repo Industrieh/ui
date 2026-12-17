@@ -1,8 +1,8 @@
 /**
- * Fabrique `dist/` à partir de `tokens.json`, `accents.json` et `src/`.
+ * Builds `dist/` from `tokens.json`, `accents.json` and `src/`.
  *
- * Les couleurs ne sont écrites qu'une fois, dans `tokens.json`. Tout le reste en
- * découle : les variables CSS, le thème Tailwind et les thèmes HeroUI.
+ * Colors are written once, in `tokens.json`. Everything else comes from it: the
+ * CSS variables, the Tailwind theme and the HeroUI themes.
  */
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -23,8 +23,8 @@ write(
   'components.css',
   `@layer components {\n${readFileSync(join(root, 'src/components.css'), 'utf8').trim()}\n}`,
 )
-// L'ordre des couches est celui de Tailwind. Sans cette ligne, une app qui importe
-// ce fichier avant Tailwind verrait ses remises à zéro passer devant les composants.
+// Same layer order as Tailwind. Without this line, in an app that imports this file
+// before Tailwind, the resets would win over the components.
 write(
   'styles.css',
   '@layer theme, base, components, utilities;\n@import "./tokens.css";\n@import "./components.css";',
@@ -37,4 +37,4 @@ for (const name of Object.keys(accents)) {
   write(`heroui.${name}.css`, heroui(name))
   write(`heroui-native.${name}.css`, herouiNative(name))
 }
-console.log(`ui-styles : dist/ prêt, accents ${Object.keys(accents).join(', ')}`)
+console.log(`ui-styles: dist/ ready, accents ${Object.keys(accents).join(', ')}`)

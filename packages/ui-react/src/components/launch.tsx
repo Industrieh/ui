@@ -16,23 +16,23 @@ const NO_POINTS: string[] = []
 
 export interface LaunchProps {
   title: React.ReactNode
-  /** Le nom de l'app, en très grand. Réservé à l'écran d'ouverture. */
+  /** The name of the app, very large. Only for the launch screen. */
   hero?: boolean
   text?: React.ReactNode
-  /** Les boutons. */
+  /** The buttons. */
   children?: React.ReactNode
-  /** Deux à sept noms posés sur l'orbite : les projets récents. */
+  /** Two to seven names laid on the orbit: the recent projects. */
   points?: string[]
   selected?: number
   onSelect?: (i: number) => void
-  /** La lune traverse l'orbite pendant l'attente. */
+  /** The moon travels along the orbit while waiting. */
   busy?: boolean
   tone?: 'danger'
-  /** Un fichier est tenu au-dessus de la fenêtre. */
+  /** A file is being held over the window. */
   drop?: boolean
 }
 
-/** L'écran d'ouverture d'une app, et ses états : prêt, dépôt d'un fichier, démarrage, échec. */
+/** The launch screen of an app, and its states: ready, dropping a file, starting, failed. */
 export function Launch({
   title,
   hero,

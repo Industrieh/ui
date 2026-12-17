@@ -3,15 +3,15 @@ import { useEffect, useState } from 'react'
 
 import { groups } from './examples'
 
-// L'accent n'est pas importé comme une app le ferait : la galerie en change à chaud.
+// Not how an app imports its accent: the gallery switches it on the fly.
 import violet from '@industrieh/ui-styles/accents/violet.css?inline'
 
 const first = groups[0]!.id
 
 export function App() {
   const [theme, setTheme] = useState('dark')
-  const [accent, setAccent] = useState('os')
-  const [locale, setLocale] = useState('fr-FR')
+  const [accent, setAccent] = useState('bone')
+  const [locale, setLocale] = useState('en-GB')
   const [page, setPage] = useState(() => location.hash.slice(1) || first)
   const group = groups.find((g) => g.id === page) ?? groups[0]!
 
@@ -26,26 +26,26 @@ export function App() {
         value={accent}
         onChange={setAccent}
         options={[
-          { value: 'os', label: 'Os' },
+          { value: 'bone', label: 'Bone' },
           { value: 'violet', label: 'Violet' },
         ]}
       />
       <Segmented
-        label="Thème"
+        label="Theme"
         value={theme}
         onChange={setTheme}
         options={[
-          { value: 'dark', label: 'Sombre' },
-          { value: 'light', label: 'Clair' },
+          { value: 'dark', label: 'Dark' },
+          { value: 'light', label: 'Light' },
         ]}
       />
       <Segmented
-        label="Langue"
+        label="Language"
         value={locale}
         onChange={setLocale}
         options={[
-          { value: 'fr-FR', label: 'FR' },
           { value: 'en-GB', label: 'EN' },
+          { value: 'fr-FR', label: 'FR' },
         ]}
       />
     </>
@@ -67,7 +67,7 @@ export function App() {
           <div className="flex flex-col gap-3 md:hidden">
             <div className="flex flex-wrap gap-2">{controls}</div>
             <Select
-              label="Famille"
+              label="Family"
               hideLabel
               value={group.id}
               onChange={open}
@@ -76,7 +76,7 @@ export function App() {
           </div>
           <div className="hidden md:block">
             <SideNav
-              label="Familles"
+              label="Families"
               value={group.id}
               onSelect={open}
               groups={[{ items: groups.map((g) => ({ id: g.id, label: g.title })) }]}

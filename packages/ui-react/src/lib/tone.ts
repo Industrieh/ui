@@ -1,6 +1,6 @@
 import type { IconName } from '../icons'
 
-/** muted : rien à signaler, l'état est seulement nommé. */
+/** muted: nothing to report, the state is only named. */
 export type Tone = 'ok' | 'warn' | 'danger' | 'info' | 'muted'
 
 export const toneIcon: Record<Tone, IconName> = {

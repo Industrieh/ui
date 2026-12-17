@@ -4,7 +4,7 @@ import { useLabels } from '../lib/labels'
 import { Button } from './button'
 
 export interface SaveBarProps {
-  /** « 2 changements non enregistrés ». */
+  /** "2 unsaved changes". */
   children: React.ReactNode
   onDiscard: () => void
   onSave: () => void
@@ -13,7 +13,7 @@ export interface SaveBarProps {
   saveLabel?: string
 }
 
-/** Apparaît au premier changement et reste en bas tant qu'il n'est pas enregistré. */
+/** Appears on the first change and stays at the bottom until it is saved. */
 export function SaveBar({
   children,
   onDiscard,
