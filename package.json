@@ -13,12 +13,15 @@
     "test": "bun test ./tests && bun run --filter './packages/*' test",
     "typecheck": "bun run --filter '*' typecheck && tsc --noEmit",
     "lint": "oxlint --deny-warnings",
+    "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "check": "bun run build && bun run fmt:check && bun run lint && bun run typecheck && bun run test",
     "changeset": "changeset",
-    "changeset:version": "changeset version && oxfmt",
-    "release": "bun run build && bun publish --filter './packages/*' --tolerate-republish && changeset tag"
+    "changeset:status": "changeset status",
+    "changeset:version": "changeset version && bun run scripts/relock.ts && oxfmt",
+    "release:dry-run": "bun run scripts/publish.ts --dry-run",
+    "release:publish": "bun run scripts/publish.ts"
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.1",

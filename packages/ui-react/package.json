@@ -2,7 +2,21 @@
   "name": "@industrieh/ui-react",
   "version": "0.0.0",
   "description": "Industrieh web components for React, and their desktop part for Tauri.",
-  "license": "UNLICENSED",
+  "keywords": [
+    "components",
+    "design-system",
+    "industrieh",
+    "react",
+    "react-aria",
+    "tauri",
+    "ui"
+  ],
+  "homepage": "https://github.com/Industrieh/ui/tree/main/packages/ui-react#readme",
+  "bugs": {
+    "url": "https://github.com/Industrieh/ui/issues"
+  },
+  "license": "MIT",
+  "author": "Industrieh",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Industrieh/ui.git",
@@ -28,8 +42,7 @@
     "./styles.css": "./styles.css"
   },
   "publishConfig": {
-    "@industrieh:registry": "https://npm.pkg.github.com",
-    "access": "restricted"
+    "access": "public"
   },
   "scripts": {
     "build": "tsdown",
@@ -56,5 +69,8 @@
   "peerDependencies": {
     "react": ">=19.2",
     "react-dom": ">=19.2"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

@@ -8,20 +8,31 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | ----------------------- | ---------------------------------------- |
 | Guidelines              | Approved, in their clean, pastel version |
 | `ui-styles`, `ui-react` | Ready and tested, **not published**      |
+| Publishing              | Ready for npm, waiting for the settings  |
 | `ui-native`             | Not started, only its theme exists       |
 | Orbit                   | Mockups done, code not changed yet       |
 | Other apps              | Not started                              |
 
 ### To do
 
-- [ ] Move Orbit to `@industrieh/ui-react`. First choose how to install it while nothing is published.
+- [ ] Before the first release: make the repository public, allow Actions to open pull requests, create the `npm` environment with `NPM_TOKEN` ([steps](../README.md#once-before-the-first-release)).
+- [ ] Publish the first beta, when the user decides.
+- [ ] Move Orbit to `@industrieh/ui-react`, once the first beta is online.
 - [ ] Draw the Releases page of Orbit.
 - [ ] Try the components in a real Tauri window.
 - [ ] Update the design system on claude.ai from this repository: it lacks Combobox, DateField, Tooltip, the new Select and the violet accent, and it is still in French.
 - [ ] Create `ui-native` with WargameApp. HeroUI buttons keep their pill shape there: to be settled then.
-- [ ] Turn publishing back on when an app needs it.
 
 ## 2026-12-17
+
+### Ready to publish on npm
+
+- **Request:** make the repository and the packages public, on npm, the way starmap does it today, with the same GitHub Actions and Changesets. Prepare everything, publish nothing, in a pull request. Leave out the open pull request of starmap that changes how it publishes.
+- **Done:** CI, Version and Release workflows, `scripts/publish.ts`, `scripts/relock.ts` and the Changesets configuration taken from starmap. MIT license, npm page of each package, beta versions. GitHub Packages removed.
+- **Added:** `scripts/smoke.mjs`, which installs the packages as npm users get them, then draws a page on a server.
+- **Added:** Claude Code is also kept from creating a GitHub release, since that now publishes.
+- **Checked:** `bun run check`. In a copy of the repository: the version bump to `0.1.0-beta.0`, the checks after it, and `scripts/publish.ts --dry-run`, which publishes nothing. The packed packages installed with `npm install` and tested on Node 18, 20, 22 and 24.
+- **Not checked:** the Version and Release workflows, which only run on `main` and on a release. Publishing itself. The npm token, which does not exist here yet.
 
 ### Everything in English
 

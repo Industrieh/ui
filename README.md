@@ -2,7 +2,7 @@
 
 The design system of all the Industrieh apps: colors, rules, logo and components. **This repository is the source of truth for the design.**
 
-> Nothing is published yet. The installation steps below are for the first version.
+> Nothing is on npm yet. The installation steps below are for the first version.
 
 | Package                 | Holds                                                                                              |
 | ----------------------- | -------------------------------------------------------------------------------------------------- |
@@ -15,40 +15,19 @@ To know where things stand: [the log](docs/LOGS.md).
 
 ## Using the components in an app
 
-The packages are private, on GitHub Packages.
+Both packages are public, on npm.
 
-### 1. Once on your computer
-
-GitHub asks for a key to read a private package.
-
-1. Create a key on <https://github.com/settings/tokens/new> ("classic" type), with only the `read:packages` box checked.
-2. Add this line to the `~/.npmrc` file, with your key:
-
-```
-//npm.pkg.github.com/:_authToken=YOUR_KEY
-```
-
-This key stays on your computer. Never put it in a repository.
-
-### 2. Once per app
-
-Create an `.npmrc` file at the root of the app:
-
-```
-@industrieh:registry=https://npm.pkg.github.com
-```
-
-Then install:
+### Install
 
 ```sh
 bun add @industrieh/ui-react @industrieh/ui-styles
+# or
+npm install @industrieh/ui-react @industrieh/ui-styles
 ```
 
-`npm add` should work too, but it has not been checked yet.
+While the versions are betas, add `@beta` to each name to get the latest one.
 
-Careful: with this line, every `@industrieh` package is looked up on GitHub Packages. `@industrieh/starmap`, which is on npm, is not there. An app that needs both requires publishing starmap on GitHub Packages as well.
-
-### 3. In the code
+### In the code
 
 ```css
 /* With Tailwind 4 */
@@ -98,16 +77,6 @@ To give it the colors of the guidelines without rewriting its screens:
 | Web, `@heroui/styles`          | `@industrieh/ui-styles/heroui.css`, or `heroui.violet.css`               |
 | Mobile, `heroui-native/styles` | `@industrieh/ui-styles/heroui-native.css`, or `heroui-native.violet.css` |
 
-### In a CI, Docker or EAS
-
-Same principle: the `@industrieh:registry=…` line is in the repository, the key comes from a secret.
-
-```
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-```
-
-On GitHub Actions, there is no key to create: `GITHUB_TOKEN` is enough once the app is allowed on the page of the package, "Package settings", "Manage Actions access".
-
 ## Working on the components
 
 You need Bun 1.4.5.
@@ -125,15 +94,31 @@ bun run check    # build, format, lint, types and tests: run it before pushing
 3. Run `bun run changeset` and say what changes, in one sentence.
 4. Log it in `docs/LOGS.md`, and in `docs/decisions.md` if it is a choice.
 
-## Publishing a version
+**A pull request that changes a published package carries a changeset.** Without one, the change is merged and never released. Docs, tests, CI and the gallery need none. Never edit a `version` field by hand: that is what `bun run changeset:version` is for.
 
-Paused for now. When it becomes useful:
+## How a release happens
 
-1. On GitHub, Actions tab, "Release", "Run workflow". A "Version packages" pull request opens.
-2. Merge it, then run "Release" again: the packages go to GitHub Packages.
-3. In an app: `bun add @industrieh/ui-react@latest @industrieh/ui-styles@latest`.
+Same setup as [starmap](https://github.com/Industrieh/starmap).
 
-One-time setting, so that GitHub can open this pull request: Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests", in the organization, then in the repository.
+1. Changesets land on `main`.
+2. The [Version workflow](.github/workflows/version.yml) opens a `chore: version packages` pull request: it bumps the versions, writes the `CHANGELOG.md` files and deletes the changesets. Its checks show on the workflow run, in the Actions tab, not on the pull request. **Merging it publishes nothing.**
+3. Publishing a GitHub release from the resulting commit runs the full check suite and, if green, publishes to npm: `ui-styles` first, then `ui-react`.
+
+The repository is in pre-release mode ([`.changeset/pre.json`](.changeset/pre.json), tag `beta`): versions come out as `0.1.0-beta.N`. To leave it, run `bunx changeset pre exit`.
+
+| Command                     | What it does                                                               |
+| --------------------------- | -------------------------------------------------------------------------- |
+| `bun run changeset`         | Describes a change to release                                              |
+| `bun run changeset:status`  | Lists what is waiting                                                      |
+| `bun run changeset:version` | Bumps the versions, as the pull request does                               |
+| `bun run release:dry-run`   | Says what would be published, and checks it. Publishes nothing             |
+| `bun run release:publish`   | Publishes. Meant for the [Release workflow](.github/workflows/release.yml) |
+
+### Once, before the first release
+
+1. Make the repository public.
+2. Settings, Actions, General: tick "Allow GitHub Actions to create and approve pull requests", in the organization first, then in the repository.
+3. Settings, Environments: create `npm`, with an `NPM_TOKEN` secret allowed to publish in the `@industrieh` scope. Requiring an approval there is optional.
 
 ## Going further
 
@@ -141,3 +126,7 @@ One-time setting, so that GitHub can open this pull request: Settings, Actions, 
 - [The decisions](docs/decisions.md): why things are the way they are.
 - [The log](docs/LOGS.md): what was done, and what is left to do.
 - [The method](docs/method.md): working on a screen with Claude.
+
+## License
+
+[MIT](LICENSE). The Barlow font is under the [SIL Open Font License](packages/ui-styles/fonts/OFL.txt).

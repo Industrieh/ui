@@ -1,0 +1,54 @@
+# @industrieh/ui-styles
+
+The colors, the font and the CSS of the Industrieh design system. No React, no JavaScript.
+
+React apps want [`@industrieh/ui-react`](https://www.npmjs.com/package/@industrieh/ui-react), which brings this package along.
+
+## Install
+
+```sh
+bun add @industrieh/ui-styles
+# or
+npm install @industrieh/ui-styles
+```
+
+## What it holds
+
+| Import                                     | Holds                                                         |
+| ------------------------------------------ | ------------------------------------------------------------- |
+| `@industrieh/ui-styles/styles.css`         | Everything: variables, font and the `ih-…` component classes  |
+| `@industrieh/ui-styles/tailwind.css`       | The Tailwind 4 theme: `bg-block`, `text-muted`, `border-line` |
+| `@industrieh/ui-styles/accents/violet.css` | Another accent color, for one app                             |
+| `@industrieh/ui-styles/heroui.css`         | The colors, for an app on HeroUI web                          |
+| `@industrieh/ui-styles/heroui-native.css`  | The colors, for a mobile app on HeroUI Native                 |
+| `@industrieh/ui-styles/tokens.json`        | The values, for a tool or a script                            |
+
+The two HeroUI themes also exist with the violet accent: `heroui.violet.css` and `heroui-native.violet.css`.
+
+## Use it
+
+```css
+@import 'tailwindcss';
+@import '@industrieh/ui-styles/styles.css';
+@import '@industrieh/ui-styles/tailwind.css';
+```
+
+```html
+<html data-theme="dark">
+  <body class="ih-root">
+    <button class="ih-btn ih-btn--primary">Create</button>
+  </body>
+</html>
+```
+
+`data-theme` is `dark` or `light`. Without it, the page follows the computer.
+
+Every variable starts with `--ih-`, so nothing collides with the ones of your app.
+
+## Going further
+
+The design rules, the gallery and how to contribute are in [the repository](https://github.com/Industrieh/ui).
+
+## License
+
+[MIT](LICENSE). The Barlow font is under the SIL Open Font License, included next to its files.
