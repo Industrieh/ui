@@ -35,7 +35,7 @@ Two themes, dark by default. A `Box` with `screen` stays dark in both, like a da
 
 ### One accent per app
 
-An app can replace bone with its own color, for `action` and `accent` only. WargameApp has violet. States stay green, amber and red, so an accent is never one of these three colors.
+An app can replace bone with its own color, for `action` and `accent` only: violet, blue, teal, orchid or rose. WargameApp has violet. States stay green, amber and red, so an accent is never one of these three colors. Teal is the closest it gets to green, and rose to red: each one far enough from the state next to it not to be mistaken for it.
 
 ## Shapes tell the kind
 

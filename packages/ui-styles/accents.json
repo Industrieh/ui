@@ -13,5 +13,65 @@
       "on-action": "#FFFFFF",
       "accent": "#6732E0"
     }
+  },
+  "blue": {
+    "usage": "A calm blue, for an app of its own.",
+    "dark": {
+      "action": "#2F6FEB",
+      "action-hover": "#2560D6",
+      "on-action": "#FFFFFF",
+      "accent": "#86AEFF"
+    },
+    "light": {
+      "action": "#2F6FEB",
+      "action-hover": "#2560D6",
+      "on-action": "#FFFFFF",
+      "accent": "#1F5CD6"
+    }
+  },
+  "teal": {
+    "usage": "A blue green, for an app of its own. Far enough from the green of the states.",
+    "dark": {
+      "action": "#5CCFC8",
+      "action-hover": "#7FDCD6",
+      "on-action": "#131619",
+      "accent": "#5CCFC8"
+    },
+    "light": {
+      "action": "#0D7472",
+      "action-hover": "#0A605E",
+      "on-action": "#FFFFFF",
+      "accent": "#0B6B69"
+    }
+  },
+  "orchid": {
+    "usage": "A soft purple pink, for an app of its own.",
+    "dark": {
+      "action": "#D386DF",
+      "action-hover": "#DFA0E9",
+      "on-action": "#131619",
+      "accent": "#D386DF"
+    },
+    "light": {
+      "action": "#7E218C",
+      "action-hover": "#691A75",
+      "on-action": "#FFFFFF",
+      "accent": "#771F84"
+    }
+  },
+  "rose": {
+    "usage": "A dusty pink, for an app of its own. Kept apart from the red of the states.",
+    "dark": {
+      "action": "#DF86AD",
+      "action-hover": "#E9A0C0",
+      "on-action": "#131619",
+      "accent": "#DF86AD"
+    },
+    "light": {
+      "action": "#8C2150",
+      "action-hover": "#751A41",
+      "on-action": "#FFFFFF",
+      "accent": "#841F4B"
+    }
   }
 }

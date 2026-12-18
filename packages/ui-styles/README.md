@@ -14,16 +14,16 @@ npm install @industrieh/ui-styles
 
 ## What it holds
 
-| Import                                     | Holds                                                         |
-| ------------------------------------------ | ------------------------------------------------------------- |
-| `@industrieh/ui-styles/styles.css`         | Everything: variables, font and the `ih-…` component classes  |
-| `@industrieh/ui-styles/tailwind.css`       | The Tailwind 4 theme: `bg-block`, `text-muted`, `border-line` |
-| `@industrieh/ui-styles/accents/violet.css` | Another accent color, for one app                             |
-| `@industrieh/ui-styles/heroui.css`         | The colors, for an app on HeroUI web                          |
-| `@industrieh/ui-styles/heroui-native.css`  | The colors, for a mobile app on HeroUI Native                 |
-| `@industrieh/ui-styles/tokens.json`        | The values, for a tool or a script                            |
+| Import                                     | Holds                                                                         |
+| ------------------------------------------ | ----------------------------------------------------------------------------- |
+| `@industrieh/ui-styles/styles.css`         | Everything: variables, font and the `ih-…` component classes                  |
+| `@industrieh/ui-styles/tailwind.css`       | The Tailwind 4 theme: `bg-block`, `text-muted`, `border-line`                 |
+| `@industrieh/ui-styles/accents/violet.css` | Another accent color, for one app: `violet`, `blue`, `teal`, `orchid`, `rose` |
+| `@industrieh/ui-styles/heroui.css`         | The colors, for an app on HeroUI web                                          |
+| `@industrieh/ui-styles/heroui-native.css`  | The colors, for a mobile app on HeroUI Native                                 |
+| `@industrieh/ui-styles/tokens.json`        | The values, for a tool or a script                                            |
 
-The two HeroUI themes also exist with the violet accent: `heroui.violet.css` and `heroui-native.violet.css`.
+The two HeroUI themes also exist with each accent: `heroui.violet.css`, `heroui-native.blue.css`, `heroui.teal.css` and so on.
 
 ## Use it
 
