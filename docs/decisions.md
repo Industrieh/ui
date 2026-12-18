@@ -8,7 +8,7 @@ What was chosen, what was ruled out, and why. A decision is never rewritten: a n
 
 ## 2026-12-18: orchid and rose
 
-**Two more accents, orchid and rose, in the style of teal.** The user liked the weight of teal: soft in the dark theme with dark text on the button, deep in the light theme with white text. Orchid and rose follow it. They sit in the only part of the color wheel left: yellow and green say a state, blue and violet are taken. Rose stays 31 degrees away from the red of `danger`, the same distance as teal from green.
+**Two more accents, orchid and rose, in the style of teal.** The user liked the weight of teal: soft in the dark theme with dark text on the button, deep in the light theme with white text. Orchid and rose follow it. They sit in the only part of the color wheel left: yellow and green say a state, blue and violet are taken. Rose stays about 30 degrees away from the red of `danger` (334 against 4 to 5), a little closer than teal is to green (about 35).
 
 ## 2026-12-18: the second overview, neutral names, blue and teal
 

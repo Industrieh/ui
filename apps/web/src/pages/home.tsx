@@ -154,7 +154,8 @@ function Hero() {
     <section className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <div className="flex min-w-0 flex-col gap-6">
         <div className="flex flex-wrap items-center gap-2">
-          <Tag tone="ok">Beta</Tag>
+          {/* Neutral: green would say it is done. */}
+          <Tag>Beta</Tag>
           <span className="text-sm text-muted">React 19 · Tailwind 4 · React Aria</span>
         </div>
         <h1 className="text-[40px] leading-[44px] font-medium tracking-[-0.02em] text-balance md:text-[56px] md:leading-[60px]">

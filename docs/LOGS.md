@@ -23,10 +23,25 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Move Orbit to `@industrieh/ui-react`, once the first beta is online.
 - [ ] Draw the Releases page of Orbit.
 - [ ] Try the components in a real Tauri window.
-- [ ] Update the design system on claude.ai from this repository: it lacks Combobox, DateField, Tooltip, the new Select and the violet accent, and it is still in French.
+- [ ] Update the design system on claude.ai from this repository: it lacks Combobox, DateField, Tooltip, the new Select and the five accents, and it is still in French.
 - [ ] Create `ui-native` with WargameApp. HeroUI buttons keep their pill shape there: to be settled then.
 
 ## 2026-12-18
+
+### Review of the site pull request
+
+- **Request:** check the whole pull request of the site (#3) and fix what is wrong, on its branch.
+- **Done:**
+  - A link to the page already shown, like the bar of the demo app in "Make it yours" (`#/`), no longer sends the overview back to its top: `site/route.ts` scrolls up only when the route changes.
+  - On the overview of the components, every SVG drawing grew 9px past its 16:10 frame, so the cards of Logo and Icon, drawn in HTML, were shorter than Another logo next to them. The drawing now sits inside a frame of fixed ratio.
+  - Avatars and counters in the drawings were almost invisible in the light theme: they now take `line` there, as `.ih-avatar` and `.ih-counter` do.
+  - The theme of the last visit is set in `index.html` before the first paint: the light theme no longer shows dark for a moment on each load.
+  - The "Beta" tag of the overview is neutral: green says it is done.
+  - The Copy button no longer leaves an unhandled error when the browser refuses the clipboard.
+  - Rose is about 30 degrees from `danger`, and teal about 35 from `ok`, not the same distance: corrected in the entry below and in the decision of the day.
+  - To do: the design system on claude.ai lacks five accents, not only violet.
+- **Checked:** `bun run check`. `BASE_PATH=/ui/ bun run build:gallery`, then in Chromium on `vite preview` under `/ui/`: the 36 routes, after a reload, in dark and light, at 1440 and 390px, with no console error, no failed request and no horizontal scroll; every card frame of the overview the same height; the demo bar link keeps the scroll, a real page change goes to the top; with the script of the app blocked, the page is already light; the light theme of the overview with teal, looked at. The action SHAs of `pages.yml` match their tags. The links to the sources point to files that exist.
+- **Not checked:** the Pages workflow itself, still waiting for a public repository. The clipboard refused by a real browser.
 
 ### An overview of the components
 
@@ -41,7 +56,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - **Done:** `orchid` (292 degrees) and `rose` (334 degrees) in `accents.json`, built the way teal is: a soft color with the dark of bone on it in the dark theme, a deep one with white on it in the light theme. The only free hues were there: yellow and green belong to the states, blue and violet are taken. The changeset of blue and teal became `new-accents.md`, for the four. In the bar of the site, the accent is now a Select: six choices are too many for a Segmented. Docs list the five accents.
 - **Checked:** `bun run check`, with the contrast tests on every accent (256 in `ui-styles`): about 7:1 on the button in the dark theme and 8.5:1 in the light one. In a browser, dark theme: the overview in orchid, then in rose next to a Delete button.
 - **Not checked:** the two accents in the light theme in a browser.
-- **To watch:** rose is 31 degrees from the red of `danger`, as teal is from green. Side by side in the dark theme, pink and coral stay apart, but it is the closest pair.
+- **To watch:** rose is about 30 degrees from the red of `danger`, a little closer than teal is to green (about 35). Side by side in the dark theme, pink and coral stay apart, but it is the closest pair.
 
 ### Blue and teal accents, the new overview, neutral names
 

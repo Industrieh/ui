@@ -17,8 +17,12 @@ export function Code({ code, title }: CodeProps) {
     return () => clearTimeout(timer)
   }, [copied])
 
+  // The clipboard can be refused, outside HTTPS or by the browser: the button then stays as is.
   const copy = () => {
-    void navigator.clipboard.writeText(code.trim()).then(() => setCopied(true))
+    navigator.clipboard.writeText(code.trim()).then(
+      () => setCopied(true),
+      () => {},
+    )
   }
 
   return (
