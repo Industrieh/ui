@@ -2,6 +2,38 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-18: drawings, not miniatures, on the overview of the components
+
+**Each component gets a small hand-drawn picture**, as on the overview of MUI. Ruled out: the real components shrunk down. They would be unreadable at that size, would take the focus and the keyboard, and would load every example at once. The drawings use the tokens, so the page still follows the theme and the accent.
+
+## 2026-12-18: orchid and rose
+
+**Two more accents, orchid and rose, in the style of teal.** The user liked the weight of teal: soft in the dark theme with dark text on the button, deep in the light theme with white text. Orchid and rose follow it. They sit in the only part of the color wheel left: yellow and green say a state, blue and violet are taken. Rose stays about 30 degrees away from the red of `danger` (334 against 4 to 5), a little closer than teal is to green (about 35).
+
+## 2026-12-18: the second overview, neutral names, blue and teal
+
+**The second overview is kept**, at `#/`; the first one is removed. It replaces "two overviews, side by side", below.
+
+**The site names no real project.** Examples and demos use neutral names (`atlas`, `shop`, `blog`, `docs`), at the request of the user: the site presents the design system, not the apps that use it.
+
+**Two more accents, blue and teal.** The user asked for a blue and a green. A green accent goes against the guidelines: green says "done", and a green main button would read as a success. Offered a teal, a true green that would change the rule, or no green: the user chose **teal**, a blue green at 176 to 179 degrees, where `ok` is at 141 to 145. The rule "an accent is never green, amber or red" stays. Like violet, blue and teal pass the contrast tests in both themes; blue puts white on the button, teal puts the dark of bone on it in the dark theme.
+
+## 2026-12-18: two overviews, side by side
+
+**The alternative overview lives at `#/alt` until the user picks one.** The first one presents; the second one shows off, with the components live and the theme, accent and language chosen on the page. Keeping both for a while lets them be compared in the browser rather than on screenshots. The one not kept is removed, not hidden.
+
+## 2026-12-18: a site for the design system
+
+**The gallery is the site, on GitHub Pages.** `apps/web` already had every example, the theme, accent and language switches, and read the sources. It gained an overview, a get started page, the foundations and one page per component with its code. Ruled out: Storybook, Ladle, Starlight, Fumadocs or VitePress. Each one would mean writing the examples a second time in its own format, another dependency to keep up to date, and a site that does not look like the design system it presents.
+
+**One file per example.** The Code tab shows the file that runs, read by Vite with `?raw`: the code shown can never drift from the example. Each file only imports from the packages, so it can be copied as is.
+
+**Code without syntax colors.** Color only says something here, and a highlighter would be one more dependency. Monospace on a box, with a copy button.
+
+**Routes in the hash** (`#/components/button`). GitHub Pages serves a single `index.html` and has no fallback for the other paths: a reload of `/ui/components/button` would answer 404.
+
+**Built from `main`, on every push.** The site can be ahead of npm for a while; that is accepted, since it shows the design as decided. While the repository is private, the workflow is skipped: Pages needs a public repository on a free organization.
+
 ## 2026-12-17: another logo in the bars
 
 **`AppBar` and `WindowBar` take a `logo`.** The skull is not free to use, and both bars always showed it: nobody else could have used them. The skull stays the default, so nothing changes for the Industrieh apps. Any other logo gets the height of the skull, so the bars keep their proportions. `null` shows none.

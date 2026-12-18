@@ -123,6 +123,8 @@
 .ih-slider input::-moz-range-thumb{width:18px;height:18px;border:1px solid var(--ih-control);border-radius:10px;background:var(--ih-switch-knob)}
 
 .ih-dialog{width:min(480px,calc(100vw - 24px));padding:0}
+/* The browser centers a modal dialog with margin:auto, which the reset of Tailwind sets to 0. */
+.ih-dialog:modal{margin:auto}
 .ih-dialog::backdrop{background:rgb(6 8 10/.6)}
 
 .ih-figure__n{font-size:56px;line-height:1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
