@@ -10,6 +10,14 @@
     <link rel="icon" href="../../brand/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png" />
     <title>Industrieh UI</title>
+    <script>
+      // The theme of the last visit, before the first paint: without it, the light theme
+      // shows dark for a moment. `site/settings.tsx` keeps it.
+      try {
+        const theme = localStorage.getItem('ih-site-theme')
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
   </head>
   <body class="ih-root">
     <div id="app"></div>

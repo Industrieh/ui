@@ -32,8 +32,11 @@ function Card({ entry }: { entry: Entry }) {
       href={href({ page: 'components', id: entry.id })}
       className="flex h-full flex-col overflow-hidden rounded-block border border-line bg-block transition-colors hover:border-control"
     >
-      <div className="flex aspect-[16/10] items-center justify-center border-b border-line bg-ground p-2 sm:p-3">
-        <Picto id={entry.id} />
+      {/* The drawing fits inside the frame: an SVG at full width would make it taller. */}
+      <div className="relative aspect-[16/10] border-b border-line bg-ground">
+        <div className="absolute inset-2 flex items-center justify-center sm:inset-3">
+          <Picto id={entry.id} />
+        </div>
       </div>
       <div className="flex flex-col gap-1 px-3 pt-2.5 pb-3 sm:px-4 sm:pt-3 sm:pb-4">
         <span className="font-semibold">{entry.name}</span>

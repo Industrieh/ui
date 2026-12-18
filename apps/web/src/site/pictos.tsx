@@ -9,6 +9,9 @@ import type { ReactNode } from 'react'
 
 const THIN = { strokeWidth: 1, vectorEffect: 'non-scaling-stroke' } as const
 
+/** An avatar or a counter: darker in the light theme, as `.ih-avatar` and `.ih-counter` are. */
+const PILL = 'fill-button-hover [[data-theme=light]_&]:fill-line'
+
 /** A surface with a thin line around it. */
 function Panel({
   x,
@@ -399,8 +402,8 @@ const PICTOS: Record<string, ReactNode> = {
       <Text x={31} y={61} w={20} />
       <Panel x={64} y={56} w={40} h={14} r={7} fill="fill-ok-ground" stroke="stroke-ok-line" />
       <Text x={71} y={61} w={26} tone="fill-ok" />
-      <rect x={110} y={56} width={14} height={14} rx={7} className="fill-button-hover" />
-      <circle cx={134} cy={63} r={7} className="fill-button-hover" />
+      <rect x={110} y={56} width={14} height={14} rx={7} className={PILL} />
+      <circle cx={134} cy={63} r={7} className={PILL} />
     </Svg>
   ),
 
@@ -679,7 +682,7 @@ const PICTOS: Record<string, ReactNode> = {
               <Panel x={x} y={22 + i * 36} w={42} h={30} r={5} />
               <Text x={x + 6} y={28 + i * 36} w={16} />
               <Text x={x + 6} y={36 + i * 36} w={28} tone="fill-ink" />
-              <circle cx={x + 9} cy={46 + i * 36} r={3} className="fill-button-hover" />
+              <circle cx={x + 9} cy={46 + i * 36} r={3} className={PILL} />
             </g>
           ))}
         </g>
@@ -729,7 +732,7 @@ const PICTOS: Record<string, ReactNode> = {
       <rect x={0} y={34} width={160} height={32} className="fill-bar stroke-line" {...THIN} />
       <path d="M14 58l9-16 5 9 3-4 9 11z" className="fill-ink" />
       <Text x={46} y={48} w={26} tone="fill-ink" />
-      <circle cx={140} cy={50} r={6} className="fill-button-hover" />
+      <circle cx={140} cy={50} r={6} className={PILL} />
     </Svg>
   ),
 

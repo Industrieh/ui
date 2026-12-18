@@ -36,8 +36,14 @@ const subscribe = (change: () => void) => {
   return () => removeEventListener('hashchange', change)
 }
 
-// A new page starts at the top, like on any site.
-addEventListener('hashchange', () => scrollTo(0, 0))
+// A new page starts at the top, like on any site. A link to the page already shown, such as
+// the bar of a demo app that points to `#/`, leaves the scroll where it is.
+let shown = href(parse(location.hash))
+addEventListener('hashchange', () => {
+  const next = href(parse(location.hash))
+  if (next !== shown) scrollTo(0, 0)
+  shown = next
+})
 
 /** The current route. */
 export function useRoute(): Route {
