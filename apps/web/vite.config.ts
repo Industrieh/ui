@@ -7,9 +7,11 @@ import { defineConfig } from 'vite'
 const source = (path: string) => fileURLToPath(new URL(`../../packages/${path}`, import.meta.url))
 
 export default defineConfig({
+  // GitHub Pages serves the site under the name of the repository: `/ui/`.
+  base: process.env.BASE_PATH ?? '/',
   plugins: [react(), tailwindcss()],
   resolve: {
-    // The gallery reads the sources: a change shows without rebuilding.
+    // The site reads the sources: a change shows without rebuilding.
     alias: [
       { find: /^@industrieh\/ui-react$/, replacement: source('ui-react/src/index.ts') },
       { find: /^@industrieh\/ui-react\/desktop$/, replacement: source('ui-react/src/desktop.ts') },

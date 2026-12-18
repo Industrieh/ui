@@ -9,7 +9,7 @@ The design system of all the Industrieh apps: colors, rules, logo and components
 | `@industrieh/ui-react`  | The web components, for React. `/desktop` adds the window bar and the launch screen of Tauri apps. |
 | `@industrieh/ui-styles` | The colors, the font, the CSS, the Tailwind theme and the HeroUI themes. Without React.            |
 
-`apps/web` is the gallery: every component, in light and dark. `brand` holds the logo and the icons.
+`apps/web` is the gallery, which is also the site of the design system: how to start, the foundations, and every component with its code, in light and dark. Once the repository is public, it goes online at https://industrieh.github.io/ui/ on every push to `main` (`.github/workflows/pages.yml`). `brand` holds the logo and the icons.
 
 To know where things stand: [the log](docs/LOGS.md).
 
@@ -66,16 +66,16 @@ The guidelines allow one accent color per app. Grays, states and shapes do not c
 @import '@industrieh/ui-styles/accents/violet.css';
 ```
 
-Accents are in `packages/ui-styles/accents.json`. The tests refuse an accent that is not readable.
+Five accents exist: `violet`, `blue`, `teal`, `orchid` and `rose`. They are in `packages/ui-styles/accents.json`. The tests refuse an accent that is not readable.
 
 ### An app on HeroUI
 
 To give it the colors of the guidelines without rewriting its screens:
 
-| App                            | To import after the HeroUI styles                                        |
-| ------------------------------ | ------------------------------------------------------------------------ |
-| Web, `@heroui/styles`          | `@industrieh/ui-styles/heroui.css`, or `heroui.violet.css`               |
-| Mobile, `heroui-native/styles` | `@industrieh/ui-styles/heroui-native.css`, or `heroui-native.violet.css` |
+| App                            | To import after the HeroUI styles                                          |
+| ------------------------------ | -------------------------------------------------------------------------- |
+| Web, `@heroui/styles`          | `@industrieh/ui-styles/heroui.css`, or `heroui.<accent>.css`               |
+| Mobile, `heroui-native/styles` | `@industrieh/ui-styles/heroui-native.css`, or `heroui-native.<accent>.css` |
 
 ## Working on the components
 
@@ -119,6 +119,7 @@ The repository is in pre-release mode ([`.changeset/pre.json`](.changeset/pre.js
 1. Make the repository public.
 2. Settings, Actions, General: tick "Allow GitHub Actions to create and approve pull requests", in the organization first, then in the repository.
 3. Settings, Environments: create `npm`, with an `NPM_TOKEN` secret allowed to publish in the `@industrieh` scope. Requiring an approval there is optional.
+4. Settings, Pages, Source: choose "GitHub Actions". The next push to `main` puts the site online.
 
 ## Going further
 

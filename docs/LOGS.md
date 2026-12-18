@@ -9,19 +9,69 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | Guidelines              | Approved, in their clean, pastel version |
 | `ui-styles`, `ui-react` | Ready and tested, **not published**      |
 | Publishing              | Ready for npm, waiting for the settings  |
+| Site                    | Ready, online once the repo is public    |
 | `ui-native`             | Not started, only its theme exists       |
 | Orbit                   | Mockups done, code not changed yet       |
 | Other apps              | Not started                              |
 
 ### To do
 
-- [ ] Before the first release: make the repository public, allow Actions to open pull requests, create the `npm` environment with `NPM_TOKEN` ([steps](../README.md#once-before-the-first-release)).
+- [ ] Before the first release: make the repository public, allow Actions to open pull requests, create the `npm` environment with `NPM_TOKEN`, set Pages to "GitHub Actions" ([steps](../README.md#once-before-the-first-release)).
+- [ ] Once the site is online: link it from the READMEs of both packages (with a changeset), and check the first Pages run.
+- [ ] Site: a table of the props of each component, generated from the types.
 - [ ] Publish the first beta, when the user decides.
 - [ ] Move Orbit to `@industrieh/ui-react`, once the first beta is online.
 - [ ] Draw the Releases page of Orbit.
 - [ ] Try the components in a real Tauri window.
 - [ ] Update the design system on claude.ai from this repository: it lacks Combobox, DateField, Tooltip, the new Select and the violet accent, and it is still in French.
 - [ ] Create `ui-native` with WargameApp. HeroUI buttons keep their pill shape there: to be settled then.
+
+## 2026-12-18
+
+### An overview of the components
+
+- **Request:** a home page for the components, each one shown as a small drawing, like the "all components" page of MUI.
+- **Done:** `#/components` now opens an overview: a search field (`/` jumps to it, an empty state when nothing matches), then one section per family, each component as a card with its drawing, its name and when to use it, linked to its page. The 32 drawings are in `site/pictos.tsx`: hand-drawn SVG with the colors of the tokens as Tailwind classes, so they follow the theme and the accent, with 1px lines whatever their size. The screens that stay dark in an app (horizon, timeline, launch, tree) stay dark in their drawing. On a phone, two cards a row with the name only. The side nav and the phone menu of a component page start with "All components". CLAUDE.md: a new component also gets its drawing.
+- **Checked:** types, lint, format, `bun run check`. In a browser: the overview in dark with rose and in light at 1440px, every card has a drawing (32), `/` focuses the search without typing in it, "date" leaves DateField, "zzz" shows the empty state, "All components" goes back to the overview, 390px with no horizontal scroll.
+- **Not checked:** each drawing in the light theme one by one, beyond the first family.
+
+### Orchid and rose
+
+- **Request:** two more accents, in the style of teal.
+- **Done:** `orchid` (292 degrees) and `rose` (334 degrees) in `accents.json`, built the way teal is: a soft color with the dark of bone on it in the dark theme, a deep one with white on it in the light theme. The only free hues were there: yellow and green belong to the states, blue and violet are taken. The changeset of blue and teal became `new-accents.md`, for the four. In the bar of the site, the accent is now a Select: six choices are too many for a Segmented. Docs list the five accents.
+- **Checked:** `bun run check`, with the contrast tests on every accent (256 in `ui-styles`): about 7:1 on the button in the dark theme and 8.5:1 in the light one. In a browser, dark theme: the overview in orchid, then in rose next to a Delete button.
+- **Not checked:** the two accents in the light theme in a browser.
+- **To watch:** rose is 31 degrees from the red of `danger`, as teal is from green. Side by side in the dark theme, pink and coral stay apart, but it is the closest pair.
+
+### Blue and teal accents, the new overview, neutral names
+
+- **Request:** keep the alternative overview; remove the names of real projects (calc40k and the like) from the site, to keep it neutral; two more accents like violet, a blue one and a green one.
+- **Done:** the alternative overview replaced the first one at `#/`, and `#/alt` is gone. In the site and the examples, calc40k, starmap, orbit and wargameapp became neutral names: `atlas`, `shop`, `blog`, `docs`, `example`. Two accents in `accents.json`, `blue` and `teal`, which the build turns into `accents/blue.css`, `accents/teal.css` and their four HeroUI themes; minor changeset for `ui-styles`. The guidelines forbid a green accent, so the user chose teal over a true green (see the decision). The site now lists every accent of `accents.json` by itself: in the bar, in the phone menu and in the cards of "Make it yours", each with the file to import. Guidelines, READMEs and get started name the three accents.
+- **Checked:** `bun run check`, with the contrast tests now run on the two new accents too (172 in `ui-styles`). In a browser, the overview with blue then teal: the main button, the switch, the dial and the horizon follow. The text of the Segmented controls of the bar, reported as off center: measured on the pixels in Chromium, the letters sit in the middle of the 36px height, within half a pixel.
+- **Not checked:** the new accents in the light theme in a browser, beyond their contrast tests; the HeroUI themes in a HeroUI app.
+- **Left as is:** the docs, `CLAUDE.md`, the decisions and the usage of `violet` in `accents.json` still name the Industrieh apps (WargameApp, starmap): they describe the project, they are not shown by the site.
+
+### An alternative overview
+
+- **Request:** another home page, with more components on show, more inviting, with the theme changes on the page itself, more complete and with more style.
+- **Done:** a second overview at `#/alt`, next to the first so both can be compared; the Overview tab stays lit on both. From top to bottom: a hero with a large title and a live desktop app (window bar with tabs, compact bar, sprint timeline, one panel on the right); the design system in numbers (`Stats`, counted from the exports, the icons and the tokens); "Make it yours", where theme cards (each a small page drawn in its own theme), accent cards (colors read from `tokens.json` and `accents.json`) and the language change the whole site and a live app screen beside them; "Every piece, live", a grid of working components, each linked to its page, with a notice whose Rebase can be undone from a toast; the shapes and states of the design language; the launch screen, whose moon follows the pointer along the orbit; and a closing install block. Theme, accent and language moved into a context (`site/settings.tsx`) so a page can change them.
+- **Checked:** types, lint, format, `bun run check`. In a browser, on the dev server: the page in dark with bone and in light with violet at 1440px, picking the theme and the accent from the page, and 390px with no horizontal scroll. No console errors.
+- **Not checked:** every live component of the grid one by one; the Toast undo was not clicked through in the browser.
+- **Open:** the page shows more than one primary button and more than one `Box screen`, which the guidelines limit for an app screen. Accepted here as a catalog, to be confirmed by the user.
+
+### Dialog centered on Tailwind 4
+
+- **Request:** on the site, the dialog opened in the top left corner.
+- **Done:** a modal `<dialog>` is centered by the `margin: auto` of the browser, and the reset of Tailwind 4 sets every margin to 0. `.ih-dialog:modal` gets its `margin: auto` back, in `components.css`, so every app on Tailwind is fixed too; patch changeset for `ui-styles`. On the site, the preview frame no longer stretches a lone button to its full width.
+- **Checked:** in a browser, the Dialog page of the site: the dialog opens in the middle, the button keeps its width. `bun run check`.
+- **Not checked:** an app outside this repository.
+
+### A site for the design system
+
+- **Request:** a page for the repository, built from GitHub, that presents the UI the way sites of UI libraries do. Shown locally, nothing committed.
+- **Done:** the gallery in `apps/web` became the site, with four pages: an overview (the launch screen as a hero, the install command for bun, npm or pnpm, a screen built with the components, the principles and what comes with the packages), get started (install, styles, theme, language, accent, desktop, logo, without React, HeroUI), foundations (every color, text style, radius, space, size and icon, read from `tokens.json`), and one page per component with a Preview and a Code tab, a link to its source, and the previous and next ones. The examples moved from `examples.tsx` to one file each in `apps/web/src/examples/`, listed in `catalog.ts`: the Code tab shows the file that runs. Theme, accent and language are kept between visits; on a phone they are in a menu. `.github/workflows/pages.yml` builds the site under `/ui/` and deploys it to GitHub Pages on every push to `main`, and is skipped while the repository is private. The favicon comes from `brand/`. README and CLAUDE.md follow.
+- **Checked:** types, lint and format of the gallery; `BASE_PATH=/ui/ bun run build:gallery`, whose assets point to `/ui/assets/`. In a browser on the dev server: the overview in dark with bone at 1440px, a component and its code in light with violet, the foundations in light with violet, the overview, a component and get started at 390px, with no horizontal scroll of the page; the phone menu switches the theme. No errors in the console.
+- **Not checked:** the Pages workflow itself, which can only run on GitHub once the repository is public and Pages is set to "GitHub Actions". The copy button was not tried with a real clipboard. Every component page was not opened one by one.
 
 ## 2026-12-17
 

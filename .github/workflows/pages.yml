@@ -1,0 +1,75 @@
+# The site of the design system — `apps/web` — on GitHub Pages, at
+# https://industrieh.github.io/ui/. It is rebuilt on every push to `main`, so it
+# shows the components as they are on `main`, which can be ahead of npm.
+#
+# Once, in the settings of the repository: Pages → Source → "GitHub Actions".
+# While the repository is private, both jobs are skipped: a free organization
+# only gets Pages on a public repository.
+#
+# Every action is pinned to a full commit SHA, with the version it stands for in
+# a comment, as in `ci.yml`.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deployment at a time, and the newest wins. A deployment already running is
+# left to finish: cutting it off can leave the site half updated.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the site
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      # The site reads the `dist/` of `ui-styles`: its CSS, accents and tokens.
+      - name: Build the packages
+        run: bun run build
+
+      # Pages serves the site under the name of the repository.
+      - name: Build the site
+        run: bun run build:gallery
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: apps/web/dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    # Only this job may publish the site.
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

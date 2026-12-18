@@ -1,0 +1,120 @@
+import { Code } from '../site/code'
+import { Install } from '../site/install'
+import { source } from '../site/links'
+import { Part } from '../site/section'
+
+const STYLES = `@import 'tailwindcss';
+@import '@industrieh/ui-react/styles.css';
+@import '@industrieh/ui-styles/tailwind.css';`
+
+const ROOT = `<html data-theme="dark">
+  <body class="ih-root">
+    <div id="app"></div>
+  </body>
+</html>`
+
+const APP = `import { AppBar, Box, Button, Page, UiProvider } from '@industrieh/ui-react'
+
+export function App() {
+  return (
+    <UiProvider locale="en-GB">
+      <AppBar name="shop" />
+      <Page title="Tickets" action={<Button variant="primary">Create a ticket</Button>}>
+        <Box title="Sprint 1">…</Box>
+      </Page>
+    </UiProvider>
+  )
+}`
+
+const ACCENT = `@import '@industrieh/ui-react/styles.css';
+@import '@industrieh/ui-styles/accents/violet.css';`
+
+const DESKTOP = `import { Launch, WindowBar } from '@industrieh/ui-react/desktop'`
+
+const LOGO = `<AppBar name="acme" logo={<img src="/acme.svg" alt="" />} />`
+
+const PLAIN = `<html data-theme="dark">
+  <body class="ih-root">
+    <button class="ih-btn ih-btn--primary">Create</button>
+  </body>
+</html>`
+
+const HEROUI = `@import '@industrieh/ui-styles/heroui.css';`
+
+export function Start() {
+  return (
+    <div className="flex max-w-[760px] flex-col gap-10">
+      <div className="flex flex-col gap-2">
+        <h1>Get started</h1>
+        <p className="text-muted">
+          A React app on Vite, Next.js or Tauri is set up in four steps. React 19.2 or later.
+        </p>
+      </div>
+
+      <Part title="1. Install the packages">
+        <Install />
+      </Part>
+
+      <Part
+        title="2. Import the styles"
+        intro="With Tailwind 4, the third line adds its classes: bg-block, text-muted, border-line. Without Tailwind, the second line is enough."
+      >
+        <Code title="app.css" code={STYLES} />
+      </Part>
+
+      <Part
+        title="3. Mark the page"
+        intro="data-theme is dark or light. Without it, the page follows the computer."
+      >
+        <Code title="index.html" code={ROOT} />
+      </Part>
+
+      <Part
+        title="4. Build a screen"
+        intro="UiProvider sets the language of the words written by the components, and the format of dates and numbers."
+      >
+        <Code title="app.tsx" code={APP} />
+      </Part>
+
+      <Part
+        title="An accent for your app"
+        intro="It replaces bone for the main button and what is chosen. Five exist: violet, blue, teal, orchid and rose. Import one after the styles. The colors of the states never change."
+      >
+        <Code title="app.css" code={ACCENT} />
+      </Part>
+
+      <Part
+        title="Desktop apps"
+        intro="The window bar and the launch screen of a Tauri app. The package does not depend on Tauri."
+      >
+        <Code title="app.tsx" code={DESKTOP} />
+      </Part>
+
+      <Part
+        title="Your own logo"
+        intro="The visor skull belongs to Industrieh. AppBar and WindowBar take yours, and give it the height of the skull. logo={null} shows none."
+      >
+        <Code title="app.tsx" code={LOGO} />
+      </Part>
+
+      <Part
+        title="Without React"
+        intro="@industrieh/ui-styles holds the CSS on its own. Import @industrieh/ui-styles/styles.css, then every component is an ih- class."
+      >
+        <Code title="index.html" code={PLAIN} />
+      </Part>
+
+      <Part
+        title="On HeroUI"
+        intro="The same colors, as a HeroUI theme, for the web or for HeroUI Native. Both also exist with each accent: heroui.violet.css, heroui.teal.css and so on."
+      >
+        <Code title="app.css" code={HEROUI} />
+      </Part>
+
+      <p className="text-muted">
+        The rules behind every component are in{' '}
+        <a href={source('docs/guidelines.md')}>the design guidelines</a>.
+      </p>
+    </div>
+  )
+}
