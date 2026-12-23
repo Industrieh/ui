@@ -11,6 +11,7 @@
       "Bash(bun run lint)",
       "Bash(bun run fmt*)",
       "Bash(bun run docs:review*)",
+      "Bash(bun run design-system*)",
       "Bash(git status*)",
       "Bash(git diff*)",
       "Bash(git log*)"
@@ -38,6 +39,11 @@
             "type": "command",
             "command": "bun",
             "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/docs-reminder.ts"]
+          },
+          {
+            "type": "command",
+            "command": "bun",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/design-system-reminder.ts"]
           }
         ]
       }

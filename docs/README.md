@@ -4,6 +4,7 @@
 | -------------------------------------- | ------------------------------------------------------ |
 | [guidelines.md](guidelines.md)         | The design rules: color, text, shapes, voice, screens  |
 | [component-docs.md](component-docs.md) | Changing or adding a component: keeping its page right |
+| [design-system.md](design-system.md)   | Keeping the design system on claude.ai up to date      |
 | [LOGS.md](LOGS.md)                     | Where things stand, and what was done, day by day      |
 | [decisions.md](decisions.md)           | What was chosen, what was ruled out, and why           |
 | [method.md](method.md)                 | How to work on a screen with Claude                    |

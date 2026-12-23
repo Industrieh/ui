@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-The design system of the Industrieh apps. **This repository is the source of truth for the design**: colors, rules, logo, components. The design system on claude.ai and the `industrieh` skill are only copies. When they contradict this repository, this repository is right.
+The design system of the Industrieh apps. **This repository is the source of truth for the design**: colors, rules, logo, components. The design system on claude.ai and the `industrieh` skill are only copies: the first is built from here by `bun run design-system`. When they contradict this repository, this repository is right.
 
 Before starting, read:
 
@@ -51,6 +51,8 @@ The packages go to npm, in public, the same way as starmap ([how a release happe
 | `apps/web/src/docs.ts`                         | What each page says around its props         |
 | `brand/`                                       | The logo and the icons                       |
 | `apps/web/docs-reviews.json`                   | Which pages were read again, by a command    |
+| `apps/web/scripts/design-system.ts`            | The design system of claude.ai, built        |
+| `docs/design-system.json`                      | What the design system on claude.ai shows    |
 | `docs/`                                        | Guidelines, log, decisions, method           |
 | `scripts/`                                     | Versions, publishing, test of the packages   |
 | `tests/`                                       | Checks on the repository as a whole          |
@@ -66,9 +68,10 @@ bun run dev      # the gallery
 bun run check    # build, format, lint, types, tests
 bun run changeset
 bun run docs:review   # the pages of the components to read again
+bun run design-system # the design system of claude.ai, built from here
 ```
 
-A change is done when `bun run check` passes and the result was looked at in the gallery: dark and light themes, bone and violet accents, and on a phone: the "Phone" switch of the components, and the site 390px wide.
+A change is done when `bun run check` passes, the result was looked at in the gallery (dark and light themes, bone and violet accents, and on a phone: the "Phone" switch of the components, and the site 390px wide), and the design system on claude.ai shows it.
 
 ## Rules
 
@@ -80,6 +83,7 @@ A change is done when `bun run check` passes and the result was looked at in the
 - **`onChange` gives the value**, never the event. Exception: `Field` and `Checkbox`, which follow `<input>`.
 - **A desktop-only component** goes in `desktop.ts`. The package never depends on Tauri.
 - **A new component** comes with its style, its export, its example in the gallery (a file in `apps/web/src/examples/`, listed in `catalog.ts`, described in `docs.ts`, with its drawing in `site/pictos.tsx`), a test if it reacts to something, and a changeset. The steps, in order: [docs/component-docs.md](docs/component-docs.md#a-new-component).
+- **claude.ai follows.** The design system on claude.ai is built from this repository. A change to the tokens, the guidelines, the logo, a component or an example is not finished until it shows there: follow [docs/design-system.md](docs/design-system.md), as part of the change, before its pull request is merged. A hook reminds you.
 - **A component and its page change together.** After any change to a component or its style, run `bun run docs:review` and follow [docs/component-docs.md](docs/component-docs.md): read the page again, correct it, look at it, then sign it with `bun run docs:review <names>`. Never sign a page you did not read. A test fails until it is done.
 - **Every prop has a comment** that says what it does: the site and the editors show it. A test checks it.
 - **Removing or renaming a prop** breaks the apps: `minor` changeset while in 0.x, with the steps to follow in its text.

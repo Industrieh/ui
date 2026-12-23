@@ -1,0 +1,93 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Industrieh</title>
+    <style>
+      body {
+        margin: 0;
+        background: var(--ground);
+        overflow: hidden;
+      }
+      .c {
+        position: relative;
+        width: 960px;
+        height: 288px;
+        background: var(--ground);
+      }
+      svg {
+        position: absolute;
+        inset: 0;
+      }
+      .ink {
+        fill: var(--action);
+      }
+      .b {
+        rx: var(--radius-block);
+      }
+      .ok {
+        fill: var(--ok);
+      }
+      .warn {
+        fill: var(--warn);
+      }
+      .red {
+        fill: var(--danger);
+      }
+      .p {
+        rx: 4px;
+      }
+      .t {
+        position: absolute;
+        left: 32px;
+        bottom: 32px;
+        width: 440px;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font: 600 84px/80px var(--font-sans);
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      p {
+        margin: 0;
+        font: 400 14px/20px var(--font-sans);
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="c">
+      <svg viewBox="0 0 960 288" width="960" height="288" aria-hidden="true">
+        <!--
+Blocks: action 224x272, ok 208x104, warn 96x104, danger 96x104, all with radius-block.
+Layout: a large slab that leaves at the top, three satellites on the right, a space-4 gutter, like the boxes of a page.
+Pattern: a row of regular bars (HealthBars), in the ink of the page.
+-->
+        <rect class="ink b" x="496" y="-16" width="224" height="272" />
+        <rect class="ok b" x="736" y="32" width="208" height="104" />
+        <rect class="warn b" x="736" y="152" width="96" height="104" />
+        <rect class="red b" x="848" y="152" width="96" height="104" />
+        <g fill="var(--on-action)">
+          <rect class="p" x="520" y="168" width="8" height="64" />
+          <rect class="p" x="536" y="152" width="8" height="80" />
+          <rect class="p" x="552" y="136" width="8" height="96" />
+          <rect class="p" x="568" y="112" width="8" height="120" />
+          <rect class="p" x="584" y="88" width="8" height="144" />
+          <rect class="p" x="600" y="64" width="8" height="168" />
+          <rect class="p" x="616" y="48" width="8" height="184" />
+          <rect class="p" x="632" y="64" width="8" height="168" />
+          <rect class="p" x="648" y="88" width="8" height="144" />
+          <rect class="p" x="664" y="120" width="8" height="112" />
+          <rect class="p" x="680" y="144" width="8" height="88" />
+        </g>
+      </svg>
+      <div class="t">
+        <h1>Industrieh</h1>
+        <p>Clean, soft, and calm when all is well.</p>
+      </div>
+    </div>
+  </body>
+</html>
