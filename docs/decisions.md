@@ -2,6 +2,18 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-23: `main` is protected
+
+**Everything goes through a pull request with a green CI**, administrators included, now that the repository is public. Nobody is in the bypass list: in an emergency, an administrator can turn the ruleset off, which is a deliberate act. The settings are in the [README](../README.md#once-before-the-first-release).
+
+**No approval required.** There is one maintainer, and GitHub does not let anyone approve their own pull request: requiring one would block everything. To be changed when someone else joins.
+
+**Squash or rebase, no merge commit.** The history of `main` is already a straight line.
+
+**The version pull request keeps its click.** Its checks wait for "Approve workflows to run". Ruled out for now: a GitHub App or a personal token for the bot, which would remove the click but add a key to keep.
+
+**The npm token lives in the `npm` environment, limited to the tags `v*`.** As a secret of the repository, any workflow could read it.
+
 ## 2026-12-23: a page is signed after each change of its component
 
 **A test, not only a note.** The user wants the page of a component reviewed each time the component changes. A rule in CLAUDE.md can be forgotten: a fingerprint of the code and the style of each component makes the tests fail until someone says the page was read again. A hook tells Claude Code earlier, when it finishes, but only the test counts: it also covers people, and the CI.

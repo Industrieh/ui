@@ -9,6 +9,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | Guidelines              | Approved, in their clean, pastel version |
 | `ui-styles`, `ui-react` | `0.1.0-beta.0` on npm since 2026-12-17   |
 | Publishing              | Works, from a GitHub release             |
+| `main`                  | Protected: pull request and green CI     |
 | Site                    | Online: https://industrieh.github.io/ui/ |
 | `ui-native`             | Not started, only its theme exists       |
 | Orbit                   | Mockups done, code not changed yet       |
@@ -16,8 +17,9 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 
 ### To do
 
-- [ ] Publish `0.1.0-beta.1`, when the user decides: merge the version pull request, then create the release.
+- [ ] Publish `0.1.0-beta.1`, when the user decides: approve the checks of the version pull request, merge it, then create the release. It is the first one with the token in the `npm` environment: check that it publishes.
 - [ ] When leaving the beta (`bunx changeset pre exit`), take `@beta` off the READMEs. A test asks for it.
+- [ ] Protect `main` of starmap too: it has no ruleset.
 - [ ] Move Orbit to `@industrieh/ui-react`.
 - [ ] Draw the Releases page of Orbit.
 - [ ] Try the components in a real Tauri window.
@@ -25,6 +27,15 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
 
 ## 2026-12-23
+
+### `main` is protected
+
+- **Request:** protect the public branch on GitHub, then bring the docs up to date with the settings.
+- **Done by the user, on GitHub:** the `main` ruleset, `NPM_TOKEN` moved from the repository to the `npm` environment, that environment limited to the tags `v*`, workflow permissions set to read, Secret scanning and Push protection turned on.
+- **Done here:** the README (rule for contributors, steps of a release, settings to make once), the comments of `ci.yml`, `version.yml` and `release.yml`, the error message of `release.yml` when the token is missing, a rule in CLAUDE.md. No changeset: nothing changes in the packages.
+- **Found on the way:** the checks were first entered with the `CI /` that pull requests show in front of their names. They matched nothing, and a pull request with a green CI stayed blocked.
+- **Checked:** `bun run check`. The settings, read through the GitHub API. Pull request #5 went from blocked to mergeable once the names were right, and its four checks count as required.
+- **Not checked:** a release with the token in its new place, and a direct push to `main` being refused.
 
 ### The log and the install commands say what is online
 

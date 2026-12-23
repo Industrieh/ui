@@ -83,4 +83,4 @@ A change is done when `bun run check` passes and the result was looked at in the
 - **A component and its page change together.** After any change to a component or its style, run `bun run docs:review` and follow [docs/component-docs.md](docs/component-docs.md): read the page again, correct it, look at it, then sign it with `bun run docs:review <names>`. Never sign a page you did not read. A test fails until it is done.
 - **Every prop has a comment** that says what it does: the site and the editors show it. A test checks it.
 - **Removing or renaming a prop** breaks the apps: `minor` changeset while in 0.x, with the steps to follow in its text.
-- No commit or push unless asked.
+- No commit or push unless asked. `main` is protected: when asked, push a branch and open a pull request, never `main` itself.

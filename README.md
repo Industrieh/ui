@@ -97,13 +97,15 @@ bun run check    # build, format, lint, types and tests: run it before pushing
 
 **A pull request that changes a published package carries a changeset.** Without one, the change is merged and never released. Docs, tests, CI and the gallery need none. Never edit a `version` field by hand: that is what `bun run changeset:version` is for.
 
+**`main` only changes through a pull request**, for everyone, administrators included. The four checks of the [CI](.github/workflows/ci.yml) must be green, and the merge is a squash or a rebase. No approval is needed.
+
 ## How a release happens
 
 Same setup as [starmap](https://github.com/Industrieh/starmap).
 
 1. Changesets land on `main`.
-2. The [Version workflow](.github/workflows/version.yml) opens a `chore: version packages` pull request: it bumps the versions, writes the `CHANGELOG.md` files and deletes the changesets. Its checks show on the workflow run, in the Actions tab, not on the pull request. **Merging it publishes nothing.**
-3. Publishing a GitHub release from the resulting commit runs the full check suite and, if green, publishes to npm: `ui-styles` first, then `ui-react`.
+2. The [Version workflow](.github/workflows/version.yml) opens a `chore: version packages` pull request: it bumps the versions, writes the `CHANGELOG.md` files and deletes the changesets. A bot opens it, so its checks wait for a click: **Approve workflows to run**, on the pull request, again each time `main` moves and the bot updates it. **Merging it publishes nothing.**
+3. Publishing a GitHub release from the resulting commit, with a tag that starts with `v` (`v0.1.0-beta.1`), runs the full check suite and, if green, publishes to npm: `ui-styles` first, then `ui-react`.
 
 The repository is in pre-release mode ([`.changeset/pre.json`](.changeset/pre.json), tag `beta`): versions come out as `0.1.0-beta.N`. To leave it, run `bunx changeset pre exit`.
 
@@ -118,9 +120,14 @@ The repository is in pre-release mode ([`.changeset/pre.json`](.changeset/pre.js
 ### Once, before the first release
 
 1. Make the repository public.
-2. Settings, Actions, General: tick "Allow GitHub Actions to create and approve pull requests", in the organization first, then in the repository.
-3. Settings, Environments: create `npm`, with an `NPM_TOKEN` secret allowed to publish in the `@industrieh` scope. Requiring an approval there is optional.
+2. Settings, Actions, General: tick "Allow GitHub Actions to create and approve pull requests", in the organization first, then in the repository. Leave the permissions of the workflows on "Read repository contents": each one asks for what it needs.
+3. Settings, Environments: create `npm`, with an `NPM_TOKEN` secret allowed to publish in the `@industrieh` scope, and limit it to the tags `v*` ("Deployment branches and tags"). Not a secret of the repository: every workflow could read it. Requiring an approval there is optional.
 4. Settings, Pages, Source: choose "GitHub Actions". The next push to `main` puts the site online.
+5. Settings, Rules, Rulesets: create `main`, active, on the default branch, with nobody in the bypass list. Tick:
+   - Restrict deletions, Block force pushes, Require linear history;
+   - Require a pull request before merging: 0 approvals, squash and rebase only;
+   - Require status checks to pass: `build · format · lint · types · tests`, `Node 20 · packed packages`, `Node 22 · packed packages` and `Node 24 · packed packages`. Without the `CI /` that pull requests show in front: with it, the checks never match and every pull request stays blocked.
+6. Settings, Advanced Security: turn on Secret scanning and Push protection.
 
 ## Going further
 
