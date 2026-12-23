@@ -185,7 +185,7 @@
 .ih-accordion__title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.ih-accordion__aside,.ih-accordion__detail{color:var(--ih-muted);font-size:14px}.ih-accordion__detail{grid-column:1/-1}
 .ih-accordion__body{padding:0 16px 14px}
 .ih-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ih-choices .ih-btn{justify-content:flex-start}
-.ih-toast{position:fixed;left:50%;bottom:24px;z-index:30;display:flex;align-items:center;gap:4px;max-width:calc(100vw - 24px);padding:5px 5px 5px 14px;border:1px solid var(--ih-button-line);border-radius:var(--ih-radius-notice);background:var(--ih-button);color:var(--ih-ink);font:400 15px/1.45 var(--ih-font-sans);box-shadow:0 8px 24px rgb(0 0 0/.24);transform:translateX(-50%)}
+.ih-toast{position:fixed;left:50%;bottom:24px;z-index:30;display:flex;align-items:center;gap:4px;width:max-content;max-width:calc(100vw - 24px);padding:5px 5px 5px 14px;border:1px solid var(--ih-button-line);border-radius:var(--ih-radius-notice);background:var(--ih-button);color:var(--ih-ink);font:400 15px/1.45 var(--ih-font-sans);box-shadow:0 8px 24px rgb(0 0 0/.24);transform:translateX(-50%)}
 .ih-toast--inline{position:static;width:max-content;max-width:100%;transform:none}
 .ih-toast__text{min-width:0;margin:0 8px 0 6px;overflow-wrap:anywhere}.ih-root .ih-toast__action{color:var(--ih-ink);text-decoration:underline;text-underline-offset:3px}
 
@@ -251,7 +251,8 @@
 @media(max-width:1020px){.ih-columns,.ih-columns--side-400{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.ih-settings{grid-template-columns:minmax(0,1fr);gap:24px}}
 @media(max-width:760px){
-:root{--control-height:var(--ih-control-height-touch)}
+/* Not on :root: tokens.css sets it there, outside the layers, and would win. */
+.ih-root{--ih-control-height:var(--ih-control-height-touch)}
 .ih-page{padding:16px 12px 28px}.ih-appbar__top{padding:0 12px}.ih-appbar__actions .ih-field{display:none}
 .ih-nav{gap:0;padding:0 4px}.ih-nav>*{min-height:44px;padding:0 9px}.ih-nav .ih-icon{display:none}.ih-nav--tabs{padding:0}
 .ih-root .ih-input :is(input,select){height:42px;font-size:16px}
