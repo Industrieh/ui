@@ -36,7 +36,8 @@ What was done, day by day, the most recent at the top. Choices and their reasons
   - `docs/design-system.md`: when and how to send it. `docs/design-system.json` records what claude.ai shows; `.claude/hooks/design-system-reminder.ts` sends Claude back while it is behind. CLAUDE.md: a change is not finished until claude.ai shows it.
   - Sent to claude.ai in "replace" mode: the French files and the "Ecran" cards are gone. The 14 pictures of `brand/` are uploaded again under their English names.
 - **Checked:** `bun run check`. The 50 previews in a frame like the one of claude.ai (tokens, styles, React, bundle loaded before them), dark and light: no error, nothing empty; Button, Progress, Identity, Tier, Select and WindowBar looked at.
-- **Not checked:** the design system opened on claude.ai itself, by Claude.
+- **Checked on claude.ai:** the design system opened in a check of its real page: the cover and the guidelines in light and dark, the Components view with the Button card running, no error.
+- **Not checked:** every card one by one on claude.ai; a session without the artifact tools, which cannot send it.
 
 ### Tiers, neutral states, a bar per row, identity colors
 
