@@ -6,16 +6,25 @@ import { useValue } from '../lib/use-value'
 import { Button } from './button'
 
 export interface StepperProps {
+  /** What it sets, for screen readers. */
   label: string
+  /** The current value, when the app holds it. Without it, the component keeps its own. */
   value?: number
+  /** The value at first, when the component keeps the state itself. */
   defaultValue?: number
+  /** The lowest value: the minus button turns off there. */
   min?: number
+  /** The highest value: the plus button turns off there. */
   max?: number
+  /** How much one click adds or removes. */
   step?: number
+  /** After the number: "%", "km". */
   unit?: string
   /** Adds a button that goes back to this value. */
   reset?: number
+  /** The name of that button. "Back to the start" by default. */
   resetLabel?: string
+  /** The new value. */
   onChange?: (v: number) => void
 }
 

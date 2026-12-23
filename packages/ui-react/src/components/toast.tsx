@@ -7,12 +7,20 @@ import { Button } from './button'
 import { Icon } from './icon'
 
 export interface ToastProps {
+  /** What was just done, in one sentence. */
   children: React.ReactNode
+  /** Sets the icon. Screen readers read `danger` right away. */
   tone?: 'ok' | 'warn' | 'danger'
   /** Most often "Undo". */
-  action?: { label: string; onSelect: () => void }
+  action?: {
+    /** The text of the button. */
+    label: string
+    /** Does it, and most often closes the toast. */
+    onSelect: () => void
+  }
+  /** The close button, or the end of `duration`. Stop rendering the toast here. */
   onClose: () => void
-  /** Duration in milliseconds. Hover and focus pause it. Without it, the message stays. */
+  /** In milliseconds, before it closes. Hover and focus pause it. Without it, the message stays. */
   duration?: number
   /** Placed in the page instead of floating at the bottom. */
   inline?: boolean

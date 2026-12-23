@@ -6,9 +6,11 @@ import { toneIcon, type Tone } from '../lib/tone'
 import { Icon } from './icon'
 
 export interface StatusProps {
+  /** The state: sets the color and the icon. */
   tone: Tone
   /** Replaces the icon of the tone. */
   icon?: IconName
+  /** One or two words. */
   children: React.ReactNode
 }
 

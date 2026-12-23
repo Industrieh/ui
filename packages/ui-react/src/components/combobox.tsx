@@ -16,10 +16,13 @@ import { Popover } from './popover'
 import { type Option, OptionContent, type SelectProps, toOption } from './select'
 
 export interface ComboboxProps extends Omit<SelectProps, 'onChange' | 'value' | 'defaultValue'> {
+  /** The chosen value, when the app holds it. `null`: nothing. */
   value?: string | null
+  /** The value at first, when the component keeps the state itself. */
   defaultValue?: string | null
-  /** null when the field is cleared. */
+  /** The new choice, or `null` when the field is cleared. */
   onChange?: (value: string | null) => void
+  /** Help below the field, in gray. */
   hint?: string
   /** Replaces the hint and says how to fix it. */
   error?: string

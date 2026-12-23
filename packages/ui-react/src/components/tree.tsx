@@ -5,8 +5,9 @@ import { cx } from '../lib/cx'
 import { Icon } from './icon'
 
 export interface TreeNode {
+  /** Unique in the tree. */
   id: string
-  /** null: a root. */
+  /** The id of its parent. `null`: a root. */
   parent: string | null
   /** Index in `columns`. Always to the right of its parent. */
   column: number
@@ -14,21 +15,29 @@ export interface TreeNode {
   icon?: IconName
   /** Start of the name, in gray: "feat/". */
   prefix?: string
+  /** The name of the object. */
   title: string
+  /** On the right of the name. */
   tag?: React.ReactNode
   /** Second row: a Status, or some text. */
   detail?: React.ReactNode
+  /** On the right of the second row. */
   aside?: React.ReactNode
 }
 export interface TreeProps {
+  /** The name of the tree, for screen readers. */
   label: string
+  /** The names of the levels, from left to right. */
   columns: string[]
+  /** Every object. Each one points to its parent. */
   nodes: TreeNode[]
+  /** The id of the selected object. `null`: none. */
   selected?: string | null
+  /** The id of the object that was clicked, or `null` when it was already selected. */
   onSelect?: (id: string | null) => void
   /** The nodes to dim: outside a filter or a search. */
   dim?: (n: TreeNode) => boolean
-  /** 100 by default. */
+  /** In percent. */
   zoom?: number
 }
 const NW = 184,

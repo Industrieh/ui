@@ -3,8 +3,10 @@ import * as React from 'react'
 export interface HealthBarsProps {
   /** From oldest to newest. */
   days: ('ok' | 'warn' | 'danger' | 'none')[]
+  /** The bars in one sentence, for screen readers: "7 days, 1 slow". */
   label: string
 }
+/** The last days of a service, one bar a day. */
 export function HealthBars({ days, label }: HealthBarsProps): React.JSX.Element {
   return (
     <svg

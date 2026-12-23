@@ -8,34 +8,51 @@ import { Avatar } from './avatar'
 import { Icon } from './icon'
 
 export interface BoardColumn {
+  /** What `column` of a card points to. */
   id: string
+  /** The name of the step. */
   label: string
   /** Colored only when the step means something: blocked, ready. */
   tone?: Tone
+  /** Replaces the icon of the tone. */
   icon?: IconName
+  /** On the right of the name: a total, a limit. */
   aside?: React.ReactNode
 }
 export interface BoardCard {
+  /** Unique on the board. */
   id: string
+  /** The id of the column it sits in. */
   column: string
+  /** What the card is about. */
   title: string
+  /** Its shape tells the kind, before the number. */
   icon?: IconName
   /** Its number, at the top. */
   code?: string
+  /** On the right of the number: points, an age. */
   aside?: React.ReactNode
-  /** Empty: nobody yet. Missing: no avatar. */
+  /** The person on it. Empty: nobody yet. Missing: no avatar. */
   who?: string
+  /** A few words at the bottom: what is blocking it. */
   note?: React.ReactNode
+  /** The color of the note. */
   noteTone?: Tone
 }
 export interface BoardProps {
+  /** The name of the board, for screen readers. */
   label: string
+  /** The steps, from left to right. */
   columns: BoardColumn[]
+  /** Every card, in display order. The app holds where each one is. */
   cards: BoardCard[]
+  /** The id of the selected card. */
   selected?: string | null
+  /** A card was clicked, most often to open its details. */
   onSelect?: (id: string) => void
   /** The card moved to another column, with the mouse or the arrow keys. */
   onMove?: (id: string, column: string) => void
+  /** The text of a column without cards. "Nothing here" by default. */
   empty?: string
 }
 

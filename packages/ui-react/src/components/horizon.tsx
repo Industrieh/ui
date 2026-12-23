@@ -8,15 +8,21 @@ export interface HorizonPoint {
   label: string
   /** Read by screen readers: "Monday". */
   name?: string
+  /** Counted from zero. */
   value: number
 }
 export interface HorizonProps {
+  /** Three to nine values, from left to right. */
   data: HorizonPoint[]
   /** Name of what is counted: "visits". */
   unit: string
+  /** The index of the lit value, when the app holds it. */
   selected?: number
+  /** The index lit at first. The highest value by default. */
   defaultSelected?: number
+  /** The index of the value that was clicked. */
   onSelect?: (i: number) => void
+  /** How to write a value. In the language of the app by default. */
   format?: (n: number) => string
 }
 

@@ -3,11 +3,15 @@ import * as React from 'react'
 import { useValue } from '../lib/use-value'
 
 export interface SwitchProps {
+  /** On or off, when the app holds it. Without it, the component keeps its own. */
   checked?: boolean
+  /** On or off at first, when the component keeps the state itself. */
   defaultChecked?: boolean
+  /** The new state. */
   onChange?: (on: boolean) => void
   /** Without the text on screen, inside a Setting. Screen readers still read it. */
   bare?: boolean
+  /** What it turns on. */
   children: React.ReactNode
 }
 

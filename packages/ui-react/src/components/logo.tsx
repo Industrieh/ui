@@ -8,6 +8,7 @@ export interface LogoProps {
   size?: number
   /** Adds the name to the right of the skull. */
   name?: string
+  /** Read by screen readers when there is no `name`. */
   label?: string
 }
 

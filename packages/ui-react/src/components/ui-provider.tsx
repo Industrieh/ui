@@ -6,6 +6,7 @@ export interface UiProviderProps {
   locale?: string
   /** The app's navigation (React Router, Next.js), for links in menus. */
   navigate?: (path: string) => void
+  /** The whole app. */
   children: React.ReactNode
 }
 

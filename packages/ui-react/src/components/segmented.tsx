@@ -4,12 +4,24 @@ import { cx } from '../lib/cx'
 import { useValue } from '../lib/use-value'
 
 export interface SegmentedProps {
+  /** The name of the group, for screen readers. */
   label: string
-  options: { value: string; label: string; count?: number }[]
+  /** Two to four choices. */
+  options: {
+    /** Given to `onChange`. */
+    value: string
+    /** One or two words. */
+    label: string
+    /** How many items it would show. */
+    count?: number
+  }[]
+  /** The current value, when the app holds it. Without it, the component keeps its own. */
   value?: string
+  /** The choice at first. The first option by default. */
   defaultValue?: string
+  /** The value of the new choice. */
   onChange?: (v: string) => void
-  /** plain: no frame, in the header of a box. filter: text only, to filter a list. */
+  /** `plain`: no frame, in the header of a box. `filter`: text only, to filter a list. */
   variant?: 'framed' | 'plain' | 'filter'
 }
 

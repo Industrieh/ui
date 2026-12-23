@@ -3,15 +3,24 @@ import * as React from 'react'
 import { useValue } from '../lib/use-value'
 
 export interface AccordionProps {
+  /** The rows, in display order. */
   items: {
+    /** Unique in the list. */
     id: string
+    /** What the row is about, always visible. */
     title: React.ReactNode
+    /** A second line, in gray, below the title. */
     detail?: React.ReactNode
+    /** On the right of the title: a number, a date. */
     aside?: React.ReactNode
+    /** Shown when the row is open. It leaves the page when the row closes. */
     content: React.ReactNode
   }[]
+  /** The id of the open row, when the app holds it. `null`: every row is closed. */
   value?: string | null
+  /** The row open at first, when the component keeps the state itself. */
   defaultValue?: string | null
+  /** The id of the row that opens, or `null` when it closes. */
   onChange?: (id: string | null) => void
 }
 

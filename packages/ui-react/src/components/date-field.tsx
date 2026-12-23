@@ -24,21 +24,29 @@ import { Icon } from './icon'
 import { Popover } from './popover'
 
 export interface DateFieldProps {
+  /** What the date is for. */
   label: string
+  /** Hides the label on screen. Screen readers still read it. */
   hideLabel?: boolean
-  /** As "2026-12-31", without a time or time zone. */
+  /** As "2026-12-31", without a time or time zone. `null`: empty. */
   value?: string | null
+  /** The date at first, when the component keeps the state itself. */
   defaultValue?: string | null
-  /** null when the field is cleared. */
+  /** The new date, or `null` when the field is cleared. */
   onChange?: (value: string | null) => void
-  /** First and last allowed days. */
+  /** First allowed day, as "2026-12-31". */
   min?: string
+  /** Last allowed day. */
   max?: string
+  /** Help below the field, in gray. */
   hint?: string
   /** Replaces the hint and says how to fix it. */
   error?: string
+  /** Cannot be changed. Write the reason next to it. */
   disabled?: boolean
+  /** To submit the date with a form. */
   name?: string
+  /** Added to the whole field, to set its width. */
   className?: string
 }
 

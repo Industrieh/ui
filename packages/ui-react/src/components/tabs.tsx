@@ -7,14 +7,31 @@ import { Counter } from './counter'
 import { Icon } from './icon'
 
 export interface TabsProps {
+  /** The name of the group, for screen readers. */
   label: string
-  items: { id: string; label: string; icon?: IconName; count?: number; content: React.ReactNode }[]
+  /** The tabs, in display order. */
+  items: {
+    /** Unique in the tabs. Given to `onChange`. */
+    id: string
+    /** One or two words. */
+    label: string
+    /** Before the name. */
+    icon?: IconName
+    /** A number after the name. Zero is not shown. */
+    count?: number
+    /** Shown when the tab is on. It leaves the page with it. */
+    content: React.ReactNode
+  }[]
+  /** The id of the current tab, when the app holds it. */
   value?: string
+  /** The tab shown at first. The first one by default. */
   defaultValue?: string
+  /** The id of the new tab. */
   onChange?: (id: string) => void
   /** The tabs become the header of a flush box. */
   boxed?: boolean
 }
+/** Contents of the same level, one visible at a time. */
 export function Tabs({
   label,
   items,

@@ -5,10 +5,11 @@ import { f, rad } from '../lib/geometry'
 export interface TimelineDay {
   /** Short: "16". */
   label: string
-  /** How many that day. null: not there yet. */
+  /** How many that day. `null`: not there yet. */
   value: number | null
 }
 export interface TimelineProps {
+  /** The period, from the first day to the last. */
   days: TimelineDay[]
   /** Index of the current day. */
   today: number
