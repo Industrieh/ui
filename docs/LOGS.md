@@ -10,14 +10,14 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | `ui-styles`, `ui-react` | `0.1.0-beta.0` on npm since 2026-12-17   |
 | Publishing              | Works, from a GitHub release             |
 | `main`                  | Protected: pull request and green CI     |
-| Site                    | Online: https://industrieh.github.io/ui/ |
+| Site                    | Online, updated with each release        |
 | `ui-native`             | Not started, only its theme exists       |
 | Orbit                   | Mockups done, code not changed yet       |
 | Other apps              | Not started                              |
 
 ### To do
 
-- [ ] Publish `0.1.0-beta.1`, when the user decides: approve the checks of the version pull request, merge it, then create the release. It is the first one with the token in the `npm` environment: check that it publishes.
+- [ ] Publish `0.1.0-beta.1`, when the user decides: approve the checks of the version pull request, merge it, then create the release. It is the first one with the token in the `npm` environment: check that it publishes, and that the site follows.
 - [ ] When leaving the beta (`bunx changeset pre exit`), take `@beta` off the READMEs. A test asks for it.
 - [ ] Protect `main` of starmap too: it has no ruleset.
 - [ ] Move Orbit to `@industrieh/ui-react`.
@@ -27,6 +27,14 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
 
 ## 2026-12-23
+
+### The site follows the releases
+
+- **Request:** update the site when a new version is published, and no longer at each merge on `main`.
+- **Done:** `pages.yml` no longer starts on a push. `release.yml` calls it once the packages are on npm, and it can still be run by hand. The README and the decisions follow. No changeset: nothing changes in the packages.
+- **Found:** the `github-pages` environment only accepted the branch `main`, and a release runs on its tag. The user allowed the tags `v*` there too.
+- **Checked:** build, format, lint, types and tests of `bun run check`, and that the workflow files are valid YAML. The two rules of `github-pages`, read through the GitHub API.
+- **Not checked:** the call itself, which only runs on a real release.
 
 ### `main` is protected
 

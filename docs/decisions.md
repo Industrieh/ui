@@ -2,6 +2,14 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-23: the site follows the releases
+
+**The site is updated when a version is published, not at each merge**, the user decided. It shows what `bun add` installs. It replaces "Built from `main`, on every push", below, which accepted a site ahead of npm.
+
+**Called by the Release workflow, after npm.** Ruled out: starting on the release by itself. The site would go out even when the checks or the publication fail.
+
+**It can still be run by hand**, to correct a text without publishing a version.
+
 ## 2026-12-23: `main` is protected
 
 **Everything goes through a pull request with a green CI**, administrators included, now that the repository is public. Nobody is in the bypass list: in an emergency, an administrator can turn the ruleset off, which is a deliberate act. The settings are in the [README](../README.md#once-before-the-first-release).

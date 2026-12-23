@@ -1,7 +1,9 @@
-# Publishes the packages to npm when a release is published from the GitHub UI.
+# Publishes the packages to npm when a release is published from the GitHub UI,
+# then the site.
 #
 # The flow is: you create a release on GitHub → the full check suite runs → if
-# and only if it is green, the packages go to npm.
+# and only if it is green, the packages go to npm → the site is rebuilt from the
+# same commit.
 #
 # What gets published is whatever version sits in each `package.json` **at the
 # commit the release tag points at**. So the order is always: merge the "Version
@@ -96,3 +98,16 @@ jobs:
       - name: Forget the credentials
         if: always()
         run: rm -f ~/.npmrc
+
+  # Last, so the site never shows a version that npm does not have. If it fails,
+  # the packages are already online: run this job again, nothing is published
+  # twice.
+  site:
+    name: Site
+    needs: publish
+    # A called workflow cannot get more than its caller gives.
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

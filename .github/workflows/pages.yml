@@ -1,8 +1,13 @@
 # The site of the design system — `apps/web` — on GitHub Pages, at
-# https://industrieh.github.io/ui/. It is rebuilt on every push to `main`, so it
-# shows the components as they are on `main`, which can be ahead of npm.
+# https://industrieh.github.io/ui/. `release.yml` calls it once the packages are
+# on npm, so the site shows the version people install, not what waits on `main`.
 #
-# Once, in the settings of the repository: Pages → Source → "GitHub Actions".
+# To correct the site between two releases, run it by hand: Actions → Pages →
+# "Run workflow". From `main`, it also shows what is not on npm yet.
+#
+# Once, in the settings of the repository: Pages → Source → "GitHub Actions",
+# then Environments → `github-pages` → allow the tags `v*` next to `main`. A
+# release runs on its tag, and GitHub only allows `main` there by default.
 # While the repository is private, both jobs are skipped: a free organization
 # only gets Pages on a public repository.
 #
@@ -11,8 +16,7 @@
 name: Pages
 
 on:
-  push:
-    branches: [main]
+  workflow_call:
   workflow_dispatch:
 
 # One deployment at a time, and the newest wins. A deployment already running is
