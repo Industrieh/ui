@@ -12,6 +12,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | `main`                  | Protected: pull request and green CI     |
 | Site                    | Online, updated with each release        |
 | `ui-native`             | Not started, only its theme exists       |
+| claude.ai               | Built from here, sent with each change   |
 | Orbit                   | Mockups done, code not changed yet       |
 | Other apps              | Not started                              |
 
@@ -22,10 +23,20 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Move Orbit to `@industrieh/ui-react`.
 - [ ] Draw the Releases page of Orbit.
 - [ ] Try the components in a real Tauri window.
-- [ ] Update the design system on claude.ai from this repository: it lacks Combobox, DateField, Tooltip, Tier, Identity, the new Select, the five accents and the identity colors, and it is still in French.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
 
 ## 2026-12-23
+
+### The design system on claude.ai, built from here
+
+- **Request:** update the design system on claude.ai, and do it each time a feature lands: everything must always stay up to date.
+- **Found:** the design system "Industrieh" on claude.ai was the hand-written copy of 2026-12-16, in French, with six mockup screens and without Combobox, DateField, Tooltip, Tier, Identity, the accents or the identity colors.
+- **Done:**
+  - `bun run design-system` (`apps/web/scripts/design-system.ts`) builds every file of it: tokens with the accents, guidelines and method, fonts, the components as one script, React 19, the styles with the Tailwind classes of the examples, the types, one card per exported component (50) with the text of its page and the examples of the site that show it, the cover, the logo and the icons of `brand/`.
+  - `docs/design-system.md`: when and how to send it. `docs/design-system.json` records what claude.ai shows; `.claude/hooks/design-system-reminder.ts` sends Claude back while it is behind. CLAUDE.md: a change is not finished until claude.ai shows it.
+  - Sent to claude.ai in "replace" mode: the French files and the "Ecran" cards are gone. The 14 pictures of `brand/` are uploaded again under their English names.
+- **Checked:** `bun run check`. The 50 previews in a frame like the one of claude.ai (tokens, styles, React, bundle loaded before them), dark and light: no error, nothing empty; Button, Progress, Identity, Tier, Select and WindowBar looked at.
+- **Not checked:** the design system opened on claude.ai itself, by Claude.
 
 ### Tiers, neutral states, a bar per row, identity colors
 

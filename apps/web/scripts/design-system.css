@@ -1,0 +1,5 @@
+/* The stylesheet of the design system on claude.ai: the components, and the Tailwind classes the examples use. */
+@import "tailwindcss" source(none);
+@import "@industrieh/ui-react/styles.css";
+@import "@industrieh/ui-styles/tailwind.css";
+@source '../src/examples';

@@ -2,6 +2,18 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-23: the design system on claude.ai is built from here
+
+**A command builds it, and every change that it shows sends it again**, the user asked: it must always be up to date. `bun run design-system` writes every file from the repository; Claude sends them with the artifact tools. It replaces the copy written by hand, in French, that lacked a dozen components.
+
+- **The previews are the examples of the site**, compiled with the components. Ruled out: previews written again by hand, which would drift from the code at the first change.
+- **One card per exported component**, with the text of its page and its props, read in the types. The old "Ecran" cards, mockups of whole screens that the repository does not hold, are removed.
+- **React 19 comes with it, as files.** The components need 19.2 or later; the design system loads React 18 from a CDN unless told otherwise.
+- **Sent in "replace" mode**: what the repository no longer has leaves claude.ai too. The index read from claude.ai keeps its marker and title.
+- **Before the pull request is merged**, as part of the change. claude.ai can then be ahead of npm, as `main` is.
+- **A record and a hook, not a test.** `docs/design-system.json` holds the fingerprint of what claude.ai shows; a hook sends Claude back while it differs. Ruled out: a test in `bun run check`, which would block every person and the CI, who cannot reach claude.ai.
+- **Ruled out:** the `editing: "code"` mode of the design system, which tells readers to run a `/design-sync` command this repository does not use. The README of the design system says where it comes from instead.
+
 ## 2026-12-23: tiers, neutral states, a bar per row, identity colors
 
 Four needs sent by a game that will use the design system, written to serve any app. The user asked for all of them.
