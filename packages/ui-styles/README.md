@@ -2,15 +2,19 @@
 
 The colors, the font and the CSS of the Industrieh design system. No React, no JavaScript.
 
+The colors, live, in every accent: https://industrieh.github.io/ui/#/foundations
+
 React apps want [`@industrieh/ui-react`](https://www.npmjs.com/package/@industrieh/ui-react), which brings this package along.
 
 ## Install
 
 ```sh
-bun add @industrieh/ui-styles
+bun add @industrieh/ui-styles@beta
 # or
-npm install @industrieh/ui-styles
+npm install @industrieh/ui-styles@beta
 ```
+
+Keep `@beta` while the versions are betas: without it, npm gives the first one and stays there.
 
 ## What it holds
 

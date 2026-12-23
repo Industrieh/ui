@@ -2,14 +2,14 @@
 
 The design system of all the Industrieh apps: colors, rules, logo and components. **This repository is the source of truth for the design.**
 
-> Nothing is on npm yet. The installation steps below are for the first version.
+> The packages are in beta: a prop can still change from one version to the next.
 
 | Package                 | Holds                                                                                              |
 | ----------------------- | -------------------------------------------------------------------------------------------------- |
 | `@industrieh/ui-react`  | The web components, for React. `/desktop` adds the window bar and the launch screen of Tauri apps. |
 | `@industrieh/ui-styles` | The colors, the font, the CSS, the Tailwind theme and the HeroUI themes. Without React.            |
 
-`apps/web` is the gallery, which is also the site of the design system: how to start, the foundations, and every component with its code, in light and dark. Once the repository is public, it goes online at https://industrieh.github.io/ui/ on every push to `main` (`.github/workflows/pages.yml`). `brand` holds the logo and the icons.
+`apps/web` is the gallery, which is also the site of the design system: how to start, the foundations, and every component with its code, in light and dark. It goes online at https://industrieh.github.io/ui/ on every push to `main` (`.github/workflows/pages.yml`). `brand` holds the logo and the icons.
 
 To know where things stand: [the log](docs/LOGS.md).
 
@@ -20,12 +20,12 @@ Both packages are public, on npm.
 ### Install
 
 ```sh
-bun add @industrieh/ui-react @industrieh/ui-styles
+bun add @industrieh/ui-react@beta @industrieh/ui-styles@beta
 # or
-npm install @industrieh/ui-react @industrieh/ui-styles
+npm install @industrieh/ui-react@beta @industrieh/ui-styles@beta
 ```
 
-While the versions are betas, add `@beta` to each name to get the latest one.
+Keep `@beta` while the versions are betas: without it, npm gives the first one, `0.1.0-beta.0`, and stays there.
 
 ### In the code
 

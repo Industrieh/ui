@@ -1,9 +1,14 @@
 import { Segmented } from '@industrieh/ui-react'
 import { useState } from 'react'
 
+import { version } from '../../../../packages/ui-react/package.json'
 import { Code } from './code'
 
-const PACKAGES = '@industrieh/ui-react @industrieh/ui-styles'
+// `0.1.0-beta.1` is published under `beta`: without the tag, npm gives an older version.
+const channel = version.split('-')[1]?.split('.')[0]
+const PACKAGES = ['@industrieh/ui-react', '@industrieh/ui-styles']
+  .map((name) => (channel ? `${name}@${channel}` : name))
+  .join(' ')
 
 const COMMANDS: Record<string, string> = {
   bun: `bun add ${PACKAGES}`,

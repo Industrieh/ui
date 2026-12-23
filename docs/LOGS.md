@@ -7,25 +7,32 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | Topic                   | State                                    |
 | ----------------------- | ---------------------------------------- |
 | Guidelines              | Approved, in their clean, pastel version |
-| `ui-styles`, `ui-react` | Ready and tested, **not published**      |
-| Publishing              | Ready for npm, waiting for the settings  |
-| Site                    | Ready, online once the repo is public    |
+| `ui-styles`, `ui-react` | `0.1.0-beta.0` on npm since 2026-12-17   |
+| Publishing              | Works, from a GitHub release             |
+| Site                    | Online: https://industrieh.github.io/ui/ |
 | `ui-native`             | Not started, only its theme exists       |
 | Orbit                   | Mockups done, code not changed yet       |
 | Other apps              | Not started                              |
 
 ### To do
 
-- [ ] Before the first release: make the repository public, allow Actions to open pull requests, create the `npm` environment with `NPM_TOKEN`, set Pages to "GitHub Actions" ([steps](../README.md#once-before-the-first-release)).
-- [ ] Once the site is online: link it from the READMEs of both packages (with a changeset), and check the first Pages run.
-- [ ] Publish the first beta, when the user decides.
-- [ ] Move Orbit to `@industrieh/ui-react`, once the first beta is online.
+- [ ] Publish `0.1.0-beta.1`, when the user decides: merge the version pull request, then create the release.
+- [ ] When leaving the beta (`bunx changeset pre exit`), take `@beta` off the READMEs. A test asks for it.
+- [ ] Move Orbit to `@industrieh/ui-react`.
 - [ ] Draw the Releases page of Orbit.
 - [ ] Try the components in a real Tauri window.
 - [ ] Update the design system on claude.ai from this repository: it lacks Combobox, DateField, Tooltip, the new Select and the five accents, and it is still in French.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
 
 ## 2026-12-23
+
+### The log and the install commands say what is online
+
+- **Request:** correct the log and the install commands, before the next beta.
+- **Found:** `0.1.0-beta.0` of both packages is on npm since 2026-12-17, published by the user from a GitHub release. The log, the README and CLAUDE.md still said that nothing was. The repository is public, and the site is online.
+- **Also found:** npm gives `0.1.0-beta.0` to whoever installs without a tag. `latest` was set by the first publication, and the next betas only move `beta`. The commands now ask for `@beta`, in the three READMEs and on the site, where it follows the version of the package. `tests/install.test.ts` fails when the READMEs and the pre-release mode disagree.
+- **Done too:** the READMEs of both packages link the site. Patch changeset for both, since npm shows these READMEs.
+- **Checked:** build, format, lint, types and tests of `bun run check`, and the site under `/ui/`. `npm install` with `@beta`, in an empty folder, installs both packages. The Get started page shows the new command on the dev server. The online site: five pages and an example in a phone, with no error in the console and no failed request.
 
 ### Pages that follow their component
 
