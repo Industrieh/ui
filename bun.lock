@@ -32,7 +32,7 @@
     },
     "packages/ui-react": {
       "name": "@industrieh/ui-react",
-      "version": "0.1.0-beta.1",
+      "version": "0.1.0-beta.2",
       "dependencies": {
         "@industrieh/ui-styles": "workspace:^",
         "@internationalized/date": "^3.12.4",
@@ -57,7 +57,7 @@
     },
     "packages/ui-styles": {
       "name": "@industrieh/ui-styles",
-      "version": "0.1.0-beta.1",
+      "version": "0.1.0-beta.2",
       "devDependencies": {
         "@types/bun": "^1.4.5",
         "@types/node": "^26.2.0",
