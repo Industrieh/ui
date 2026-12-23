@@ -8,17 +8,17 @@ export type Route =
   | { page: 'home' }
   | { page: 'start' }
   | { page: 'foundations' }
-  | { page: 'components'; id?: string }
+  | { page: 'components'; id?: string; section?: string }
 
 export function parse(hash: string): Route {
-  const [page, id] = hash.replace(/^#\/?/, '').split('/')
+  const [page, id, section] = hash.replace(/^#\/?/, '').split('/')
   switch (page) {
     case 'start':
       return { page: 'start' }
     case 'foundations':
       return { page: 'foundations' }
     case 'components':
-      return { page: 'components', id }
+      return { page: 'components', id, section }
     default:
       return { page: 'home' }
   }
@@ -27,8 +27,8 @@ export function parse(hash: string): Route {
 export const href = (route: Route): string =>
   route.page === 'home'
     ? '#/'
-    : route.page === 'components' && route.id
-      ? `#/components/${route.id}`
+    : route.page === 'components'
+      ? `#/${['components', route.id, route.section].filter(Boolean).join('/')}`
       : `#/${route.page}`
 
 const subscribe = (change: () => void) => {

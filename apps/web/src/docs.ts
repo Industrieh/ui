@@ -1,0 +1,929 @@
+/**
+ * What the page of each component says around its examples and its props. The props themselves
+ * are not here: they are read in the types of `ui-react`, with their comments.
+ *
+ * Texts between backticks show as code.
+ */
+export interface Doc {
+  /** What it is and how it behaves, one paragraph per item. */
+  about: string[]
+  /** When to use it. */
+  use: string[]
+  /** When another component does it better: the need, then the page of that component. */
+  instead?: [need: string, id: string][]
+  /** The other examples, in `examples/<id>.<file>.tsx`. */
+  examples?: { file: string; title: string; note: string }[]
+  /** The keys it answers to, then what they do. */
+  keys?: [keys: string[], does: string][]
+  /** What it does for screen readers and the keyboard, and what is left to the app. */
+  accessibility: string[]
+  /** Pages worth reading next. */
+  related: string[]
+}
+
+const PRESS: [string[], string] = [['Enter', 'Space'], 'Presses the button that has the focus.']
+const LIST_KEYS: [string[], string][] = [
+  [['↑', '↓'], 'Moves in the list.'],
+  [['Home', 'End'], 'Goes to the first or the last choice.'],
+  [['A–Z'], 'Goes to the choice that starts with these letters.'],
+  [['Enter', 'Space'], 'Chooses.'],
+  [['Esc'], 'Closes without choosing.'],
+]
+const RANGE_KEYS: [string[], string][] = [
+  [['←', '→', '↑', '↓'], 'Moves by one `step`.'],
+  [['Page Up', 'Page Down'], 'Moves by a larger step.'],
+  [['Home', 'End'], 'Goes to `min` or `max`.'],
+]
+
+export const docs: Record<string, Doc> = {
+  button: {
+    about: [
+      'Does something on click: create, send, delete. Its text starts with a verb and says what will happen, so that it can be read on its own.',
+      'Five looks tell how much it matters. The primary one carries the accent of the app, and there is only one per screen. Every other prop of `<button>` goes through: `disabled`, `type`, `form`. It has `type="button"` by default: write `type="submit"` in a form.',
+    ],
+    use: [
+      'The main action of a screen, with `primary`.',
+      'An action on a box or a row, with `size="small"`.',
+      'A link that has to look like a button, with `href`.',
+    ],
+    instead: [
+      ['More than three actions on the same item', 'menu'],
+      ['A choice that stays on, like a view or a period', 'segmented'],
+      ['A setting to turn on or off', 'checkbox-switch'],
+    ],
+    examples: [
+      {
+        file: 'icon',
+        title: 'Small, and without text',
+        note: 'An icon alone needs a `label` for screen readers, and a Tooltip for everyone else.',
+      },
+      {
+        file: 'busy',
+        title: 'In progress',
+        note: 'Click it: the text says what is happening, and more clicks do nothing. It keeps the focus, which `disabled` would lose.',
+      },
+      {
+        file: 'link',
+        title: 'As a link',
+        note: 'With `href` it is a real `<a>`: it opens in a new tab with a middle click. `disabled` and `busy` have no effect on it.',
+      },
+    ],
+    keys: [PRESS],
+    accessibility: [
+      'Without text, `label` is required: it is the only name a screen reader can read.',
+      '`busy` sets `aria-disabled`: the button is still reached with Tab.',
+      'Disabled: write the reason next to it. A disabled button cannot show a Tooltip.',
+    ],
+    related: ['tooltip', 'menu', 'dialog'],
+  },
+
+  tooltip: {
+    about: [
+      'A few words above an element, half a second after the pointer stops on it, or right away when the keyboard reaches it.',
+      'It wraps a single element that takes the focus, a Button or a link, and adds nothing around it.',
+    ],
+    use: ['The name of a button that only has an icon.', 'The key that does the same thing.'],
+    instead: [
+      ['Something the user has to know', 'notice'],
+      ['Help to fill in a field: its `hint`', 'field'],
+    ],
+    keys: [
+      [['Tab'], 'Shows it when the element gets the focus.'],
+      [['Esc'], 'Hides it.'],
+    ],
+    accessibility: [
+      'It never shows on a touch screen: nothing important goes in it.',
+      'The text describes the element, it does not name it: the Button keeps its `label`.',
+      '`shortcut` only shows the key. The app listens for it.',
+    ],
+    related: ['button', 'status-tag'],
+  },
+
+  menu: {
+    about: [
+      'A button that opens a list of actions. It opens below the button, moves to stay on screen, and closes once an action is chosen.',
+      'The items are data: a `label`, an `onSelect`, and an icon, a key or a line between two groups when they help.',
+    ],
+    use: [
+      'The secondary actions of a row, a card or a page.',
+      'Actions that are too rare to have their own button.',
+    ],
+    instead: [
+      ['One or two actions', 'button'],
+      ['A value to choose and to keep', 'select'],
+    ],
+    keys: [[['Enter', 'Space', '↓'], 'Opens the menu.'], ...LIST_KEYS],
+    accessibility: [
+      'Without text, the button is named by `label`.',
+      'The focus goes into the list, then back to the button.',
+      'What deletes comes last, after a line, with `danger`.',
+      '`shortcut` only shows the key. The app listens for it.',
+    ],
+    related: ['button', 'select', 'ui-provider'],
+  },
+
+  segmented: {
+    about: [
+      'Every choice side by side, one of them always on. The change applies right away.',
+      'Give `value` and `onChange` to hold the choice in the app, or `defaultValue` to let the component hold it.',
+    ],
+    use: [
+      'A view: cards, board, table.',
+      'A period in the header of a box, with `plain`.',
+      'A filter above a list, with `filter` and the number of items.',
+    ],
+    instead: [
+      ['More than four choices, or long names', 'select'],
+      ['A filter that can be turned off', 'filters'],
+      ['Contents that replace each other', 'tabs'],
+    ],
+    examples: [
+      {
+        file: 'plain',
+        title: 'In the header of a box',
+        note: '`plain` removes the frame: the header already has its line.',
+      },
+    ],
+    keys: [[['Tab'], 'Goes from one choice to the next.'], PRESS],
+    accessibility: [
+      'A group named by `label`, where each choice is a button that says whether it is on.',
+      'The current choice differs by its background, not by its color alone.',
+    ],
+    related: ['tabs', 'filters', 'select'],
+  },
+
+  filters: {
+    about: [
+      'Counts by state, above a list. A click keeps only that state, a second one brings everything back.',
+      'It is both the summary and the filter: with nothing to report, there is nothing to click.',
+    ],
+    use: ['Above a list or a tree whose items have a state.'],
+    instead: [
+      ['One choice always on', 'segmented'],
+      ['Numbers to read, not to click', 'stats-progress'],
+    ],
+    examples: [
+      {
+        file: 'list',
+        title: 'With its list',
+        note: 'The app holds the state and filters its own list.',
+      },
+    ],
+    keys: [[['Tab'], 'Goes from one state to the next.'], PRESS],
+    accessibility: [
+      'Each state is a button that says whether it is on.',
+      'The label holds the number and the word: color never comes alone.',
+    ],
+    related: ['segmented', 'stats-progress', 'box-list', 'tree'],
+  },
+
+  field: {
+    about: [
+      'A label, a text field, then a hint or an error. It takes every prop of `<input>`: `type`, `placeholder`, `required`, `autoComplete`, and `ref`.',
+      '`onChange` receives the event, like an `<input>`: with `Checkbox`, it is the only one here that does not give the value directly.',
+    ],
+    use: [
+      'A name, an address, a number to type.',
+      'A search, with `type="search"`, `icon` and `shortcut`.',
+    ],
+    instead: [
+      ['A value in a known list', 'select'],
+      ['A date', 'date-field'],
+      ['A number adjusted by a few steps', 'slider-stepper'],
+    ],
+    examples: [
+      {
+        file: 'check',
+        title: 'Checked while typing',
+        note: 'The error replaces the hint, at the same place: the page does not jump. It says how to fix it.',
+      },
+    ],
+    accessibility: [
+      'The label is always there. `hideLabel` only hides it on screen, when an icon already says it.',
+      'The hint or the error is read with the field, and an error marks it as invalid.',
+      'A `placeholder` does not replace the label: it goes away while typing.',
+      '`shortcut` only shows the key. The app listens for it and moves the focus.',
+    ],
+    related: ['select', 'combobox', 'date-field'],
+  },
+
+  select: {
+    about: [
+      'A button that shows the current choice and opens the list of the others. The list is as wide as the field.',
+      'A choice is a text, or an object with an icon and a tone: the shape tells the kind, the color tells the state.',
+    ],
+    use: ['Five to ten choices.', 'A status, with its icon.', 'A setting, in a Setting row.'],
+    instead: [
+      ['Two to four short choices', 'segmented'],
+      ['More than ten choices', 'combobox'],
+      ['Actions rather than a value', 'menu'],
+    ],
+    examples: [
+      {
+        file: 'controlled',
+        title: 'Held by the app',
+        note: '`onChange` gives the value. A choice that is not available stays in the list, and the reason is written next to the field.',
+      },
+    ],
+    keys: [
+      [['Enter', 'Space', '↑', '↓'], 'Opens the list.'],
+      [['←', '→'], 'Changes the choice without opening the list.'],
+      ...LIST_KEYS,
+    ],
+    accessibility: [
+      'The label and the current choice are read together.',
+      '`name` adds the value to the form it is in.',
+    ],
+    related: ['combobox', 'segmented', 'menu'],
+  },
+
+  combobox: {
+    about: [
+      'A field that filters its list while typing. The list opens as soon as the field gets the focus, and says when nothing matches.',
+      'Only a value of the list can be chosen: any other text goes away when leaving the field.',
+    ],
+    use: ['A branch, a person, a country: a long list where the name is known.'],
+    instead: [
+      ['Up to ten choices', 'select'],
+      ['A free text', 'field'],
+    ],
+    keys: [
+      [['A–Z'], 'Filters the list.'],
+      [['↑', '↓'], 'Moves in the list.'],
+      [['Enter'], 'Chooses.'],
+      [['Esc'], 'Closes the list.'],
+    ],
+    accessibility: [
+      'The number of results is announced while typing.',
+      'The hint or the error is read with the field.',
+      '`onChange` gives `null` when the field is cleared: plan for it.',
+    ],
+    related: ['select', 'field'],
+  },
+
+  'date-field': {
+    about: [
+      'A date typed part by part, or picked in a calendar. The order of day, month and year follows the language of `UiProvider`.',
+      'The value is a text, `2026-12-31`, without a time or a time zone: it never moves by a day between two computers.',
+    ],
+    use: ['A deadline, a birthday, the start of a sprint.'],
+    instead: [
+      ['A period among a few: week, month', 'segmented'],
+      ['A period to look at', 'timeline'],
+    ],
+    examples: [
+      {
+        file: 'range',
+        title: 'From a day to another',
+        note: '`min` turns off the days before in the calendar. A day can still be typed: check it, and say it in `error`.',
+      },
+    ],
+    keys: [
+      [['0–9'], 'Fills the part that has the focus, then goes to the next one.'],
+      [['↑', '↓'], 'Changes the day, the month or the year by one.'],
+      [['←', '→'], 'Goes from one part to the other.'],
+      [['Alt', '↓'], 'Opens the calendar.'],
+      [['Page Up', 'Page Down'], 'In the calendar, changes the month.'],
+      [['Esc'], 'Closes the calendar.'],
+    ],
+    accessibility: [
+      'Each part has its name and its value: "month, December".',
+      'The calendar reads the full date of each day.',
+      '`onChange` gives `null` when the field is cleared: plan for it.',
+    ],
+    related: ['field', 'timeline', 'ui-provider'],
+  },
+
+  'checkbox-switch': {
+    about: [
+      'Two controls that look alike and do not mean the same thing. A **Checkbox** selects or accepts: nothing happens until a button is pressed. A **Switch** is a setting: it applies right away.',
+      '`Checkbox` takes the props of `<input>`, and its `onChange` receives the event. `Switch` gives the new state, `true` or `false`.',
+    ],
+    use: [
+      'Checkbox: rows to select, conditions to accept.',
+      'Switch: an option of the app, alone or in a Setting row with `bare`.',
+    ],
+    instead: [
+      ['One choice among a few', 'segmented'],
+      ['Settings saved together', 'save-bar'],
+    ],
+    examples: [
+      {
+        file: 'all',
+        title: 'Select everything',
+        note: '`partial` shows a line in place of the check mark when only some of them are checked.',
+      },
+    ],
+    keys: [
+      [['Space'], 'Checks the box, or turns the switch.'],
+      [['Enter'], 'Turns the switch.'],
+    ],
+    accessibility: [
+      'A click on the text of a Checkbox checks it. The text of a Switch only names it.',
+      '`hideLabel` and `bare` hide the text on screen, not from screen readers.',
+      'The text says what it turns on, never "Enable" alone.',
+    ],
+    related: ['side-nav', 'save-bar', 'segmented'],
+  },
+
+  'slider-stepper': {
+    about: [
+      'Two ways to set a number. The **Slider** is for a setting judged by its effect, like a volume: the exact number matters little. The **Stepper** goes one step at a time, for a number that matters.',
+      'Both write the number and its unit in the language of the app.',
+    ],
+    use: ['Slider: a volume, an opacity.', 'Stepper: a zoom, a quantity, some points.'],
+    instead: [
+      ['The important setting of a screen', 'dial'],
+      ['A large number to type', 'field'],
+    ],
+    keys: [
+      [['←', '→'], 'Slider: moves by one `step`.'],
+      [['Page Up', 'Page Down'], 'Slider: moves by a larger step.'],
+      [['Home', 'End'], 'Slider: goes to `min` or `max`.'],
+      [['Enter', 'Space'], 'Stepper: presses the button that has the focus.'],
+    ],
+    accessibility: [
+      'The Slider is a real `<input type="range">`, with its label.',
+      'The buttons of the Stepper say what they change: "More, Zoom". They turn off at `min` and `max`.',
+      '`reset` adds a third button that goes back to a given value.',
+    ],
+    related: ['dial', 'field', 'side-nav'],
+  },
+
+  'status-tag': {
+    about: [
+      'The small pieces that go in a row, a title or a card. **Status** says how something is doing, with its icon. **Tag** names a version or a kind. **Counter** is a number next to a title. **Kbd** is a key. **Avatar** is a person, by their initials.',
+      'The five tones are the same everywhere: `ok` it is done, `warn` it needs a look, `danger` it is broken, `info` to know, `muted` nothing to report.',
+    ],
+    use: [
+      'Status: the state of an item, in one or two words.',
+      'Tag: after a title, one or two at most.',
+      'Counter: how many items a box or a tab holds.',
+    ],
+    instead: [
+      ['A state that needs an explanation', 'notice'],
+      ['States to count and to filter', 'filters'],
+    ],
+    accessibility: [
+      'Color never comes alone: a Status has its icon and its word.',
+      'An Avatar reads the full name, and "Nobody" without one.',
+      'Its color is always neutral: a color would look like a state.',
+    ],
+    related: ['notice', 'filters', 'box-list', 'icon'],
+  },
+
+  notice: {
+    about: [
+      'A message in the page, above the content it is about. The title says what is happening, the text gives the details, the button says what to do.',
+      'It stays as long as the reason is there: it has no close button.',
+    ],
+    use: ['Something that needs attention now, one per screen.', 'A failure, with the way out.'],
+    instead: [
+      ['The result of an action', 'toast'],
+      ['The error of a field', 'field'],
+      ['A list with nothing in it', 'empty-state'],
+    ],
+    examples: [
+      {
+        file: 'tones',
+        title: 'Good news, and news',
+        note: '`info` is the default tone. `ok` is for something that ended well and is worth keeping on screen.',
+      },
+    ],
+    accessibility: [
+      '`danger` is an alert: screen readers read it right away. The other tones wait for their turn.',
+      'The icon and the title carry the tone, not the color alone.',
+    ],
+    related: ['toast', 'status-tag', 'empty-state'],
+  },
+
+  toast: {
+    about: [
+      'A sentence at the bottom of the screen that confirms what was just done, with a button to undo it. This is why most actions need no confirmation.',
+      'It shows as long as it is rendered: the app holds the message, and removes it in `onClose`. There is one at a time.',
+    ],
+    use: ['After a move, a rename, an archive.', 'After an email or a file was sent.'],
+    instead: [
+      ['Something to know before going on', 'notice'],
+      ['A deletion that cannot be undone', 'dialog'],
+    ],
+    examples: [
+      {
+        file: 'tones',
+        title: 'The three tones',
+        note: 'Without `duration`, the message stays until it is closed: right for a failure, or when something is left to do.',
+      },
+    ],
+    keys: [[['Tab'], 'Reaches its buttons, and stops the countdown.'], PRESS],
+    accessibility: [
+      'The focus does not move: the message is announced.',
+      'The countdown stops while the pointer or the focus is on it.',
+      'Leave six seconds at least when there is an "Undo".',
+    ],
+    related: ['notice', 'dialog'],
+  },
+
+  dialog: {
+    about: [
+      'A question that blocks everything else until it is answered. That is a high price: it is kept for what cannot be undone.',
+      'It is the `<dialog>` of the browser, centered above the page. The app holds `open`, and closes it in `onClose`.',
+    ],
+    use: ['Deleting for good. The button repeats the verb: "Delete", not "OK".'],
+    instead: [
+      ['An action that can be undone', 'toast'],
+      ['The details of an item', 'drawer'],
+      ['Settings to save', 'save-bar'],
+    ],
+    keys: [
+      [['Tab'], 'Goes around the dialog, without leaving it.'],
+      [['Esc'], 'Closes it, like the close button.'],
+    ],
+    accessibility: [
+      'The title names the dialog. The focus goes in, then back to the button that opened it.',
+      'A click outside does not close it: the answer is a choice.',
+      'The safe button comes first.',
+    ],
+    related: ['toast', 'drawer', 'button'],
+  },
+
+  'save-bar': {
+    about: [
+      'A bar at the bottom of a settings page. It appears on the first change, says how many there are, and leaves once they are saved or discarded.',
+      'The app renders it only while there is something to save.',
+    ],
+    use: ['Settings that go together, and are saved together.'],
+    instead: [
+      ['A single setting, applied right away', 'checkbox-switch'],
+      ['A question that blocks', 'dialog'],
+    ],
+    examples: [
+      {
+        file: 'live',
+        title: 'On the first change',
+        note: 'Turn a switch: the bar appears. Turn it back: there is nothing left to save, it goes away.',
+      },
+    ],
+    keys: [PRESS],
+    accessibility: [
+      'It is announced when it appears, without taking the focus.',
+      '`busy` keeps the button readable while saving.',
+      '"Cancel" and "Save changes" follow the language of the app.',
+    ],
+    related: ['side-nav', 'checkbox-switch', 'toast'],
+  },
+
+  'empty-state': {
+    about: [
+      'What a list shows when it has nothing to show: what is missing, what will come here, and the first thing to do.',
+      'It has no frame of its own: it goes in the Box of the list.',
+    ],
+    use: [
+      'A new project, before the first item.',
+      'A search without results: then say what to try, without a button.',
+    ],
+    instead: [
+      ['The content failed to load', 'notice'],
+      ['The app has no open project', 'launch'],
+    ],
+    accessibility: [
+      'The title is a text, not a heading: the one of the Box is enough.',
+      'It is not announced: when a filter empties a list, the filter has to say so.',
+    ],
+    related: ['box-list', 'notice', 'launch'],
+  },
+
+  'box-list': {
+    about: [
+      'The **Box** is the surface of every screen: a thin line, a header, some content. A **List** of `ListRow` goes in it, one row per item, with its state on the left and a date or a value on the right.',
+      '`flush` removes the inner space, so that the lines of a list or a table reach the edges. **Section** splits a flush Box into parts, and **HealthBars** sums up the last days of a service in a row.',
+    ],
+    use: [
+      'Items of the same kind to go through: List.',
+      'Values to compare: a table, with the class `ih-table`.',
+      'A dashboard screen that stays dark in both themes, with `screen`: one per page.',
+    ],
+    instead: [
+      ['A few numbers', 'stats-progress'],
+      ['Rows that open', 'accordion'],
+      ['Items that move from step to step', 'board'],
+    ],
+    examples: [
+      {
+        file: 'parts',
+        title: 'Parts and a footer',
+        note: 'Sections in place of boxes in a box: a line is enough to separate them.',
+      },
+      {
+        file: 'table',
+        title: 'A table',
+        note: 'There is no component for tables: the class `ih-table` on a `<table>` does it. Numbers are aligned on the right.',
+      },
+    ],
+    accessibility: [
+      'The title of a Box is an `<h2>`, below the `<h1>` of the Page. The one of a Section is an `<h3>`.',
+      'With `href`, only the title of a row is a link: buttons can sit next to it.',
+      'HealthBars is an image: `label` says it in one sentence.',
+    ],
+    related: ['stats-progress', 'accordion', 'empty-state', 'status-tag'],
+  },
+
+  'stats-progress': {
+    about: [
+      '**Stats** puts two to six numbers of the same kind side by side, in a single box. **Progress** shows how far a total is, in one bar split by state.',
+      'A number says how many, the bar says how much is left: they work well together.',
+    ],
+    use: [
+      'Stats: the state of a project at a glance.',
+      'Progress: a sprint, an import. Always with its number written nearby.',
+    ],
+    instead: [
+      ['One number that stands out', 'horizon-figure'],
+      ['Counts that filter a list', 'filters'],
+    ],
+    examples: [
+      {
+        file: 'links',
+        title: 'Numbers that lead somewhere',
+        note: 'With `href`, the whole number is a link to the list behind it.',
+      },
+    ],
+    accessibility: [
+      'Stats is a list named by `label`: each number is read with its name.',
+      'Progress is an image: `label` says the total in words. It does not announce that it moves.',
+    ],
+    related: ['horizon-figure', 'filters', 'box-list'],
+  },
+
+  tabs: {
+    about: [
+      'Contents of the same level that share the same place. Only the current one is in the page: what was typed in another tab is lost unless the app holds it.',
+      'With `boxed`, the tabs are the header of a Box, for a list or a table.',
+    ],
+    use: ['The parts of an item: its commits, its tickets.'],
+    instead: [
+      ['Pages with their own address', 'app-bar'],
+      ['Another view of the same content', 'segmented'],
+      ['Many settings pages', 'side-nav'],
+    ],
+    examples: [
+      {
+        file: 'boxed',
+        title: 'As the header of a box',
+        note: 'The content has no inner space, like in a flush Box.',
+      },
+    ],
+    keys: [
+      [['←', '→'], 'Goes to the previous or the next tab, and shows it. It loops.'],
+      [['Tab'], 'Goes from the tabs to the content.'],
+    ],
+    accessibility: [
+      'Only the current tab is reached with Tab, the arrows do the rest.',
+      'The content is tied to its tab: it is read with its name.',
+    ],
+    related: ['segmented', 'app-bar', 'accordion'],
+  },
+
+  accordion: {
+    about: [
+      'A list where a row opens to show what can be done with it. Opening one closes the other: the list keeps its shape.',
+      'The content of a closed row is not in the page. It goes in a flush Box.',
+    ],
+    use: ['A short action on each item, without changing screens.'],
+    instead: [
+      ['Many details, or settings', 'drawer'],
+      ['Nothing to open', 'box-list'],
+    ],
+    keys: [[['Tab'], 'Goes from one row to the next, and into the open one.'], PRESS],
+    accessibility: [
+      'Each row is a button that says whether it is open, and what it opens.',
+      'Do not hide something important in it: a closed row is easy to miss.',
+    ],
+    related: ['box-list', 'drawer', 'tabs'],
+  },
+
+  drawer: {
+    about: [
+      'The details of an item, in a panel on the right. The page behind it stays visible and still works: another item can be picked without closing it.',
+      'The app holds `open`. A single panel at a time: a new item replaces its content.',
+    ],
+    use: ['The details and the settings of a row, a card or a node.'],
+    instead: [
+      ['A question that needs an answer', 'dialog'],
+      ['One action on a row', 'accordion'],
+    ],
+    examples: [
+      {
+        file: 'over',
+        title: 'Above the page',
+        note: 'It takes the right side of what holds it: the frame here, the whole window in an app.',
+      },
+    ],
+    keys: [[['Esc'], 'Closes it, when the focus is inside.']],
+    accessibility: [
+      'The focus goes into the panel, then back to where it was.',
+      'Nothing behind it is blocked, unlike a Dialog.',
+      '`inline` keeps it in the page, and leaves the focus alone.',
+    ],
+    related: ['side-nav', 'dialog', 'board', 'tree'],
+  },
+
+  'app-bar': {
+    about: [
+      'The header of every app: the logo and the name, the pages as tabs, then the actions of the app on the right.',
+      'With `compact` it is a single row without the logo, to go below a WindowBar in a desktop app.',
+    ],
+    use: ['Once, at the top of the app, above the Page.'],
+    instead: [
+      ['Parts of a single page', 'tabs'],
+      ['The projects of a desktop app', 'window-bar'],
+      ['The pages of the settings', 'side-nav'],
+    ],
+    examples: [
+      {
+        file: 'compact',
+        title: 'In a desktop app',
+        note: 'The WindowBar already shows the logo: the AppBar keeps the pages of the project.',
+      },
+    ],
+    accessibility: [
+      'The pages are links in a navigation, and the current one says so.',
+      'With a client router, `onSelect` is called on top of the link. Give `href` too: the link still opens in a new tab.',
+      'With `name` next to it, the logo is decorative.',
+    ],
+    related: ['page', 'window-bar', 'another-logo'],
+  },
+
+  page: {
+    about: [
+      'The body of a screen, below the AppBar: its width, its margins, its title, and the main action on the right of it.',
+      '`wide` gives it the whole window, for a tree or a board. An empty `title` leaves it to the content, for a settings page or a Launch.',
+    ],
+    use: ['Once per screen.'],
+    instead: [
+      ['A part of a screen', 'box-list'],
+      ['The first screen of a desktop app', 'launch'],
+    ],
+    accessibility: [
+      'It is the `<main>` of the page, and `title` is its `<h1>`: there is only one of each.',
+      'Only one action goes in `action`: the others sit near what they change.',
+    ],
+    related: ['app-bar', 'box-list', 'side-nav'],
+  },
+
+  'side-nav': {
+    about: [
+      'What a settings page is made of. **SideNav** is its table of contents, on the left: each page shows its current value, so most answers are there without opening anything. **Setting** is a row: what it sets on the left, the control on the right.',
+      'The app holds the current page. Setting rows go in a flush Box, or in a Drawer.',
+    ],
+    use: [
+      'SideNav: more than three pages of settings.',
+      'Setting: a Switch, a Select or a Stepper with its explanation.',
+    ],
+    instead: [
+      ['The pages of the app', 'app-bar'],
+      ['Two or three parts', 'tabs'],
+    ],
+    keys: [[['Tab'], 'Goes from one page to the next.'], PRESS],
+    accessibility: [
+      'SideNav is a navigation named by `label`, and the current page says so.',
+      'The title of a Setting does not name its control: give it the same `label`, hidden with `hideLabel` or `bare`.',
+      'On a phone, a Select does the same job in less space.',
+    ],
+    related: ['save-bar', 'checkbox-switch', 'select', 'drawer'],
+  },
+
+  'ui-provider': {
+    about: [
+      'Goes around the app, once. It sets the language of the words the components write themselves, and the format of dates and numbers.',
+      'Without it, the components follow the browser. They speak English and French: any other language shows English words, with its own dates and numbers.',
+    ],
+    use: [
+      'The app chooses its language.',
+      'The app has a client router, given to `navigate`: links in menus then change pages without a reload.',
+    ],
+    accessibility: [
+      'Set `lang` on `<html>` too: that is what tells a screen reader how to pronounce the page.',
+      'It has no effect on the texts of the app: they are yours to translate.',
+      'The theme is not here: it is `data-theme` on `<html>`.',
+    ],
+    related: ['date-field', 'menu', 'app-bar'],
+  },
+
+  'horizon-figure': {
+    about: [
+      'The signature of the design system. **Figure** gives the number of the screen, very large. **Horizon** shows where it comes from: three to nine values standing on a curved horizon, one of them lit.',
+      'A ray starts from zero, so two of them can be compared. The highest one is lit at first.',
+    ],
+    use: ['The main number of a dashboard, over a week or a few months. One per screen.'],
+    instead: [
+      ['Several numbers of equal weight', 'stats-progress'],
+      ['A period with what is left of it', 'timeline'],
+    ],
+    examples: [
+      {
+        file: 'linked',
+        title: 'The figure follows the ray',
+        note: 'Click a day: `selected` and `onSelect` let the app show its details.',
+      },
+    ],
+    keys: [[['Tab'], 'Goes from one value to the next.'], PRESS],
+    accessibility: [
+      'Each value is a button that reads its full name, its value and its unit: "Monday, 1,640 visits".',
+      'Goes in a Box `screen`, which stays dark in both themes.',
+      'On a phone the drawing changes, not the values.',
+    ],
+    related: ['timeline', 'stats-progress', 'box-list'],
+  },
+
+  timeline: {
+    about: [
+      'A period laid on the horizon: what was done each day, where today stands, what is left. A day to come is a dot, a day done is a ray.',
+      'It is to be looked at, not to be clicked.',
+    ],
+    use: ['A sprint, a trip, a release: ten days or so.'],
+    instead: [
+      ['Values to select', 'horizon-figure'],
+      ['A date to choose', 'date-field'],
+    ],
+    accessibility: [
+      'It is a single image: `label` says it all in one sentence.',
+      'Goes in a Box `screen`. One Horizon, Timeline or Launch per screen.',
+      'On a phone, one day out of two keeps its name when there are more than eight.',
+    ],
+    related: ['horizon-figure', 'stats-progress', 'date-field'],
+  },
+
+  dial: {
+    about: [
+      'The one setting a screen is about, turned like the knob of a cockpit. With the mouse or a finger, on the dial; one step at a time, with the buttons below.',
+      '`onChange` is called on every step while turning: wait for a pause before sending it to a server.',
+    ],
+    use: ['A range, a temperature, a duration. One per screen.'],
+    instead: [
+      ['An ordinary setting', 'slider-stepper'],
+      ['An exact number', 'field'],
+    ],
+    examples: [
+      {
+        file: 'controlled',
+        title: 'Held by the app, without buttons',
+        note: '`step` makes it stop on round values.',
+      },
+    ],
+    keys: RANGE_KEYS,
+    accessibility: [
+      'Behind the drawing is a real `<input type="range">`, which reads the value with its unit.',
+      'Keep the buttons when the exact value matters: turning is not precise for everyone.',
+    ],
+    related: ['slider-stepper', 'horizon-figure'],
+  },
+
+  'window-bar': {
+    about: [
+      'The top of a desktop window, in place of the bar of the system: the logo, one tab per open project, and the settings on the right. Dragging it moves the window.',
+      'A tab says nothing when all is well. It turns while something runs, and shows an error when it failed.',
+    ],
+    use: ['A Tauri app without the bar of the system, where several projects can be open.'],
+    instead: [
+      ['A web app', 'app-bar'],
+      ['The pages of a project, with `compact`', 'app-bar'],
+    ],
+    examples: [
+      {
+        file: 'states',
+        title: 'Open, close, no project',
+        note: 'With a `value` of `null`, the plus tab is the current one, with its text: the Launch goes below.',
+      },
+    ],
+    keys: [[['Tab'], 'Goes from one tab to the next, then to its close button.'], PRESS],
+    accessibility: [
+      'The state of a tab is read with its name.',
+      'A middle click closes a tab, when `onClose` is given.',
+      '`lights` leaves room for the three buttons of macOS.',
+      'The package does not depend on Tauri: the bar only carries `data-tauri-drag-region`.',
+    ],
+    related: ['launch', 'app-bar', 'another-logo'],
+  },
+
+  launch: {
+    about: [
+      'The first screen of a desktop app: its name, one sentence, one button, and the recent projects laid on an orbit. The same screen then says that a project is opening, or that it failed.',
+      'It stays dark in both themes.',
+    ],
+    use: ['No project is open.', 'A project is opening, or a folder is held over the window.'],
+    instead: [
+      ['A list without items', 'empty-state'],
+      ['A failure in a page', 'notice'],
+    ],
+    examples: [
+      {
+        file: 'states',
+        title: 'Its states',
+        note: 'The moon travels while waiting, and stops when it fails. A failure comes with a way out.',
+      },
+    ],
+    accessibility: [
+      'The orbit is a decoration, and only answers the pointer: list the recent projects below as well, with links.',
+      '`title` is the `<h1>` of the screen.',
+      '`tone="danger"` is an alert: it is read right away.',
+      'The moon stops moving with `prefers-reduced-motion`.',
+    ],
+    related: ['window-bar', 'empty-state', 'button'],
+  },
+
+  board: {
+    about: [
+      'One column per step, from left to right, with its number of cards. A card shows its number, its title, who is on it and what blocks it: each one only when it is given.',
+      'The app holds the cards: `onMove` says where one goes, and the app changes its `column`. Without `onMove`, nothing moves.',
+    ],
+    use: ['Tickets, orders, candidates: items that go through the same steps.'],
+    instead: [
+      ['Items without steps', 'box-list'],
+      ['Items attached to each other', 'tree'],
+    ],
+    keys: [
+      [['←', '→'], 'Moves the card to the previous or the next column. The focus follows.'],
+      [['Tab'], 'Goes from one card to the next.'],
+      [['Enter', 'Space'], 'Selects the card.'],
+    ],
+    accessibility: [
+      'Each column is a named part, with its number of cards.',
+      'Confirm a move with a Toast and its "Undo": it is easy to drop a card in the wrong place.',
+      'The order inside a column is the one of `cards`: it does not change by dragging.',
+    ],
+    related: ['drawer', 'toast', 'tree'],
+  },
+
+  tree: {
+    about: [
+      'Objects attached to each other, one level per column: branches, folders, a family. Hovering one lights up where it comes from and what depends on it.',
+      'It places the nodes itself: each one only gives its parent and its column.',
+    ],
+    use: ['A few dozen objects whose links matter more than their order.'],
+    instead: [
+      ['Objects without links', 'box-list'],
+      ['Steps rather than levels', 'board'],
+    ],
+    examples: [
+      {
+        file: 'filter',
+        title: 'Zoom and filter',
+        note: '`dim` fades what is outside the filter without moving the rest: the eye keeps its place.',
+      },
+    ],
+    keys: [
+      [['Tab'], 'Goes from one node to the next, column by column.'],
+      [['Enter', 'Space'], 'Selects the node, or lets it go.'],
+    ],
+    accessibility: [
+      'Each kind has its shape, never its color.',
+      'The lines are not read: when a link matters, write the parent in the details.',
+      'Goes in a Box `screen` and `flush`, and scrolls on its own when it is wider.',
+    ],
+    related: ['drawer', 'filters', 'board', 'icon'],
+  },
+
+  logo: {
+    about: [
+      'The visor skull and its red eye. Its ink follows the theme, its eye does not.',
+      'AppBar and WindowBar already show it: it is rarely used alone.',
+    ],
+    use: ['A sign-in page, an about window.'],
+    instead: [['An app that is not from Industrieh', 'another-logo']],
+    accessibility: [
+      'Alone, it reads `label`. With `name`, the name is enough and the drawing is silent.',
+      'It is not under the MIT license: it belongs to Industrieh.',
+    ],
+    related: ['another-logo', 'app-bar', 'icon'],
+  },
+
+  'another-logo': {
+    about: [
+      'The skull is not free to use: any other app gives its own logo to AppBar and WindowBar, with `logo`. An `<svg>` or an `<img>`, resized to the height of the skull with its proportions.',
+      '`fill="currentColor"` makes an `<svg>` follow the theme. `logo={null}` shows no logo at all.',
+    ],
+    use: ['An app that is not from Industrieh.'],
+    accessibility: [
+      'In AppBar, `name` is next to it: give the logo `alt=""` or `aria-hidden`.',
+      'WindowBar has no name: describe the logo with `alt` or `aria-label`.',
+    ],
+    related: ['app-bar', 'window-bar', 'logo'],
+  },
+
+  icon: {
+    about: [
+      'The icons of the set, drawn on a 16px grid with a 1.5 stroke. They take the color of the text around them.',
+      'Five of them, `shape-…`, are not decorations: each one tells a kind of object, the same one everywhere in an app. Every icon is in the foundations.',
+    ],
+    use: [
+      'Next to a word, to find it faster.',
+      'A shape in a tree or on a card, to tell the kind.',
+    ],
+    instead: [['A state', 'status-tag']],
+    accessibility: [
+      'Next to a text it is silent. Alone it needs a `label`.',
+      'In a Button, a Field or a Menu, give the name of the icon to the `icon` prop.',
+    ],
+    related: ['button', 'status-tag', 'logo'],
+  },
+}
