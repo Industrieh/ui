@@ -1,0 +1,106 @@
+# Keeping the pages of the components right
+
+Every component has a page on the site: what it is, when to use it, examples, props, keyboard, accessibility. **A component and its page change together, in the same commit.** This page says how. It is written for Claude and for anyone who edits a component.
+
+## In short
+
+```sh
+bun run docs:review                # the pages to read again, and why
+bun run docs:review button toast   # these ones were read again, and are right
+```
+
+1. Change the component.
+2. `bun run docs:review` lists its page.
+3. Read the page next to the code, and correct what is no longer true.
+4. Look at it in the site, on "Computer" and on "Phone".
+5. `bun run docs:review <names>`, with the names of the list.
+6. Commit `apps/web/docs-reviews.json` with the rest.
+
+**Step 5 is a signature.** Never run it to make a test pass, never on a list you did not read. A page that needs no change is a fine result, as long as it was read. If the component is not finished, leave the test failing and say so.
+
+## Where each part of a page comes from
+
+| On the page                                                                    | Written in                                                    | Follows the code by itself                |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------- | ----------------------------------------- |
+| Props, types, defaults, required                                               | The types and the destructuring of the component              | Yes                                       |
+| What a prop does                                                               | The comment above the prop, in the component                  | No, reread it                             |
+| Import line                                                                    | The exports of the component                                  | Yes                                       |
+| Name, sentence at the top, family                                              | `apps/web/src/catalog.ts`                                     | No                                        |
+| About, when to use it, notes of the examples, keyboard, accessibility, related | `apps/web/src/docs.ts`                                        | No, reread them                           |
+| Examples and their code                                                        | `apps/web/src/examples/<page>.tsx` and `<page>.<example>.tsx` | The types are checked, not the usefulness |
+| Drawing on the overview                                                        | `apps/web/src/site/pictos.tsx`                                | No                                        |
+
+One page can describe several files: "Status and Tag" covers `status`, `tag`, `counter`, `kbd` and `avatar`. `files` in `catalog.ts` says which.
+
+## A component changed
+
+Start from the difference (`git diff main -- packages/ui-react/src/components/<file>.tsx`), and look for what it makes false.
+
+| What changed                            | What to read again                                                                                                          |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| A new prop                              | Its comment. `about` if it changes what the component is for. An example if you have to see it to understand it.            |
+| A new value of a prop (`variant`)       | The comment of the prop, and the main example if it shows every value.                                                      |
+| A default                               | Every sentence that says "by default", and the examples that relied on it.                                                  |
+| A prop renamed or removed               | The comments of the other props, `docs.ts`, the examples. Then a `minor` changeset with the steps to follow.                |
+| The keyboard or the focus               | `keys` and `accessibility`. **Try the keys in the browser**, do not deduce them from the code.                              |
+| A role, a label, a live region          | `accessibility`.                                                                                                            |
+| The style                               | Sentences about size, place or color, the drawing if the shape changed, both themes, and the phone.                         |
+| When to use it                          | `use` in `catalog.ts`, `use` and `instead` in `docs.ts`, `docs/guidelines.md`, and the pages that link here with `instead`. |
+| Only the inside, with the same behavior | Read the page once all the same: that is when a mistake shows.                                                              |
+
+The pages that name this component matter too: `grep -n "<Name>" apps/web/src/docs.ts apps/web/src/catalog.ts`.
+
+## A new component
+
+In this order. A test fails for each step marked with a star.
+
+1. The component in `packages/ui-react/src/components/<file>.tsx`, with a comment on the component\* and on every prop\*, and its style in `components.css`.
+2. Its export in `index.ts`, or in `desktop.ts` if it only makes sense in a desktop app.
+3. Its page in `catalog.ts`\*. Its own page if people look for it by name, or `files` of an existing page if it never goes without the other.
+4. Its main example, `examples/<page>.tsx`\*: the most common use, short enough to copy, with neutral names (`atlas`, `shop`, `blog`, `docs`).
+5. Its entry in `docs.ts`\*. More examples, one per question people would ask, each listed there\*.
+6. Its drawing in `pictos.tsx`\*.
+7. In `catalog.ts`, `edges: true` if it touches the edges of a phone, like a bar or a whole page.
+8. The other way round: add it to `related` and `instead` in the pages that should lead to it.
+9. A test in `packages/ui-react/tests` if it reacts to something, and a changeset.
+10. `bun run docs:review <file>`\*, once the page was read in the site.
+
+## A component removed or renamed
+
+Remove its page or its name in `files`, its examples, its drawing and the links to it: the tests list what is left. `bun run docs:review <old name>` takes it off the list. A new name counts as a new component.
+
+## How to write
+
+The [voice of the guidelines](guidelines.md) applies, in English. On top of it:
+
+- Say what the reader gets, not how it is built: "Keeps the focus", not "Uses `aria-disabled` instead of `disabled`", unless they need it.
+- One idea per sentence. No sentence that repeats the table of props.
+- Props, values and code go between backticks: `size="small"`. A test checks that they exist, on this page or on a page it links to.
+- Only write what you saw. A key is tried in the browser. A screen reader that was not used is "not checked" in the log.
+- `instead` names a need, then the page that answers it better.
+
+## What the checks see, and what they miss
+
+`tests/site.test.ts` runs with `bun run check` and on every pull request. It fails when:
+
+- the code or the style of a component changed since its page was last read again;
+- a prop, or a component, has no comment;
+- a component has no page, or is on two;
+- a page has no text, no drawing, an example not listed, or a link that leads nowhere;
+- a text names a prop, a value or a component that does not exist.
+
+When Claude Code finishes, `.claude/hooks/docs-reminder.ts` sends it back once with the list of the pages to read again.
+
+The fingerprint of a component covers its file, the files of the folder it uses that are not exported, and the rules of `components.css` on its classes. It does not see the following. After such a change, look at the pages yourself:
+
+- `tokens.json` and the rules on `.ih-root`: every component. Look at the overview, then at a page of each family, in both themes and on "Phone";
+- `packages/ui-react/src/lib/`: the components that import the file. `labels.ts` changes words, in both languages;
+- `icons.ts`: the page of Icon, and the examples that use the icon;
+- `docs/guidelines.md`: the sentences of `catalog.ts` and `docs.ts` that repeat the rule;
+- a new version of React Aria: the keys of Select, Menu, Combobox, DateField and Tooltip.
+
+No test knows whether a sentence is true. That is what the review is for.
+
+## Later, with React Native
+
+The "Phone" view shows `ui-react` at the size of a phone. It is there while `ui-native` does not exist. Once it does, its components take that place, with their own examples, props and reviews: see [the decision](decisions.md).

@@ -2,6 +2,30 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-23: a page is signed after each change of its component
+
+**A test, not only a note.** The user wants the page of a component reviewed each time the component changes. A rule in CLAUDE.md can be forgotten: a fingerprint of the code and the style of each component makes the tests fail until someone says the page was read again. A hook tells Claude Code earlier, when it finishes, but only the test counts: it also covers people, and the CI.
+
+**The command wants names.** There is no "sign everything": it would end up being the reflex. A page that stays right without a change is a valid review, so the test cannot ask for a change in `docs.ts`.
+
+**By component, and not for what they all share.** `tokens.json`, `lib/` and the rules on `.ih-root` are left out: one line there would ask for 47 reviews, which nobody would really do. [component-docs.md](component-docs.md) says what to look at instead.
+
+**Ruled out:** having the pages written by a model on every change, in the CI. A page would change without anyone having seen the component.
+
+## 2026-12-23: React Native will take the place of the phone view
+
+**The phone view stays for now, and React Native components replace it later**, the user decided. `ui-react` at the size of a phone is a stand-in until `ui-native` exists.
+
+## 2026-12-23: a phone that runs, not a video
+
+**The examples run in the phone.** HeroUI shows a video of its native app. Here the same example runs in a frame 390px wide, so nothing has to be filmed again after a change, and trying it shows what is wrong: it is how the controls stuck at 36px were found.
+
+**A frame (`<iframe>`), not a narrow box.** The rules for phones depend on the width of the page, and drawers, dialogs and toasts are placed against it. In a narrow box they would follow the window of the computer.
+
+**It says "Phone", not "Native".** What it shows is `ui-react` in the browser of a phone. "Native" is kept for `ui-native`, when it exists.
+
+**No QR code for now.** HeroUI has one to open its app. Ours would lead to a site that is not online yet.
+
 ## 2026-12-23: the props come from the types, the rest is written by hand
 
 **The tables of props are read in the code.** The type, the default value and the comment of each prop come from the components when the site is built. A table written by hand would be wrong at the first change. The descriptions live next to the props, where the editor of an app shows them too, and a test refuses a prop without one.

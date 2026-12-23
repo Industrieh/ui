@@ -50,6 +50,7 @@ The packages go to npm, in public, the same way as starmap ([how a release happe
 | `apps/web/src/examples/`, `catalog.ts`         | One example per file, listed in the gallery  |
 | `apps/web/src/docs.ts`                         | What each page says around its props         |
 | `brand/`                                       | The logo and the icons                       |
+| `apps/web/docs-reviews.json`                   | Which pages were read again, by a command    |
 | `docs/`                                        | Guidelines, log, decisions, method           |
 | `scripts/`                                     | Versions, publishing, test of the packages   |
 | `tests/`                                       | Checks on the repository as a whole          |
@@ -64,9 +65,10 @@ Bun 1.4.5, never npm or yarn.
 bun run dev      # the gallery
 bun run check    # build, format, lint, types, tests
 bun run changeset
+bun run docs:review   # the pages of the components to read again
 ```
 
-A change is done when `bun run check` passes and the result was looked at in the gallery: dark and light themes, bone and violet accents, and 390px wide.
+A change is done when `bun run check` passes and the result was looked at in the gallery: dark and light themes, bone and violet accents, and on a phone: the "Phone" switch of the components, and the site 390px wide.
 
 ## Rules
 
@@ -77,7 +79,8 @@ A change is done when `bun run check` passes and the result was looked at in the
 - **No word written in a component**: go through `useLabels()`, in English and French. Numbers go through `useFormat()`.
 - **`onChange` gives the value**, never the event. Exception: `Field` and `Checkbox`, which follow `<input>`.
 - **A desktop-only component** goes in `desktop.ts`. The package never depends on Tauri.
-- **A new component** comes with its style, its export, its example in the gallery (a file in `apps/web/src/examples/`, listed in `catalog.ts`, described in `docs.ts`, with its drawing in `site/pictos.tsx`), a test if it reacts to something, and a changeset.
+- **A new component** comes with its style, its export, its example in the gallery (a file in `apps/web/src/examples/`, listed in `catalog.ts`, described in `docs.ts`, with its drawing in `site/pictos.tsx`), a test if it reacts to something, and a changeset. The steps, in order: [docs/component-docs.md](docs/component-docs.md#a-new-component).
+- **A component and its page change together.** After any change to a component or its style, run `bun run docs:review` and follow [docs/component-docs.md](docs/component-docs.md): read the page again, correct it, look at it, then sign it with `bun run docs:review <names>`. Never sign a page you did not read. A test fails until it is done.
 - **Every prop has a comment** that says what it does: the site and the editors show it. A test checks it.
 - **Removing or renaming a prop** breaks the apps: `minor` changeset while in 0.x, with the steps to follow in its text.
 - No commit or push unless asked.

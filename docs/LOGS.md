@@ -23,9 +23,34 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Draw the Releases page of Orbit.
 - [ ] Try the components in a real Tauri window.
 - [ ] Update the design system on claude.ai from this repository: it lacks Combobox, DateField, Tooltip, the new Select and the five accents, and it is still in French.
-- [ ] Create `ui-native` with WargameApp. HeroUI buttons keep their pill shape there: to be settled then.
+- [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
 
 ## 2026-12-23
+
+### Pages that follow their component
+
+- **Request:** keep the phone view for now, React Native components will replace it later. Write notes so that Claude knows how to update a page: a component that changes has its page reviewed, and corrected if needed, without being asked, and the same for a new component. Make it solid. Fix the problems found. Commit and push.
+- **Done:**
+  - [component-docs.md](component-docs.md): where each part of a page comes from, what to read again for each kind of change, the steps for a new component, what no check sees.
+  - `bun run docs:review`: lists the components whose code or style changed since their page was last read again, and signs the ones that were. The fingerprints are in `apps/web/docs-reviews.json`, the script in `apps/web/scripts/reviews.ts`.
+  - `tests/site.test.ts`, so `bun run check` and the CI, fails while a page waits for its review. It also refuses a page without a drawing, and a text that names a prop, a value or a component that does not exist. That last one found a mistake at once: Timeline talked about the `screen` of Box without a link to it.
+  - `.claude/hooks/docs-reminder.ts` sends Claude Code back once, when it finishes, with the list of the pages.
+  - The two bugs of `ui-styles` found with the phone (see below) go out with this push.
+- **Checked:** `bun run check`. The whole loop, on temporary changes: a line in `button.tsx`, a rule of `.ih-toast`, a new component and a removed one are all reported, the hook sends back once and not twice, and an unknown name is refused.
+- **To know:** the first fingerprints were taken on the pages as written today from the code. They were not read a second time for it.
+
+### The components in a phone
+
+- **Request:** the site only shows the web side; show the mobile side too, the way the native docs of HeroUI put the components in a phone. Commit and push of the reference pages below, done first, on top of the review of the pull request.
+- **Seen at HeroUI:** a Web / Native switch above the menu, and on each native page a phone in the preview frame. What it shows is a video.
+- **Done:**
+  - A Computer / Phone switch above the menu of the components, kept for the next visit. On "Phone", every example runs in a phone, live: the screen is a page of its own, 390px wide (`?phone=button.busy`), so the rules for phones apply and drawers, dialogs and toasts stay in it. It follows the theme, the accent and the language, and opens alone in a tab.
+  - WindowBar and Launch stay as on a computer, with a sentence saying so. On a real phone there is no phone drawn around the examples.
+  - The overview shows a small app in a phone: open a ticket, mark it as done, undo it.
+  - **Two bugs of `ui-styles` found on the way.** The rule that makes controls 44px high on a phone set `--control-height`, without the `--ih-` prefix: buttons, options and settings menus stayed at 36px. And a floating `Toast` broke its text at half the width of the screen. Fixed, with a patch changeset and a test.
+- **Checked:** `bun run check` and `BASE_PATH=/ui/ bun run build:gallery`. In a browser, on the dev server: the 55 screens in a phone, with nothing wider or taller than it, buttons at 44px and no console error; the calendar, a menu, a select, a combobox, a dialog, a drawer and a toast opened in it; the small app; the theme changed around a phone; a link followed from inside it, then Back; the 36 pages at 1440px in "Phone"; dark with bone, light with violet; 800px wide, the whole site at 390px; the calendar in French.
+- **Not checked:** a real phone, with a finger.
+- **Not done:** real native components. These are the ones of `ui-react`, at the size of a phone. `ui-native` still waits for WargameApp.
 
 ### A full reference for each component
 

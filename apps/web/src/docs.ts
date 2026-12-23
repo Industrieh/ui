@@ -750,7 +750,7 @@ export const docs: Record<string, Doc> = {
       'Goes in a Box `screen`. One Horizon, Timeline or Launch per screen.',
       'On a phone, one day out of two keeps its name when there are more than eight.',
     ],
-    related: ['horizon-figure', 'stats-progress', 'date-field'],
+    related: ['horizon-figure', 'box-list', 'stats-progress', 'date-field'],
   },
 
   dial: {
