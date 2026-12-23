@@ -49,3 +49,12 @@ addEventListener('hashchange', () => {
 export function useRoute(): Route {
   return parse(useSyncExternalStore(subscribe, () => location.hash))
 }
+
+/**
+ * The page that a phone of the site shows, alone: `?phone=button`. Not in the hash, which the
+ * links of the examples change.
+ */
+export const phoneUrl = (screen: string): string => `?phone=${encodeURIComponent(screen)}`
+
+/** What this page shows in a phone, or null: it is the site. */
+export const phoneScreen = (): string | null => new URLSearchParams(location.search).get('phone')

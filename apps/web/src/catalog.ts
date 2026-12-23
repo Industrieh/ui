@@ -6,6 +6,8 @@ import { type Doc, docs } from './docs'
 export interface Example {
   /** `button.tsx` */
   file: string
+  /** `button` */
+  name: string
   Live: ComponentType
   code: string
 }
@@ -20,6 +22,8 @@ export interface Entry {
   files: string[]
   /** Only in `@industrieh/ui-react/desktop`. */
   desktop?: boolean
+  /** On a phone, it touches the edges of the screen: a bar, a whole page. */
+  edges?: boolean
   main: Example
   more: (Example & { title: string; note: string })[]
   doc: Doc
@@ -43,12 +47,18 @@ const sources = import.meta.glob<string>('./examples/*.tsx', {
 
 type Meta = Omit<Entry, 'main' | 'more' | 'doc'>
 
-const example = (name: string): Example => {
+/** An example by the name of its file: `button.busy`. */
+export const findExample = (name: string): Example | undefined => {
   const path = `./examples/${name}.tsx`
   const Live = modules[path]
   const code = sources[path]
-  if (!Live || code === undefined) throw new Error(`No example in ${path}`)
-  return { file: `${name}.tsx`, Live, code }
+  return Live && code !== undefined ? { file: `${name}.tsx`, name, Live, code } : undefined
+}
+
+const example = (name: string): Example => {
+  const found = findExample(name)
+  if (!found) throw new Error(`No example in examples/${name}.tsx`)
+  return found
 }
 
 const entry = (meta: Meta): Entry => {
@@ -213,12 +223,14 @@ const GROUPS: { title: string; entries: Meta[] }[] = [
         name: 'AppBar',
         use: 'The header, the same in every app: logo, name, pages, actions.',
         files: ['app-bar'],
+        edges: true,
       },
       {
         id: 'page',
         name: 'Page',
         use: 'The body of a screen: its width, its title, its main action.',
         files: ['page'],
+        edges: true,
       },
       {
         id: 'side-nav',
