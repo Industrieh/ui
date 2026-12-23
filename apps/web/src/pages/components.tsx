@@ -7,6 +7,8 @@ import {
   Icon,
   type IconName,
   Kbd,
+  Notice,
+  Segmented,
   Select,
   SideNav,
   Tabs,
@@ -18,11 +20,13 @@ import api from 'virtual:api'
 import { entries, type Entry, type Example, groups } from '../catalog'
 import type { Doc } from '../docs'
 import { Code } from '../site/code'
+import { Phone } from '../site/phone'
 import { Picto } from '../site/pictos'
 import { Props } from '../site/props'
 import { rich } from '../site/rich'
-import { href } from '../site/route'
+import { href, phoneUrl } from '../site/route'
 import { Part } from '../site/section'
+import { useInPhone, useSettings } from '../site/settings'
 
 /** The id of the overview in the menus: no component has it. */
 const ALL = 'all'
@@ -140,8 +144,49 @@ const SECTIONS = [
 
 const jump = (section: string) => document.getElementById(section)?.scrollIntoView()
 
+/** Computer or phone, for every example at once. */
+function ScreenChoice() {
+  const { screen, setScreen } = useSettings()
+  return (
+    <Segmented
+      label="Show the examples on"
+      value={screen}
+      onChange={setScreen}
+      options={[
+        { value: 'computer', label: 'Computer' },
+        { value: 'phone', label: 'Phone' },
+      ]}
+    />
+  )
+}
+
+/** An example in a phone, and a way to open it alone, on a real one. */
+function InPhone({ name, example, size }: { name: string; example: Example; size?: 'short' }) {
+  return (
+    <div className="flex flex-col gap-4 rounded-block border border-line p-2 sm:p-6">
+      <Phone screen={example.name} label={`${name}, on a phone`} size={size} />
+      <p className="text-center text-sm text-muted">
+        <a className="underline" href={phoneUrl(example.name)} target="_blank" rel="noreferrer">
+          Open the screen alone
+        </a>
+      </p>
+    </div>
+  )
+}
+
 /** An example, live, then its code. */
-function Demo({ name, example }: { name: string; example: Example }) {
+function Demo({
+  name,
+  example,
+  phone,
+  size,
+}: {
+  name: string
+  example: Example
+  /** In a phone, instead of in the page. */
+  phone: boolean
+  size?: 'short'
+}) {
   const { Live, file, code } = example
   return (
     <Tabs
@@ -150,7 +195,9 @@ function Demo({ name, example }: { name: string; example: Example }) {
         {
           id: 'preview',
           label: 'Preview',
-          content: (
+          content: phone ? (
+            <InPhone name={name} example={example} size={size} />
+          ) : (
             <div className="relative flex min-h-48 flex-col justify-center overflow-hidden rounded-block border border-line p-4 sm:p-8">
               {/* A block, so that a lone button keeps its width. */}
               <div className="min-w-0">
@@ -241,6 +288,8 @@ function Reference({ entry, section }: { entry: Entry; section?: string }) {
   const previous = entries[at - 1]
   const next = entries[at + 1]
   const { doc, name } = entry
+  const inPhone = useInPhone()
+  const phone = inPhone && !entry.desktop
   const documented = api.filter((c) => entry.files.includes(c.file))
   const from = entry.desktop ? '@industrieh/ui-react/desktop' : '@industrieh/ui-react'
 
@@ -286,7 +335,13 @@ function Reference({ entry, section }: { entry: Entry; section?: string }) {
           ))}
         </nav>
 
-        <Demo name={name} example={entry.main} />
+        {entry.desktop && inPhone && (
+          <Notice tone="info" title="Only in a desktop app.">
+            {name} stays shown as on a computer.
+          </Notice>
+        )}
+
+        <Demo name={name} example={entry.main} phone={phone} />
 
         {documented.length > 0 && (
           <Code
@@ -309,7 +364,7 @@ function Reference({ entry, section }: { entry: Entry; section?: string }) {
                   <h3 className="font-semibold">{example.title}</h3>
                   <p className="max-w-[75ch] text-muted">{rich(example.note)}</p>
                 </div>
-                <Demo name={example.title} example={example} />
+                <Demo name={example.title} example={example} phone={phone} size="short" />
               </div>
             ))}
           </div>
@@ -386,6 +441,9 @@ export function Components({ id, section }: { id?: string; section?: string }) {
       </div>
       <div className="hidden md:block">
         <div className="sticky top-6 max-h-[calc(100vh-48px)] overflow-y-auto pb-6 [scrollbar-width:none]">
+          <div className="mb-5">
+            <ScreenChoice />
+          </div>
           <SideNav
             label="Components"
             value={entry.id}

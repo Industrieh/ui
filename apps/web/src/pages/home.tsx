@@ -43,7 +43,8 @@ import { type ReactNode, useState } from 'react'
 
 import { ACCENT_CHOICES, type AccentChoice } from '../site/accents'
 import { Install } from '../site/install'
-import { href } from '../site/route'
+import { Phone } from '../site/phone'
+import { href, phoneUrl } from '../site/route'
 import { useSettings } from '../site/settings'
 
 /** Components are the exports whose name starts with a capital: Button, ListRow, UiProvider. */
@@ -758,6 +759,36 @@ function Desktop() {
   )
 }
 
+/* ----------------------------------------------------------------- phone */
+
+function OnPhone() {
+  const { setScreen } = useSettings()
+  return (
+    <section className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="flex flex-col items-start gap-6">
+        <Heading title="The same components, on a phone">
+          Controls grow to 44px for the thumb, rows fold, details take the whole screen. This small
+          app works: open a ticket, mark it as done, undo it.
+        </Heading>
+        {/* On a phone, the app takes the screen instead of a drawing of a phone. */}
+        <div className="md:hidden">
+          <Button icon="external" href={phoneUrl('app')}>
+            Open the app
+          </Button>
+        </div>
+        <div className="hidden md:block">
+          <Button icon="overview" href={component('button')} onClick={() => setScreen('phone')}>
+            See the components on a phone
+          </Button>
+        </div>
+      </div>
+      <div className="hidden md:block">
+        <Phone screen="app" label="A small app, on a phone" />
+      </div>
+    </section>
+  )
+}
+
 /* ------------------------------------------------------------------- end */
 
 function End() {
@@ -790,6 +821,7 @@ export function Home() {
       <Bento />
       <Language />
       <Desktop />
+      <OnPhone />
       <End />
     </div>
   )

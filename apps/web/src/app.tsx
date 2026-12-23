@@ -4,6 +4,7 @@ import { Components } from './pages/components'
 import { Foundations } from './pages/foundations'
 import { Home } from './pages/home'
 import { Start } from './pages/start'
+import { AccentStyle } from './site/accent-style'
 import { ACCENT_CHOICES } from './site/accents'
 import { npm, REPO } from './site/links'
 import { href, type Route, useRoute } from './site/route'
@@ -27,12 +28,10 @@ export function App() {
 function Shell() {
   const route = useRoute()
   const { theme, accent, locale, setTheme, setAccent, setLocale } = useSettings()
-  const css = ACCENT_CHOICES.find((c) => c.id === accent)?.css
 
   return (
     <UiProvider locale={locale}>
-      {/* Not how an app imports its accent: the site switches it on the fly. */}
-      {css && <style>{css}</style>}
+      <AccentStyle />
       <AppBar
         name="ui"
         homeHref="#/"
