@@ -78,6 +78,15 @@ test('every variable in use exists', () => {
   expect([...used].filter((name) => !defined.includes(`${name}:`))).toEqual([])
 })
 
+test('a token is only changed under its full name', () => {
+  const css = readFileSync(join(import.meta.dir, '../src/components.css'), 'utf8')
+  const set = [...css.matchAll(/[{;]\s*--([\w-]+):/g)].map((m) => m[1]!)
+  const defined = tokensCss()
+  expect(set.filter((name) => defined.includes(`--ih-${name}:`))).toEqual([])
+  // On a phone, the controls are taller.
+  expect(css).toContain('.ih-root{--ih-control-height:var(--ih-control-height-touch)}')
+})
+
 test('an accent never touches the state colors', () => {
   for (const { dark, light } of Object.values(accents)) {
     const names = new Set([...Object.keys(dark), ...Object.keys(light)])
