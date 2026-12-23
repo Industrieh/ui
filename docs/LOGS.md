@@ -7,7 +7,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | Topic                   | State                                    |
 | ----------------------- | ---------------------------------------- |
 | Guidelines              | Approved, in their clean, pastel version |
-| `ui-styles`, `ui-react` | `0.1.0-beta.0` on npm since 2026-12-17   |
+| `ui-styles`, `ui-react` | `0.1.0-beta.1` on npm since 2026-12-23   |
 | Publishing              | Works, from a GitHub release             |
 | `main`                  | Protected: pull request and green CI     |
 | Site                    | Online, updated with each release        |
@@ -17,7 +17,6 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 
 ### To do
 
-- [ ] Publish `0.1.0-beta.1`, when the user decides: approve the checks of the version pull request, merge it, then create the release. It is the first one with the token in the `npm` environment: check that it publishes, and that the site follows.
 - [ ] When leaving the beta (`bunx changeset pre exit`), take `@beta` off the READMEs. A test asks for it.
 - [ ] Protect `main` of starmap too: it has no ruleset.
 - [ ] Move Orbit to `@industrieh/ui-react`.
@@ -27,6 +26,13 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
 
 ## 2026-12-23
+
+### `0.1.0-beta.1` is on npm
+
+- **Done by the user:** the version pull request merged, then the GitHub release `v0.1.0-beta.1`, as a pre-release.
+- **Checked:** the seven jobs of the Release workflow are green. It is the first release with the token in the `npm` environment, and the first one that updates the site: both work. In an empty project, `@beta` installs `0.1.0-beta.1` of both packages with npm and with bun, and `scripts/smoke.mjs` passes on Node 24. The site shows `0.1.0-beta.1`.
+- **To know:** npm took about 5 minutes to serve the packages after the workflow was green ("being processed"). Until then, `@beta` still gives the previous version, and the two packages do not appear at the same moment. `latest` stays on `0.1.0-beta.0`.
+- **Not checked:** the new version in a real app. A direct push to `main` being refused.
 
 ### The site follows the releases
 
