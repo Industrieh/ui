@@ -9,7 +9,7 @@ The design system of all the Industrieh apps: colors, rules, logo and components
 | `@industrieh/ui-react`  | The web components, for React. `/desktop` adds the window bar and the launch screen of Tauri apps. |
 | `@industrieh/ui-styles` | The colors, the font, the CSS, the Tailwind theme and the HeroUI themes. Without React.            |
 
-`apps/web` is the gallery, which is also the site of the design system: how to start, the foundations, and every component with its code, in light and dark. It goes online at https://industrieh.github.io/ui/ on every push to `main` (`.github/workflows/pages.yml`). `brand` holds the logo and the icons.
+`apps/web` is the gallery, which is also the site of the design system: how to start, the foundations, and every component with its code, in light and dark. It goes online at https://industrieh.github.io/ui/ with each release, so it shows the version that is on npm (`.github/workflows/pages.yml`). `brand` holds the logo and the icons.
 
 To know where things stand: [the log](docs/LOGS.md).
 
@@ -105,7 +105,9 @@ Same setup as [starmap](https://github.com/Industrieh/starmap).
 
 1. Changesets land on `main`.
 2. The [Version workflow](.github/workflows/version.yml) opens a `chore: version packages` pull request: it bumps the versions, writes the `CHANGELOG.md` files and deletes the changesets. A bot opens it, so its checks wait for a click: **Approve workflows to run**, on the pull request, again each time `main` moves and the bot updates it. **Merging it publishes nothing.**
-3. Publishing a GitHub release from the resulting commit, with a tag that starts with `v` (`v0.1.0-beta.1`), runs the full check suite and, if green, publishes to npm: `ui-styles` first, then `ui-react`.
+3. Publishing a GitHub release from the resulting commit, with a tag that starts with `v` (`v0.1.0-beta.1`), runs the full check suite and, if green, publishes to npm: `ui-styles` first, then `ui-react`. The site is updated last.
+
+To correct the site without a release: Actions, Pages, "Run workflow". From `main`, it also shows what is not on npm yet.
 
 The repository is in pre-release mode ([`.changeset/pre.json`](.changeset/pre.json), tag `beta`): versions come out as `0.1.0-beta.N`. To leave it, run `bunx changeset pre exit`.
 
@@ -122,7 +124,7 @@ The repository is in pre-release mode ([`.changeset/pre.json`](.changeset/pre.js
 1. Make the repository public.
 2. Settings, Actions, General: tick "Allow GitHub Actions to create and approve pull requests", in the organization first, then in the repository. Leave the permissions of the workflows on "Read repository contents": each one asks for what it needs.
 3. Settings, Environments: create `npm`, with an `NPM_TOKEN` secret allowed to publish in the `@industrieh` scope, and limit it to the tags `v*` ("Deployment branches and tags"). Not a secret of the repository: every workflow could read it. Requiring an approval there is optional.
-4. Settings, Pages, Source: choose "GitHub Actions". The next push to `main` puts the site online.
+4. Settings, Pages, Source: choose "GitHub Actions". Then Settings, Environments, `github-pages`: allow the tags `v*` next to the branch `main`, since a release runs on its tag. The next release puts the site online.
 5. Settings, Rules, Rulesets: create `main`, active, on the default branch, with nobody in the bypass list. Tick:
    - Restrict deletions, Block force pushes, Require linear history;
    - Require a pull request before merging: 0 approvals, squash and rebase only;
