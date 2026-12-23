@@ -2,13 +2,17 @@
 
 The components of the Industrieh design system, for React. Two themes, English and French, behavior from [React Aria](https://react-spectrum.adobe.com/react-aria/).
 
+Every component, live, with its props: https://industrieh.github.io/ui/
+
 ## Install
 
 ```sh
-bun add @industrieh/ui-react @industrieh/ui-styles
+bun add @industrieh/ui-react@beta @industrieh/ui-styles@beta
 # or
-npm install @industrieh/ui-react @industrieh/ui-styles
+npm install @industrieh/ui-react@beta @industrieh/ui-styles@beta
 ```
+
+Keep `@beta` while the versions are betas: without it, npm gives the first one and stays there.
 
 It needs React 19.2 or later.
 

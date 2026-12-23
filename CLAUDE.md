@@ -30,7 +30,7 @@ The `.claude/hooks/log-reminder.ts` hook sends Claude Code back once when it fin
 
 ## Publishing belongs to the user
 
-The packages go to npm, in public, the same way as starmap ([how a release happens](README.md#how-a-release-happens)). Nothing is online yet.
+The packages go to npm, in public, the same way as starmap ([how a release happens](README.md#how-a-release-happens)). The first beta is online since 2026-12-17.
 
 - Never run `bun publish`, `bun run release:publish` or `scripts/publish.ts`, and never create a GitHub release, unless the user asks for it: **a published GitHub release sends the packages to npm**, and a version on npm cannot be taken back.
 - Every change an app can see gets its changeset.
