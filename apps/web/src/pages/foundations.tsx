@@ -14,13 +14,17 @@ interface Token {
 /** The colors that tell a state, apart from the others. */
 const STATES = ['ok', 'warn', 'danger']
 const isState = (name: string) => STATES.some((s) => name === s || name.startsWith(`${s}-`))
+const isIdentity = (name: string) => name.startsWith('identity-')
 
 const COLORS = [
   {
     title: 'Surfaces and text',
-    tokens: tokens.color.tokens.filter((t) => !isState(t.name) && !t.name.startsWith('logo')),
+    tokens: tokens.color.tokens.filter(
+      (t) => !isState(t.name) && !isIdentity(t.name) && !t.name.startsWith('logo'),
+    ),
   },
   { title: 'States', tokens: tokens.color.tokens.filter((t) => isState(t.name)) },
+  { title: 'Identity', tokens: tokens.color.tokens.filter((t) => isIdentity(t.name)) },
   { title: 'Logo', tokens: tokens.color.tokens.filter((t) => t.name.startsWith('logo')) },
 ]
 
@@ -109,7 +113,7 @@ export function Foundations() {
 
       <Part
         title="Color"
-        intro="Color signals, it does not decorate. Green says it is done, amber that it needs a look, red that it is broken. Always with a word or an icon. The swatches follow the theme and the accent chosen at the top; the values are those of bone."
+        intro="Color signals, it does not decorate. Green says it is done, amber that it needs a look, red that it is broken. Always with a word or an icon. The five identity colors say who a mark belongs to, never a state, and always come with a name. The swatches follow the theme and the accent chosen at the top; the values are those of bone."
       >
         <div className="flex flex-col gap-6">
           {COLORS.map((group) => (

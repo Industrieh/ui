@@ -1,7 +1,9 @@
 import * as React from 'react'
 
+import { cx } from '../lib/cx'
+
 export interface ProgressProps {
-  /** Says the total in words: "8 points out of 25". */
+  /** Says the total in words: "8 points out of 25". With `limit`, says it too: "64%, can be repaired up to 80%". */
   label: string
   /** What a full bar stands for. */
   total: number
@@ -12,21 +14,35 @@ export interface ProgressProps {
     /** The state it stands for. */
     tone: 'ok' | 'warn' | 'danger' | 'muted'
   }[]
+  /** A ceiling the bar cannot go past, as a share of `total`: a mark is drawn there. */
+  limit?: number
+  /** `small`: 96px wide and thinner, for one bar on each row of a list or a table. */
+  size?: 'normal' | 'small'
 }
 
 /** Progress in a single bar, split by state. Always next to the number. */
-export function Progress({ label, total, parts }: ProgressProps): React.JSX.Element {
+export function Progress({
+  label,
+  total,
+  parts,
+  limit,
+  size = 'normal',
+}: ProgressProps): React.JSX.Element {
+  const share = (value: number) => `${Math.min(100, (value / Math.max(total, 1)) * 100)}%`
   return (
-    <div className="ih-progress" role="img" aria-label={label}>
+    <div
+      className={cx('ih-progress', size === 'small' && 'ih-progress--small')}
+      role="img"
+      aria-label={label}
+    >
       {parts
         .filter((p) => p.value > 0)
         .map((p, i) => (
-          <span
-            key={i}
-            className={`ih-progress--${p.tone}`}
-            style={{ width: `${Math.min(100, (p.value / Math.max(total, 1)) * 100)}%` }}
-          />
+          <span key={i} className={`ih-progress--${p.tone}`} style={{ width: share(p.value) }} />
         ))}
+      {limit !== undefined && limit < total && (
+        <i className="ih-progress__limit" style={{ left: share(limit) }} />
+      )}
     </div>
   )
 }

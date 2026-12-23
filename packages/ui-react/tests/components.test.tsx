@@ -12,9 +12,12 @@ import {
   Combobox,
   DateField,
   Figure,
+  Identity,
   Menu,
+  Progress,
   Select,
   Slider,
+  Tier,
   Toast,
   Tooltip,
   Tree,
@@ -232,4 +235,47 @@ test('Toast: closes by itself, and waits while hovered', async () => {
   } finally {
     vi.useRealTimers()
   }
+})
+
+test('Tier: lights as many marks as its value, and is read by its label', () => {
+  show(
+    <Tier value={3} max={4} label="Tier A, 3 out of 4">
+      A
+    </Tier>,
+  )
+  const tier = screen.getByRole('img', { name: 'Tier A, 3 out of 4' })
+  expect(tier.querySelectorAll('.ih-tier__marks > span')).toHaveLength(4)
+  expect(tier.querySelectorAll('.ih-tier__on')).toHaveLength(3)
+})
+
+test('Tier: a value out of range stays within the marks', () => {
+  show(<Tier value={9} max={3} label="Top" />)
+  expect(screen.getByRole('img', { name: 'Top' }).querySelectorAll('.ih-tier__on')).toHaveLength(3)
+})
+
+test('Progress: limit draws a mark at its place, small makes it thin', () => {
+  show(
+    <Progress
+      label="64%, can be repaired up to 80%"
+      total={100}
+      limit={80}
+      size="small"
+      parts={[{ value: 64, tone: 'muted' }]}
+    />,
+  )
+  const bar = screen.getByRole('img', { name: '64%, can be repaired up to 80%' })
+  expect(bar.className).toContain('ih-progress--small')
+  expect(bar.querySelector<HTMLElement>('.ih-progress__limit')?.style.left).toBe('80%')
+})
+
+test('Progress: no mark when the limit is the whole bar', () => {
+  show(<Progress label="Full" total={100} limit={100} parts={[{ value: 50, tone: 'ok' }]} />)
+  expect(screen.getByRole('img', { name: 'Full' }).querySelector('.ih-progress__limit')).toBeNull()
+})
+
+test('Identity: the name is read, the swatch is not', () => {
+  show(<Identity color={2}>Harbor</Identity>)
+  const name = screen.getByText('Harbor')
+  expect(name.className).toContain('ih-identity--2')
+  expect(name.querySelector('.ih-identity__swatch')?.getAttribute('aria-hidden')).toBe('true')
 })
