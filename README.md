@@ -90,9 +90,10 @@ bun run check    # build, format, lint, types and tests: run it before pushing
 ## Changing the design
 
 1. A color or a size: `packages/ui-styles/tokens.json`. A rule: `docs/guidelines.md`. A component: `packages/ui-react`.
-2. Look at the result in the gallery, then run `bun run check`.
-3. Run `bun run changeset` and say what changes, in one sentence.
-4. Log it in `docs/LOGS.md`, and in `docs/decisions.md` if it is a choice.
+2. For a component, read its page of the gallery again: `bun run docs:review` ([how](docs/component-docs.md)).
+3. Look at the result in the gallery, then run `bun run check`.
+4. Run `bun run changeset` and say what changes, in one sentence.
+5. Log it in `docs/LOGS.md`, and in `docs/decisions.md` if it is a choice.
 
 **A pull request that changes a published package carries a changeset.** Without one, the change is merged and never released. Docs, tests, CI and the gallery need none. Never edit a `version` field by hand: that is what `bun run changeset:version` is for.
 

@@ -10,6 +10,7 @@
       "Bash(bun run typecheck)",
       "Bash(bun run lint)",
       "Bash(bun run fmt*)",
+      "Bash(bun run docs:review*)",
       "Bash(git status*)",
       "Bash(git diff*)",
       "Bash(git log*)"
@@ -32,6 +33,11 @@
             "type": "command",
             "command": "bun",
             "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/log-reminder.ts"]
+          },
+          {
+            "type": "command",
+            "command": "bun",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/docs-reminder.ts"]
           }
         ]
       }

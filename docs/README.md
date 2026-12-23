@@ -1,10 +1,11 @@
 # Documentation
 
-| Page                           | Read it for                                           |
-| ------------------------------ | ----------------------------------------------------- |
-| [guidelines.md](guidelines.md) | The design rules: color, text, shapes, voice, screens |
-| [LOGS.md](LOGS.md)             | Where things stand, and what was done, day by day     |
-| [decisions.md](decisions.md)   | What was chosen, what was ruled out, and why          |
-| [method.md](method.md)         | How to work on a screen with Claude                   |
+| Page                                   | Read it for                                            |
+| -------------------------------------- | ------------------------------------------------------ |
+| [guidelines.md](guidelines.md)         | The design rules: color, text, shapes, voice, screens  |
+| [component-docs.md](component-docs.md) | Changing or adding a component: keeping its page right |
+| [LOGS.md](LOGS.md)                     | Where things stand, and what was done, day by day      |
+| [decisions.md](decisions.md)           | What was chosen, what was ruled out, and why           |
+| [method.md](method.md)                 | How to work on a screen with Claude                    |
 
 The values (colors, sizes, radii) are not in these pages but in [`tokens.json`](../packages/ui-styles/tokens.json). The logo is in [`brand/`](../brand/README.md).
