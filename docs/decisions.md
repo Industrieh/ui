@@ -2,6 +2,16 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-23: colors in the blocks of code
+
+**The code of the site has syntax colors**, the user asked: all white, it is not pleasant to read. It replaces "Code without syntax colors", below.
+
+**Four colors, no more:** words of the language, text between quotes, components and tags, props. Signs and comments are `muted`, the rest is the color of the text. They stay at least 30 degrees from green, amber and red, so that a word of code never looks like a state. Most ready-made themes put red or green everywhere.
+
+**They are tokens, `code-*`**, not colors of the site: the rule against hard-coded colors holds there too, and an app that shows code will need them. Ruled out: the identity colors, which are for marks and never for text.
+
+**With sugar-high, pinned to an exact version.** A few kilobytes, no dependency, and it gives words rather than HTML, so nothing is injected in the page. Ruled out: Shiki, more exact but much heavier, for short examples; a highlighter of our own, to maintain.
+
 ## 2026-12-23: the design system on claude.ai is built from here
 
 **A command builds it, and every change that it shows sends it again**, the user asked: it must always be up to date. `bun run design-system` writes every file from the repository; Claude sends them with the artifact tools. It replaces the copy written by hand, in French, that lacked a dozen components.

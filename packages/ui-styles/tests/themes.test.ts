@@ -40,6 +40,10 @@ describe.each(THEMES)('%s theme', (theme) => {
       ['warn', 'block'],
       ['danger', 'block'],
       ['on-danger', 'danger'],
+      ...['code-keyword', 'code-string', 'code-name', 'code-property'].flatMap((code) => [
+        [code, 'block'],
+        [code, 'head'],
+      ]),
     ])('%s is readable on %s', (text, ground) => {
       expect(contrast(c[text]!, c[ground]!)).toBeGreaterThanOrEqual(4.5)
     })
@@ -144,5 +148,16 @@ describe.each(THEMES)('identity colors, %s theme', (theme) => {
     const hues = identity.map((name) => hue(c[name]!))
     for (const [i, x] of hues.entries())
       for (const y of hues.slice(i + 1)) expect(apart(x, y)).toBeGreaterThanOrEqual(28)
+  })
+})
+
+describe.each(THEMES)('code colors, %s theme', (theme) => {
+  const c = palette(theme)
+  const code = Object.keys(c).filter((name) => name.startsWith('code-'))
+
+  // Code is full of words: none of them may look like a success or an error.
+  test.each(['ok', 'warn', 'danger', 'logo-eye'])('none is close to %s', (state) => {
+    expect(code).toHaveLength(4)
+    for (const name of code) expect(apart(hue(c[name]!), hue(c[state]!))).toBeGreaterThanOrEqual(30)
   })
 })

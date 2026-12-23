@@ -7,7 +7,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | Topic                   | State                                    |
 | ----------------------- | ---------------------------------------- |
 | Guidelines              | Approved, in their clean, pastel version |
-| `ui-styles`, `ui-react` | `0.1.0-beta.1` on npm since 2026-12-23   |
+| `ui-styles`, `ui-react` | `0.1.0-beta.2` on npm since 2026-12-23   |
 | Publishing              | Works, from a GitHub release             |
 | `main`                  | Protected: pull request and green CI     |
 | Site                    | Online, updated with each release        |
@@ -26,6 +26,15 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
 
 ## 2026-12-23
+
+### Colors in the blocks of code
+
+- **Request:** syntax colors in the documentation, the code all white is not pretty. A pull request, a preview to look at, and the user decides on the merge.
+- **Done:** four tokens, `code-keyword`, `code-string`, `code-name` and `code-property`, with their group in the foundations and their rule in the guidelines. The blocks of code of the site use them (`apps/web/src/site/highlight.ts`, with `sugar-high`): TypeScript, CSS, HTML and commands, from the name of the file. Minor changeset for `ui-styles`.
+- **Tests:** contrast of 4.5:1 on `block` and `head` and distance to the states, in both themes; the colored words of every example, put back together, give the exact code.
+- **Checked:** `bun run check`. In Chromium, on the built site: Get started and the code of an example, dark with bone, light with violet, dark at 390px; what Copy gives is what is shown; no console error, no horizontal scroll.
+- **Not checked:** the "Phone" switch, which does not change the blocks of code.
+- **Also found:** `0.1.0-beta.2` is on npm, released by the user. The table above follows.
 
 ### The design system on claude.ai, built from here
 
