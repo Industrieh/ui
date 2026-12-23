@@ -81,6 +81,7 @@ A share on every row of a list, like the health of an item, is a number with a s
 
 - Radii: `radius-block` for boxes, `radius-notice` for messages and menus, `radius-control` for buttons and fields, `radius-inner` inside a control. The smaller the item, the smaller the radius.
 - `space-4` (16px) between two boxes and inside a box.
+- `space-2` (8px) between two buttons side by side: the focus ring of one does not touch the other.
 - Controls are 36px high on a computer and 44px on a phone: `control-height` takes care of it.
 - Content is aligned left, up to `page-width`. Never a box inside a box.
 
@@ -88,7 +89,7 @@ A share on every row of a list, like the health of an item, is a number with a s
 
 - **On**: what is chosen or turned on has an outline, `control` or `action`, on top of its background. Two grounds side by side are too close for many eyes: a background alone never tells a choice.
 - **Hover**: the background changes slightly, nothing moves or grows. It is a comfort: a finger and a keyboard never see it.
-- **Focus**: a solid 2px `ink` ring, visible on every background, and whole. It goes inside an item that touches the edge of a box, as round as the box, or that is in a list that scrolls: outside, it would be cut.
+- **Focus**: a solid 2px `ink` ring, visible on every background, and whole. It goes inside an item that touches the edge of a box, as round as the box, or that is in a list that scrolls: outside, it would be cut. Inside too when another choice is right next to it, as in `Segmented` or in a calendar: outside, it would cover its outline.
 - **In progress**: `busy` on the button, with a text that says what is happening. It turns while something really runs, never as a decoration or in a demo.
 - **Disabled**: the reason is written next to it. A button that turns off when it is pressed keeps the focus, with `aria-disabled`.
 - Motion is short, `fast` and `move`, and only answers an action. It stops with `prefers-reduced-motion`.

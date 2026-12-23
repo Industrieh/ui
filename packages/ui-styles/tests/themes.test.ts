@@ -156,6 +156,20 @@ test('in a high contrast theme, no text sits on a background of its own by accid
   expect(full.filter((name) => !handled.includes(`.${name}`))).toEqual([])
 })
 
+// What is on is painted in Highlight there, and a ring of the usual color is lost on it.
+test('in a high contrast theme, the focus is seen on what is on', () => {
+  const forced = rules(css.slice(css.indexOf('@media(forced-colors:active){')))
+  const classes = (part: string) =>
+    forced
+      .filter(([, rule]) => rule.includes(part))
+      .flatMap(([selector]) => selector.match(/\.ih-[\w-]+/g) ?? [])
+  // Highlight is how these two show the focus, and the ring of a day is outside of it.
+  const without = new Set(['.ih-option', '.ih-date__part', '.ih-day'])
+  const on = classes('background:Highlight').filter((name) => !without.has(name))
+  expect(on).toContain('.ih-wtab--on')
+  expect(on.filter((name) => !classes('outline-color:HighlightText').includes(name))).toEqual([])
+})
+
 // Only the tokens know the themes: without data-theme, an app follows the one of the computer.
 test('no component asks which theme is on', () => {
   expect(css).not.toContain('data-theme')

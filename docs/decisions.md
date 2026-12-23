@@ -34,7 +34,9 @@ The user asked for the whole design to be gone through: every accessibility crit
 
 **What scrolls shows the current tab, and whole what the keyboard reaches** (`lib/in-view.ts`), in `AppBar`, `Tabs`, `WindowBar`, `Board` and `Tree`. A browser is satisfied with a piece of it, and on a `Board` the arrow keys move the card instead of scrolling. Only the row or the board moves, never the page, and never under a finger or a mouse: what is being pressed would slide away. Ruled out: a "More" menu for the tabs, one more step to go anywhere.
 
-**The close button of a `WindowBar` tab has its own place**, even when it does not show, and that place opens the tab until then. It used to lie over the end of the name, where half of a short tab closed the project. Ruled out: showing it on every tab, one more cross per project to look at.
+**The close button of a `WindowBar` tab has its own place**, even when it does not show, and that place opens the tab until then. It used to lie over the end of the name: on a short one, half of it closed the project. Ruled out: showing it on every tab, one more cross per project to look at.
+
+**The focus ring goes inside what has a neighbor**: a choice of `Segmented` or `Filters`, a day of `DateField`, the Move button of a card. Outside, it covered the outline of the choice next to it. The day that is chosen keeps it outside: on the accent, it would not be seen. In `WindowBar`, it goes around the whole tab, not around its name. In a high contrast theme, what is on is painted in `Highlight`, where only a ring in `HighlightText` is seen. Ruled out: more space between the choices, which would no longer look like one control.
 
 **On a phone, the search of `AppBar` has its own row.** It used to disappear, and with it a way to find a page. Ruled out: a magnifier that opens it, one more step for the same thing.
 

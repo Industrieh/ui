@@ -1,7 +1,7 @@
 {
   "accordion": {
     "code": "479c2c58801d",
-    "style": "6984602c37d1"
+    "style": "615776c0287a"
   },
   "app-bar": {
     "code": "363a003ddcfa",
@@ -13,7 +13,7 @@
   },
   "board": {
     "code": "8fbd97234942",
-    "style": "b2ef94afeb12"
+    "style": "9bea3f4f913f"
   },
   "box": {
     "code": "93798e24cfe5",
@@ -29,7 +29,7 @@
   },
   "combobox": {
     "code": "04d5b5fb0fef",
-    "style": "04d5ecbc2492"
+    "style": "80bb01dd489d"
   },
   "counter": {
     "code": "eb4e40f1c96a",
@@ -37,7 +37,7 @@
   },
   "date-field": {
     "code": "be1ceb591a6f",
-    "style": "62df1c400ad7"
+    "style": "6ad1c144a52f"
   },
   "dial": {
     "code": "47cd6cd45b50",
@@ -57,7 +57,7 @@
   },
   "field": {
     "code": "2d6da7820595",
-    "style": "9d4fed8037ec"
+    "style": "0183075a1a1f"
   },
   "figure": {
     "code": "a7e86a95be0b",
@@ -65,7 +65,7 @@
   },
   "filters": {
     "code": "205cf04e58e6",
-    "style": "eea416e81cfc"
+    "style": "61cbcc0ddf8f"
   },
   "health-bars": {
     "code": "d5014fae1170",
@@ -125,11 +125,11 @@
   },
   "segmented": {
     "code": "434357556207",
-    "style": "b6ee805a821e"
+    "style": "ab6f843ee889"
   },
   "select": {
     "code": "27a72fae737f",
-    "style": "04d5ecbc2492"
+    "style": "80bb01dd489d"
   },
   "setting": {
     "code": "bf89c02c9a3f",
@@ -137,7 +137,7 @@
   },
   "side-nav": {
     "code": "10846af5a102",
-    "style": "72ed18fb4a0b"
+    "style": "f5cef4057cc9"
   },
   "slider": {
     "code": "7230927df404",
@@ -185,7 +185,7 @@
   },
   "tree": {
     "code": "c9bf5d97a51b",
-    "style": "7895c803e35e"
+    "style": "470d19a3a3ae"
   },
   "ui-provider": {
     "code": "b5fdd9a94055",
@@ -193,6 +193,6 @@
   },
   "window-bar": {
     "code": "ca7b60b4484a",
-    "style": "cfe1ef2a3f2b"
+    "style": "93c653aba5bf"
   }
 }

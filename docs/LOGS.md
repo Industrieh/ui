@@ -25,6 +25,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Draw the Releases page of Orbit.
 - [ ] Try the components in a real Tauri window.
 - [ ] Go through the site with a screen reader, VoiceOver and NVDA, then in Safari and in Firefox.
+- [ ] Decide whether the checks made in a browser (focus, contrast, size of the targets) join the CI: it means Playwright as a dependency.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
 
 ## 2026-12-23
@@ -37,7 +38,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
   - out of reach: moving a card without dragging or a keyboard, the search of `AppBar` on a phone, going past a bar, the end of a list that a bar covers, a `Toast` gone after 6 seconds;
   - lost: the focus when a button turns off, when a toast or a drawer closes; the words of a toast or of an error, which screen readers did not read;
   - nothing planned for more contrast or for the high contrast themes of Windows;
-  - three plain bugs: in `WindowBar`, the close button covered half of a short tab and closed the project of whoever clicked its name; in the light theme without `data-theme`, counters and avatars could hardly be seen; the corners of a box cut the focus ring.
+  - three plain bugs: in `WindowBar`, the close button covered half of a short name, and a click there closed the project; in the light theme without `data-theme`, counters and avatars could hardly be seen; the corners of a box cut the focus ring.
 - **Done:** every component, its style, the tokens, the site and its examples. The list for the apps is in the changeset, `minor` for both packages, and the reasons are in the decisions. The guidelines have a section on accessibility. On the site, the list on the left keeps the current page in sight, and `/` no longer jumps to the search.
 - **Tests:** axe on every example, as it comes and open, and what is written on a control has to be in its name. What is said, where the focus goes, what a finger, a key or a dictated word does, in `accessibility.test.tsx`. The contrast of every pair of colors, in each theme and with more contrast. No text that disappears in a high contrast theme. No component that asks which theme is on.
 - **Checked:** `bun run check`. In Chromium, on the built site:
@@ -47,6 +48,10 @@ What was done, day by day, the most recent at the top. Choices and their reasons
   - 320px wide, the same as a zoom of 400%, then with the text spacing of WCAG: nothing cut;
   - the size of each target: 24px at least, and 44px for a finger, except the values of a `Horizon` (39px wide), the row of an `Accordion` (43px) and two buttons side by side (42px);
   - each page of the components read again and looked at, on a computer in the dark theme and on a phone in the light one; everything that opens, open; then in the high contrast themes and with more contrast.
+- **Looked at again before asking for the merge**, on pictures of before and after: some focus rings touched or covered what was next to them. So the focus was measured, on the 170 stops of Tab of the examples in 8 settings, then on 6 pages of the site: how many pixels change by 3:1 when it arrives, against a 2px line all around (WCAG 2.4.13, level AAA).
+  - Found: nothing at all on what is on in the high contrast themes, painted by the first version of this work; half of the ring on a field in error; a ring on the name only in `WindowBar`; a ring over the next choice in `Segmented`, `Filters` and `DateField`, over the edge of the card for the Move button of a `Board`; a ring under the bottom of the window.
+  - Corrected, and rounded on a link in a text. The lowest is now 0.77 of a full line, for a row of a list: a ring drawn inside is a little shorter than the edge. So level AAA is close, not reached everywhere. A link that wraps on two lines is measured badly, and was looked at: its ring is whole. A test asks for a ring on whatever is painted in `Highlight`.
+  - The other checks were run again: axe in two settings, the 29 behaviors, 320px wide, the rings that are cut; and the 11 pages concerned were read and looked at.
 - **Sent to claude.ai:** the 52 files that differ, among them the tokens, the guidelines, the styles and the components. Its 50 previews run without an error and with nothing against WCAG, in both themes. Opened in a check of its real page: Overview in light and dark, Components in dark, no error.
 - **Shown:** the built site, as a private page on claude.ai, for the user to decide on the merge.
 - **Not checked:** a screen reader, which is the main thing left: only names, roles and announcements were read, not heard. Safari, Firefox, a real phone, a real Windows theme (Chromium imitates it), a real Tauri window. The checks in the browser were made by hand and by scripts that are not kept: the CI does not run them.
