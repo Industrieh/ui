@@ -45,6 +45,14 @@ Five more colors, `identity-1` to `identity-5`, say who a mark belongs to: a sid
 - On marks and swatches only: never on a button, a tab or a text. The accent of the app is for what you can do.
 - Mine against the others needs no identity color: the color of the text against `muted`.
 
+### Code
+
+A block of code is the one place where color tells the kind of a word: `code-keyword`, `code-string`, `code-name` for components and tags, `code-property` for props and attributes. Signs and comments are `muted`, the rest is `ink`.
+
+- Only inside a block of code, on `block` or `head`. Code in the middle of a sentence stays plain.
+- None is green, amber or red: a word of code is never a state. A test checks it.
+- A command to type has only its first word in color.
+
 ### One accent per app
 
 An app can replace bone with its own color, for `action` and `accent` only: violet, blue, teal, orchid or rose. WargameApp has violet. States stay green, amber and red, so an accent is never one of these three colors. Teal is the closest it gets to green, and rose to red: each one far enough from the state next to it not to be mistaken for it.

@@ -21,6 +21,7 @@ export function Install() {
   const [tool, setTool] = useState('bun')
   return (
     <Code
+      language="shell"
       title={
         <Segmented
           label="Package manager"

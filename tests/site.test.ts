@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { readApi } from '../apps/web/scripts/api'
 import { blocks, compare, describe, pending, readRules } from '../apps/web/scripts/reviews'
 import { docs } from '../apps/web/src/docs'
+import { highlight, languageOf } from '../apps/web/src/site/highlight'
 
 const web = join(import.meta.dir, '../apps/web/src')
 const api = readApi()
@@ -152,4 +153,43 @@ test('the style of a component is found, with its conditions', () => {
     'ih-btn',
     'ih-date',
   ])
+})
+
+/** The code, put back together from its colored words. */
+const back = (code: string, file: string) =>
+  highlight(code, languageOf(file))
+    .map((line) => line.map((word) => word.text).join(''))
+    .join('\n')
+
+/** The color of a word in a code. */
+const color = (code: string, language: Parameters<typeof highlight>[1], text: string) =>
+  highlight(code, language)
+    .flat()
+    .find((word) => word.text === text)?.color
+
+test('the colors of the code never change the code', () => {
+  const dir = join(web, 'examples')
+  const files = readdirSync(dir)
+  expect(files.length).toBeGreaterThan(50)
+  for (const file of files) {
+    const code = readFileSync(join(dir, file), 'utf8').trim()
+    expect(back(code, file)).toBe(code)
+  }
+  for (const [code, file] of [
+    ["@import 'a.css';\n\n@import 'b.css';", 'app.css'],
+    ['<html data-theme="dark">\n  <body></body>\n</html>', 'index.html'],
+  ] as const)
+    expect(back(code, file)).toBe(code)
+})
+
+test('each language has its colors', () => {
+  const tsx = "import { Box } from 'ui'\nconst a = <Box title={b} />"
+  expect(color(tsx, 'typescript', 'import')).toBe('text-code-keyword')
+  expect(color(tsx, 'typescript', 'ui')).toBe('text-code-string')
+  expect(color(tsx, 'typescript', 'Box')).toBe('text-code-name')
+  expect(color(tsx, 'typescript', 'title')).toBe('text-code-property')
+  expect(color("@import 'a';", 'css', 'import')).toBe('text-code-keyword')
+  expect(color('<body class="a">', 'html', 'body')).toBe('text-code-name')
+  expect(color('bun add ui', 'shell', 'bun')).toBe('text-code-keyword')
+  expect(color('bun add ui', 'shell', 'add')).toBeUndefined()
 })
