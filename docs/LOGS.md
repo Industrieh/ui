@@ -47,6 +47,8 @@ What was done, day by day, the most recent at the top. Choices and their reasons
   - 320px wide, the same as a zoom of 400%, then with the text spacing of WCAG: nothing cut;
   - the size of each target: 24px at least, and 44px for a finger, except the values of a `Horizon` (39px wide), the row of an `Accordion` (43px) and two buttons side by side (42px);
   - each page of the components read again and looked at, on a computer in the dark theme and on a phone in the light one; everything that opens, open; then in the high contrast themes and with more contrast.
+- **Sent to claude.ai:** the 52 files that differ, among them the tokens, the guidelines, the styles and the components. Its 50 previews run without an error and with nothing against WCAG, in both themes. Opened in a check of its real page: Overview in light and dark, Components in dark, no error.
+- **Shown:** the built site, as a private page on claude.ai, for the user to decide on the merge.
 - **Not checked:** a screen reader, which is the main thing left: only names, roles and announcements were read, not heard. Safari, Firefox, a real phone, a real Windows theme (Chromium imitates it), a real Tauri window. The checks in the browser were made by hand and by scripts that are not kept: the CI does not run them.
 
 ### Colors in the blocks of code
