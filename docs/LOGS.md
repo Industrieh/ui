@@ -33,6 +33,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - **Done:** four tokens, `code-keyword`, `code-string`, `code-name` and `code-property`, with their group in the foundations and their rule in the guidelines. The blocks of code of the site use them (`apps/web/src/site/highlight.ts`, with `sugar-high`): TypeScript, CSS, HTML and commands, from the name of the file. Minor changeset for `ui-styles`.
 - **Tests:** contrast of 4.5:1 on `block` and `head` and distance to the states, in both themes; the colored words of every example, put back together, give the exact code.
 - **Checked:** `bun run check`. In Chromium, on the built site: Get started and the code of an example, dark with bone, light with violet, dark at 390px; what Copy gives is what is shown; no console error, no horizontal scroll.
+- **Sent to claude.ai:** the tokens, the guidelines, the styles and the index, the only files that differ. Opened in a check of its real page: Overview and Colors, no error.
 - **Not checked:** the "Phone" switch, which does not change the blocks of code.
 - **Also found:** `0.1.0-beta.2` is on npm, released by the user. The table above follows.
 
