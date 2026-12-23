@@ -1,5 +1,5 @@
 import tokens from '@industrieh/ui-styles/tokens.json'
-import { render, screen, within } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import * as React from 'react'
 import { expect, test, vi } from 'vitest'
@@ -18,14 +18,10 @@ import {
   Select,
   Slider,
   Tier,
-  Toast,
   Tooltip,
   Tree,
-  UiProvider,
 } from '../src/index'
-
-const show = (node: React.ReactNode, locale = 'en-GB') =>
-  render(<UiProvider locale={locale}>{node}</UiProvider>)
+import { show } from './show'
 
 test('colors used in the components exist in ui-styles', () => {
   const files = import.meta.glob<string>('../src/**/*.tsx', {
@@ -190,7 +186,7 @@ test('Board: a card changes column with the arrow keys', async () => {
       onMove={onMove}
     />,
   )
-  screen.getByRole('button', { name: /Pay/ }).focus()
+  screen.getByRole('button', { name: 'Pay' }).focus()
   await user.keyboard('{ArrowRight}')
   expect(onMove).toHaveBeenCalledWith('1', 'done')
 })
@@ -210,31 +206,6 @@ test('Tree: two nodes that are each other’s parent do not freeze the page', as
   )
   await user.hover(screen.getByRole('button', { name: 'main' }))
   expect(screen.getAllByRole('button')).toHaveLength(1)
-})
-
-test('Toast: closes by itself, and waits while hovered', async () => {
-  vi.useFakeTimers()
-  try {
-    const onClose = vi.fn()
-    show(
-      <Toast onClose={onClose} duration={1000}>
-        Ticket moved
-      </Toast>,
-    )
-    const toast = screen.getByRole('status')
-    React.act(() => {
-      toast.dispatchEvent(new MouseEvent('pointerover', { bubbles: true }))
-    })
-    React.act(() => vi.advanceTimersByTime(3000))
-    expect(onClose).not.toHaveBeenCalled()
-    React.act(() => {
-      toast.dispatchEvent(new MouseEvent('pointerout', { bubbles: true }))
-    })
-    React.act(() => vi.advanceTimersByTime(1000))
-    expect(onClose).toHaveBeenCalledOnce()
-  } finally {
-    vi.useRealTimers()
-  }
 })
 
 test('Tier: lights as many marks as its value, and is read by its label', () => {

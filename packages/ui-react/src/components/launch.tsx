@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { useAnnounceContent } from '../lib/announce'
 import { cx } from '../lib/cx'
 import { Icon } from './icon'
 
@@ -29,7 +30,7 @@ export interface LaunchProps {
   selected?: number
   /** The pointer moved over a name. */
   onSelect?: (i: number) => void
-  /** The moon travels along the orbit while waiting. */
+  /** The moon travels along the orbit while waiting, and screen readers read what is happening. */
   busy?: boolean
   /** It failed: adds the error icon, and screen readers read it right away. */
   tone?: 'danger'
@@ -55,15 +56,14 @@ export function Launch({
     s = Math.min(selected, n - 1),
     moon = busy || drop || n > 0,
     spot = n > 0 && !busy ? sky(deg[s]) : null
+  const heading = React.useRef<HTMLHeadingElement>(null),
+    detail = React.useRef<HTMLParagraphElement>(null)
+  // The screen stays the same and its words change: starting, then failed.
+  useAnnounceContent([heading, detail], { urgent: !!tone, quiet: !busy && !tone })
   return (
-    <section
-      data-theme="dark"
-      className={cx('ih-box ih-launch', drop && 'ih-launch--drop')}
-      aria-busy={busy || undefined}
-      role={tone ? 'alert' : undefined}
-    >
+    <section data-theme="dark" className={cx('ih-box ih-launch', drop && 'ih-launch--drop')}>
       <div className="ih-launch__text">
-        <h1 className={hero ? 'ih-launch__hero' : undefined}>
+        <h1 ref={heading} className={hero ? 'ih-launch__hero' : undefined}>
           {tone && (
             <span className="ih-danger">
               <Icon name="error" size={22} />
@@ -71,7 +71,7 @@ export function Launch({
           )}
           {title}
         </h1>
-        {text && <p>{text}</p>}
+        {text && <p ref={detail}>{text}</p>}
         {children && <div className="ih-launch__actions">{children}</div>}
       </div>
       <div className="ih-launch__view" aria-hidden>

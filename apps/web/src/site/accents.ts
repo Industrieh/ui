@@ -13,8 +13,6 @@ const css = import.meta.glob<string>('../../../../packages/ui-styles/dist/accent
 export interface AccentChoice {
   id: string
   label: string
-  /** What an app does to get it. */
-  hint: string
   /** The main button, in each theme: data from the JSON files, not a style. */
   colors: { dark: string; light: string }
   /** The CSS to add, none for the default. */
@@ -24,11 +22,10 @@ export interface AccentChoice {
 const action = tokens.color.tokens.find((t) => t.name === 'action')!.value
 
 export const ACCENT_CHOICES: AccentChoice[] = [
-  { id: 'bone', label: 'Bone', hint: 'built in', colors: action },
+  { id: 'bone', label: 'Bone', colors: action },
   ...Object.entries(accents).map(([id, accent]) => ({
     id,
     label: id.charAt(0).toUpperCase() + id.slice(1),
-    hint: `accents/${id}.css`,
     colors: { dark: accent.dark.action, light: accent.light.action },
     css: css[`../../../../packages/ui-styles/dist/accents/${id}.css`],
   })),

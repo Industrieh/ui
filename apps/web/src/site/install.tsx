@@ -22,6 +22,7 @@ export function Install() {
   return (
     <Code
       language="shell"
+      label="the install command"
       title={
         <Segmented
           label="Package manager"

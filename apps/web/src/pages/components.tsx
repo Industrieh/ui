@@ -24,7 +24,7 @@ import { Phone } from '../site/phone'
 import { Picto } from '../site/pictos'
 import { Props } from '../site/props'
 import { rich } from '../site/rich'
-import { href, phoneUrl } from '../site/route'
+import { goTo, href, phoneUrl } from '../site/route'
 import { Part } from '../site/section'
 import { useInPhone, useSettings } from '../site/settings'
 
@@ -63,24 +63,12 @@ const matches = (entry: Entry, query: string) =>
 /** Every component at a glance, by family, with a search. */
 function Overview() {
   const [query, setQuery] = useState('')
-  const search = useRef<HTMLInputElement>(null)
-
-  // `/` searches, as everywhere in the guidelines.
-  useEffect(() => {
-    const key = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement
-      if (e.key !== '/' || target.closest('input, textarea, [contenteditable]')) return
-      e.preventDefault()
-      search.current?.focus()
-    }
-    addEventListener('keydown', key)
-    return () => removeEventListener('keydown', key)
-  }, [])
 
   const q = query.trim().toLowerCase()
   const shown = groups
     .map((g) => ({ ...g, entries: g.entries.filter((e) => matches(e, q)) }))
     .filter((g) => g.entries.length > 0)
+  const count = shown.reduce((sum, g) => sum + g.entries.length, 0)
 
   return (
     <div className="flex flex-col gap-10">
@@ -93,17 +81,19 @@ function Overview() {
           </p>
         </div>
         <Field
-          ref={search}
           type="search"
           label="Search the components"
           hideLabel
           icon="search"
-          shortcut="/"
           placeholder="Search"
           className="w-full sm:w-72"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
+        {/* The list changes below the field: said to who does not see it. */}
+        <p role="status" className="sr-only">
+          {q && (count === 1 ? '1 component' : `${count} components`)}
+        </p>
       </div>
 
       {shown.length === 0 ? (
@@ -119,7 +109,10 @@ function Overview() {
               {g.title}
               <Counter>{g.entries.length}</Counter>
             </h2>
-            <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+            <ul
+              role="list"
+              className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4"
+            >
               {g.entries.map((e) => (
                 <li key={e.id}>
                   <Card entry={e} />
@@ -142,7 +135,7 @@ const SECTIONS = [
   { id: 'accessibility', label: 'Accessibility and tips' },
 ]
 
-const jump = (section: string) => document.getElementById(section)?.scrollIntoView()
+const jump = (section: string) => goTo(document.getElementById(section))
 
 /** Computer or phone, for every example at once. */
 function ScreenChoice() {
@@ -167,7 +160,7 @@ function InPhone({ name, example, size }: { name: string; example: Example; size
       <Phone screen={example.name} label={`${name}, on a phone`} size={size} />
       <p className="text-center text-sm text-muted">
         <a className="underline" href={phoneUrl(example.name)} target="_blank" rel="noreferrer">
-          Open the screen alone
+          Open the screen alone, in a new tab
         </a>
       </p>
     </div>
@@ -215,7 +208,7 @@ function Demo({
 /** Short sentences, one per line, with the same icon. */
 function Points({ icon, items }: { icon: IconName; items: ReactNode[] }) {
   return (
-    <ul className="flex flex-col gap-2.5">
+    <ul role="list" className="flex flex-col gap-2.5">
       {items.map((item, i) => (
         <li key={i} className="flex gap-2.5">
           <span className="mt-1 shrink-0 text-muted">
@@ -231,11 +224,11 @@ function Points({ icon, items }: { icon: IconName; items: ReactNode[] }) {
 function Usage({ doc }: { doc: Doc }) {
   return (
     <div className={doc.instead ? 'grid gap-4 lg:grid-cols-2' : undefined}>
-      <Box title="Use it for">
+      <Box title="Use it for" level={3}>
         <Points icon="check" items={doc.use.map((text) => rich(text))} />
       </Box>
       {doc.instead && (
-        <Box title="Use something else for">
+        <Box title="Use something else for" level={3}>
           <Points
             icon="arrow-right"
             items={doc.instead.map(([need, id]) => (
@@ -392,7 +385,7 @@ function Reference({ entry, section }: { entry: Entry; section?: string }) {
       </Part>
 
       <Part title="See also">
-        <ul className="flex flex-wrap gap-x-5 gap-y-2">
+        <ul role="list" className="flex flex-wrap gap-x-5 gap-y-2">
           {doc.related.map((id) => (
             <li key={id}>
               <PageLink id={id} />
@@ -424,7 +417,16 @@ function Reference({ entry, section }: { entry: Entry; section?: string }) {
 }
 
 export function Components({ id, section }: { id?: string; section?: string }) {
-  const entry = entries.find((e) => e.id === id)
+  const entry = entries.find((e) => e.id === id),
+    current = entry?.id,
+    list = useRef<HTMLDivElement>(null)
+  // The list is longer than the screen. Coming from a link, its current page is in sight too.
+  useEffect(() => {
+    const around = list.current?.getBoundingClientRect(),
+      at = current && list.current?.querySelector('[aria-current]')?.getBoundingClientRect()
+    if (around && at && (at.top < around.top || at.bottom > around.bottom))
+      list.current?.scrollBy(0, at.top - around.top - around.height / 2)
+  }, [current])
   if (!entry) return <Overview />
   return (
     <div className="grid gap-6 md:grid-cols-[208px_minmax(0,1fr)] md:gap-10">
@@ -440,22 +442,35 @@ export function Components({ id, section }: { id?: string; section?: string }) {
         />
       </div>
       <div className="hidden md:block">
-        <div className="sticky top-6 max-h-[calc(100vh-48px)] overflow-y-auto pb-6 [scrollbar-width:none]">
-          <div className="mb-5">
-            <ScreenChoice />
+        <div className="sticky top-6 flex max-h-[calc(100vh-24px)] flex-col gap-3">
+          <ScreenChoice />
+          {/* The scrollbar goes in the space between the columns. */}
+          <div
+            ref={list}
+            className="-mr-3 min-h-0 overflow-y-auto pt-2 pb-6 [scrollbar-width:thin]"
+          >
+            <div className="w-52">
+              <SideNav
+                label="Components"
+                value={entry.id}
+                groups={[
+                  {
+                    items: [
+                      { id: ALL, label: 'All components', href: href({ page: 'components' }) },
+                    ],
+                  },
+                  ...groups.map((g) => ({
+                    title: g.title,
+                    items: g.entries.map((e) => ({
+                      id: e.id,
+                      label: e.name,
+                      href: href({ page: 'components', id: e.id }),
+                    })),
+                  })),
+                ]}
+              />
+            </div>
           </div>
-          <SideNav
-            label="Components"
-            value={entry.id}
-            onSelect={open}
-            groups={[
-              { items: [{ id: ALL, label: 'All components' }] },
-              ...groups.map((g) => ({
-                title: g.title,
-                items: g.entries.map((e) => ({ id: e.id, label: e.name })),
-              })),
-            ]}
-          />
         </div>
       </div>
       {/* A new page starts on its previews. */}

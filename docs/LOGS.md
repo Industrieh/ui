@@ -13,6 +13,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | Site                    | Online, updated with each release        |
 | `ui-native`             | Not started, only its theme exists       |
 | claude.ai               | Built from here, sent with each change   |
+| Accessibility           | WCAG 2.2 AA, but no screen reader yet    |
 | Orbit                   | Mockups done, code not changed yet       |
 | Other apps              | Not started                              |
 
@@ -23,9 +24,30 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Move Orbit to `@industrieh/ui-react`.
 - [ ] Draw the Releases page of Orbit.
 - [ ] Try the components in a real Tauri window.
+- [ ] Go through the site with a screen reader, VoiceOver and NVDA, then in Safari and in Firefox.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
 
 ## 2026-12-23
+
+### A design for everyone
+
+- **Request:** go through the design of the whole project, improve it as much as possible, meet every accessibility criterion, and make the design as clean as it can be. As before: a pull request, a preview, and the user decides on the merge.
+- **Found**, on 42 pages and 65 examples, in both themes, on a computer and on a phone:
+  - told by a color or a pale background alone: what is on in `Segmented`, `Filters` and `Switch`, the days of `HealthBars`, the icon of a row, the parent of a node in `Tree`;
+  - out of reach: moving a card without dragging or a keyboard, the search of `AppBar` on a phone, going past a bar, the end of a list that a bar covers, a `Toast` gone after 6 seconds;
+  - lost: the focus when a button turns off, when a toast or a drawer closes; the words of a toast or of an error, which screen readers did not read;
+  - nothing planned for more contrast or for the high contrast themes of Windows;
+  - three plain bugs: in `WindowBar`, the close button covered half of a short tab and closed the project of whoever clicked its name; in the light theme without `data-theme`, counters and avatars could hardly be seen; the corners of a box cut the focus ring.
+- **Done:** every component, its style, the tokens, the site and its examples. The list for the apps is in the changeset, `minor` for both packages, and the reasons are in the decisions. The guidelines have a section on accessibility. On the site, the list on the left keeps the current page in sight, and `/` no longer jumps to the search.
+- **Tests:** axe on every example, as it comes and open. What is said, where the focus goes, what a finger, a key or a dictated word does, in `accessibility.test.tsx`. The contrast of every pair of colors, in each theme and with more contrast. No text that disappears in a high contrast theme. No component that asks which theme is on.
+- **Checked:** `bun run check`. In Chromium, on the built site:
+  - axe on the 42 pages, in dark and light, bone and violet, 1280 and 390px: nothing against WCAG. One advice stays, `landmark-unique`, on the three pages that show a bar inside the page;
+  - the contrast of each text against the pixels behind it, 29,000 texts in these four settings: none too pale;
+  - 29 behaviors one by one, with a mouse, a finger and a keyboard; every stop of Tab at 1280, 390 and 320px: the focus is seen, and whole;
+  - 320px wide, the same as a zoom of 400%, then with the text spacing of WCAG: nothing cut;
+  - the size of each target: 24px at least, and 44px for a finger, except the values of a `Horizon` (39px wide), the row of an `Accordion` (43px) and two buttons side by side (42px);
+  - each page of the components read again and looked at, on a computer in the dark theme and on a phone in the light one; everything that opens, open; then in the high contrast themes and with more contrast.
+- **Not checked:** a screen reader, which is the main thing left: only names, roles and announcements were read, not heard. Safari, Firefox, a real phone, a real Windows theme (Chromium imitates it), a real Tauri window. The checks in the browser were made by hand and by scripts that are not kept: the CI does not run them.
 
 ### Colors in the blocks of code
 

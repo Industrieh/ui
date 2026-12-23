@@ -296,7 +296,7 @@ const GROUPS: { title: string; entries: Meta[] }[] = [
       {
         id: 'board',
         name: 'Board',
-        use: 'Cards sorted by step, moved by dragging or with the keyboard.',
+        use: 'Cards sorted by step, moved by dragging, with the keyboard or from a menu.',
         files: ['board'],
       },
       { id: 'tree', name: 'Tree', use: 'Objects attached to each other.', files: ['tree'] },

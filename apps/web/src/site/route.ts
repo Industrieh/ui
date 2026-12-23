@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
 
 /**
  * The pages of the site. The route lives in the hash (`#/components/button`): GitHub Pages
@@ -7,7 +7,7 @@ import { useSyncExternalStore } from 'react'
 export type Route =
   | { page: 'home' }
   | { page: 'start' }
-  | { page: 'foundations' }
+  | { page: 'foundations'; section?: string }
   | { page: 'components'; id?: string; section?: string }
 
 export function parse(hash: string): Route {
@@ -16,7 +16,7 @@ export function parse(hash: string): Route {
     case 'start':
       return { page: 'start' }
     case 'foundations':
-      return { page: 'foundations' }
+      return { page: 'foundations', section: id }
     case 'components':
       return { page: 'components', id, section }
     default:
@@ -24,26 +24,48 @@ export function parse(hash: string): Route {
   }
 }
 
-export const href = (route: Route): string =>
-  route.page === 'home'
-    ? '#/'
-    : route.page === 'components'
-      ? `#/${['components', route.id, route.section].filter(Boolean).join('/')}`
-      : `#/${route.page}`
+export const href = (route: Route): string => {
+  if (route.page === 'home') return '#/'
+  const id = route.page === 'components' ? route.id : undefined
+  return `#/${[route.page, id, sectionOf(route)].filter(Boolean).join('/')}`
+}
+
+const sectionOf = (route: Route) => ('section' in route ? route.section : undefined)
 
 const subscribe = (change: () => void) => {
   addEventListener('hashchange', change)
   return () => removeEventListener('hashchange', change)
 }
 
-// A new page starts at the top, like on any site. A link to the page already shown, such as
-// the bar of a demo app that points to `#/`, leaves the scroll where it is.
-let shown = href(parse(location.hash))
-addEventListener('hashchange', () => {
-  const next = href(parse(location.hash))
-  if (next !== shown) scrollTo(0, 0)
-  shown = next
-})
+/** Moves the reader, eyes and keyboard, to a place that is not a control. */
+export function goTo(element: HTMLElement | null, scroll = true): void {
+  if (!element) return
+  element.tabIndex = -1
+  element.focus({ preventScroll: true })
+  if (scroll) element.scrollIntoView()
+}
+
+/**
+ * What a browser does by itself between two pages: names the tab, starts at the top, and lets the
+ * keyboard and screen readers start again from the title. A link to the page already shown, such as
+ * the bar of a demo app that points to `#/`, leaves everything where it is.
+ */
+export function usePage(route: Route, title: string): void {
+  const page = href('section' in route ? { ...route, section: undefined } : route)
+  const section = sectionOf(route)
+  const shown = useRef(page)
+  useEffect(() => {
+    document.title = title
+  }, [title])
+  useEffect(() => {
+    if (shown.current === page) return
+    shown.current = page
+    // The page goes to its section by itself.
+    if (section) return
+    scrollTo(0, 0)
+    goTo(document.querySelector('main h1'), false)
+  }, [page, section])
+}
 
 /** The current route. */
 export function useRoute(): Route {

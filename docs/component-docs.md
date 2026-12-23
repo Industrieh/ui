@@ -89,6 +89,8 @@ The [voice of the guidelines](guidelines.md) applies, in English. On top of it:
 - a page has no text, no drawing, an example not listed, or a link that leads nowhere;
 - a text names a prop, a value or a component that does not exist.
 
+`packages/ui-react/tests/examples.test.tsx` runs axe on every example, as it is then with everything open. A new file is checked as soon as it exists.
+
 When Claude Code finishes, `.claude/hooks/docs-reminder.ts` sends it back once with the list of the pages to read again.
 
 The fingerprint of a component covers its file, the files of the folder it uses that are not exported, and the rules of `components.css` on its classes. It does not see the following. After such a change, look at the pages yourself:

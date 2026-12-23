@@ -86,11 +86,29 @@ A share on every row of a list, like the health of an item, is a number with a s
 
 ## States
 
-- **Hover**: the background changes slightly, nothing moves or grows.
-- **Focus**: a solid 2px `ink` ring, visible on every background.
-- **In progress**: `busy` on the button, with a text that says what is happening.
-- **Disabled**: the reason is written next to it.
+- **On**: what is chosen or turned on has an outline, `control` or `action`, on top of its background. Two grounds side by side are too close for many eyes: a background alone never tells a choice.
+- **Hover**: the background changes slightly, nothing moves or grows. It is a comfort: a finger and a keyboard never see it.
+- **Focus**: a solid 2px `ink` ring, visible on every background, and whole. It goes inside an item that touches the edge of a box, as round as the box, or that is in a list that scrolls: outside, it would be cut.
+- **In progress**: `busy` on the button, with a text that says what is happening. It turns while something really runs, never as a decoration or in a demo.
+- **Disabled**: the reason is written next to it. A button that turns off when it is pressed keeps the focus, with `aria-disabled`.
 - Motion is short, `fast` and `move`, and only answers an action. It stops with `prefers-reduced-motion`.
+
+## Accessibility
+
+Every component follows WCAG 2.2, level AA, and a new one has to. The tests run axe on every example and measure every pair of colors. What they cannot see is here.
+
+- **Contrast**: 4.5:1 for a text, 3:1 for what you must see to use a control or to read a bar: the outline of a field (`control`), the mark of what is on, each part of a `Progress`. `line` and `button-line` only separate things: nothing is told by them alone.
+- **Color never comes alone.** A word, an icon, a height or a count says the same thing. When the icon is all there is, its `label` says it: "To check".
+- **Keyboard**: Tab reaches everything, in the order of the page. The focus is never lost: what closes gives it back, and what covers it closes with Escape.
+- **Pointer**: 24px to aim at, 44px for a finger. What is dragged can also be moved without dragging, with the arrow keys and from a menu.
+- **Said out loud**: what appears far from where the reader is, like an error, a toast or a save bar, is announced, without moving the focus. A name starts with the words on the screen.
+- **Time**: a message with a button stays 20 seconds at least. Better: it stays until it is closed.
+- **Zoom**: a page read at 400% is a page of 320px. What a computer shows is on a phone too, laid out in another way, or one tap away. A wide table, a board or a tree scrolls inside its box. What the keyboard reaches there is shown whole, and a row of tabs shows its current one.
+- **What the reader asks of the computer wins**, over the theme and over the accent: less motion, more contrast, a high contrast theme. The tokens answer for every component. With more contrast no text is gray, and a pale background becomes an outline: dashed for what is off or outside a filter.
+- **Only the tokens know the theme.** A rule that starts with `[data-theme=light]` misses the apps that follow the computer.
+- **Left to the app**: `lang` on `<html>`, a title per page, a single `Page` per screen, a `label` on what has no text, a setting to turn off the keys pressed alone.
+
+To check a screen: go through it with Tab only, then at 320px wide, then in shades of gray, then in a high contrast theme.
 
 ## Undo rather than confirm
 
@@ -116,6 +134,8 @@ No emoji and no exclamation marks. Each app chooses its own language. In French,
 4. A series of items: `List`. Values to compare: `<table className="ih-table">`.
 5. Plan the empty, loading and failed screens, and the phone.
 
+Numbers to compare in a table line up on the right: `ih-number`, on the title of the column and on its cells.
+
 ## Building a desktop app
 
 Everything sits in an `ih-window`, as tall as the window.
@@ -132,4 +152,5 @@ The Orbit mockups, linked from [the log](LOGS.md#mockups), show the expected res
 
 - Every frequent action has a key, shown with `Kbd` near the button or in its hover text.
 - `/` searches, `?` shows the shortcuts, Escape closes, `z` undoes.
+- A key pressed alone, like `/` or `z`, can be turned off in the settings of the app: someone who dictates types it without meaning to. An app without settings keeps to the keys with Ctrl or Cmd.
 - Everything that can be dragged can also be moved with the arrow keys.

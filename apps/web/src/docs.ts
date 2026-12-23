@@ -70,8 +70,8 @@ export const docs: Record<string, Doc> = {
     ],
     keys: [PRESS],
     accessibility: [
-      'Without text, `label` is required: it is the only name a screen reader can read.',
-      '`busy` sets `aria-disabled`: the button is still reached with Tab.',
+      'Without text, `label` is required: it is the only name a screen reader can read. With a text, it starts with the same words, the ones someone who dictates will say.',
+      '`busy` sets `aria-disabled`: the button is still reached with Tab. Give `aria-disabled` yourself to a button that turns off when it is pressed: `disabled` would lose the focus.',
       'Disabled: write the reason next to it. A disabled button cannot show a Tooltip.',
     ],
     related: ['tooltip', 'menu', 'dialog'],
@@ -93,6 +93,7 @@ export const docs: Record<string, Doc> = {
     ],
     accessibility: [
       'It never shows on a touch screen: nothing important goes in it.',
+      'The pointer can go onto the text, to read it zoomed in.',
       'The text describes the element, it does not name it: the Button keeps its `label`.',
       '`shortcut` only shows the key. The app listens for it.',
     ],
@@ -147,7 +148,7 @@ export const docs: Record<string, Doc> = {
     keys: [[['Tab'], 'Goes from one choice to the next.'], PRESS],
     accessibility: [
       'A group named by `label`, where each choice is a button that says whether it is on.',
-      'The current choice differs by its background, not by its color alone.',
+      'The current choice has an outline, or a bolder text with `filter`: it never differs by its color alone.',
     ],
     related: ['tabs', 'filters', 'select'],
   },
@@ -171,7 +172,7 @@ export const docs: Record<string, Doc> = {
     ],
     keys: [[['Tab'], 'Goes from one state to the next.'], PRESS],
     accessibility: [
-      'Each state is a button that says whether it is on.',
+      'Each state is a button that says whether it is on, and shows it with an outline.',
       'The label holds the number and the word: color never comes alone.',
     ],
     related: ['segmented', 'stats-progress', 'box-list', 'tree'],
@@ -200,9 +201,9 @@ export const docs: Record<string, Doc> = {
     ],
     accessibility: [
       'The label is always there. `hideLabel` only hides it on screen, when an icon already says it.',
-      'The hint or the error is read with the field, and an error marks it as invalid.',
+      'The hint or the error is read with the field, and an error marks it as invalid. An error that appears is read right away, with the name of the field.',
       'A `placeholder` does not replace the label: it goes away while typing.',
-      '`shortcut` only shows the key. The app listens for it and moves the focus.',
+      '`shortcut` only shows the key. The app listens for it and moves the focus. A key alone, like `/`, needs a setting to turn it off: someone who dictates types it without meaning to.',
     ],
     related: ['select', 'combobox', 'date-field'],
   },
@@ -255,7 +256,7 @@ export const docs: Record<string, Doc> = {
     ],
     accessibility: [
       'The number of results is announced while typing.',
-      'The hint or the error is read with the field.',
+      'The hint or the error is read with the field, and an error that appears is read right away.',
       '`onChange` gives `null` when the field is cleared: plan for it.',
     ],
     related: ['select', 'field'],
@@ -289,6 +290,7 @@ export const docs: Record<string, Doc> = {
     accessibility: [
       'Each part has its name and its value: "month, December".',
       'The calendar reads the full date of each day.',
+      'The hint or the error is read with the field, and an error that appears is read right away.',
       '`onChange` gives `null` when the field is cleared: plan for it.',
     ],
     related: ['field', 'timeline', 'ui-provider'],
@@ -319,7 +321,7 @@ export const docs: Record<string, Doc> = {
       [['Enter'], 'Turns the switch.'],
     ],
     accessibility: [
-      'A click on the text of a Checkbox checks it. The text of a Switch only names it.',
+      'A click on the text checks the box, or turns the switch: there is more to aim at.',
       '`hideLabel` and `bare` hide the text on screen, not from screen readers.',
       'The text says what it turns on, never "Enable" alone.',
     ],
@@ -344,7 +346,7 @@ export const docs: Record<string, Doc> = {
     ],
     accessibility: [
       'The Slider is a real `<input type="range">`, with its label.',
-      'The buttons of the Stepper say what they change: "More, Zoom". They turn off at `min` and `max`.',
+      'The buttons of the Stepper say what they change: "More, Zoom". They turn off at `min` and `max`, and keep the focus.',
       '`reset` adds a third button that goes back to a given value.',
     ],
     related: ['dial', 'field', 'side-nav'],
@@ -405,7 +407,7 @@ export const docs: Record<string, Doc> = {
     ],
     accessibility: [
       'It is an image: `label` is read, the marks and the name are not.',
-      'The lit marks have the color of the text and the others are gray, so the count does not depend on seeing colors.',
+      'A lit mark is a bar and the others are dots, so the count does not depend on seeing colors.',
     ],
     related: ['status-tag', 'stats-progress', 'box-list'],
   },
@@ -460,7 +462,8 @@ export const docs: Record<string, Doc> = {
     ],
     accessibility: [
       '`danger` is an alert: screen readers read it right away. The other tones wait for their turn.',
-      'The icon and the title carry the tone, not the color alone.',
+      'Only the message is read when it appears. The button is reached with Tab.',
+      'The icon says the tone too, "Failed" or "To check": color never comes alone.',
     ],
     related: ['toast', 'status-tag', 'empty-state'],
   },
@@ -482,11 +485,16 @@ export const docs: Record<string, Doc> = {
         note: 'Without `duration`, the message stays until it is closed: right for a failure, or when something is left to do.',
       },
     ],
-    keys: [[['Tab'], 'Reaches its buttons, and stops the countdown.'], PRESS],
+    keys: [
+      [['Tab'], 'Reaches its buttons, and stops the countdown.'],
+      PRESS,
+      [['Esc'], 'Closes it, when the focus is inside.'],
+    ],
     accessibility: [
-      'The focus does not move: the message is announced.',
-      'The countdown stops while the pointer or the focus is on it.',
-      'Leave six seconds at least when there is an "Undo".',
+      'The focus does not move: the message is announced with its button, right away with `danger`.',
+      'It lasts 5 seconds at least, and 20 with a button, whatever `duration` says: that is the time some people need to reach it.',
+      'The countdown stops while the pointer or the focus is on it, and while the window is behind another one.',
+      'Closed from the inside, it gives the focus back to where it was.',
     ],
     related: ['notice', 'dialog'],
   },
@@ -503,13 +511,14 @@ export const docs: Record<string, Doc> = {
       ['Settings to save', 'save-bar'],
     ],
     keys: [
-      [['Tab'], 'Goes around the dialog, without leaving it.'],
+      [['Tab'], 'Goes around the dialog, never to the page behind.'],
       [['Esc'], 'Closes it, like the close button.'],
     ],
     accessibility: [
-      'The title names the dialog. The focus goes in, then back to the button that opened it.',
+      'The title names the dialog, and its text is read with it. The focus goes back to the button that opened it.',
+      'The safe button comes first and gets the focus: Enter pressed too fast deletes nothing.',
       'A click outside does not close it: the answer is a choice.',
-      'The safe button comes first.',
+      'A long text scrolls, and the buttons stay in sight.',
     ],
     related: ['toast', 'drawer', 'button'],
   },
@@ -533,7 +542,8 @@ export const docs: Record<string, Doc> = {
     ],
     keys: [PRESS],
     accessibility: [
-      'It is announced when it appears, without taking the focus.',
+      'It is announced when it appears and when its text changes, without taking the focus.',
+      'What gets the focus stops above the bar, never under it.',
       '`busy` keeps the button readable while saving.',
       '"Cancel" and "Save changes" follow the language of the app.',
     ],
@@ -584,13 +594,15 @@ export const docs: Record<string, Doc> = {
       {
         file: 'table',
         title: 'A table',
-        note: 'There is no component for tables: the class `ih-table` on a `<table>` does it. Numbers are aligned on the right.',
+        note: 'There is no component for tables: the class `ih-table` on a `<table>` does it. `ih-number`, on the title of a column and on its cells, lines numbers up on the right.',
       },
     ],
     accessibility: [
-      'The title of a Box is an `<h2>`, below the `<h1>` of the Page. The one of a Section is an `<h3>`.',
+      'Titles follow each other by themselves: `<h1>` for the Page, `<h2>` for a Box in it, `<h3>` for a Section in the Box. Under a title of your own, give the Box its `level`.',
+      'The icon of a row says its tone in a word, "To check". `iconLabel` says it better, "Online", or stays empty when the row already says it.',
       'With `href`, only the title of a row is a link: buttons can sit next to it.',
-      'HealthBars is an image: `label` says it in one sentence.',
+      'HealthBars is an image: `label` says it in one sentence. The worse the day, the shorter the bar.',
+      'A table wider than its Box scrolls inside it: nothing is cut on a phone.',
     ],
     related: ['stats-progress', 'accordion', 'empty-state', 'status-tag'],
   },
@@ -624,6 +636,7 @@ export const docs: Record<string, Doc> = {
     accessibility: [
       'Stats is a list named by `label`: each number is read with its name.',
       'Progress is an image: `label` says the total in words. It does not announce that it moves.',
+      'When the number next to the bar already says it all, an empty `label` keeps the bar silent: nothing is read twice.',
       'The mark of `limit` is not read: say it in `label` too.',
     ],
     related: ['horizon-figure', 'filters', 'box-list'],
@@ -633,6 +646,7 @@ export const docs: Record<string, Doc> = {
     about: [
       'Contents of the same level that share the same place. Only the current one is in the page: what was typed in another tab is lost unless the app holds it.',
       'With `boxed`, the tabs are the header of a Box, for a list or a table.',
+      'When they do not fit, their row scrolls and the current one stays in sight.',
     ],
     use: ['The parts of an item: its commits, its tickets.'],
     instead: [
@@ -649,11 +663,12 @@ export const docs: Record<string, Doc> = {
     ],
     keys: [
       [['←', '→'], 'Goes to the previous or the next tab, and shows it. It loops.'],
+      [['Home', 'End'], 'Goes to the first or the last tab.'],
       [['Tab'], 'Goes from the tabs to the content.'],
     ],
     accessibility: [
       'Only the current tab is reached with Tab, the arrows do the rest.',
-      'The content is tied to its tab: it is read with its name.',
+      'The content is tied to its tab: it is read with its name. With nothing to press in it, it takes the focus itself, to be scrolled with the arrows.',
     ],
     related: ['segmented', 'app-bar', 'accordion'],
   },
@@ -693,10 +708,10 @@ export const docs: Record<string, Doc> = {
         note: 'It takes the right side of what holds it: the frame here, the whole window in an app.',
       },
     ],
-    keys: [[['Esc'], 'Closes it, when the focus is inside.']],
+    keys: [[['Esc'], 'Closes it, wherever the focus is.']],
     accessibility: [
       'The focus goes into the panel, then back to where it was.',
-      'Nothing behind it is blocked, unlike a Dialog.',
+      'Nothing behind it is blocked, unlike a Dialog: Tab can reach the page it covers, and Escape uncovers it.',
       '`inline` keeps it in the page, and leaves the focus alone.',
     ],
     related: ['side-nav', 'dialog', 'board', 'tree'],
@@ -706,6 +721,7 @@ export const docs: Record<string, Doc> = {
     about: [
       'The header of every app: the logo and the name, the pages as tabs, then the actions of the app on the right.',
       'With `compact` it is a single row without the logo, to go below a WindowBar in a desktop app.',
+      'On a phone, a Field in the bar goes below the name, over the whole width. When the pages do not fit, their row scrolls and the current one stays in sight.',
     ],
     use: ['Once, at the top of the app, above the Page.'],
     instead: [
@@ -720,7 +736,12 @@ export const docs: Record<string, Doc> = {
         note: 'The WindowBar already shows the logo: the AppBar keeps the pages of the project.',
       },
     ],
+    keys: [
+      [['Tab'], 'First shows "Skip to the content", then goes through the bar.'],
+      [['Enter', 'Space'], 'On "Skip to the content", goes to the title of the Page.'],
+    ],
     accessibility: [
+      'The first Tab goes past the bar, for whoever reads the page with the keyboard. It needs a Page below, or a `<main>` of your own.',
       'The pages are links in a navigation, and the current one says so.',
       'With a client router, `onSelect` is called on top of the link. Give `href` too: the link still opens in a new tab.',
       'With `name` next to it, the logo is decorative.',
@@ -739,7 +760,7 @@ export const docs: Record<string, Doc> = {
       ['The first screen of a desktop app', 'launch'],
     ],
     accessibility: [
-      'It is the `<main>` of the page, and `title` is its `<h1>`: there is only one of each.',
+      'It is the `<main>` of the page, and `title` is its `<h1>`: there is only one of each. A Page inside another, in a demo, has neither.',
       'Only one action goes in `action`: the others sit near what they change.',
     ],
     related: ['app-bar', 'box-list', 'side-nav'],
@@ -760,7 +781,7 @@ export const docs: Record<string, Doc> = {
     ],
     keys: [[['Tab'], 'Goes from one page to the next.'], PRESS],
     accessibility: [
-      'SideNav is a navigation named by `label`, and the current page says so.',
+      'SideNav is a navigation named by `label`, and the current page says so. Give `href` when the pages have an address: they become links, which open in a new tab.',
       'The title of a Setting does not name its control: give it the same `label`, hidden with `hideLabel` or `bare`.',
       'On a phone, a Select does the same job in less space.',
     ],
@@ -857,6 +878,7 @@ export const docs: Record<string, Doc> = {
     about: [
       'The top of a desktop window, in place of the bar of the system: the logo, one tab per open project, and the settings on the right. Dragging it moves the window.',
       'A tab says nothing when all is well. It turns while something runs, and shows an error when it failed.',
+      'When the tabs do not fit, their row scrolls and the current one stays in sight.',
     ],
     use: ['A Tauri app without the bar of the system, where several projects can be open.'],
     instead: [
@@ -867,11 +889,12 @@ export const docs: Record<string, Doc> = {
       {
         file: 'states',
         title: 'Open, close, no project',
-        note: 'With a `value` of `null`, the plus tab is the current one, with its text: the Launch goes below.',
+        note: 'With a `value` of `null`, the plus tab is the current one, with its text: the Launch goes below. Open blog, which failed: its tab turns for a moment, then has nothing to say.',
       },
     ],
     keys: [[['Tab'], 'Goes from one tab to the next, then to its close button.'], PRESS],
     accessibility: [
+      'The first Tab shows "Skip to the content", as in AppBar.',
       'The state of a tab is read with its name.',
       'A middle click closes a tab, when `onClose` is given.',
       '`lights` leaves room for the three buttons of macOS.',
@@ -900,7 +923,7 @@ export const docs: Record<string, Doc> = {
     accessibility: [
       'The orbit is a decoration, and only answers the pointer: list the recent projects below as well, with links.',
       '`title` is the `<h1>` of the screen.',
-      '`tone="danger"` is an alert: it is read right away.',
+      'The screen stays and its words change: they are read with `busy`, and right away with `tone="danger"`.',
       'The moon stops moving with `prefers-reduced-motion`.',
     ],
     related: ['window-bar', 'empty-state', 'button'],
@@ -909,7 +932,7 @@ export const docs: Record<string, Doc> = {
   board: {
     about: [
       'One column per step, from left to right, with its number of cards. A card shows its number, its title, who is on it and what blocks it: each one only when it is given.',
-      'The app holds the cards: `onMove` says where one goes, and the app changes its `column`. Without `onMove`, nothing moves.',
+      'A card is dragged, moved with the arrow keys, or sent to a column from its Move menu. The app holds the cards: `onMove` says where one goes, and the app changes its `column`. Without `onMove`, nothing moves.',
     ],
     use: ['Tickets, orders, candidates: items that go through the same steps.'],
     instead: [
@@ -918,11 +941,13 @@ export const docs: Record<string, Doc> = {
     ],
     keys: [
       [['←', '→'], 'Moves the card to the previous or the next column. The focus follows.'],
-      [['Tab'], 'Goes from one card to the next.'],
-      [['Enter', 'Space'], 'Selects the card.'],
+      [['Tab'], 'Goes from a card to its Move menu, then to the next card.'],
+      [['Enter', 'Space'], 'Selects the card, or opens its menu.'],
     ],
     accessibility: [
       'Each column is a named part, with its number of cards.',
+      'The Move menu is for a finger, and for whoever cannot drag. A mouse sees it on the card it is on.',
+      'A move is said out loud, "Moved to Done", and the focus follows the card. On a narrow screen, the board scrolls to it.',
       'Confirm a move with a Toast and its "Undo": it is easy to drop a card in the wrong place.',
       'The order inside a column is the one of `cards`: it does not change by dragging.',
     ],
@@ -952,8 +977,8 @@ export const docs: Record<string, Doc> = {
     ],
     accessibility: [
       'Each kind has its shape, never its color.',
-      'The lines are not read: when a link matters, write the parent in the details.',
-      'Goes in a Box `screen` and `flush`, and scrolls on its own when it is wider.',
+      'What a line shows is read with the name: "feat/checkout, attached to main".',
+      'Goes in a Box `screen` and `flush`, and scrolls on its own when it is wider. The node that gets the focus is shown whole.',
     ],
     related: ['drawer', 'filters', 'board', 'icon'],
   },

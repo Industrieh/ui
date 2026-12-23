@@ -1,6 +1,7 @@
 import * as React from 'react'
 
 import { useValue } from '../lib/use-value'
+import { Icon } from './icon'
 
 export interface AccordionProps {
   /** The rows, in display order. */
@@ -34,7 +35,7 @@ export function Accordion({
   const [cur, set] = useValue<string | null>(value, defaultValue, onChange),
     base = React.useId()
   return (
-    <ul className="ih-accordion">
+    <ul role="list" className="ih-accordion">
       {items.map((t) => (
         <li key={t.id}>
           <button
@@ -44,7 +45,10 @@ export function Accordion({
             onClick={() => set(t.id === cur ? null : t.id)}
           >
             <span className="ih-accordion__title">{t.title}</span>
-            {t.aside !== undefined && <span className="ih-accordion__aside">{t.aside}</span>}
+            <span className="ih-accordion__aside">{t.aside}</span>
+            <span className="ih-accordion__mark">
+              <Icon name="chevron-down" />
+            </span>
             {t.detail && <span className="ih-accordion__detail">{t.detail}</span>}
           </button>
           <div id={`${base}-${t.id}`} hidden={t.id !== cur} className="ih-accordion__body">

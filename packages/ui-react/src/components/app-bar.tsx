@@ -1,10 +1,12 @@
 import * as React from 'react'
 
 import { type IconName } from '../icons'
+import { useCurrentInView } from '../lib/in-view'
 import { useLabels } from '../lib/labels'
 import { Brand } from './brand'
 import { Counter } from './counter'
 import { Icon } from './icon'
+import { SkipLink } from './skip-link'
 
 export interface NavItem {
   /** The name of the page. */
@@ -38,7 +40,7 @@ export interface AppBarProps {
   children?: React.ReactNode
 }
 
-/** The header, the same in every app: logo, name, actions, then tabs. */
+/** The header, the same in every app: logo, name, actions, then tabs. Its first Tab skips it. */
 export function AppBar({
   name = 'industrieh',
   logo,
@@ -48,8 +50,10 @@ export function AppBar({
   children,
 }: AppBarProps): React.JSX.Element {
   const labels = useLabels()
+  const row = React.useRef<HTMLElement>(null)
+  useCurrentInView(row, nav?.findIndex((n) => n.current) ?? -1)
   const links = nav !== undefined && nav.length > 0 && (
-    <nav className="ih-nav" aria-label={labels.main}>
+    <nav ref={row} className="ih-nav" aria-label={labels.main}>
       {nav.map((n) => (
         <a
           key={n.label}
@@ -73,6 +77,7 @@ export function AppBar({
     )
   return (
     <header className="ih-appbar">
+      <SkipLink />
       <div className="ih-appbar__top">
         <a href={homeHref} className="ih-appbar__home">
           <Brand size={26} name={name} logo={logo} />

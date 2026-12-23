@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { useAnnounceContent } from '../lib/announce'
 import { useLabels } from '../lib/labels'
 import { Button } from './button'
 
@@ -28,15 +29,24 @@ export function SaveBar({
   saveLabel,
 }: SaveBarProps): React.JSX.Element {
   const labels = useLabels()
+  const id = React.useId()
+  const message = React.useRef<HTMLSpanElement>(null)
+  // It appears far from the setting that was changed.
+  useAnnounceContent([message])
   return (
-    <div className="ih-savebar" role="status">
-      <span>{children}</span>
-      <Button variant="ghost" onClick={onDiscard}>
-        {discardLabel ?? labels.cancel}
-      </Button>
-      <Button variant="primary" busy={busy} onClick={onSave}>
-        {saveLabel ?? labels.save}
-      </Button>
+    <div className="ih-savebar" role="region" aria-labelledby={id}>
+      <span id={id} ref={message}>
+        {children}
+      </span>
+      {/* Together, so that a phone never puts one of them on its own line. */}
+      <div className="ih-savebar__actions">
+        <Button variant="ghost" onClick={onDiscard}>
+          {discardLabel ?? labels.cancel}
+        </Button>
+        <Button variant="primary" busy={busy} onClick={onSave}>
+          {saveLabel ?? labels.save}
+        </Button>
+      </div>
     </div>
   )
 }

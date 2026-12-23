@@ -1,16 +1,17 @@
 import * as React from 'react'
 import {
+  Keyboard,
   Menu as AriaMenu,
   MenuItem as AriaItem,
   MenuTrigger,
   Separator,
+  Text,
 } from 'react-aria-components'
 
 import type { IconName } from '../icons'
 import { cx } from '../lib/cx'
 import { Button, type ButtonProps } from './button'
 import { Icon } from './icon'
-import { Kbd } from './kbd'
 import { Popover } from './popover'
 import { Pressable } from './pressable'
 
@@ -83,8 +84,11 @@ export function Menu({
                 className={cx('ih-option', item.danger && 'ih-danger')}
               >
                 {item.icon && <Icon name={item.icon} />}
-                <span className="ih-option__text">{item.label}</span>
-                {item.shortcut && <Kbd>{item.shortcut}</Kbd>}
+                {/* The slots keep the key out of the name: "Open", described by "o". */}
+                <Text slot="label" className="ih-option__text">
+                  {item.label}
+                </Text>
+                {item.shortcut && <Keyboard className="ih-kbd">{item.shortcut}</Keyboard>}
               </AriaItem>
             ),
           )}

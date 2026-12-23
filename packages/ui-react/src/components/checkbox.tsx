@@ -26,8 +26,8 @@ export function Checkbox({
   })
   return (
     <label className={cx('ih-check', className)}>
-      <input ref={ref} type="checkbox" {...p} />
-      <span className={hideLabel ? 'ih-hidden' : undefined}>{label}</span>
+      <input ref={ref} type="checkbox" aria-label={hideLabel ? label : undefined} {...p} />
+      {!hideLabel && <span>{label}</span>}
     </label>
   )
 }

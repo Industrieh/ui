@@ -6,6 +6,11 @@ import { accents, heroui, herouiColors, palette, tokensCss, type Theme } from '.
 
 const THEMES: Theme[] = ['dark', 'light']
 const ACCENTS = [undefined, ...Object.keys(accents)]
+const css = readFileSync(join(import.meta.dir, '../src/components.css'), 'utf8')
+
+/** The rules of a part of components.css: the selector, then what it sets. */
+const rules = (part: string) =>
+  [...part.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => [m[1]!, m[2]!] as const)
 
 function luminance(hex: string): number {
   const [r, g, b] = [1, 3, 5]
@@ -23,33 +28,63 @@ function contrast(a: string, b: string): number {
   return (light + 0.05) / (dark + 0.05)
 }
 
-describe.each(THEMES)('%s theme', (theme) => {
-  describe.each(ACCENTS)('accent %s', (accent) => {
-    const c = palette(theme, accent)
+const pairs = (fronts: string[], grounds: string[]) =>
+  fronts.flatMap((front) => grounds.map((ground) => [front, ground] as const))
 
+/** What tokens.css sets for one wish of the reader, by name. */
+function wish(query: string): Map<string, string> {
+  const tokens = tokensCss()
+  const start = tokens.indexOf(`@media (${query})`)
+  expect(start).toBeGreaterThan(0)
+  const block = tokens.slice(start, tokens.indexOf('\n}', start))
+  return new Map([...block.matchAll(/--ih-([\w-]+): (.+) !important;/g)].map((m) => [m[1]!, m[2]!]))
+}
+
+/** The same colors when the reader asks for more contrast: each change points to another token. */
+function stronger(colors: Record<string, string>): Record<string, string> {
+  const changes = [...wish('prefers-contrast: more')].map(([name, value]) => [
+    name,
+    colors[value.slice('var(--ih-'.length, -1)]!,
+  ])
+  return { ...colors, ...Object.fromEntries(changes) }
+}
+
+describe.each([
+  ...THEMES.map((theme) => [theme, 'as it comes'] as const),
+  ...THEMES.map((theme) => [theme, 'more contrast'] as const),
+])('%s theme, %s', (theme, ask) => {
+  describe.each(ACCENTS)('accent %s', (accent) => {
+    const c = ask === 'more contrast' ? stronger(palette(theme, accent)) : palette(theme, accent)
+
+    // Text: every color of words, on every background it is written on.
     test.each([
-      ['ink', 'ground'],
-      ['ink', 'block'],
-      ['muted', 'ground'],
-      ['muted', 'block'],
-      ['muted', 'head'],
-      ['accent', 'block'],
-      ['on-action', 'action'],
-      ['on-action', 'action-hover'],
-      ['ok', 'block'],
-      ['warn', 'block'],
-      ['danger', 'block'],
-      ['on-danger', 'danger'],
-      ...['code-keyword', 'code-string', 'code-name', 'code-property'].flatMap((code) => [
-        [code, 'block'],
-        [code, 'head'],
-      ]),
+      ...pairs(
+        ['ink', 'muted'],
+        ['ground', 'bar', 'block', 'head', 'well', 'hover', 'button', 'button-hover', 'selected'],
+      ),
+      ...pairs(['ok', 'warn', 'danger'], ['ground', 'block', 'head', 'hover']),
+      ...['ok', 'warn', 'danger'].flatMap((state) => pairs(['ink', state], [`${state}-ground`])),
+      ...pairs(['danger'], ['button', 'button-hover']),
+      ...pairs(['accent'], ['bar', 'block', 'head']),
+      ...pairs(['on-action'], ['action', 'action-hover']),
+      ...pairs(['on-danger'], ['danger']),
+      ...pairs(['code-keyword', 'code-string', 'code-name', 'code-property'], ['block', 'head']),
     ])('%s is readable on %s', (text, ground) => {
       expect(contrast(c[text]!, c[ground]!)).toBeGreaterThanOrEqual(4.5)
     })
 
-    test('field outlines are visible', () => {
-      expect(contrast(c.control!, c.well!)).toBeGreaterThanOrEqual(3)
+    // The rest: what must be seen to use a control or to read a bar.
+    test.each([
+      // The outline of a field, a switch, a check box, a segment that is on.
+      ...pairs(['control'], ['ground', 'block', 'head', 'well', 'button']),
+      // What is on, and its mark.
+      ...pairs(['action'], ['ground', 'block']),
+      ...pairs(['on-action'], ['action']),
+      ...pairs(['switch-knob'], ['switch-off']),
+      // The parts of a Progress and its limit, the days of HealthBars.
+      ...pairs(['ok-bar', 'warn-bar', 'danger', 'muted', 'ink'], ['track', 'block']),
+    ])('%s is seen on %s', (mark, ground) => {
+      expect(contrast(c[mark]!, c[ground]!)).toBeGreaterThanOrEqual(3)
     })
 
     test.each([
@@ -68,22 +103,85 @@ describe.each(THEMES)('%s theme', (theme) => {
   })
 })
 
+// A screen stays dark in both themes, so its marks only have to be seen there.
+test.each(ACCENTS)('a screen is readable, accent %s', (accent) => {
+  const c = palette('dark', accent)
+  for (const text of ['ink', 'muted', 'accent'])
+    expect(contrast(c[text]!, c.land!)).toBeGreaterThanOrEqual(4.5)
+  for (const mark of ['ray', 'ray-tip', 'accent'])
+    expect(contrast(c[mark]!, c.block!)).toBeGreaterThanOrEqual(3)
+})
+
+// With more contrast, a counter and an avatar lose their background for an outline.
+test.each(THEMES)('a counter is readable, %s', (theme) => {
+  const c = palette(theme)
+  expect(contrast(c.ink!, c.line!)).toBeGreaterThanOrEqual(4.5)
+})
+
+test.each(THEMES)('more contrast, %s: every line is seen, and no text is gray', (theme) => {
+  const c = stronger(palette(theme))
+  for (const line of ['line', 'button-line', 'ok-line', 'warn-line', 'danger-line'])
+    expect(contrast(c[line]!, c.block!)).toBeGreaterThanOrEqual(3)
+  expect(c.muted).toBe(c.ink)
+})
+
+test('a high contrast theme decides every color, except the ones that carry a meaning', () => {
+  const forced = wish('forced-colors: active')
+  const system = new Set(['Canvas', 'CanvasText', 'Highlight', 'HighlightText', 'GrayText'])
+  expect([...forced.values()].filter((value) => !system.has(value))).toEqual([])
+  const meaning = /^((on-)?(ok|warn|danger)(-|$)|identity-|code-|logo-eye$)/
+  const left = Object.keys(palette('dark')).filter((name) => !forced.has(name))
+  expect(left.filter((name) => !meaning.test(name))).toEqual([])
+})
+
+// There, the system paints a band behind each text, in the color of the page: a text written on
+// Highlight is lost, and one on a white pill is ugly. Its element refuses the band, or drops the
+// background.
+test('in a high contrast theme, no text sits on a background of its own by accident', () => {
+  const asked = css.indexOf('@media(prefers-contrast:more)')
+  const forced = wish('forced-colors: active')
+  const full = rules(css.slice(0, asked))
+    .filter(([, rule]) => /(^|;)color:/.test(rule))
+    .filter(([, rule]) => {
+      const name = /background:var\(--ih-([\w-]+)\)/.exec(rule)?.[1]
+      return name !== undefined && (forced.get(name) ?? 'Canvas') !== 'Canvas'
+    })
+    .flatMap(([selector]) => /\.(ih-(?!root)[\w-]+)/.exec(selector)?.[1] ?? [])
+  expect(full).toContain('ih-btn--primary')
+  expect(full).toContain('ih-counter')
+  const handled = rules(css.slice(asked))
+    .filter(([, rule]) => /forced-color-adjust:none|background:none/.test(rule))
+    .map(([selector]) => selector)
+    .join(' ')
+  expect(full.filter((name) => !handled.includes(`.${name}`))).toEqual([])
+})
+
+// Only the tokens know the themes: without data-theme, an app follows the one of the computer.
+test('no component asks which theme is on', () => {
+  expect(css).not.toContain('data-theme')
+})
+
+test('nothing is forced on an app, except to stop what moves', () => {
+  const forced = css.split('\n').filter((line) => line.includes('!important'))
+  expect(
+    forced.filter((line) => !line.startsWith('@media(prefers-reduced-motion:reduce)')),
+  ).toEqual([])
+})
+
 test('components hard-code no color, except shadows and the dialog backdrop', () => {
-  const css = readFileSync(join(import.meta.dir, '../src/components.css'), 'utf8')
   expect(css.match(/#[0-9a-f]{3,8}\b/gi) ?? []).toEqual([])
   const shadows = css.match(/[^;{]*rgb\([^;}]*/g) ?? []
   expect(shadows.filter((rule) => !/^(box-shadow|background:rgb\(6 8 10)/.test(rule))).toEqual([])
 })
 
 test('every variable in use exists', () => {
-  const css = readFileSync(join(import.meta.dir, '../src/components.css'), 'utf8')
-  const defined = tokensCss()
+  // The tokens, and the few variables a component sets for itself.
+  const defined = tokensCss() + css
   const used = new Set([...css.matchAll(/var\((--ih-[\w-]+)/g)].map((m) => m[1]!))
   expect([...used].filter((name) => !defined.includes(`${name}:`))).toEqual([])
 })
 
 test('a token is only changed under its full name', () => {
-  const css = readFileSync(join(import.meta.dir, '../src/components.css'), 'utf8')
   const set = [...css.matchAll(/[{;]\s*--([\w-]+):/g)].map((m) => m[1]!)
   const defined = tokensCss()
   expect(set.filter((name) => defined.includes(`--ih-${name}:`))).toEqual([])

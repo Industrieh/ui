@@ -38,7 +38,7 @@ export function Dial({
   onChange,
   buttons = true,
 }: DialProps): React.JSX.Element {
-  const { withUnit } = useFormat()
+  const { number, withUnit } = useFormat()
   const labels = useLabels()
   const [own, set] = React.useState(defaultValue),
     v = value ?? own,
@@ -102,7 +102,7 @@ export function Dial({
             })}
           </svg>
           <div className="ih-dial__text">
-            <b>{v}</b>
+            <b>{number(v)}</b>
             {unit && <span>{unit}</span>}
           </div>
         </div>
@@ -112,11 +112,13 @@ export function Dial({
           <Button
             icon="minus"
             label={`${labels.adjustLess}, ${label}`}
+            aria-disabled={v <= min}
             onClick={() => put(v - step)}
           />
           <Button
             icon="plus"
             label={`${labels.adjustMore}, ${label}`}
+            aria-disabled={v >= max}
             onClick={() => put(v + step)}
           />
         </div>

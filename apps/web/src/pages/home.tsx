@@ -39,9 +39,10 @@ import {
 import * as desktop from '@industrieh/ui-react/desktop'
 import { Launch, WindowBar } from '@industrieh/ui-react/desktop'
 import tokens from '@industrieh/ui-styles/tokens.json'
-import { type ReactNode, useState } from 'react'
+import { Fragment, type ReactNode, useState } from 'react'
 
 import { ACCENT_CHOICES, type AccentChoice } from '../site/accents'
+import { Code } from '../site/code'
 import { Install } from '../site/install'
 import { Phone } from '../site/phone'
 import { href, phoneUrl } from '../site/route'
@@ -51,12 +52,26 @@ import { useSettings } from '../site/settings'
 const countComponents = (module: object) =>
   Object.keys(module).filter((name) => /^[A-Z]/.test(name)).length
 
-const NUMBERS: { label: string; value: number; icon: IconName }[] = [
-  { label: 'Components', value: countComponents(ui) + countComponents(desktop), icon: 'overview' },
-  { label: 'Icons', value: Object.keys(icons).length, icon: 'shape-star' },
-  { label: 'Colors', value: tokens.color.tokens.length, icon: 'circle' },
-  { label: 'Themes', value: 2, icon: 'moon' },
-  { label: 'Languages', value: 2, icon: 'file' },
+/** What there is, and a way to it. */
+const NUMBERS: { label: string; value: number; icon: IconName; href: string }[] = [
+  {
+    label: 'Components',
+    value: countComponents(ui) + countComponents(desktop),
+    icon: 'overview',
+    href: href({ page: 'components' }),
+  },
+  {
+    label: 'Icons',
+    value: Object.keys(icons).length,
+    icon: 'shape-star',
+    href: href({ page: 'foundations', section: 'icons' }),
+  },
+  {
+    label: 'Colors',
+    value: tokens.color.tokens.length,
+    icon: 'circle',
+    href: href({ page: 'foundations', section: 'color' }),
+  },
 ]
 
 const component = (id: string) => href({ page: 'components', id })
@@ -92,7 +107,7 @@ function DesktopWindow() {
         addLabel="Open a project"
         tabs={[
           { id: 'shop', label: 'shop' },
-          { id: 'blog', label: 'blog', state: 'busy' },
+          { id: 'blog', label: 'blog' },
           { id: 'docs', label: 'docs' },
         ]}
       />
@@ -124,10 +139,11 @@ function DesktopWindow() {
             days={SPRINT.map((value, i) => ({ label: String(14 + i), value }))}
           />
         </Box>
-        <Box title="shop#38">
-          <div className="flex flex-col gap-3">
+        <Box title="shop#38" flush>
+          <Setting title="Status">
             <Select
               label="Status"
+              hideLabel
               defaultValue="blocked"
               options={[
                 { value: 'progress', label: 'In progress', icon: 'clock' },
@@ -135,15 +151,15 @@ function DesktopWindow() {
                 { value: 'done', label: 'Done', icon: 'check-circle', tone: 'ok' },
               ]}
             />
-            <Setting title="Points">
-              <Stepper label="Points" defaultValue={3} min={1} max={13} />
-            </Setting>
-            <Setting title="Notify">
-              <Switch bare defaultChecked>
-                Notify
-              </Switch>
-            </Setting>
-          </div>
+          </Setting>
+          <Setting title="Points">
+            <Stepper label="Points" defaultValue={3} min={1} max={13} />
+          </Setting>
+          <Setting title="Notify">
+            <Switch bare defaultChecked>
+              Notify
+            </Switch>
+          </Setting>
         </Box>
       </div>
     </div>
@@ -154,11 +170,6 @@ function Hero() {
   return (
     <section className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <div className="flex min-w-0 flex-col gap-6">
-        <div className="flex flex-wrap items-center gap-2">
-          {/* Neutral: green would say it is done. */}
-          <Tag>Beta</Tag>
-          <span className="text-sm text-muted">React 19 · Tailwind 4 · React Aria</span>
-        </div>
         <h1 className="text-[40px] leading-[44px] font-medium tracking-[-0.02em] text-balance md:text-[56px] md:leading-[60px]">
           Calm interfaces for the tools you use all day.
         </h1>
@@ -167,14 +178,15 @@ function Hero() {
           is something to say. As clean as a good work tool, as soft as the inside of a spaceship.
         </p>
         <div className="flex flex-wrap gap-2">
-          <Button variant="primary" icon="arrow-right" href="#/start">
+          <Button variant="primary" href="#/start">
             Get started
           </Button>
-          <Button icon="overview" href="#/components">
-            Browse the components
-          </Button>
+          <Button href="#/components">Browse the components</Button>
         </div>
-        <Install />
+        <div className="flex flex-col gap-2">
+          <Install />
+          <p className="text-sm text-muted">In beta, for React 19 and Tailwind 4.</p>
+        </div>
       </div>
       <DesktopWindow />
     </section>
@@ -237,22 +249,38 @@ function AccentCard({
       type="button"
       aria-pressed={selected}
       onClick={onSelect}
-      className="ih-card flex flex-col gap-2"
+      className="ih-card flex items-center gap-3"
     >
-      <span className="flex items-center gap-1" aria-hidden>
+      <span className="flex gap-1" aria-hidden>
         {/* The values of the accent, from the JSON files: they are data, not a style. */}
-        <span
-          className="size-6 rounded-full border border-line"
-          style={{ background: choice.colors.dark }}
-        />
-        <span
-          className="size-6 rounded-full border border-line"
-          style={{ background: choice.colors.light }}
-        />
+        {(['dark', 'light'] as const).map((theme) => (
+          <span
+            key={theme}
+            className="size-5 rounded-full border border-control"
+            style={{ background: choice.colors[theme] }}
+          />
+        ))}
       </span>
       <span className="font-medium">{choice.label}</span>
-      <span className="truncate font-mono text-sm text-muted">{choice.hint}</span>
     </button>
+  )
+}
+
+/** A bar, always next to its number. */
+function Points() {
+  return (
+    <div className="flex flex-col gap-2">
+      <p>5 points done, 3 blocked, out of 25</p>
+      <Progress
+        label=""
+        total={25}
+        parts={[
+          { value: 5, tone: 'ok' },
+          { value: 3, tone: 'warn' },
+        ]}
+        className="w-full"
+      />
+    </div>
   )
 }
 
@@ -274,13 +302,13 @@ function StudioPreview() {
       </AppBar>
       <div className="flex flex-col gap-4 p-4 sm:p-5">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Box title="Downloads">
+          <Box title="Downloads" level={3}>
             <Figure value={12480} label="this week" trend="Up 8% on last week" />
           </Box>
-          <Box title="Release 2.4">
-            <div className="flex flex-col gap-3">
+          <Box title="Release 2.4" level={3}>
+            <div className="flex flex-col gap-4">
               <DateField label="Release date" defaultValue="2026-12-27" />
-              <Progress label="8 points out of 25" total={25} parts={[{ value: 8, tone: 'ok' }]} />
+              <Points />
             </div>
           </Box>
         </div>
@@ -289,11 +317,10 @@ function StudioPreview() {
           label="Release"
           items={[
             {
-              id: 'checks',
-              label: 'Checks',
-              count: 3,
+              id: 'publish',
+              label: 'Publishing',
               content: (
-                <div className="flex flex-col gap-3 p-4">
+                <>
                   <Setting title="Publish release notes">
                     <Switch bare defaultChecked>
                       Publish release notes
@@ -308,8 +335,7 @@ function StudioPreview() {
                       ]}
                     />
                   </Setting>
-                  <Checkbox label="Every test passed" defaultChecked />
-                </div>
+                </>
               ),
             },
             {
@@ -330,7 +356,7 @@ function Studio() {
     <section className="flex flex-col gap-8">
       <Heading title="Make it yours">
         Two themes, one accent per app, and the language of the reader. Pick here: the whole site
-        follows, and so does the screen on the right.
+        follows, and so does this small app.
       </Heading>
       <div className="grid gap-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
         <div className="flex flex-col gap-6">
@@ -407,6 +433,7 @@ function Tile({
   return (
     <Box
       title={title}
+      level={3}
       screen={screen}
       flush={flush}
       className={
@@ -492,7 +519,7 @@ function NoticeTile() {
       </div>
       {toast && (
         <Toast
-          duration={6000}
+          duration={20000}
           onClose={() => setToast(false)}
           action={{
             label: 'Undo',
@@ -545,9 +572,6 @@ function Bento() {
               <Button variant="ghost">Cancel</Button>
               <Button variant="danger" icon="trash">
                 Delete
-              </Button>
-              <Button busy icon="refresh">
-                Sending
               </Button>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -648,25 +672,17 @@ function Bento() {
           </div>
         </Tile>
 
-        <Tile title="Stats and Progress" id="stats-progress" span={2}>
-          <div className="flex flex-col gap-4">
-            <Stats
-              label="Tickets"
-              items={[
-                { label: 'To do', value: 5 },
-                { label: 'Blocked', value: 1, tone: 'warn' },
-                { label: 'Done', value: 2, tone: 'ok' },
-              ]}
-            />
-            <Progress
-              label="8 points out of 25"
-              total={25}
-              parts={[
-                { value: 5, tone: 'ok' },
-                { value: 3, tone: 'warn' },
-                { value: 9, tone: 'muted' },
-              ]}
-            />
+        <Tile title="Stats and Progress" id="stats-progress" span={2} flush>
+          <Stats
+            label="Tickets"
+            items={[
+              { label: 'To do', value: 5 },
+              { label: 'Blocked', value: 1, tone: 'warn' },
+              { label: 'Done', value: 2, tone: 'ok' },
+            ]}
+          />
+          <div className="p-4">
+            <Points />
           </div>
         </Tile>
 
@@ -685,6 +701,12 @@ const KINDS: { icon: IconName; kind: string; name: string; tone: Tone; state: st
   { icon: 'shape-diamond', kind: 'Bug', name: 'fix/cart-total', tone: 'danger', state: 'Conflict' },
 ]
 
+const MEANINGS: [Tone, string, string][] = [
+  ['ok', 'Green', 'Done, online, improving.'],
+  ['warn', 'Amber', 'It works, but needs a look.'],
+  ['danger', 'Red', 'Broken, or about to be deleted.'],
+]
+
 function Language() {
   return (
     <section className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -693,20 +715,19 @@ function Language() {
           Each kind of object keeps one shape everywhere: tree, board, buttons. Color stays free for
           the state, and always comes with a word. Two things read at a glance, without a legend.
         </Heading>
-        <ul className="flex flex-col gap-2 text-muted">
-          <li className="flex items-center gap-3">
-            <Status tone="ok">Green</Status> it is done, online, improving.
-          </li>
-          <li className="flex items-center gap-3">
-            <Status tone="warn">Amber</Status> it works, but needs a look.
-          </li>
-          <li className="flex items-center gap-3">
-            <Status tone="danger">Red</Status> it is broken, or about to be deleted.
-          </li>
-        </ul>
+        <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2">
+          {MEANINGS.map(([tone, color, meaning]) => (
+            <Fragment key={tone}>
+              <dt>
+                <Status tone={tone}>{color}</Status>
+              </dt>
+              <dd className="text-muted">{meaning}</dd>
+            </Fragment>
+          ))}
+        </dl>
       </div>
-      <Box title="Branches" count={KINDS.length} flush>
-        <ul className="divide-y divide-line">
+      <Box title="Branches" level={3} count={KINDS.length} flush>
+        <ul role="list" className="divide-y divide-line">
           {KINDS.map((k) => (
             <li
               key={k.name}
@@ -728,6 +749,13 @@ function Language() {
 
 /* --------------------------------------------------------------- desktop */
 
+const RECENT = ['shop', 'blog', 'docs']
+
+const DESKTOP = `import {
+  Launch,
+  WindowBar,
+} from '@industrieh/ui-react/desktop'`
+
 function Desktop() {
   const [point, setPoint] = useState(0)
   return (
@@ -736,24 +764,33 @@ function Desktop() {
       <div className="flex flex-col [&>.ih-launch]:min-h-[440px]">
         <Launch
           title="atlas"
-          text="Keep your branches tidy. Hover the orbit."
-          points={['shop', 'blog', 'docs']}
+          text="Keep your branches tidy."
+          points={RECENT}
           selected={point}
           onSelect={setPoint}
         >
           <Button variant="primary" icon="folder">
             Open a project
           </Button>
+          {/* The moon goes to the project under the pointer, or the one that has the focus. */}
+          {RECENT.map((name, i) => (
+            <Button
+              key={name}
+              variant="ghost"
+              onFocus={() => setPoint(i)}
+              onPointerEnter={() => setPoint(i)}
+            >
+              {name}
+            </Button>
+          ))}
         </Launch>
       </div>
-      <div className="flex flex-col gap-4">
+      <div className="flex min-w-0 flex-col gap-6">
         <Heading title="Desktop apps, too">
           A window bar with one tab per project, a launch screen with the recent ones on its orbit.
           Made for Tauri, without depending on it.
         </Heading>
-        <code className="w-fit rounded-inner border border-line bg-block px-3 py-2 font-mono text-sm">
-          import {'{ Launch, WindowBar }'} from '@industrieh/ui-react/desktop'
-        </code>
+        <Code title="app.tsx" code={DESKTOP} />
       </div>
     </section>
   )
@@ -777,7 +814,7 @@ function OnPhone() {
           </Button>
         </div>
         <div className="hidden md:block">
-          <Button icon="overview" href={component('button')} onClick={() => setScreen('phone')}>
+          <Button href={component('button')} onClick={() => setScreen('phone')}>
             See the components on a phone
           </Button>
         </div>
@@ -797,16 +834,11 @@ function End() {
       <Heading title="Start in four steps">
         Install the packages, import the styles, mark the page, build a screen.
       </Heading>
-      <div className="max-w-[760px]">
-        <Install />
-      </div>
       <div className="flex flex-wrap gap-2">
-        <Button variant="primary" icon="arrow-right" href="#/start">
+        <Button variant="primary" href="#/start">
           Get started
         </Button>
-        <Button icon="file" href="#/foundations">
-          See the foundations
-        </Button>
+        <Button href="#/foundations">See the foundations</Button>
       </div>
     </section>
   )

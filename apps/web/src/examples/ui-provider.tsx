@@ -5,7 +5,7 @@ export default function UiProviderExample() {
   const [locale, setLocale] = useState('en-GB')
   return (
     <div className="flex max-w-[420px] flex-col gap-4">
-      <div>
+      <div className="flex">
         <Segmented
           label="Language"
           value={locale}

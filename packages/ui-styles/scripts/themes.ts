@@ -51,6 +51,56 @@ ${block('light', '    ')}
 }`
 }
 
+/**
+ * What the reader asks of the computer wins over the theme and over the accent of the app: this is
+ * the only place where a token is `!important`.
+ */
+const system = (query: string, values: Palette) => `@media (${query}) {
+  :root,
+  [data-theme] {
+${Object.entries(values)
+  .map(([name, value]) => `    --ih-${name}: ${value} !important;`)
+  .join('\n')}
+  }
+}`
+
+/**
+ * More contrast: every line is as strong as the outline of a field, the one of a state as its words,
+ * and no text is gray.
+ */
+const MORE_CONTRAST: Palette = {
+  line: 'var(--ih-control)',
+  'button-line': 'var(--ih-control)',
+  'land-line': 'var(--ih-control)',
+  'ok-line': 'var(--ih-ok)',
+  'warn-line': 'var(--ih-warn)',
+  'danger-line': 'var(--ih-danger)',
+  muted: 'var(--ih-ink)',
+}
+
+const all = (names: string[], value: string): Palette =>
+  Object.fromEntries(names.map((name) => [name, value]))
+
+/**
+ * The high contrast themes of Windows: the colors are the ones the reader chose. The colors of the
+ * states and of identity stay what they are, for the few marks that keep them.
+ */
+const FORCED_COLORS: Palette = {
+  ...all(
+    ['ground', 'bar', 'block', 'head', 'well', 'hover', 'button', 'button-hover', 'land'],
+    'Canvas',
+  ),
+  ...all(
+    ['ink', 'muted', 'line', 'control', 'button-line', 'land-line', 'ray', 'ray-tip', 'logo'],
+    'CanvasText',
+  ),
+  ...all(['action', 'action-hover', 'accent', 'selected'], 'Highlight'),
+  'on-action': 'HighlightText',
+  track: 'GrayText',
+  'switch-off': 'Canvas',
+  'switch-knob': 'CanvasText',
+}
+
 export function tokensCss(): string {
   const fonts = tokens.type.fonts
     .map(
@@ -63,7 +113,11 @@ export function tokensCss(): string {
     ['ih-font-sans', tokens.type.families.sans],
     ['ih-font-mono', tokens.type.families.mono],
   ]
-  return `${GENERATED}\n${fonts}\n${themes((t) => palette(t))}\n:root {\n${lines(fixed)}\n}`
+  return `${GENERATED}\n${fonts}\n${themes((t) => palette(t))}\n:root {\n${lines(fixed)}\n}
+/* The reader asked the computer for more contrast. */
+${system('prefers-contrast: more', MORE_CONTRAST)}
+/* A high contrast theme of Windows. */
+${system('forced-colors: active', FORCED_COLORS)}`
 }
 
 export function accentCss(name: string): string {

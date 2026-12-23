@@ -1,6 +1,7 @@
 import * as React from 'react'
 
 import { type IconName } from '../icons'
+import { useAnnounce } from '../lib/announce'
 import { cx } from '../lib/cx'
 import { Icon } from './icon'
 import { Kbd } from './kbd'
@@ -10,7 +11,7 @@ export interface FieldProps extends React.ComponentProps<'input'> {
   label: string
   /** Help below the field, in gray. */
   hint?: string
-  /** Replaces the hint and says how to fix it. */
+  /** Replaces the hint and says how to fix it. Screen readers read it as soon as it appears. */
   error?: string
   /** Hides the label on screen. Screen readers still read it. */
   hideLabel?: boolean
@@ -35,20 +36,29 @@ export function Field({
   const auto = React.useId(),
     i = id ?? auto,
     note = error ?? hint
+  useAnnounce(error && `${label}: ${error}`)
   return (
     <div className={cx('ih-field', error && 'ih-field--error', className)}>
-      <label htmlFor={i} className={hideLabel ? 'ih-hidden' : undefined}>
-        {label}
-      </label>
+      {!hideLabel && (
+        <label htmlFor={i} className="ih-field__label">
+          {label}
+        </label>
+      )}
       <div className="ih-input">
         {icon && <Icon name={icon} />}
         <input
           id={i}
+          aria-label={hideLabel ? label : undefined}
           aria-invalid={error ? true : undefined}
           aria-describedby={note ? `${i}-n` : undefined}
+          aria-keyshortcuts={shortcut}
           {...p}
         />
-        {shortcut && <Kbd>{shortcut}</Kbd>}
+        {shortcut && (
+          <span aria-hidden>
+            <Kbd>{shortcut}</Kbd>
+          </span>
+        )}
       </div>
       {note && (
         <span id={`${i}-n`} className="ih-field__note">

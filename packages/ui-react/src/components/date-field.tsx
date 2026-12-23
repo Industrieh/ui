@@ -18,6 +18,7 @@ import {
   Text,
 } from 'react-aria-components'
 
+import { useAnnounce } from '../lib/announce'
 import { cx } from '../lib/cx'
 import { useLabels } from '../lib/labels'
 import { Icon } from './icon'
@@ -28,19 +29,19 @@ export interface DateFieldProps {
   label: string
   /** Hides the label on screen. Screen readers still read it. */
   hideLabel?: boolean
-  /** As "2026-12-31", without a time or time zone. `null`: empty. */
+  /** As `2026-12-31`, without a time or time zone. `null`: empty. */
   value?: string | null
   /** The date at first, when the component keeps the state itself. */
   defaultValue?: string | null
   /** The new date, or `null` when the field is cleared. */
   onChange?: (value: string | null) => void
-  /** First allowed day, as "2026-12-31". */
+  /** First allowed day, as `2026-12-31`. */
   min?: string
   /** Last allowed day. */
   max?: string
   /** Help below the field, in gray. */
   hint?: string
-  /** Replaces the hint and says how to fix it. */
+  /** Replaces the hint and says how to fix it. Screen readers read it as soon as it appears. */
   error?: string
   /** Cannot be changed. Write the reason next to it. */
   disabled?: boolean
@@ -70,9 +71,11 @@ export function DateField({
 }: DateFieldProps): React.JSX.Element {
   const labels = useLabels()
   const note = error ?? hint
+  useAnnounce(error && `${label}: ${error}`)
   return (
     <DatePicker
       className={cx('ih-field', error && 'ih-field--error', className)}
+      aria-label={hideLabel ? label : undefined}
       value={toDate(value)}
       defaultValue={toDate(defaultValue)}
       onChange={(date) => onChange?.(date ? date.toString() : null)}
@@ -83,7 +86,7 @@ export function DateField({
       name={name}
       shouldForceLeadingZeros
     >
-      <Label className={hideLabel ? 'ih-hidden' : undefined}>{label}</Label>
+      {!hideLabel && <Label className="ih-field__label">{label}</Label>}
       <Group className="ih-input ih-input--combo">
         <DateInput className="ih-date">
           {(segment) => <DateSegment segment={segment} className="ih-date__part" />}

@@ -39,7 +39,10 @@ export function Slider({
     <div className="ih-slider">
       <div>
         <label htmlFor={id}>{label}</label>
-        <output htmlFor={id}>{withUnit(v, unit)}</output>
+        {/* The slider says its own value: read once, not twice. */}
+        <output htmlFor={id} aria-live="off">
+          {withUnit(v, unit)}
+        </output>
       </div>
       <input
         id={id}
@@ -48,6 +51,7 @@ export function Slider({
         max={max}
         step={step}
         value={v}
+        aria-valuetext={withUnit(v, unit)}
         onChange={(e) => set(+e.target.value)}
         style={{ '--v': `${((v - min) / (max - min)) * 100}%` } as React.CSSProperties}
       />

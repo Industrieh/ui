@@ -9,9 +9,6 @@ export default function ButtonExample() {
       <Button icon="refresh">Sync</Button>
       <Button variant="ghost">Cancel</Button>
       <Button variant="danger">Delete</Button>
-      <Button busy icon="refresh">
-        Sending
-      </Button>
       <Button disabled>Unavailable</Button>
     </div>
   )

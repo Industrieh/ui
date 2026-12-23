@@ -2,6 +2,46 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-23: a design for everyone
+
+The user asked for the whole design to be gone through: every accessibility criterion met, and the cleanest design possible.
+
+**WCAG 2.2, level AA, is the floor**, for the components and for the site. What can be measured is a test: axe on every example, the contrast of every pair of colors. The rest is a rule in the [guidelines](guidelines.md#accessibility). Ruled out for now: a browser in the CI. The focus, the size of the targets, the zoom and the high contrast themes were checked in one by hand, see the log.
+
+**The same design, cleaner.** No new color, no new font, no new shape. What went away: a small label above a title, arrows at the end of links, a box in a box, icons that turned forever in the demos, the same number read twice.
+
+**What is on has an outline** (`control`), on top of its background. Ruled out: a stronger background. Two grounds at 3:1 from each other would make a chosen filter louder than the main button of the screen.
+
+**Thin lines stay thin.** `line` and `button-line` are under 3:1 and only separate: titles, space and words tell the boxes and the buttons. Ruled out: making them darker for everyone, which would turn each screen into a grid. Who needs more asks the computer for it, and the tokens answer (`prefers-contrast`).
+
+**With more contrast, a pale background becomes an outline**, for counters, avatars and the empty part of a `Progress`. Ruled out: a darker background. It was tried, and the text of a counter and the green part of a bar were then harder to read than before asking for anything. The contrast of these modes is now measured like the rest.
+
+**Only the tokens know the theme.** No rule of a component starts with `[data-theme=light]` any more, and a test checks it. An app that follows the computer has no `data-theme`: in the light theme, its counters and its avatars could hardly be seen.
+
+**Sizes stay in pixels.** The zoom of the browser makes the text bigger, and the pages hold at 400%. Ruled out for now: `rem`, which would also follow the size of text set in the browser, but would no longer give the numbers of the guidelines to HeroUI Native.
+
+**Only what the reader asks of the computer is `!important`:** less motion, more contrast, a high contrast theme. It has to win over the theme and over the accent of the app. Everything else gives way to a class of the app, so the resets weigh nothing (`:where()`).
+
+**What appears is said by a place of our own** (`lib/announce.ts`), there before the words are. Ruled out: a `role="status"` on the toast itself, often not read when it arrives with its text; the one of React Aria, which is not part of what it exports.
+
+**A `Toast` with a button stays 20 seconds at least**, whatever the app asks, and 5 without one. Ruled out: a sentence in the documentation. Six seconds were in our own examples.
+
+**A `Dialog` opens on its first action**, the one that keeps everything, and not on the close button. Its role is `alertdialog`, since it is only for decisions: its text is then read with its title.
+
+**A card of a `Board` has a Move menu.** Dragging needs a steady hand, the arrow keys a keyboard. A mouse sees it on the card it is on, a finger sees it on each card. Ruled out: arrows on each card, two more buttons to look at everywhere.
+
+**What scrolls shows the current tab, and whole what the keyboard reaches** (`lib/in-view.ts`), in `AppBar`, `Tabs`, `WindowBar`, `Board` and `Tree`. A browser is satisfied with a piece of it, and on a `Board` the arrow keys move the card instead of scrolling. Only the row or the board moves, never the page, and never under a finger or a mouse: what is being pressed would slide away. Ruled out: a "More" menu for the tabs, one more step to go anywhere.
+
+**The close button of a `WindowBar` tab has its own place**, even when it does not show, and that place opens the tab until then. It used to lie over the end of the name, where half of a short tab closed the project. Ruled out: showing it on every tab, one more cross per project to look at.
+
+**On a phone, the search of `AppBar` has its own row.** It used to disappear, and with it a way to find a page. Ruled out: a magnifier that opens it, one more step for the same thing.
+
+**The titles find their level by themselves**, from the Page to the Section, and `level` corrects it under a title of the app. A Page inside another Page, in a demo, is neither a `<main>` nor an `<h1>`: a document has one of each.
+
+**`role="list"` stays on lists without bullets**, even though the linter calls it redundant: Safari forgets that they are lists. The rule of the linter now allows it.
+
+**`/` no longer goes to the search of the site.** A key pressed alone must be possible to turn off: someone who dictates types it without meaning to, and the site has no settings. The rule for apps is in the guidelines, [with the keyboard](guidelines.md#keyboard). Ruled out: a setting for a single key.
+
 ## 2026-12-23: colors in the blocks of code
 
 **The code of the site has syntax colors**, the user asked: all white, it is not pleasant to read. It replaces "Code without syntax colors", below.

@@ -8,7 +8,7 @@ export default function ToastExample() {
       <Button onClick={() => setShown(true)}>Move the ticket</Button>
       {shown && (
         <Toast
-          duration={6000}
+          duration={20000}
           onClose={() => setShown(false)}
           action={{ label: 'Undo', onSelect: () => setShown(false) }}
         >

@@ -37,7 +37,7 @@ function Row({ prop, defaults }: { prop: PropDoc; defaults: boolean }) {
       </div>
       <div role="cell" className="min-w-0 text-muted max-md:order-1">
         {prop.type === 'IconName' ? (
-          <a className={`${mono} underline`} href={href({ page: 'foundations' })}>
+          <a className={`${mono} underline`} href={href({ page: 'foundations', section: 'icons' })}>
             IconName
           </a>
         ) : (
@@ -91,17 +91,17 @@ export function Props({ component }: { component: ComponentDoc }) {
   const { name, file, description, props, attributes, shapes } = component
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <div className="flex min-w-0 flex-col gap-1">
+      <div className="flex flex-col gap-1">
+        <div className="flex items-baseline justify-between gap-4">
           <h3 className="font-semibold">{name}</h3>
-          <p className="max-w-[70ch] text-muted">{rich(description)}</p>
+          <a
+            className="text-sm text-muted underline hover:text-ink"
+            href={source(`packages/ui-react/src/components/${file}.tsx`)}
+          >
+            {file}.tsx
+          </a>
         </div>
-        <a
-          className="text-sm text-muted underline hover:text-ink"
-          href={source(`packages/ui-react/src/components/${file}.tsx`)}
-        >
-          {file}.tsx
-        </a>
+        <p className="max-w-[70ch] text-muted">{rich(description)}</p>
       </div>
 
       <Box flush>

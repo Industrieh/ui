@@ -28,7 +28,7 @@ It needs React 19.2 or later.
 Without Tailwind, `@industrieh/ui-react/styles.css` is enough.
 
 ```html
-<html data-theme="dark">
+<html lang="en" data-theme="dark">
   <body class="ih-root">
 ```
 

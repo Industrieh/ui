@@ -13,16 +13,20 @@ export default function BoxTableExample() {
         <thead>
           <tr>
             <th scope="col">Page</th>
-            <th scope="col">Visits</th>
-            <th scope="col">Loads in</th>
+            <th scope="col" className="ih-number">
+              Visits
+            </th>
+            <th scope="col" className="ih-number">
+              Loads in
+            </th>
           </tr>
         </thead>
         <tbody>
           {PAGES.map(([page, visits, time]) => (
             <tr key={page}>
               <th scope="row">{page}</th>
-              <td>{visits}</td>
-              <td>{time}</td>
+              <td className="ih-number">{visits}</td>
+              <td className="ih-number">{time}</td>
             </tr>
           ))}
         </tbody>

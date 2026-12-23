@@ -45,7 +45,7 @@ export function Segmented({
           onClick={() => set(o.value)}
         >
           {o.label}
-          {o.count !== undefined && <span className="ih-seg__n">{o.count}</span>}
+          {o.count !== undefined && <span className="ih-seg__n"> {o.count}</span>}
         </button>
       ))}
     </div>
