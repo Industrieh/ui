@@ -104,7 +104,7 @@ function Shell() {
         {route.page === 'home' && <Home />}
         {route.page === 'start' && <Start />}
         {route.page === 'foundations' && <Foundations />}
-        {route.page === 'components' && <Components id={route.id} />}
+        {route.page === 'components' && <Components id={route.id} section={route.section} />}
       </Page>
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-(--ih-page-width) flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-6 text-sm text-muted">

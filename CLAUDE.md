@@ -48,6 +48,7 @@ The packages go to npm, in public, the same way as starmap ([how a release happe
 | `packages/ui-react/src/components/`            | One file per component                       |
 | `packages/ui-react/src/index.ts`, `desktop.ts` | What is exported                             |
 | `apps/web/src/examples/`, `catalog.ts`         | One example per file, listed in the gallery  |
+| `apps/web/src/docs.ts`                         | What each page says around its props         |
 | `brand/`                                       | The logo and the icons                       |
 | `docs/`                                        | Guidelines, log, decisions, method           |
 | `scripts/`                                     | Versions, publishing, test of the packages   |
@@ -76,6 +77,7 @@ A change is done when `bun run check` passes and the result was looked at in the
 - **No word written in a component**: go through `useLabels()`, in English and French. Numbers go through `useFormat()`.
 - **`onChange` gives the value**, never the event. Exception: `Field` and `Checkbox`, which follow `<input>`.
 - **A desktop-only component** goes in `desktop.ts`. The package never depends on Tauri.
-- **A new component** comes with its style, its export, its example in the gallery (a file in `apps/web/src/examples/`, listed in `catalog.ts`, with its drawing in `site/pictos.tsx`), a test if it reacts to something, and a changeset.
+- **A new component** comes with its style, its export, its example in the gallery (a file in `apps/web/src/examples/`, listed in `catalog.ts`, described in `docs.ts`, with its drawing in `site/pictos.tsx`), a test if it reacts to something, and a changeset.
+- **Every prop has a comment** that says what it does: the site and the editors show it. A test checks it.
 - **Removing or renaming a prop** breaks the apps: `minor` changeset while in 0.x, with the steps to follow in its text.
 - No commit or push unless asked.

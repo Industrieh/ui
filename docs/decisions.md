@@ -2,6 +2,16 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-23: the props come from the types, the rest is written by hand
+
+**The tables of props are read in the code.** The type, the default value and the comment of each prop come from the components when the site is built. A table written by hand would be wrong at the first change. The descriptions live next to the props, where the editor of an app shows them too, and a test refuses a prop without one.
+
+**With the parser of Vite, not a documentation tool.** TypeScript 7 no longer has the JavaScript API that react-docgen-typescript or TypeDoc rely on, and Vite already ships a parser. `apps/web/scripts/api.ts` only knows the ways this repository writes props, and throws on anything else.
+
+**When to use a component, its keyboard and its accessibility are written by hand**, in `docs.ts`: no type says them.
+
+**One page per component file.** A component shown on several pages has its props on one of them only, and the others link to it.
+
 ## 2026-12-18: drawings, not miniatures, on the overview of the components
 
 **Each component gets a small hand-drawn picture**, as on the overview of MUI. Ruled out: the real components shrunk down. They would be unreadable at that size, would take the focus and the keyboard, and would load every example at once. The drawings use the tokens, so the page still follows the theme and the accent.

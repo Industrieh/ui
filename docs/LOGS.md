@@ -18,13 +18,26 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 
 - [ ] Before the first release: make the repository public, allow Actions to open pull requests, create the `npm` environment with `NPM_TOKEN`, set Pages to "GitHub Actions" ([steps](../README.md#once-before-the-first-release)).
 - [ ] Once the site is online: link it from the READMEs of both packages (with a changeset), and check the first Pages run.
-- [ ] Site: a table of the props of each component, generated from the types.
 - [ ] Publish the first beta, when the user decides.
 - [ ] Move Orbit to `@industrieh/ui-react`, once the first beta is online.
 - [ ] Draw the Releases page of Orbit.
 - [ ] Try the components in a real Tauri window.
 - [ ] Update the design system on claude.ai from this repository: it lacks Combobox, DateField, Tooltip, the new Select and the five accents, and it is still in French.
 - [ ] Create `ui-native` with WargameApp. HeroUI buttons keep their pill shape there: to be settled then.
+
+## 2026-12-23
+
+### A full reference for each component
+
+- **Request:** the pages of the components lacked a complete description, with the list of the attributes; make something more complete.
+- **Done:** each page now has a description, links to its sections (`#/components/button/props` can be shared), the import line, when to use it and what to use instead, more examples, the props, the keyboard, accessibility and tips, and related components.
+  - **Props:** name, type, default and description, read in the types of `ui-react` by `apps/web/scripts/api.ts`, a small Vite plugin. Objects such as `BoardCard` or `items[]` get their own table, and so do inherited props. More than 200 props had no description: they are written as comments in the components, so editors show them too. Patch changeset for `ui-react`, which also exports `CounterProps` and `ListProps`.
+  - **Texts:** in `apps/web/src/docs.ts`, one entry per page.
+  - **Examples:** 23 more, named `<page>.<example>.tsx`.
+  - **New pages:** AppBar, Page, SideNav and Setting, UiProvider. They were exported without a page of their own. 36 pages in all.
+  - **Tests:** `tests/site.test.ts` fails when a prop has no description, a component has no page, a link leads nowhere or an example is not shown.
+- **Checked:** `bun run check` and `bun run build:gallery`. In a browser, on the dev server: the 36 pages at 1440px and 390px, with no error in the console and nothing wider than the screen; Button, Board and Segmented (390px) looked at in dark with bone, WindowBar, SideNav and Drawer in light with violet. The keys were tried on Select, Menu, DateField, Combobox, Dialog, Drawer, Board, Switch, Dial and Tooltip. The new examples that react were clicked through, except the ones of Dial, Segmented, Select and Toast.
+- **Not checked:** a screen reader; every page looked at one by one; the Pages workflow, as before.
 
 ## 2026-12-18
 

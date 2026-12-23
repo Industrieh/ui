@@ -600,6 +600,75 @@ const PICTOS: Record<string, ReactNode> = {
     </Svg>
   ),
 
+  'app-bar': (
+    <Svg>
+      <rect x={0} y={24} width={160} height={46} className="fill-bar stroke-line" {...THIN} />
+      <circle cx={18} cy={37} r={5} className="fill-logo" />
+      <Text x={28} y={35} w={26} tone="fill-ink" />
+      <circle cx={142} cy={37} r={6} className="fill-button-hover" />
+      <Text x={14} y={56} w={24} tone="fill-ink" />
+      <Text x={50} y={56} w={24} />
+      <Text x={86} y={56} w={24} />
+      <rect x={10} y={67.5} width={32} height={2.5} rx={1} className="fill-accent" />
+    </Svg>
+  ),
+
+  page: (
+    <Svg>
+      <Text x={16} y={16} w={44} h={8} tone="fill-ink" />
+      <Text x={66} y={18} w={20} />
+      <Btn x={108} y={13} w={36} kind="primary" />
+      <Panel x={16} y={36} w={128} h={54} r={7} />
+      <path d="M17 50v-7a6 6 0 0 1 6-6h114a6 6 0 0 1 6 6v7z" className="fill-head" />
+      <line x1={16} y1={50} x2={144} y2={50} className="stroke-line" {...THIN} />
+      <Text x={24} y={41} w={28} tone="fill-ink" />
+      <Text x={24} y={60} w={84} tone="fill-line" />
+      <Text x={24} y={74} w={60} tone="fill-line" />
+    </Svg>
+  ),
+
+  'side-nav': (
+    <Svg>
+      <Panel x={12} y={14} w={46} h={16} r={4} fill="fill-button" stroke="stroke-button-line" />
+      <Text x={18} y={20} w={26} tone="fill-ink" />
+      <Text x={18} y={40} w={22} />
+      <Text x={18} y={56} w={28} />
+      <Text x={18} y={72} w={20} />
+      <Panel x={68} y={14} w={80} h={72} r={7} />
+      <line x1={68} y1={50} x2={148} y2={50} className="stroke-line" {...THIN} />
+      <Text x={76} y={26} w={26} tone="fill-ink" />
+      <Text x={76} y={34} w={20} />
+      <rect x={118} y={25} width={22} height={12} rx={6} className="fill-action" />
+      <circle cx={134} cy={31} r={4} className="fill-on-action" />
+      <Text x={76} y={62} w={22} tone="fill-ink" />
+      <Text x={76} y={70} w={26} />
+      <Panel x={112} y={60} w={28} h={14} r={4} fill="fill-well" stroke="stroke-control" />
+    </Svg>
+  ),
+
+  'ui-provider': (
+    <Svg>
+      <rect
+        x={14}
+        y={12}
+        width={132}
+        height={76}
+        rx={8}
+        className="fill-none stroke-control"
+        strokeDasharray="4 4"
+        {...THIN}
+      />
+      <Panel x={26} y={24} w={50} h={52} r={6} />
+      <Panel x={84} y={24} w={50} h={52} r={6} />
+      <Text x={34} y={34} w={24} tone="fill-ink" />
+      <Text x={34} y={44} w={34} />
+      <Btn x={34} y={56} w={26} kind="primary" />
+      <Text x={92} y={34} w={34} tone="fill-ink" />
+      <Text x={92} y={44} w={22} />
+      <Btn x={92} y={56} w={34} kind="primary" />
+    </Svg>
+  ),
+
   'horizon-figure': (
     <Svg dark>
       <rect x={0} y={0} width={160} height={100} rx={8} className="fill-block" />

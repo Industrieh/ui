@@ -1,18 +1,28 @@
 import type { ComponentType } from 'react'
 
-/** One page of the components: a live example, its code, and the components it shows. */
+import { type Doc, docs } from './docs'
+
+/** An example that runs, and its source, shown as is. */
+export interface Example {
+  /** `button.tsx` */
+  file: string
+  Live: ComponentType
+  code: string
+}
+
+/** One page of the components: its examples, what it says, and the components it describes. */
 export interface Entry {
   id: string
   name: string
   /** When to use it. */
   use: string
-  /** The files in `packages/ui-react/src/components/` it shows, for the source links. */
+  /** The files in `packages/ui-react/src/components/` whose props it lists. One page per file. */
   files: string[]
   /** Only in `@industrieh/ui-react/desktop`. */
   desktop?: boolean
-  Example: ComponentType
-  /** The source of the example, shown as is. */
-  code: string
+  main: Example
+  more: (Example & { title: string; note: string })[]
+  doc: Doc
 }
 
 export interface Group {
@@ -31,14 +41,25 @@ const sources = import.meta.glob<string>('./examples/*.tsx', {
   import: 'default',
 })
 
-type Meta = Omit<Entry, 'Example' | 'code'>
+type Meta = Omit<Entry, 'main' | 'more' | 'doc'>
+
+const example = (name: string): Example => {
+  const path = `./examples/${name}.tsx`
+  const Live = modules[path]
+  const code = sources[path]
+  if (!Live || code === undefined) throw new Error(`No example in ${path}`)
+  return { file: `${name}.tsx`, Live, code }
+}
 
 const entry = (meta: Meta): Entry => {
-  const path = `./examples/${meta.id}.tsx`
-  const Example = modules[path]
-  const code = sources[path]
-  if (!Example || code === undefined) throw new Error(`No example in ${path}`)
-  return { ...meta, Example, code }
+  const doc = docs[meta.id]
+  if (!doc) throw new Error(`Nothing about ${meta.id} in docs.ts`)
+  const more = (doc.examples ?? []).map(({ file, title, note }) => ({
+    ...example(`${meta.id}.${file}`),
+    title,
+    note,
+  }))
+  return { ...meta, doc, main: example(meta.id), more }
 }
 
 const GROUPS: { title: string; entries: Meta[] }[] = [
@@ -156,7 +177,7 @@ const GROUPS: { title: string; entries: Meta[] }[] = [
         id: 'box-list',
         name: 'Box and List',
         use: 'A thin line, a header, some content. Never a box inside a box.',
-        files: ['box', 'list', 'health-bars'],
+        files: ['box', 'list', 'section', 'health-bars'],
       },
       {
         id: 'stats-progress',
@@ -180,7 +201,36 @@ const GROUPS: { title: string; entries: Meta[] }[] = [
         id: 'drawer',
         name: 'Drawer',
         use: 'The details of an item, on the right, without leaving the page.',
-        files: ['drawer', 'setting'],
+        files: ['drawer'],
+      },
+    ],
+  },
+  {
+    title: 'Page',
+    entries: [
+      {
+        id: 'app-bar',
+        name: 'AppBar',
+        use: 'The header, the same in every app: logo, name, pages, actions.',
+        files: ['app-bar'],
+      },
+      {
+        id: 'page',
+        name: 'Page',
+        use: 'The body of a screen: its width, its title, its main action.',
+        files: ['page'],
+      },
+      {
+        id: 'side-nav',
+        name: 'SideNav and Setting',
+        use: 'A settings page: its table of contents, then one row per setting.',
+        files: ['side-nav', 'setting'],
+      },
+      {
+        id: 'ui-provider',
+        name: 'UiProvider',
+        use: 'Around the app, once: its language, and its router.',
+        files: ['ui-provider'],
       },
     ],
   },
@@ -241,7 +291,7 @@ const GROUPS: { title: string; entries: Meta[] }[] = [
         id: 'another-logo',
         name: 'Another logo',
         use: 'AppBar and WindowBar take the logo of any app. It gets the height of the skull.',
-        files: ['app-bar', 'window-bar'],
+        files: [],
       },
       {
         id: 'icon',
