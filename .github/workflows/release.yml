@@ -30,9 +30,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
-    # A GitHub Environment lets you require a manual approval before the token
-    # is ever handed out. Create it in Settings → Environments, or delete these
-    # two lines if you would rather publish without a gate.
+    # `NPM_TOKEN` is a secret of this GitHub Environment, not of the repository,
+    # so no other job can read it. The environment only accepts the tags `v*`: a
+    # release with any other tag stops here. A manual approval can be required
+    # there too, in Settings → Environments.
     environment: npm
 
     # Actions are pinned to full commit SHAs — this job holds the npm token, so a
@@ -70,7 +71,7 @@ jobs:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           if [ -z "$NPM_TOKEN" ]; then
-            echo "::error::NPM_TOKEN is empty. Set it as a repository secret, or in Settings → Environments → npm."
+            echo "::error::NPM_TOKEN is empty. Set it in Settings → Environments → npm."
             exit 1
           fi
           # `~/.npmrc` for npm — the publish script asks the registry which
