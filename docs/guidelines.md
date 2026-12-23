@@ -28,10 +28,22 @@ When something is not covered here, pick the plainest option.
 - A button is never green: green says it is done, not that it is to be done.
 - A color always comes with a word or an icon.
 - `logo-eye` stays in the logo. It is not for errors or notifications.
+- A state with nothing to report, like waiting, paused or on the way, stays gray: `muted`, or `info` for what is moving, each with its own icon. Never amber: `warn` asks for a look.
 - Never hard-code a color in an app. To change a shade, edit `packages/ui-styles/tokens.json`.
+- An app does not redefine an `--ih-` variable, except by importing its accent. A need of its own gets its own variables, with its own prefix (`--orbit-…`), built on the `--ih-` ones, and is told here first: often it belongs in this repository.
 - In code, every color is an `--ih-…` variable: `var(--ih-block)`. With Tailwind: `bg-block`.
 
 Two themes, dark by default. A `Box` with `screen` stays dark in both, like a dashboard screen in a bright cabin: only one per page.
+
+### Identity: who it belongs to
+
+Five more colors, `identity-1` to `identity-5`, say who a mark belongs to: a side, a team, an organization. They never tell a state.
+
+- They stay at least 30 degrees from green, amber, red and the eye of the logo, and can be seen on the page, in a box and on a `screen`. A test checks it.
+- Give them in order, 1 first. The first three can be told apart side by side, even by people who see colors differently. From the fourth, the name carries more of the weight.
+- Always with the name: `Identity` in a list or a legend, a title on a mark of a map.
+- On marks and swatches only: never on a button, a tab or a text. The accent of the app is for what you can do.
+- Mine against the others needs no identity color: the color of the text against `muted`.
 
 ### One accent per app
 
@@ -43,6 +55,12 @@ When an app holds several kinds of objects, each kind has a **shape**, never a c
 
 - The same kind keeps the same shape everywhere: tree, board, buttons, details.
 - A person is always shown as neutral initials (`Avatar`).
+
+## Counts tell the level
+
+A level among a few, in order, like the grades C, B, A, S, is a **count of marks** (`Tier`), never a color or a shape: color is taken by the state, shape by the kind. From two to six levels; beyond that, write the number.
+
+A share on every row of a list, like the health of an item, is a number with a small bar (`Progress` with `size="small"`). The bar stays gray while all is well and only takes `warn` or `danger` below a threshold. A ceiling it cannot go past is a mark on the bar (`limit`). `Horizon` and `Dial` stay one per screen.
 
 ## Text
 

@@ -354,6 +354,7 @@ export const docs: Record<string, Doc> = {
     about: [
       'The small pieces that go in a row, a title or a card. **Status** says how something is doing, with its icon. **Tag** names a version or a kind. **Counter** is a number next to a title. **Kbd** is a key. **Avatar** is a person, by their initials.',
       'The five tones are the same everywhere: `ok` it is done, `warn` it needs a look, `danger` it is broken, `info` to know, `muted` nothing to report.',
+      'A state that is neither a success, a warning nor a failure, like waiting, paused or on the way, stays `muted` and gets its own `icon`. Never borrow `warn` for it: amber would ask for a look that nothing needs.',
     ],
     use: [
       'Status: the state of an item, in one or two words.',
@@ -363,13 +364,80 @@ export const docs: Record<string, Doc> = {
     instead: [
       ['A state that needs an explanation', 'notice'],
       ['States to count and to filter', 'filters'],
+      ['A level among a few, like C, B, A, S', 'tier'],
+      ['Who an item belongs to', 'identity'],
+    ],
+    examples: [
+      {
+        file: 'neutral',
+        title: 'States with nothing to report',
+        note: 'Gray, each with its icon: `info` for what is moving, `muted` for the rest.',
+      },
     ],
     accessibility: [
       'Color never comes alone: a Status has its icon and its word.',
       'An Avatar reads the full name, and "Nobody" without one.',
       'Its color is always neutral: a color would look like a state.',
     ],
-    related: ['notice', 'filters', 'box-list', 'icon'],
+    related: ['notice', 'filters', 'box-list', 'icon', 'tier'],
+  },
+
+  tier: {
+    about: [
+      'A level among a few, in order: a grade, a rank, a plan. It is told by a count of marks, so it reads down a long column without a legend.',
+      'No color and no shape: color tells a state and shape tells a kind. A higher tier is not better or worse, only further up. The short name, like `A`, goes in `children`, before the marks.',
+    ],
+    use: [
+      'A grade on every row of a list or a table.',
+      'Two to six levels. Beyond that, write the number.',
+    ],
+    instead: [
+      ['A state, good or bad', 'status-tag'],
+      ['A share of a total, like 64%', 'stats-progress'],
+      ['A kind of object', 'icon'],
+    ],
+    examples: [
+      {
+        file: 'marks',
+        title: 'Marks alone, or with a number',
+        note: 'Without `children`, only the marks show. `label` always says the tier in words.',
+      },
+    ],
+    accessibility: [
+      'It is an image: `label` is read, the marks and the name are not.',
+      'The lit marks have the color of the text and the others are gray, so the count does not depend on seeing colors.',
+    ],
+    related: ['status-tag', 'stats-progress', 'box-list'],
+  },
+
+  identity: {
+    about: [
+      'Who something belongs to: a side, a team, an organization. A small swatch of one of the five identity colors, then the name.',
+      'Identity colors never tell a state, and stay away from green, amber, red and the eye of the logo. They are given in order, `color={1}` first: the first three can be told apart side by side, even by people who see colors differently. From the fourth, the name matters more.',
+      'On a map, draw the marks with `fill-identity-1` to `fill-identity-5`, or `var(--ih-identity-1)`, and put the names in a legend made of Identity.',
+    ],
+    use: [
+      'The legend of a map, or the owner of a row.',
+      'Five sides at most. Beyond that, the names alone, or a filter.',
+      'Mine against the others: no identity color is needed, the color of the text against gray is enough.',
+    ],
+    instead: [
+      ['A person', 'status-tag'],
+      ['A state', 'status-tag'],
+      ['A kind of object', 'icon'],
+    ],
+    examples: [
+      {
+        file: 'map',
+        title: 'On a map',
+        note: 'The marks are squares with rounded corners: circles, triangles and stars already tell kinds. The legend gives every name.',
+      },
+    ],
+    accessibility: [
+      'The name is always written: the swatch is hidden from screen readers.',
+      'A mark of the map needs its name too, as a title or in the legend.',
+    ],
+    related: ['status-tag', 'horizon-figure', 'tier'],
   },
 
   notice: {
@@ -535,6 +603,7 @@ export const docs: Record<string, Doc> = {
     use: [
       'Stats: the state of a project at a glance.',
       'Progress: a sprint, an import. Always with its number written nearby.',
+      'Progress with `size="small"`: a share on every row of a list or a table, like the health of an item. Horizon and Dial stay one per screen; this bar does not.',
     ],
     instead: [
       ['One number that stands out', 'horizon-figure'],
@@ -546,10 +615,16 @@ export const docs: Record<string, Doc> = {
         title: 'Numbers that lead somewhere',
         note: 'With `href`, the whole number is a link to the list behind it.',
       },
+      {
+        file: 'rows',
+        title: 'One bar on each row',
+        note: 'With `size="small"`, the bars line up in a column. The bar stays gray while all is well, and takes `warn` or `danger` below a threshold the app chooses. `limit` marks how far it can go back up.',
+      },
     ],
     accessibility: [
       'Stats is a list named by `label`: each number is read with its name.',
       'Progress is an image: `label` says the total in words. It does not announce that it moves.',
+      'The mark of `limit` is not read: say it in `label` too.',
     ],
     related: ['horizon-figure', 'filters', 'box-list'],
   },

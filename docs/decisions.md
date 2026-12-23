@@ -2,6 +2,24 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-23: tiers, neutral states, a bar per row, identity colors
+
+Four needs sent by a game that will use the design system, written to serve any app. The user asked for all of them.
+
+**A level is a count of marks (`Tier`).** Ruled out: a color, taken by the states; a shape, taken by the kinds; a letter alone, which does not scan down a long column. The marks take the color of the text, lit or not, so the count does not depend on seeing colors.
+
+**Neutral states need no new color.** Waiting, paused, on the way stay gray, `muted` or `info`, each with its own icon. Three icons are added for them: `pause`, `hidden`, `exit`. Ruled out: gray, blue or violet state tokens. A blue would meet an accent, and a fourth state color would make the dashboard less calm. Borrowing `warn` is named as a mistake in the guidelines.
+
+**A share on every row is `Progress`, smaller.** `size="small"` and `limit`, a mark at a ceiling the bar cannot go past. The bar stays gray while all is well. Ruled out: a gradient, refused by the guidelines, and a small Horizon or Dial, which are signatures and stay one per screen.
+
+**Five identity colors, for who a mark belongs to.** `identity-1` to `identity-5`, and `Identity`, a swatch and a name. They were computed, not picked by eye: at least 30 degrees from green, amber, red and the eye of the logo, seen at 3:1 on the page, in a box and on a `screen`, and checked for people who see colors differently with the validator of the dataviz skill. In order, neighbors stay apart; the first three stay apart from each other, whatever their place, so a map can use them. No set of five can do that for all of them: from the fourth, the name carries the weight.
+
+- **They share hues with the accents** (cyan with teal, iris with violet, plum near orchid and rose). The wheel has no room left. Accepted: the accent is on what you can do, identity only on marks and swatches, always with a name.
+- **Ruled out:** a palette per app, which every app would have to validate again; more than five, which no reader would tell apart; hiding the state colors from it by lightness alone.
+- **Mine against the others** uses no identity color: the color of the text against `muted`.
+
+**An app does not redefine an `--ih-` variable**, apart from importing its accent. It writes its own variables, with its own prefix, from the `--ih-` ones, and says so here first. Ruled out: documenting how to override `--ih-` variables. It would let apps drift apart, and a new version could break them without warning.
+
 ## 2026-12-23: the site follows the releases
 
 **The site is updated when a version is published, not at each merge**, the user decided. It shows what `bun add` installs. It replaces "Built from `main`, on every push", below, which accepted a site ahead of npm.

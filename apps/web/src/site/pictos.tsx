@@ -407,6 +407,53 @@ const PICTOS: Record<string, ReactNode> = {
     </Svg>
   ),
 
+  tier: (
+    <Svg>
+      {[
+        [26, 1],
+        [46, 2],
+        [66, 4],
+      ].map(([y, on]) => (
+        <g key={y}>
+          {[0, 1, 2, 3].map((i) => (
+            <rect
+              key={i}
+              x={34 + i * 7}
+              y={y}
+              width={4}
+              height={14}
+              rx={2}
+              className={i < on! ? 'fill-ink' : 'fill-track'}
+            />
+          ))}
+          <Text x={72} y={y! + 5} w={54} />
+        </g>
+      ))}
+    </Svg>
+  ),
+
+  identity: (
+    <Svg>
+      {[
+        [26, 'fill-identity-1', 44],
+        [46, 'fill-identity-2', 34],
+        [66, 'fill-identity-3', 50],
+      ].map(([y, fill, w]) => (
+        <g key={y as number}>
+          <rect
+            x={30}
+            y={(y as number) + 1}
+            width={12}
+            height={12}
+            rx={3}
+            className={fill as string}
+          />
+          <Text x={50} y={(y as number) + 5} w={w as number} tone="fill-ink" />
+        </g>
+      ))}
+    </Svg>
+  ),
+
   notice: (
     <Svg>
       <Panel x={14} y={34} w={132} h={32} r={7} fill="fill-warn-ground" stroke="stroke-warn-line" />

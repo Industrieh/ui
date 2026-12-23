@@ -22,10 +22,25 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Move Orbit to `@industrieh/ui-react`.
 - [ ] Draw the Releases page of Orbit.
 - [ ] Try the components in a real Tauri window.
-- [ ] Update the design system on claude.ai from this repository: it lacks Combobox, DateField, Tooltip, the new Select and the five accents, and it is still in French.
+- [ ] Update the design system on claude.ai from this repository: it lacks Combobox, DateField, Tooltip, Tier, Identity, the new Select, the five accents and the identity colors, and it is still in French.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
 
 ## 2026-12-23
+
+### Tiers, neutral states, a bar per row, identity colors
+
+- **Request:** a game that will use the design system sent four needs, written to serve any app: a tier shown without color, neutral states, a share on every row of a list, colors that say who something belongs to. Also two questions: can an app override the `--ih-` variables, and are the packages published. The user asked for all of it, and to see the site with the changes.
+- **Done:**
+  - `Tier`: a level told by a count of marks, with its page, its drawing and two examples.
+  - `Identity` and five tokens, `identity-1` to `identity-5`, with their page, a map in a `screen`, and a group of their own in the foundations.
+  - `Progress`: `size="small"` and `limit`. An example with one bar per row.
+  - Three icons, `pause`, `hidden`, `exit`, and an example of neutral states on the page of Status.
+  - The guidelines (identity, neutral states, counts, what an app may override), the README (an app with a need of its own), the decisions. A minor changeset for both packages.
+  - Tests: Tier, Progress and Identity in `ui-react`; contrast and distance to the states of the identity colors in `ui-styles`.
+- **Answered:** overriding means the accent only, and the packages are on npm in beta (see the entry below).
+- **Checked:** `bun run check`. The identity colors with `validate_palette.js` of the dataviz skill, in both themes: neighbors and the first three all pass for people who see colors differently and at 3:1. In Chromium, on the built site: the pages of Tier, Identity, Stats and Progress, Status and Tag, the foundations and the overview, in dark with bone, light with violet, dark with violet at 390px, and in the phone view; no console error, no horizontal scroll.
+- **Shown:** the built site, as a private page on claude.ai, for the user to look at before a pull request.
+- **Not checked:** a screen reader; the keyboard, since nothing new reacts to it; the five identity colors all side by side on a real map; the private page itself, opened by Claude.
 
 ### `0.1.0-beta.1` is on npm
 

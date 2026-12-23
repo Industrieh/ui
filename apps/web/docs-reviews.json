@@ -79,6 +79,10 @@
     "code": "3845ec53a2a4",
     "style": "f12936f3acd4"
   },
+  "identity": {
+    "code": "5af85d63da9f",
+    "style": "a04910f22135"
+  },
   "kbd": {
     "code": "43e2486c8da8",
     "style": "41d02c748706"
@@ -108,8 +112,8 @@
     "style": "d447bc82f33e"
   },
   "progress": {
-    "code": "5decdb2b19bf",
-    "style": "8b13e98be7a2"
+    "code": "2e66cd536ec4",
+    "style": "e291de75980a"
   },
   "save-bar": {
     "code": "5b2c3ab360e4",
@@ -162,6 +166,10 @@
   "tag": {
     "code": "bf1e3510baa1",
     "style": "cdd3acb38b81"
+  },
+  "tier": {
+    "code": "788cea5f891d",
+    "style": "fba34e3ca938"
   },
   "timeline": {
     "code": "68bc1d1290e1",

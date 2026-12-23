@@ -68,6 +68,18 @@ The guidelines allow one accent color per app. Grays, states and shapes do not c
 
 Five accents exist: `violet`, `blue`, `teal`, `orchid` and `rose`. They are in `packages/ui-styles/accents.json`. The tests refuse an accent that is not readable.
 
+### An app with a need of its own
+
+The accent is the only part of the theme an app changes. It never redefines another `--ih-` variable: the components rely on them, and a new version can change them. For a color or a size of its own, an app writes its own variables, with its own prefix, from the `--ih-` ones:
+
+```css
+.ih-root {
+  --orbit-lane: var(--ih-head);
+}
+```
+
+Say so in this repository first: what two apps need belongs here.
+
 ### An app on HeroUI
 
 To give it the colors of the guidelines without rewriting its screens:

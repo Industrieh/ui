@@ -154,6 +154,18 @@ const GROUPS: { title: string; entries: Meta[] }[] = [
         files: ['status', 'tag', 'counter', 'kbd', 'avatar'],
       },
       {
+        id: 'tier',
+        name: 'Tier',
+        use: 'A level among a few, like C, B, A, S, on every row of a list.',
+        files: ['tier'],
+      },
+      {
+        id: 'identity',
+        name: 'Identity',
+        use: 'Who something belongs to: a side, a team, an organization.',
+        files: ['identity'],
+      },
+      {
         id: 'notice',
         name: 'Notice',
         use: 'In the page: what is happening, then what to do. One per screen.',
