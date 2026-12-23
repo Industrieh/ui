@@ -5,5 +5,13 @@
     "@industrieh/ui-react": "0.0.0",
     "@industrieh/ui-styles": "0.0.0"
   },
-  "changesets": ["another-logo", "first-version"]
+  "changesets": [
+    "another-logo",
+    "beta-readme",
+    "centered-dialog",
+    "described-props",
+    "first-version",
+    "new-accents",
+    "touch-height"
+  ]
 }
