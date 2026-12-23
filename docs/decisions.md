@@ -28,6 +28,8 @@ The user asked for the whole design to be gone through: every accessibility crit
 
 **A `Dialog` opens on its first action**, the one that keeps everything, and not on the close button. Its role is `alertdialog`, since it is only for decisions: its text is then read with its title.
 
+**A name starts with what is written.** A value of `Horizon` is "Mon, Monday, 1,640 visits": whoever dictates says what they see. Ruled out: the full name alone, nicer to hear, but "Mon" does not find it. The key shown on a `Menu` item is in its name too, "Open o": it was taken out, then put back for the same reason.
+
 **A card of a `Board` has a Move menu.** Dragging needs a steady hand, the arrow keys a keyboard. A mouse sees it on the card it is on, a finger sees it on each card. Ruled out: arrows on each card, two more buttons to look at everywhere.
 
 **What scrolls shows the current tab, and whole what the keyboard reaches** (`lib/in-view.ts`), in `AppBar`, `Tabs`, `WindowBar`, `Board` and `Tree`. A browser is satisfied with a piece of it, and on a `Board` the arrow keys move the card instead of scrolling. Only the row or the board moves, never the page, and never under a finger or a mouse: what is being pressed would slide away. Ruled out: a "More" menu for the tabs, one more step to go anywhere.

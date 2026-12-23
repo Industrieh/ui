@@ -275,7 +275,8 @@ describe('keyboard', () => {
     const user = userEvent.setup()
     show(<MovingCard />)
     await user.click(button('Move Pay'))
-    await user.click(await screen.findByRole('menuitem', { name: 'Done' }))
+    // Its name ends with the arrow key that does the same.
+    await user.click(await screen.findByRole('menuitem', { name: /^Done/ }))
     expect(within(screen.getByRole('group', { name: 'Done' })).getByText('Pay')).toBeTruthy()
     await waitFor(() => expect(document.activeElement).toBe(button('Pay')))
     await waitFor(() => expect(said()).toContain('Moved to Done'))

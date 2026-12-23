@@ -89,7 +89,7 @@ The [voice of the guidelines](guidelines.md) applies, in English. On top of it:
 - a page has no text, no drawing, an example not listed, or a link that leads nowhere;
 - a text names a prop, a value or a component that does not exist.
 
-`packages/ui-react/tests/examples.test.tsx` runs axe on every example, as it is then with everything open. A new file is checked as soon as it exists.
+`packages/ui-react/tests/examples.test.tsx` runs axe on every example, as it is then with everything open, and checks that what is written on a control is in its name. A new file is checked as soon as it exists.
 
 When Claude Code finishes, `.claude/hooks/docs-reminder.ts` sends it back once with the list of the pages to read again.
 

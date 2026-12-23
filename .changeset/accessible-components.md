@@ -21,6 +21,7 @@ To look at when you update:
 
 - a `Toast` lasts 5 seconds at least, and 20 with an `action`, whatever `duration` says;
 - the role of `Dialog` is `alertdialog`: a test that looks for `dialog` has to follow;
+- the name of a value of `Horizon` starts with its label, "Mon, Monday, 1,640 visits", for whoever dictates what they see: same thing for its tests;
 - titles follow their place: a `Box` inside a `Box` has an `<h3>`. Under a title of your own, give it its `level`;
 - a `Page` inside another one is a `<div>` with an `<h2>`;
 - on a wide screen, the content of `AppBar` lines up with the `Page` below.

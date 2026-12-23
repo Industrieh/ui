@@ -824,7 +824,7 @@ export const docs: Record<string, Doc> = {
     ],
     keys: [[['Tab'], 'Goes from one value to the next.'], PRESS],
     accessibility: [
-      'Each value is a button that reads its full name, its value and its unit: "Monday, 1,640 visits".',
+      'Each value is a button that reads its label, its full name, its value and its unit: "Mon, Monday, 1,640 visits".',
       'Goes in a Box `screen`, which stays dark in both themes.',
       'On a phone the drawing changes, not the values.',
     ],

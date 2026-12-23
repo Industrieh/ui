@@ -6,7 +6,7 @@ import { f, rad } from '../lib/geometry'
 export interface HorizonPoint {
   /** Short: "Mon". */
   label: string
-  /** Read by screen readers: "Monday". */
+  /** Read by screen readers after the short one, when it is cut: "Monday". */
   name?: string
   /** Counted from zero. */
   value: number
@@ -105,7 +105,10 @@ function Arc({
           key={r.i}
           type="button"
           aria-pressed={r.i === sel}
-          aria-label={`${r.d.name ?? r.d.label}, ${format(r.d.value)} ${unit}`}
+          // What is written comes first: it is what someone who dictates says.
+          aria-label={[r.d.label, r.d.name, `${format(r.d.value)} ${unit}`]
+            .filter(Boolean)
+            .join(', ')}
           style={{ left: r.left, top: r.top }}
           onClick={() => pick(r.i)}
         >
