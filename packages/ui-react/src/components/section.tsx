@@ -1,7 +1,9 @@
 import * as React from 'react'
 
 export interface SectionProps {
+  /** A small title at the top of the part. */
   title?: React.ReactNode
+  /** The content of the part. */
   children: React.ReactNode
 }
 

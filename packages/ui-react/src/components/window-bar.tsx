@@ -6,19 +6,25 @@ import { Brand } from './brand'
 import { Icon } from './icon'
 
 export interface WindowTab {
+  /** Given to `onSelect` and `onClose`. */
   id: string
+  /** The name of the project. */
   label: string
   /** Hover text: a path, for example. */
   title?: string
-  /** Nothing when all is well. */
+  /** `busy`: something is running. `error`: it failed. Nothing when all is well. */
   state?: 'busy' | 'error'
 }
 export interface WindowBarProps {
+  /** The open projects, in display order. */
   tabs: WindowTab[]
-  /** null: the launch screen. */
+  /** The id of the current tab. `null`: the launch screen. */
   value: string | null
+  /** The id of the tab that was clicked. */
   onSelect?: (id: string) => void
+  /** The id of the tab to close, from its button or a middle click. Without it, tabs cannot be closed. */
   onClose?: (id: string) => void
+  /** The plus button was clicked. */
   onAdd?: () => void
   /** The verb and the object: "Open a project". */
   addLabel: string

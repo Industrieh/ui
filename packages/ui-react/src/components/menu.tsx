@@ -15,28 +15,38 @@ import { Popover } from './popover'
 import { Pressable } from './pressable'
 
 export interface MenuItem {
+  /** Starts with a verb. Unique in the menu. */
   label: string
+  /** Before the text. */
   icon?: IconName
   /** Something that deletes or breaks. */
   danger?: boolean
+  /** Shown in gray, cannot be chosen. */
   disabled?: boolean
   /** The key that does the same thing, shown on the right. */
   shortcut?: string
   /** A link instead of an action. */
   href?: string
+  /** The item was chosen. */
   onSelect?: () => void
 }
 
 export interface MenuProps {
+  /** What the actions are about. Names the button when it has no text. */
   label: string
+  /** The actions, and `'separator'` for a line between two groups. */
   items: (MenuItem | 'separator')[]
+  /** The icon of the button. */
   icon?: IconName
   /** Button text. Without it, only the icon shows. */
   children?: React.ReactNode
+  /** Open when it appears. */
   defaultOpen?: boolean
   /** The side of the button the list aligns with. */
   align?: 'start' | 'end'
+  /** The look of the button, as in `Button`. */
   variant?: ButtonProps['variant']
+  /** The size of the button, as in `Button`. */
   size?: ButtonProps['size']
 }
 

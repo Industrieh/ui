@@ -1,7 +1,9 @@
 import * as React from 'react'
 
 export interface SettingProps {
+  /** What it sets. */
   title: string
+  /** What it changes, in one sentence. */
   hint?: React.ReactNode
   /** The control, on the right. */
   children: React.ReactNode

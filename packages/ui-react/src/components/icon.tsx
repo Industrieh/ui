@@ -3,12 +3,14 @@ import * as React from 'react'
 import { icons, solid, type IconName } from '../icons'
 
 export interface IconProps {
+  /** One of the icons of the set. */
   name: IconName
-  /** 16 by default, 24 at most. */
+  /** In pixels, 24 at most. */
   size?: number
   /** Required when the icon stands alone. */
   label?: string
 }
+/** An icon of the set. It takes the color of the text around it. */
 export function Icon({ name, size = 16, label }: IconProps): React.JSX.Element {
   return (
     <svg

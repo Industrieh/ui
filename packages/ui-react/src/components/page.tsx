@@ -9,7 +9,9 @@ export interface PageProps {
   note?: React.ReactNode
   /** Workspace: full width, and the content fills the height. */
   wide?: boolean
+  /** Right of the title: the main action, only one. */
   action?: React.ReactNode
+  /** The content, boxes most of the time. */
   children: React.ReactNode
 }
 

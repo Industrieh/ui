@@ -1,16 +1,25 @@
 import * as React from 'react'
 
 export interface SideNavProps {
+  /** The name of the menu, for screen readers. */
   label: string
+  /** The parts of the menu, in display order. */
   groups: {
+    /** Above the group, in gray. */
     title?: string
+    /** The pages of the group. */
     items: {
+      /** Given to `onSelect`. */
       id: string
+      /** The name of the page. */
       label: string
-      /** The current value: everything can be read without opening. */ value?: React.ReactNode
+      /** The current value: everything can be read without opening. */
+      value?: React.ReactNode
     }[]
   }[]
+  /** The id of the current page. The app holds it. */
   value: string
+  /** The id of the page that was clicked. */
   onSelect: (id: string) => void
 }
 

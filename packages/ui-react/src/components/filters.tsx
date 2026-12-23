@@ -6,9 +6,22 @@ import { useValue } from '../lib/use-value'
 import { Icon } from './icon'
 
 export interface FiltersProps {
+  /** The name of the group, for screen readers. */
   label: string
-  options: { value: string; label: string; tone?: Tone; icon?: IconName }[]
+  /** The states, in display order. */
+  options: {
+    /** Given to `onChange`. */
+    value: string
+    /** The count and the state: "2 ready". */
+    label: string
+    /** The color of the icon. */
+    tone?: Tone
+    /** Replaces the icon of the tone. */
+    icon?: IconName
+  }[]
+  /** The state that is on, when the app holds it. `null`: none. */
   value?: string | null
+  /** The state that turns on, or `null` when it turns off. */
   onChange?: (v: string | null) => void
 }
 

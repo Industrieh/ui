@@ -9,6 +9,7 @@ export interface TooltipProps {
   text: string
   /** The key that does the same thing. */
   shortcut?: string
+  /** Where it opens. It moves to the other side when there is no room. */
   side?: 'top' | 'bottom' | 'left' | 'right'
   /** A single focusable element: a Button, a link. */
   children: React.ComponentProps<typeof Pressable>['children']

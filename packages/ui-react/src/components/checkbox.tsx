@@ -3,7 +3,9 @@ import * as React from 'react'
 import { cx } from '../lib/cx'
 
 export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
+  /** What it selects or accepts. */
   label: string
+  /** Hides the text on screen. Screen readers still read it. */
   hideLabel?: boolean
   /** Only some of them are checked. */
   partial?: boolean

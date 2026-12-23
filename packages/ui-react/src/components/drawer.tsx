@@ -5,12 +5,17 @@ import { useLabels } from '../lib/labels'
 import { Button } from './button'
 
 export interface DrawerProps {
+  /** Shown or not. The app holds it. */
   open: boolean
+  /** Escape, or the close button. Set `open` to false here. */
   onClose: () => void
+  /** The name of the item. */
   title: React.ReactNode
+  /** Its details. Settings go in `Setting` rows. */
   children: React.ReactNode
+  /** Stays at the bottom: the actions on the item. */
   footer?: React.ReactNode
-  /** Rendered in the page, for previews. */
+  /** Rendered in the page instead of above it, for previews. */
   inline?: boolean
 }
 

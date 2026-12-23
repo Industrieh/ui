@@ -3,9 +3,13 @@ import * as React from 'react'
 import { useFormat } from '../lib/format'
 
 export interface FigureProps {
+  /** A number is written in the language of the app. A text is shown as is. */
   value: number | string
+  /** What is counted, and over which period. */
   label: React.ReactNode
+  /** How it moves: "Up 8% on last week". */
   trend?: React.ReactNode
+  /** The color of the trend: `warn` when it needs a look. */
   trendTone?: 'ok' | 'warn' | 'muted'
 }
 

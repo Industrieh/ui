@@ -4,7 +4,9 @@ import { cx } from '../lib/cx'
 import { Counter } from './counter'
 
 export interface BoxProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
+  /** The header. Without `title` nor `aside`, there is none. */
   title?: React.ReactNode
+  /** A number next to the title: how many items it holds. */
   count?: React.ReactNode
   /** Right side of the header: a button, a link or a filter. */
   aside?: React.ReactNode
@@ -12,6 +14,7 @@ export interface BoxProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title
   flush?: boolean
   /** Dashboard screen: stays dark in both themes. One per page. */
   screen?: boolean
+  /** Below the content, behind a line: a link, a total. */
   footer?: React.ReactNode
 }
 

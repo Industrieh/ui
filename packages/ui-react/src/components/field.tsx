@@ -6,11 +6,15 @@ import { Icon } from './icon'
 import { Kbd } from './kbd'
 
 export interface FieldProps extends React.ComponentProps<'input'> {
+  /** What to type. */
   label: string
+  /** Help below the field, in gray. */
   hint?: string
   /** Replaces the hint and says how to fix it. */
   error?: string
+  /** Hides the label on screen. Screen readers still read it. */
   hideLabel?: boolean
+  /** Inside the field, on the left. */
   icon?: IconName
   /** Key that jumps to the field, shown on the right. The app listens for the key. */
   shortcut?: string

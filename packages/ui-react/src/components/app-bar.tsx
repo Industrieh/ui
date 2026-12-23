@@ -7,24 +7,34 @@ import { Counter } from './counter'
 import { Icon } from './icon'
 
 export interface NavItem {
+  /** The name of the page. */
   label: string
+  /** Where the tab goes. */
   href?: string
+  /** Before the name. */
   icon?: IconName
+  /** A number after the name. Zero is not shown. */
   count?: number
+  /** The page being shown. */
   current?: boolean
+  /** Called on click, on top of following `href`. */
   onSelect?: () => void
 }
 export interface AppBarProps {
+  /** The name of the app, next to the logo. */
   name?: string
   /**
    * Another logo in place of the skull, an `<svg>` or an `<img>`: it takes the height of the skull.
    * With `name` next to it, give it `alt=""` or `aria-hidden`. `null`: no logo.
    */
   logo?: React.ReactNode
+  /** Where the logo goes. */
   homeHref?: string
+  /** The pages of the app, as tabs below the name. */
   nav?: NavItem[]
   /** A single row, without the logo: below a WindowBar, which already has it. */
   compact?: boolean
+  /** On the right: search, settings, the avatar. */
   children?: React.ReactNode
 }
 

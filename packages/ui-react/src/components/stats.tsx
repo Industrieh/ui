@@ -6,8 +6,21 @@ import { toneIcon, type Tone } from '../lib/tone'
 import { Icon } from './icon'
 
 export interface StatsProps {
+  /** What the numbers are about, for screen readers. */
   label: string
-  items: { label: string; value: React.ReactNode; tone?: Tone; icon?: IconName; href?: string }[]
+  /** Two to six numbers. */
+  items: {
+    /** What is counted. */
+    label: string
+    /** The number, or a short text. */
+    value: React.ReactNode
+    /** Colors the label and its icon. */
+    tone?: Tone
+    /** Replaces the icon of the tone. */
+    icon?: IconName
+    /** Makes the whole number a link, to the list behind it. */
+    href?: string
+  }[]
 }
 
 /** Two to six numbers of the same kind, side by side in a single box. */

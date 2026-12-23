@@ -1,6 +1,7 @@
 import * as React from 'react'
 
 export interface KbdProps {
+  /** The key as printed on the keyboard: "Esc", "z". */
   children: React.ReactNode
 }
 

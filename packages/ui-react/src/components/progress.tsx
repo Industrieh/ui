@@ -3,10 +3,13 @@ import * as React from 'react'
 export interface ProgressProps {
   /** Says the total in words: "8 points out of 25". */
   label: string
+  /** What a full bar stands for. */
   total: number
-  /** In display order. muted: started, nothing more. */
+  /** In display order. `muted`: started, nothing more. */
   parts: {
+    /** Its share of `total`. Zero is not drawn. */
     value: number
+    /** The state it stands for. */
     tone: 'ok' | 'warn' | 'danger' | 'muted'
   }[]
 }

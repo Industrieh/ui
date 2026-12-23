@@ -15,18 +15,23 @@ const sky = (deg: number) => {
 const NO_POINTS: string[] = []
 
 export interface LaunchProps {
+  /** The name of the app, or what is happening. */
   title: React.ReactNode
   /** The name of the app, very large. Only for the launch screen. */
   hero?: boolean
+  /** One sentence below the title. */
   text?: React.ReactNode
   /** The buttons. */
   children?: React.ReactNode
   /** Two to seven names laid on the orbit: the recent projects. */
   points?: string[]
+  /** The index of the name the moon is on. */
   selected?: number
+  /** The pointer moved over a name. */
   onSelect?: (i: number) => void
   /** The moon travels along the orbit while waiting. */
   busy?: boolean
+  /** It failed: adds the error icon, and screen readers read it right away. */
   tone?: 'danger'
   /** A file is being held over the window. */
   drop?: boolean

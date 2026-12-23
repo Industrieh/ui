@@ -6,10 +6,15 @@ import { Button } from './button'
 export interface SaveBarProps {
   /** "2 unsaved changes". */
   children: React.ReactNode
+  /** Puts every setting back. */
   onDiscard: () => void
+  /** Saves every setting at once. */
   onSave: () => void
+  /** Saving: the button no longer responds. */
   busy?: boolean
+  /** "Cancel" by default. */
   discardLabel?: string
+  /** "Save changes" by default. */
   saveLabel?: string
 }
 

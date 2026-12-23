@@ -4,15 +4,24 @@ import { useFormat } from '../lib/format'
 import { useValue } from '../lib/use-value'
 
 export interface SliderProps {
+  /** What it sets, above the bar. */
   label: string
+  /** The current value, when the app holds it. Without it, the component keeps its own. */
   value?: number
+  /** The value at first, when the component keeps the state itself. */
   defaultValue?: number
+  /** The lowest value. */
   min?: number
+  /** The highest value. */
   max?: number
+  /** The gap between two values. */
   step?: number
+  /** After the number: "%", "km". */
   unit?: string
+  /** The new value, on every step while sliding. */
   onChange?: (v: number) => void
 }
+/** A continuous setting, where the exact number matters less than the effect. */
 export function Slider({
   label,
   value,

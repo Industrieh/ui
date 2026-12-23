@@ -6,13 +6,21 @@ import { useLabels } from '../lib/labels'
 import { Button } from './button'
 
 export interface DialProps {
+  /** What it sets, for screen readers. */
   label: string
+  /** After the number: "km", "%". */
   unit?: string
+  /** The current value, when the app holds it. Without it, the component keeps its own. */
   value?: number
+  /** The value at first, when the component keeps the state itself. */
   defaultValue?: number
+  /** The lowest value. */
   min?: number
+  /** The highest value. */
   max?: number
+  /** The gap between two values. */
   step?: number
+  /** The new value, on every step while turning. */
   onChange?: (v: number) => void
   /** Minus and plus buttons below the dial. */
   buttons?: boolean

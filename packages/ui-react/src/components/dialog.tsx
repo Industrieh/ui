@@ -4,12 +4,17 @@ import { useLabels } from '../lib/labels'
 import { Button } from './button'
 
 export interface DialogProps {
+  /** Shown or not. The app holds it. */
   open: boolean
+  /** Escape, or the close button. Set `open` to false here. */
   onClose: () => void
+  /** The question, with the name of what is at stake: "Delete shop?" */
   title: string
+  /** The buttons, the one that repeats the verb last. */
   actions: React.ReactNode
+  /** What will be lost, in one or two sentences. */
   children?: React.ReactNode
-  /** Rendered in the page, for previews. */
+  /** Rendered in the page instead of above it, for previews. */
   inline?: boolean
 }
 

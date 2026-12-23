@@ -15,26 +15,38 @@ import { Icon } from './icon'
 import { Popover } from './popover'
 
 export interface Option {
+  /** Given to `onChange`. */
   value: string
+  /** The text of the choice. */
   label: string
   /** The shape tells the kind, `tone` tells the state. */
   icon?: IconName
+  /** The color of the icon. */
   tone?: Tone
+  /** Shown in gray, cannot be chosen. */
   disabled?: boolean
 }
 
 export interface SelectProps {
+  /** What to choose. */
   label: string
+  /** Hides the label on screen. Screen readers still read it. */
   hideLabel?: boolean
+  /** The choices. A text alone is both the value and the label. */
   options: (string | Option)[]
+  /** The chosen value, when the app holds it. */
   value?: string
+  /** The value at first, when the component keeps the state itself. */
   defaultValue?: string
+  /** The value of the new choice. */
   onChange?: (value: string) => void
   /** Shown until something is chosen. */
   placeholder?: string
+  /** Cannot be changed. Write the reason next to it. */
   disabled?: boolean
   /** To submit the value with a form. */
   name?: string
+  /** Added to the whole field, to set its width. */
   className?: string
 }
 

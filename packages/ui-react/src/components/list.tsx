@@ -6,12 +6,19 @@ import { toneIcon, type Tone } from '../lib/tone'
 import { Icon } from './icon'
 
 export interface ListRowProps extends Omit<React.LiHTMLAttributes<HTMLLIElement>, 'title'> {
+  /** The state of the item: colors its icon. */
   tone?: Tone
+  /** Replaces the icon of the tone. */
   icon?: IconName
+  /** The name of the item. */
   title: React.ReactNode
+  /** Makes the title a link. */
   href?: string
+  /** After the title: one or two `Tag`. */
   tags?: React.ReactNode
+  /** A second line, in gray. */
   detail?: React.ReactNode
+  /** On the right: a date, a value, a button. */
   aside?: React.ReactNode
 }
 
@@ -50,7 +57,12 @@ export function ListRow({
   )
 }
 
-/** Goes in a flush Box. */
-export function List({ children }: { children: React.ReactNode }): React.JSX.Element {
+export interface ListProps {
+  /** The `ListRow`. */
+  children: React.ReactNode
+}
+
+/** Rows of the same kind. Goes in a flush Box. */
+export function List({ children }: ListProps): React.JSX.Element {
   return <ul className="ih-list">{children}</ul>
 }
