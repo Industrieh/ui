@@ -1,5 +1,7 @@
 import * as React from 'react'
 
+import { hasContent } from '../lib/has-content'
+
 export interface SettingProps {
   /** What it sets. */
   title: string
@@ -15,7 +17,7 @@ export function Setting({ title, hint, children }: SettingProps): React.JSX.Elem
     <div className="ih-set">
       <div className="ih-set__text">
         <div>{title}</div>
-        {hint && <p>{hint}</p>}
+        {hasContent(hint) && <p>{hint}</p>}
       </div>
       <div className="ih-set__control">{children}</div>
     </div>

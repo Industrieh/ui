@@ -21,22 +21,24 @@ function Highlighted({ code, language }: { code: string; language: Language }) {
   ))
 }
 
+/** The arguments of a command: its words, cut at each space. */
+function argumentsOf(words: Word[]): Word[][] {
+  const space = words.findIndex(({ text }) => text.trim() === '')
+  if (space < 0) return [words]
+  return [words.slice(0, space), ...argumentsOf(words.slice(space + 1))]
+}
+
 /** A command goes to the next line between two arguments, not in the middle of a name. */
 function Command({ words }: { words: Word[] }) {
-  const parts: Word[][] = [[]]
-  for (const word of words) {
-    if (word.text.trim() === '') parts.push([])
-    else parts.at(-1)!.push(word)
-  }
-  return parts.map((part, i) => (
+  return argumentsOf(words).map((argument, i) => (
     <Fragment key={i}>
       {i > 0 && ' '}
-      <span className="inline-block">{colored(part)}</span>
+      <span className="inline-block">{colored(argument)}</span>
     </Fragment>
   ))
 }
 
-export interface CodeProps {
+interface CodeProps {
   code: string
   /** Above the code, on the left: a file name, a language. */
   title?: ReactNode

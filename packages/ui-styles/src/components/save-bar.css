@@ -1,0 +1,33 @@
+/* SaveBar: stays at the bottom until the changes are saved. */
+
+.ih-savebar {
+  position: sticky;
+  bottom: 16px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 9px 9px 16px;
+  border: 1px solid var(--ih-button-line);
+  border-radius: var(--ih-radius-notice);
+  background: var(--ih-button);
+  box-shadow: var(--ih-shadow);
+}
+.ih-savebar > span {
+  flex: 1 1 160px;
+  min-width: 0;
+  padding-block: 6px;
+  font-weight: 500;
+}
+.ih-savebar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+/* What gets the focus stops above the bar, never under it. */
+:where(.ih-root:has(.ih-savebar)) :where(a, button, input, select, textarea, [tabindex]) {
+  scroll-margin-bottom: 84px;
+}

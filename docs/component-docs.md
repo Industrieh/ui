@@ -52,9 +52,9 @@ The pages that name this component matter too: `grep -n "<Name>" apps/web/src/do
 
 ## A new component
 
-In this order. A test fails for each step marked with a star.
+In this order. `bun run check` fails for each step marked with a star, through TypeScript or a test.
 
-1. The component in `packages/ui-react/src/components/<file>.tsx`, with a comment on the component\* and on every prop\*, and its style in `components.css`.
+1. The component in `packages/ui-react/src/components/<file>.tsx`, with a comment on the component\* and on every prop\*. Its style in `packages/ui-styles/src/components/<file>.css`, added to the list of `components.css`\* next to its family: the order of the list is the one of the rules.
 2. Its export in `index.ts`, or in `desktop.ts` if it only makes sense in a desktop app.
 3. Its page in `catalog.ts`\*. Its own page if people look for it by name, or `files` of an existing page if it never goes without the other.
 4. Its main example, `examples/<page>.tsx`\*: the most common use, short enough to copy, with neutral names (`atlas`, `shop`, `blog`, `docs`).
@@ -62,8 +62,40 @@ In this order. A test fails for each step marked with a star.
 6. Its drawing in `pictos.tsx`\*.
 7. In `catalog.ts`, `edges: true` if it touches the edges of a phone, like a bar or a whole page.
 8. The other way round: add it to `related` and `instead` in the pages that should lead to it.
-9. A test in `packages/ui-react/tests` if it reacts to something, and a changeset.
+9. Its tests in `packages/ui-react/tests`: what it writes, and what it does if it reacts to something. [Below](#what-it-owes-the-app), where each goes. Then a changeset.
 10. `bun run docs:review <file>`\*, once the page was read in the site.
+
+### What is already there
+
+`packages/ui-react/src/lib/` holds what several components need, written and tested once:
+
+| For                                              | Use                                                     |
+| ------------------------------------------------ | ------------------------------------------------------- |
+| A value that the app holds, or not               | `useValue`, `useNumber` between two bounds              |
+| An element around a content that can be left out | `hasContent`: `n > 0 && n` gives `false`, a data `null` |
+| The color and the icon of an item                | `lookOf`                                                |
+| A title, and the level of the titles under it    | `useHeading`                                            |
+| A word, a number                                 | `useLabels`, `useFormat`                                |
+| A place in a range, a step                       | `shareOf`, `clamp`, `snap`                              |
+| A key that closes, a key that is not ours        | `closeOnEscape`, `isShortcut`                           |
+| What appears and has to be said                  | `useAnnounce`, `useAnnounceContent`                     |
+| What can leave with the focus inside             | `useReturnFocus`                                        |
+| A row that scrolls                               | `useCurrentInView`, `revealFocused`                     |
+| A dialog that opens, and what opens from it      | `showDialog`, `AboveContext`                            |
+
+And in `components/`, not exported either: `Link`, which goes through the router of the app, in place of a bare `<a>`\*, `LinkOrButton`, `Popover` and `useFieldNote`.
+
+### What it owes the app
+
+- What the app gives it is on the page. All that it writes has its line in `WRITTEN`, in `content.test.tsx`, and a prop that only changes how it looks has one in `DRAWN`.
+- A callback gives a value, `onChange(value)`, `onSelect(id)`, or nothing at all, `onClose()`. Never the event: an app can give a function that takes something else. Each one has its line in `gestures.test.tsx`.
+- Its style stops at what it writes itself. What an app writes in it keeps its own look: a rule on a bare tag goes through a child, `.ih-setting > p`. A component that takes any content goes in `PLACES`, in `styles.test.tsx`, which checks it.
+
+### What an app gives it
+
+Try the component with what an app gives it sooner or later: a list that is empty or arrives late, a value that is not in the list, `null`, a number out of its range, a handler that changes nothing. `packages/ui-react/tests/robustness.test.tsx` has an example of each.
+
+No test sees the rest, look at it in a browser, 390px wide: a word longer than its place, a value at each end of a drawing, a link and a button where only text was expected.
 
 ## A component removed or renamed
 
@@ -86,16 +118,18 @@ The [voice of the guidelines](guidelines.md) applies, in English. On top of it:
 - the code or the style of a component changed since its page was last read again;
 - a prop, or a component, has no comment;
 - a component has no page, or is on two;
-- a page has no text, no drawing, an example not listed, or a link that leads nowhere;
+- an example is missing, or is not listed;
 - a text names a prop, a value or a component that does not exist.
 
-`packages/ui-react/tests/examples.test.tsx` runs axe on every example, as it is then with everything open, and checks that what is written on a control is in its name. A new file is checked as soon as it exists.
+TypeScript asks for the rest: the id of a page of `catalog.ts` is a type, so a page without its text or its drawing, or a link to a page that does not exist, does not compile.
+
+`packages/ui-react/tests/examples.test.tsx` runs axe on every example, as it is then after each of its buttons is pressed, and checks that what is written on a control is in its name. A new file is checked as soon as it exists.
 
 When Claude Code finishes, `.claude/hooks/docs-reminder.ts` sends it back once with the list of the pages to read again.
 
-The fingerprint of a component covers its file, the files of the folder it uses that are not exported, and the rules of `components.css` on its classes. It does not see the following. After such a change, look at the pages yourself:
+The fingerprint of a component covers its file, the files of the folder it uses that are not exported, its props with their comments, wherever they are written, and the rules on its classes, wherever they are in `packages/ui-styles/src/`. It does not see the following. After such a change, look at the pages yourself:
 
-- `tokens.json` and the rules on `.ih-root`: every component. Look at the overview, then at a page of each family, in both themes and on "Phone";
+- `tokens.json`, `base.css` and the rules on `.ih-root`: every component. Look at the overview, then at a page of each family, in both themes and on "Phone";
 - `packages/ui-react/src/lib/`: the components that import the file. `labels.ts` changes words, in both languages;
 - `icons.ts`: the page of Icon, and the examples that use the icon;
 - `docs/guidelines.md`: the sentences of `catalog.ts` and `docs.ts` that repeat the rule;

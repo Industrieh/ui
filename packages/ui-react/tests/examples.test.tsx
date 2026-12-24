@@ -1,5 +1,4 @@
-import { act, render } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
+import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import axe from 'axe-core'
 import * as React from 'react'
 import { expect, test } from 'vitest'
@@ -21,6 +20,8 @@ async function problems(): Promise<string[]> {
     resultTypes: ['violations'],
     rules: {
       'color-contrast': { enabled: false },
+      // It measures the letters on a real screen: `unsaid` does without.
+      'label-content-name-mismatch': { enabled: false },
       // An example is a piece of a page, outside of any landmark.
       region: { enabled: false },
     },
@@ -43,7 +44,7 @@ const nameOf = (control: Element) => {
 
 /**
  * What is written on a control has to be in its name, word for word: it is what someone who dictates
- * says (WCAG 2.5.3). axe knows this rule, but needs a real screen for it.
+ * says (WCAG 2.5.3).
  */
 function unsaid(): string[] {
   return [
@@ -53,35 +54,55 @@ function unsaid(): string[] {
   ].flatMap((control) => {
     const seen = control.cloneNode(true) as Element
     for (const hidden of seen.querySelectorAll('[aria-hidden=true],.ih-hidden')) hidden.remove()
-    const written = words(seen.textContent ?? ''),
-      name = words(nameOf(control))
+    const written = words(seen.textContent ?? '')
+    const name = words(nameOf(control))
     return !written || ` ${name} `.includes(` ${written} `) ? [] : [`${written}: ${name}`]
   })
 }
 
-test('there are examples', () => {
-  expect(Object.keys(examples).length).toBeGreaterThan(50)
+async function expectNoProblem() {
+  expect(await problems()).toEqual([])
+  expect(unsaid()).toEqual([])
+}
+
+const files = Object.entries(examples).map(([path, Example]) => ({
+  file: path.split('/').at(-1)!,
+  Example,
+}))
+
+const draw = (Example: React.ComponentType) =>
+  render(
+    <UiProvider locale="en-GB">
+      <Example />
+    </UiProvider>,
+  )
+const buttons = () => [...document.querySelectorAll('button')]
+
+/** A menu, a dialog or a toast is only there once its button is pressed. */
+const presses = files.flatMap(({ file, Example }) => {
+  draw(Example)
+  const names = buttons().map((button) => button.getAttribute('aria-label') ?? button.textContent)
+  cleanup()
+  return names.map((name, index) => ({ file, name, index, Example }))
 })
 
-test.each(Object.entries(examples).map(([path, Example]) => [path.split('/').at(-1)!, Example]))(
-  '%s has no accessibility problem, closed and open',
-  async (_, Example) => {
-    render(
-      <UiProvider locale="en-GB">
-        {/* oxlint-disable-next-line react/static-components */}
-        <Example />
-      </UiProvider>,
-    )
-    expect(await problems()).toEqual([])
-    expect(unsaid()).toEqual([])
+test('there are examples', () => {
+  expect(files.length).toBeGreaterThan(50)
+  expect(presses.length).toBeGreaterThan(100)
+})
 
-    // A menu, a list or a calendar only exists once it is open.
-    const trigger = document.querySelector<HTMLElement>('[aria-haspopup]')
-    if (!trigger) return
-    await userEvent.setup().click(trigger)
-    await act(async () => {})
+test.each(files)('$file has no accessibility problem', async ({ Example }) => {
+  draw(Example)
+  await expectNoProblem()
+})
+
+test.each(presses)('$file has none after "$name" is pressed', async ({ Example, index }) => {
+  draw(Example)
+  const button = buttons()[index]!
+  const opens = button.hasAttribute('aria-haspopup')
+  fireEvent.click(button)
+  await act(async () => {})
+  if (opens)
     expect(document.querySelector('[role=menu],[role=listbox],[role=dialog]')).not.toBeNull()
-    expect(await problems()).toEqual([])
-    expect(unsaid()).toEqual([])
-  },
-)
+  await expectNoProblem()
+})

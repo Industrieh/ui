@@ -21,12 +21,64 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 
 - [ ] When leaving the beta (`bunx changeset pre exit`), take `@beta` off the READMEs. A test asks for it.
 - [ ] Protect `main` of starmap too: it has no ruleset.
+- [ ] Bring to starmap the correction of `scripts/publish.ts` made on 2026-12-24: when npm does not answer, nothing is published. In both, `distTag`, which keeps a beta away from `latest`, has no test. Two comments of its workflows, corrected here the same day, may be wrong there too.
+- [ ] Add Node 26 to the CI: it is the long-term version since October 2026, and the packages load on it, tried by hand. Node 20, the oldest one promised, gets no more fixes since April 2026: decide whether the packages still promise it when they leave the beta. Both change the ruleset of `main`, and concern starmap.
+- [ ] Before leaving the beta, decide what becomes of the thirteen classes that nothing here uses or mentions: document them, or remove them. Rename the two pairs whose names mislead. Both lists are in the entry of 2026-12-24.
 - [ ] Move Orbit to `@industrieh/ui-react`.
 - [ ] Draw the Releases page of Orbit.
 - [ ] Try the components in a real Tauri window.
 - [ ] Go through the site with a screen reader, VoiceOver and NVDA, then in Safari and in Firefox.
 - [ ] Decide whether the checks made in a browser (focus, contrast, size of the targets) join the CI: it means Playwright as a dependency.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
+
+## 2026-12-24
+
+### The whole code, gone through
+
+- **Request:** go through absolutely all the code, so that it is written as correctly as possible, easy to understand and well documented, and make sure that nothing is wrong or could go wrong later. The design itself was done the day before.
+- **Found:**
+  - code hard to read: `components.css`, 400 lines with several rules on many of them, short names (`v`, `n`, `i`, `p`), several variables declared at once, long components that computed and drew in the same breath, three files of the site that did everything;
+  - some sixty bugs in the components, nearly all of the same kind: what an app does sooner or later, that no example does. A list that is empty or arrives late, a move that is refused, a number that is not round, a key pressed with Alt, a `ref`, an empty `error`, a `null` sent by a server, a client router. The list is in the changeset;
+  - `scripts/publish.ts` took a registry that does not answer for a version that is not online yet.
+- **Done:**
+  - `ui-react`: every component and every helper read again, and rewritten where that made it clearer. What they compute is apart, and tested alone. A comment on every exported type, and the reason next to what looks odd;
+  - `ui-styles`: one file per component, one declaration per line, and a list that gives their order. A rule no longer reaches what an app writes inside a component;
+  - the site: one file per part of the home page and of the pages of the components, a catalog that is only data, and ids that TypeScript checks;
+  - the scripts: the reader of props and the builder of the design system, cut into files that each do one thing; the three hooks share what they had in common, and the one of the log looks at the whole branch, not only at what is not committed yet; `bun run dev` builds the styles again when one of them changes;
+  - stricter settings for TypeScript and for the linter, so that it stays that way;
+  - the guides, the decisions, and a minor changeset for both packages. The page of each component was read again next to it, and the sentences that were no longer true, or never were, corrected.
+- **Then looked for what was missed, and for what the clean-up itself had broken:**
+  - three readers, other agents with a fresh eye. The first one found eight more bugs, five of them made by the clean-up: a `Board` that forgot a move when another one followed, or a `Toast` that stayed for good once its button with the focus was gone. The second one read everything as someone who arrives, 25 remarks: sentences that said the wrong thing, sizes written twice, a table of props that could skip a prop without a word. The third one looked for bugs alone, 15 of them: a `Select` that sent nothing once its form was reset, what opens from a `Dialog` behind it and out of reach. All settled, each bug with its test;
+  - the components of before and after, played side by side on 4,965 cases: each prop of each example made missing, `null`, empty, negative or too large, then keys and clicks. The new code took `null` less well than the old one: corrected. The differences left are the ones listed in the changeset;
+  - in a browser, what no example shows: a word too long for its place, a value at each end of a drawing, a link and a check box where only text was expected, any tag inside any component, a dialog with everything that opens in it, an app with a client router. `docs/component-docs.md` asks for it for each new component;
+  - the styles, by taking out each of their 1,589 declarations in turn, in Chromium, on every example: under the mouse, with the focus, open, on a phone, in a high contrast theme. 81 changed nothing. Most of them serve another browser, the reset of Tailwind or a case that no example shows. 19 said again what was already said, and are gone: every computed style is the same without them;
+  - the tests of the components, by putting 1,565 small errors in the code, one at a time, on a copy: a condition turned around, a line taken out. The first time, the tests saw 55% of them. The others showed that simple gestures had no test, that nine callbacks gave an event, that nothing failed when a component stopped writing one of its contents, and that some of the code did nothing. The last time, they saw 95%. The rest changes nothing, or moves a line of a drawing, which the pictures compare.
+- **Tests:** the ones of `ui-react` run twice, as an app runs online, then in the strict mode of React, and any complaint of React in the console fails them.
+  - `robustness.test.tsx`: 76 cases of what an app does sooner or later. 60 fail on the code of the day before;
+  - `gestures.test.tsx`: what a click or the mouse does to each component, held by itself or by the app, what the app is given, and where a link goes;
+  - `content.test.tsx`: each component writes all that an app gives it, once and in its order, a prop that only changes how it looks does so, and no class is without a style;
+  - `styles.test.tsx`: any tag that an app writes in a component keeps its own look;
+  - `lib.test.ts`: the numbers, the angles and the plan of a `Tree`, alone, and the sizes that the style writes too;
+  - `examples.test.tsx`: axe on each example, then after each of its buttons, one test per button;
+  - in `ui-styles`, the order of the styles, the sizes of the texts, the variables, and the contrast of every text on every ground it is on;
+  - for the repository, the reader of props (`api.test.ts`), the colors written in the code (`colors.test.ts`), the links between the pages of the docs (`links.test.ts`, which found a dead one), the hooks and the versions of the packages.
+- **Checked:** `bun run check`, here and in a new copy of the repository installed like the CI does. In Chromium:
+  - the design has not moved: 600 pictures of the built site before and after, 1280 and 390px, dark and light, bone and violet. Every example alone is the same to the pixel, but for a few pixels of a line around the words above the rays of `Horizon` and `Timeline`, also on the home page, and for the count of a `Box`, rounded one pixel lower in one of them. The other pages differ by a text, or by an example that was corrected, and were looked at. The computed styles were compared too, on 72 pages, also with more contrast, less motion and a high contrast theme;
+  - everything that opens, open, in the dark theme with a mouse and on a phone in the light one;
+  - 320px wide, the same as a zoom of 400%, on 107 pages: nothing goes out, nothing is cut;
+  - 13 uses with a real mouse and a real keyboard, on the site: dragging a card, turning a `Dial`, a `Toast` that waits. The bugs that need a browser, in the old code then in the new one: the focus of a `Board` with a slow server, Escape in what opens from a `Drawer`, a `Toast` whose button goes away;
+  - the whole site gone through four times without reloading it, every button pressed: no error, and no listener or node stays behind;
+  - axe on 300 pages: nothing against WCAG 2.2 AA;
+  - the 65 examples drawn on a server, then taken over in the browser, in English and in French: React has nothing to say;
+  - the packages as npm would send them, in an app made with Next.js 16: pages of the server, contents that arrive later, links, a form sent four times to its server. Then in an app with React Router, with plain addresses and behind a `#`. One page loaded for all the links, and what the bar holds stays. Three bugs came out of it, corrected with a test each: a link of a `Menu` led nowhere behind a `#`, nor did an address written in full, as a server sends them, and in a desktop app, whose address has no origin, a link to write a mail went to the router.
+- **Checked elsewhere:** the two packages in an empty project: they load on Node 20, 22, 24 and 26, and their types hold with both ways TypeScript finds modules. The tests, the packages and their types also pass with React 19.2.0, the oldest one promised. `publint` has nothing to say, `bun audit` neither. An app that only imports `Button` gets 2.7 kB once compressed, 0.4 more than before, for the links. The styles weigh 9.4 kB, 0.4 more, and the whole package the same as before, 150 kB.
+- **Seen, and left as it was:**
+  - in Safari, a card of a `Board` dragged out of it leaves the last column lit until it is dropped: the event does not say where the card went. Elsewhere, it is corrected;
+  - with a finger, the list of a `Combobox` can take 0.6 seconds to show: React Aria waits for the keyboard of the phone, so that the list does not jump. Seen in Chromium, which imitates a phone without a keyboard;
+  - a `DateField` whose calendar is opened again within a tenth of a second after a day was chosen loses the focus. A script does it, not a hand;
+  - thirteen classes that apps can use and that nothing in this repository uses or mentions: `ih-link`, `ih-stack`, `ih-columns--side-400`, `ih-fill`, `ih-filters`, `ih-bar`, `ih-toolbar`, `ih-toolbar__end`, `ih-choices`, `ih-settings`, `ih-drawer__title`, `ih-figure--end`, `ih-wide-only`. They are on npm since the first beta: to document, or to remove before leaving the beta;
+  - two pairs of classes with names that mislead: `ih-setting` is the line of a `Switch` when the component `Setting` is `ih-set`, `ih-filter` is the component `Filters` when `ih-filters` is a search and its fields. A comment says so in each file. To rename before leaving the beta: an app without React writes them.
+- **Not checked:** `scripts/publish.ts`, which was changed: only the answers of `npm view` it now tells apart were tried, never the script. Safari, Firefox, a real phone, a screen reader, a real Tauri window.
 
 ## 2026-12-23
 

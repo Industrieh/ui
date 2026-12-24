@@ -8,28 +8,32 @@ export interface HealthBarsProps {
 }
 
 /** The worse the day, the shorter the bar: the state never depends on seeing the color. */
-const HEIGHT = { ok: 20, warn: 13, danger: 7, none: 4 }
+const HEIGHTS = { ok: 20, warn: 13, danger: 7, none: 4 }
+const TALLEST = HEIGHTS.ok
+const BAR = 4
+const GAP = 4
 
 /** The last days of a service, one bar a day: full when all went well, shorter otherwise. */
 export function HealthBars({ days, label }: HealthBarsProps): React.JSX.Element {
+  const width = Math.max(0, days.length * (BAR + GAP) - GAP)
   return (
     <svg
       className="ih-health"
       role="img"
       aria-label={label}
-      width={days.length * 8 - 4}
-      height={20}
-      viewBox={`0 0 ${days.length * 8 - 4} 20`}
+      width={width}
+      height={TALLEST}
+      viewBox={`0 0 ${width} ${TALLEST}`}
     >
-      {days.map((d, i) => (
+      {days.map((day, i) => (
         <rect
           key={i}
-          className={`ih-health--${d}`}
-          x={i * 8}
-          y={20 - HEIGHT[d]}
-          width={4}
-          height={HEIGHT[d]}
-          rx={2}
+          className={`ih-health--${day}`}
+          x={i * (BAR + GAP)}
+          y={TALLEST - HEIGHTS[day]}
+          width={BAR}
+          height={HEIGHTS[day]}
+          rx={BAR / 2}
         />
       ))}
     </svg>

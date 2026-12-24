@@ -1,0 +1,18 @@
+/* The background and the outline of a state, for a Tag or a Notice. After them, to win over theirs. */
+
+.ih-fill-ok {
+  border-color: var(--ih-ok-line);
+  background: var(--ih-ok-ground);
+}
+.ih-fill-warn {
+  border-color: var(--ih-warn-line);
+  background: var(--ih-warn-ground);
+}
+.ih-fill-danger {
+  border-color: var(--ih-danger-line);
+  background: var(--ih-danger-ground);
+}
+.ih-fill-info {
+  border-color: var(--ih-button-line);
+  background: var(--ih-head);
+}

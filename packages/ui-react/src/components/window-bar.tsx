@@ -1,12 +1,13 @@
 import * as React from 'react'
 
 import { cx } from '../lib/cx'
-import { useCurrentInView } from '../lib/in-view'
+import { revealFocused, useCurrentInView } from '../lib/in-view'
 import { useLabels } from '../lib/labels'
 import { Brand } from './brand'
 import { Icon } from './icon'
 import { SkipLink } from './skip-link'
 
+/** An open project, as a tab of the window. */
 export interface WindowTab {
   /** Given to `onSelect` and `onClose`. */
   id: string
@@ -17,6 +18,7 @@ export interface WindowTab {
   /** `busy`: something is running. `error`: it failed. Nothing when all is well. */
   state?: 'busy' | 'error'
 }
+
 export interface WindowBarProps {
   /** The open projects, in display order. */
   tabs: WindowTab[]
@@ -55,7 +57,9 @@ export function WindowBar({
 }: WindowBarProps): React.JSX.Element {
   const labels = useLabels()
   const row = React.useRef<HTMLElement>(null)
-  useCurrentInView(row, value === null ? tabs.length : tabs.findIndex((t) => t.id === value))
+  const launching = value === null
+  // The button that adds a project is the last item of the row, and the launch screen is its page.
+  useCurrentInView(row, launching ? tabs.length : tabs.findIndex((tab) => tab.id === value))
   return (
     <div
       className={cx('ih-window__bar', lights && 'ih-window__bar--lights')}
@@ -63,55 +67,56 @@ export function WindowBar({
     >
       <SkipLink />
       <Brand size={19} logo={logo} />
-      <nav ref={row} aria-label={labels.opened}>
-        {tabs.map((t) => (
+      <nav ref={row} aria-label={labels.opened} onFocus={revealFocused}>
+        {tabs.map(({ id, label, title, state }) => (
           <span
-            key={t.id}
-            className={cx('ih-wtab', t.id === value && 'ih-wtab--on')}
+            key={id}
+            className={cx('ih-wtab', id === value && 'ih-wtab--on')}
             onAuxClick={(e) => {
-              if (e.button === 1) onClose?.(t.id)
+              // The middle button of the mouse, as in a browser.
+              if (e.button === 1) onClose?.(id)
             }}
           >
             <button
               type="button"
-              title={t.title}
-              aria-current={t.id === value ? 'page' : undefined}
-              onClick={() => onSelect?.(t.id)}
+              title={title}
+              aria-current={id === value ? 'page' : undefined}
+              onClick={() => onSelect?.(id)}
             >
-              {t.state === 'busy' && (
+              {state === 'busy' && (
                 <span className="ih-spin">
                   <Icon name="refresh" size={14} label={labels.running} />
                 </span>
               )}
-              {t.state === 'error' && (
+              {state === 'error' && (
                 <span className="ih-danger">
                   <Icon name="error" size={14} label={labels.failed} />
                 </span>
               )}
-              <span className="ih-wtab__name">{t.label}</span>
+              <span className="ih-wtab__name">{label}</span>
             </button>
             {onClose && (
               <button
                 type="button"
                 className="ih-wtab__close"
-                aria-label={`${labels.close} ${t.label}`}
-                onClick={() => onClose(t.id)}
+                aria-label={`${labels.close} ${label}`}
+                onClick={() => onClose(id)}
               >
                 <Icon name="close" size={12} />
               </button>
             )}
           </span>
         ))}
-        <span className={cx('ih-wtab', value === null && 'ih-wtab--on')}>
+        <span className={cx('ih-wtab', launching && 'ih-wtab--on')}>
           <button
             type="button"
             aria-label={addLabel}
             title={addLabel}
-            aria-current={value === null ? 'page' : undefined}
-            onClick={onAdd}
+            aria-current={launching ? 'page' : undefined}
+            onClick={() => onAdd?.()}
           >
             <Icon name="plus" />
-            {value === null && addLabel}
+            {launching && addLabel}
           </button>
         </span>
       </nav>

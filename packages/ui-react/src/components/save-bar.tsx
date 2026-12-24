@@ -40,10 +40,10 @@ export function SaveBar({
       </span>
       {/* Together, so that a phone never puts one of them on its own line. */}
       <div className="ih-savebar__actions">
-        <Button variant="ghost" onClick={onDiscard}>
+        <Button variant="ghost" onClick={() => onDiscard()}>
           {discardLabel ?? labels.cancel}
         </Button>
-        <Button variant="primary" busy={busy} onClick={onSave}>
+        <Button variant="primary" busy={busy} onClick={() => onSave()}>
           {saveLabel ?? labels.save}
         </Button>
       </div>

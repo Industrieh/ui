@@ -2,6 +2,81 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-24: code that is easy to read, and hard to break
+
+The user asked for the whole code to be gone through: as correct as it can be, easy to understand, well documented, and without errors or problems to come. The design does not move: [the log](LOGS.md) says how that was checked.
+
+### How it is written
+
+**One file per component, for the style too.** `components.css` had become one long file of dense lines. The style of a component is now in `packages/ui-styles/src/components/`, under the name it has in `ui-react`, and `components.css` is the list of these files. The order of the list matters, since the last of two rules of the same weight wins: the colors of a state come after `Tag` and `Notice`, and what a finger, a phone, less motion or more contrast changes comes last of all, in four files of their own. Ruled out:
+
+- these changes next to each component: one of them loaded too early would be lost without a word;
+- the alphabetical order, for the same reason;
+- CSS nesting, which would be published as it is, and would ask more of the browsers of an app;
+- a tool to put the files together, for what holds in a few lines.
+
+**The style of a component stops at what it writes itself.** An app puts a list in an `Accordion`, a `<strong>` in an `EmptyState`, a `Dialog` in an `AppBar`: each keeps its own look there. A rule on a bare tag goes through a child, `.ih-setting > p`. What is wanted further, like the `<strong>` of a `Notice`, is in a short list, and `styles.test.tsx` refuses the rest: it puts every tag in every component that takes content. Ruled out: a class on each of our own tags, as many names to keep for the apps without React.
+
+**The shadow is not a token.** `--ih-shadow` is in `base.css`, for what opens above the page. There is only one, and nobody has to choose it. The HeroUI themes write it a second time: a test keeps the two the same.
+
+**What a component works out is apart from what it draws**, when it is more than a line: numbers and steps (`lib/number.ts`), angles (`lib/geometry.ts`), the plan of a `Tree` (`tree-layout.ts`). They are tested without a page around them.
+
+**`null` and `false` are nothing, `0` is something.** The types refuse `null` in most places, but the data of a server often has some, and `n > 0 && n` gives `false`. An element around a content that can be left out goes through `hasContent`, the look of an item through `lookOf`. Before that, a `Box` could show an empty counter, and a `0` could lose its style. Ruled out: a default value in the parameters, which only answers `undefined`; checking what an app gives, and complaining in the console.
+
+**The table of props refuses what it cannot read.** It is read in the types, and a type written in a way the reader did not know was left out of the page, or shown wrong, without a word. It now stops the build, and names the prop.
+
+**`bun run dev` builds the styles again** when one of them changes, then loads the page again: the site reads what `ui-styles` publishes, so that it shows what an app gets. Ruled out: replacing the styles without loading the page, which needs a second way to put them together.
+
+**A page of the site that lacks something does not compile.** `catalog.ts` is plain data, without the examples, so that the scripts and the tests can read it. The ids of its pages are a type: a page without its text or its drawing, or a link to a page that does not exist, shows in the editor. It replaces the tests that looked for the same thing.
+
+**TypeScript and the linter ask for more.** Above all `noUncheckedIndexedAccess`: the first item of a list may not be there, and some of the bugs found that day were just that. The rules of the linter are in `.oxlintrc.json`, each group with its reason. Ruled out: `exactOptionalPropertyTypes`, which asks to write `undefined` again on every optional prop that is handed on, and showed no bug; the rule that wants braces around every condition, which is not how this code is written.
+
+**The tests of the components run twice**, as an app runs online, then in the strict mode of React, as most apps run while they are written: every effect is then played twice, and what it forgets to undo shows. Tried by taking the clean-ups away one by one: without the second run, the one of `Toast` was not missed. Ruled out: the strict mode alone, which is not what the reader of an app gets.
+
+**What the tests do not see is looked for by hand.** A tool, Stryker, puts small errors in the code, one at a time, and lists the ones that no test noticed. It is worth doing again after a change as large as this one, on a copy: it takes half an hour, and someone to read the list, since most of what is left changes nothing. Ruled out: a command of the repository, one more dependency to keep up with Vitest; a score to reach in the CI, which asks for tests that say nothing.
+
+**`scripts/publish.ts` keeps the shape of the one of starmap**, even where it could be shorter: two scripts that look the same are corrected together. One thing changed here, to be done there too: when npm does not answer, the version is no longer taken for one that is not online yet.
+
+### What the components do
+
+**What has no address is a button.** An item of `AppBar` without `href` was a link to `#`: a screen reader said "link", and the click changed the address. `SideNav` already did it. The other way round, the types refuse `busy` on a `Button` with an `href`: nothing would stop the link.
+
+**Every link goes through the router of the app**, once `UiProvider` has its `navigate`. Only the ones of a `Menu` did: with a client router, a page of an `AppBar` loaded the whole app again. The browser keeps a new tab, another site, a download and a place in the same page. Inside, a link is a `Link`, never a bare `<a>`: a test checks it. Ruled out: the `Link` of React Aria, 12 kB more for an app that only uses `Button`; an `onSelect` that stops the link, for each app to write, on each component.
+
+**A callback gives a value, or nothing, never the event.** `onClose`, `onAdd` or `onSave` got the click of their button, although their type says nothing is given. An app can give a function that takes something else, `close(then?: () => void)`: TypeScript lets it, and it broke with the button, not with Escape. `Button`, `Field` and `Checkbox` still give the event, like the tag they draw.
+
+**A key pressed with Ctrl, Alt or Command is not ours.** Alt and the left arrow go back to the page before. `Tabs` and `Board` used to take them.
+
+**A card of a `Board` has moved once the app has moved it.** It is said then, and no longer when it is asked: a server can take a moment, or refuse. Each move that was asked is followed on its own, so two in a row are both said. The focus goes with its card whoever moves it, since in its new column the card is another element, and it is never taken from somewhere else. Ruled out: a promise returned by `onMove`, which every app would have to write; a delay, always too short for someone.
+
+**A `Toast` waits for whoever is in another window, from the start.** It often says that a long task is over, when its reader went elsewhere meanwhile: it was gone before they came back. Its time starts over when its words change, and no longer when the app only draws them again. At the end of that time, it looks at the page to know whether someone is on it. Ruled out: counting who comes and who leaves. React says nothing when the button under the pointer leaves the page, and the toast then stayed for good.
+
+**One Escape closes one thing, the one on top.** A `Dialog` opened from a `Drawer` closes alone, and so does a list open in it.
+
+**What opens from a `Dialog` opens in it.** An open `<dialog>` blocks everything outside of it: the list of a `Select`, a calendar, a `Menu` or a `Tooltip` opened at the end of the page, behind the dialog, and answered nothing. Each `Dialog` now ends with an empty element where they go. React Aria has a prop for it, `UNSTABLE_portalContainer`: its name says that it can change, so it is written in two files only, `popover.tsx` and `tooltip.tsx`, and a test fails the day it does. Ruled out: `UNSAFE_PortalProvider`, in a package of its own to keep at the same version as `react-aria-components`; a `Dialog` made of a `<div>`, which has to block the page by itself.
+
+**The content of a tab is its own.** Two tabs with a field in the same place shared it, and what was typed in one showed in the other. Ruled out: keeping every content in the page, which would run what nobody looks at.
+
+**What a component holds stays in its range, what the app holds is shown as it is.** A `Stepper` that nobody touched starts at `min` when its `defaultValue` is below, and follows a range that comes later. A `value` of the app out of its range is written as it is, and only its drawing stops at the end. Ruled out: correcting it without a word, which would show something else than what the app will save.
+
+**The first choice of a list that arrives late stays on**, in `Tabs` and `Segmented`, whatever is added before it later. The reader is on it: it does not move under them.
+
+**A `Dial` turned too far stays at its end.** Below its two ends, the value jumped from the highest to the lowest. It now keeps the closest end, until the hand is over the ticks again.
+
+**A node of a `Tree` is attached to a parent on its left, or to nothing.** With a parent that is missing, in its own column or further right, it starts a tree of its own. Two nodes that were each other's parent used to disappear.
+
+**`UiProvider` always has a language**, the one of the browser until the app gives its own. When it went from none to one, React started the whole app again, and what it held was lost.
+
+**A row that leads somewhere is one link as large as the row, and the rest of what can be pressed is above it.** That link is the one of the name (`ih-row__name`), given with `href` or by the app, with a client router. Any link of the title used to cover the row: one in the `tags` took every press, and a check box or a link in the `detail` got none. Ruled out: a click handler on the row, which knows neither the middle click nor the keyboard.
+
+**A long word is cut in two, a number never is.** The style asks for it once, on `.ih-root`, and again only where a word would hold a row open. Ruled out: `overflow-wrap: anywhere` everywhere, which squeezes a short text next to a long one down to a letter per line; an ellipsis everywhere, which hides what the reader came for. It stays where one line is the point: the name of a column of a `Board`, the choice shown by a `Select`.
+
+**What is on the right leaves room for the name.** In the header of a `Box`, it goes below the title when both do not fit on one line. In a row, it takes half of the width at most, then wraps. A long status used to squeeze the name down to nothing. A number in a `Dial` gets smaller when it is too long, since nothing can go below it.
+
+**The words above a drawing slide rather than leave it.** `Horizon`, `Timeline` and `Launch` share one class, `ih-caption`: centered on their ray, and 16px from the edge at least. A line of the color of the box parts them from the rays behind, like the names on a map. Ruled out: measuring the words in JavaScript, which a server cannot do; a blurred halo, tried, which darkened the box around the words.
+
+**Right to left is not handled.** The styles say left and right, and the words exist in English and in French. An app in Arabic or in Hebrew needs both, and the day there is one, they come together. Ruled out: `inline-start` here and there, for pages half turned over that nobody looks at.
+
 ## 2026-12-23: a design for everyone
 
 The user asked for the whole design to be gone through: every accessibility criterion met, and the cleanest design possible.

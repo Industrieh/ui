@@ -1,0 +1,15 @@
+/*
+ * The reader asked the computer for less motion. No transition is left, not even one that an app
+ * adds, and what turns stands still.
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ih-root *,
+  :is(.ih-pop, .ih-tip) {
+    transition: none !important;
+  }
+  .ih-spin,
+  .ih-launch__moon--busy {
+    animation: none;
+  }
+}

@@ -54,6 +54,7 @@ import { WindowBar } from '@industrieh/ui-react/desktop' // Tauri apps only
 
 - **Theme**: `data-theme="dark"` or `"light"` on `<html>`. Without it, the app follows the computer.
 - **Language**: `UiProvider` sets the words of the components and the format of dates and numbers. English and French.
+- **Links**: with a client router, give its navigation to `UiProvider` in `navigate`. The links of the components then change the page without loading it again.
 - **Tailwind**: `bg-block`, `text-muted`, `border-line`, `rounded-control`… follow the guidelines.
 - **Without Tailwind**: `@industrieh/ui-react/styles.css` is enough.
 
@@ -99,9 +100,11 @@ bun run dev      # the gallery, on http://localhost:5173
 bun run check    # build, format, lint, types and tests: run it before pushing
 ```
 
+The gallery follows what you change, in the components and in the styles.
+
 ## Changing the design
 
-1. A color or a size: `packages/ui-styles/tokens.json`. A rule: `docs/guidelines.md`. A component: `packages/ui-react`.
+1. A color or a size: `packages/ui-styles/tokens.json`. The size of a text is also written in the styles, and a test says where they differ. A rule: `docs/guidelines.md`. A component: `packages/ui-react`, and its style in `packages/ui-styles/src/components`.
 2. For a component, read its page of the gallery again: `bun run docs:review` ([how](docs/component-docs.md)).
 3. Look at the result in the gallery, then run `bun run check`.
 4. Run `bun run changeset` and say what changes, in one sentence.

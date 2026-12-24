@@ -1,0 +1,134 @@
+/* What every component stands on: the text of an app, the resets, and the classes they share. */
+
+:root {
+  /* Under what opens above the page: a menu, a toast. */
+  --ih-shadow: 0 8px 24px 0 rgb(0 0 0 / 0.24);
+}
+
+.ih-root {
+  margin: 0;
+  background: var(--ih-ground);
+  scrollbar-color: var(--ih-control) transparent;
+  /* A word longer than its line, an address or a hash, is cut in two rather than going out. */
+  overflow-wrap: break-word;
+}
+.ih-root,
+.ih-box,
+.ih-appbar,
+.ih-page {
+  color: var(--ih-ink);
+  font: 400 15px/1.45 var(--ih-font-sans);
+}
+.ih-root,
+.ih-root *,
+.ih-root *::before,
+.ih-root *::after {
+  box-sizing: border-box;
+}
+.ih-root ::selection {
+  background: var(--ih-action);
+  color: var(--ih-on-action);
+}
+
+/*
+ * The resets weigh nothing, thanks to :where(): a component always wins over them, and so does a
+ * class of the app.
+ */
+:where(.ih-root) :where(button, input, select) {
+  font: inherit;
+  color: inherit;
+}
+:where(.ih-root) :where(button) {
+  cursor: pointer;
+}
+:where(.ih-root) :where(a) {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+:where(.ih-root) :where(p) :where(a),
+.ih-link {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:where(.ih-root) :focus-visible {
+  outline: 2px solid var(--ih-ink);
+  outline-offset: 2px;
+  scroll-margin: 8px;
+}
+/* A link in a text has no box: its ring is round like the others, on each line when it wraps. */
+:where(.ih-root) :where(p) :where(a):focus-visible,
+.ih-link:focus-visible {
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+:where(.ih-root) :where(h1, h2, h3, h4, h5, h6, p, ul) {
+  margin: 0;
+}
+:where(.ih-root) :where(h1, h2, h3, h4, h5, h6) {
+  text-wrap: balance;
+}
+
+/*
+ * What opens above the page is written in the middle of something else, the end of a row or the cell
+ * of a table: its text takes nothing of what is around.
+ */
+.ih-dialog,
+.ih-drawer,
+.ih-toast {
+  overflow-wrap: break-word;
+  text-align: start;
+  white-space: normal;
+  text-wrap: wrap;
+  user-select: text;
+}
+
+/* Read by screen readers only. */
+.ih-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * Words above a point of a drawing. The component centers them on `--ih-x`, and lays them in a size
+ * container as wide as the drawing: near an edge, they slide and stay 16px away from it. The outline
+ * is the color of the box: it parts them from the lines behind, like the names on a map.
+ */
+.ih-caption {
+  position: absolute;
+  left: 0;
+  transform: translate(clamp(16px, var(--ih-x) - 50%, 100cqi - 100% - 16px), -100%);
+  color: var(--ih-accent);
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 600;
+  text-shadow:
+    2px 0 var(--ih-block),
+    -2px 0 var(--ih-block),
+    0 2px var(--ih-block),
+    0 -2px var(--ih-block);
+  white-space: nowrap;
+}
+
+/* A state: the color of its words and of its icon. */
+.ih-ok {
+  color: var(--ih-ok);
+}
+.ih-warn {
+  color: var(--ih-warn);
+}
+.ih-danger {
+  color: var(--ih-danger);
+}
+.ih-info {
+  color: var(--ih-ink);
+}
+.ih-muted {
+  color: var(--ih-muted);
+}

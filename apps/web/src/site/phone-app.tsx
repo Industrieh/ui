@@ -40,26 +40,27 @@ const TICKETS: Ticket[] = [
   { id: 'blog#12', title: 'Add an RSS feed', points: 2, state: 'done' },
 ]
 
-const points = (tickets: Ticket[]) => tickets.reduce((sum, t) => sum + t.points, 0)
+const inState = (tickets: Ticket[], state: State) =>
+  tickets.filter((ticket) => ticket.state === state)
 
-/** A small app that works, for the phone of the overview: a list, details, a change to undo. */
+const pointsOf = (tickets: Ticket[]) => tickets.reduce((sum, ticket) => sum + ticket.points, 0)
+
+/** A small app that works, for the phone of the home page: a list, details, a change to undo. */
 export function PhoneApp() {
   const [page, setPage] = useState('Tickets')
   const [tickets, setTickets] = useState(TICKETS)
-  const [filter, setFilter] = useState<string | null>(null)
-  const [open, setOpen] = useState<string | null>(null)
+  /** The id of the ticket whose details are open. */
+  const [openId, setOpenId] = useState<string | null>(null)
+  /** The tickets as they were, for as long as the last change can be undone. */
   const [before, setBefore] = useState<Ticket[] | null>(null)
 
-  const ticket = tickets.find((t) => t.id === open)
-  const inState = (state: State) => tickets.filter((t) => t.state === state)
-
   const change = (next: Partial<Ticket>) =>
-    setTickets(tickets.map((t) => (t.id === open ? { ...t, ...next } : t)))
+    setTickets(tickets.map((ticket) => (ticket.id === openId ? { ...ticket, ...next } : ticket)))
 
   const finish = () => {
     setBefore(tickets)
     change({ state: 'done' })
-    setOpen(null)
+    setOpenId(null)
   }
 
   return (
@@ -67,113 +68,27 @@ export function PhoneApp() {
       <AppBar
         name="atlas"
         homeHref="#"
-        nav={(['Tickets', 'Settings'] as const).map((label) => ({
+        nav={['Tickets', 'Settings'].map((label) => ({
           label,
-          href: '#',
           current: label === page,
-          count: label === 'Tickets' ? tickets.length - inState('done').length : undefined,
+          count: label === 'Tickets' ? tickets.length - inState(tickets, 'done').length : undefined,
           onSelect: () => {
             setPage(label)
-            setOpen(null)
+            setOpenId(null)
           },
         }))}
       >
         <Avatar name="Maya Chen" />
       </AppBar>
 
-      {page === 'Tickets' ? (
-        <Page title="Sprint 1" note={`${points(inState('done'))} points out of ${points(tickets)}`}>
-          <Progress
-            label=""
-            className="w-full"
-            total={points(tickets)}
-            parts={[
-              { value: points(inState('done')), tone: 'ok' },
-              { value: points(inState('blocked')), tone: 'warn' },
-            ]}
-          />
-          <Filters
-            label="States"
-            value={filter}
-            onChange={setFilter}
-            options={(['progress', 'blocked', 'done'] as const).map((state) => ({
-              value: state,
-              label: `${inState(state).length} ${STATES[state].label.toLowerCase()}`,
-              tone: STATES[state].tone,
-              icon: STATES[state].icon,
-            }))}
-          />
-          <Box title="Tickets" flush>
-            <List>
-              {tickets
-                .filter((t) => !filter || t.state === filter)
-                .map((t) => (
-                  <ListRow
-                    key={t.id}
-                    tone={STATES[t.state].tone}
-                    icon={STATES[t.state].icon}
-                    title={t.title}
-                    aside={
-                      <Button size="small" label={`Open ${t.title}`} onClick={() => setOpen(t.id)}>
-                        Open
-                      </Button>
-                    }
-                  />
-                ))}
-            </List>
-          </Box>
-        </Page>
-      ) : (
-        <Page title="Settings">
-          <Box title="Notifications" flush>
-            <Setting title="A ticket is blocked">
-              <Switch bare defaultChecked>
-                A ticket is blocked
-              </Switch>
-            </Setting>
-            <Setting title="The sprint ends">
-              <Switch bare>The sprint ends</Switch>
-            </Setting>
-          </Box>
-        </Page>
-      )}
+      {page === 'Tickets' ? <Sprint tickets={tickets} onOpen={setOpenId} /> : <Settings />}
 
-      <Drawer
-        open={ticket !== undefined}
-        onClose={() => setOpen(null)}
-        title={ticket?.id}
-        footer={
-          ticket?.state !== 'done' && (
-            <Button variant="primary" icon="check" onClick={finish}>
-              Mark as done
-            </Button>
-          )
-        }
-      >
-        {ticket && (
-          <>
-            <p className="px-4 pt-4 pb-3 font-medium">{ticket.title}</p>
-            <Setting title="Status">
-              <Select
-                label="Status"
-                hideLabel
-                value={ticket.state}
-                onChange={(state) => change({ state: state as State })}
-                options={Object.entries(STATES).map(([value, state]) => ({ value, ...state }))}
-              />
-            </Setting>
-            <Setting title="Points">
-              <Stepper
-                label="Points"
-                min={1}
-                max={13}
-                value={ticket.points}
-                onChange={(n) => change({ points: n })}
-              />
-            </Setting>
-          </>
-        )}
-      </Drawer>
+      <Details
+        ticket={tickets.find(({ id }) => id === openId)}
+        onChange={change}
+        onFinish={finish}
+        onClose={() => setOpenId(null)}
+      />
 
       {before && (
         <Toast
@@ -191,5 +106,124 @@ export function PhoneApp() {
         </Toast>
       )}
     </>
+  )
+}
+
+/** The first page: where the sprint stands, then its tickets. */
+function Sprint({ tickets, onOpen }: { tickets: Ticket[]; onOpen: (id: string) => void }) {
+  /** The only state to show, or null for all of them. */
+  const [filter, setFilter] = useState<string | null>(null)
+  const total = pointsOf(tickets)
+  const done = pointsOf(inState(tickets, 'done'))
+  const shown = tickets.filter(({ state }) => !filter || state === filter)
+  return (
+    <Page title="Sprint 1" note={`${done} points out of ${total}`}>
+      <Progress
+        label=""
+        className="w-full"
+        total={total}
+        parts={[
+          { value: done, tone: 'ok' },
+          { value: pointsOf(inState(tickets, 'blocked')), tone: 'warn' },
+        ]}
+      />
+      <Filters
+        label="States"
+        value={filter}
+        onChange={setFilter}
+        options={(['progress', 'blocked', 'done'] as const).map((state) => ({
+          value: state,
+          label: `${inState(tickets, state).length} ${STATES[state].label.toLowerCase()}`,
+          tone: STATES[state].tone,
+          icon: STATES[state].icon,
+        }))}
+      />
+      <Box title="Tickets" flush>
+        <List>
+          {shown.map(({ id, title, state }) => (
+            <ListRow
+              key={id}
+              tone={STATES[state].tone}
+              icon={STATES[state].icon}
+              title={title}
+              aside={
+                <Button size="small" label={`Open ${title}`} onClick={() => onOpen(id)}>
+                  Open
+                </Button>
+              }
+            />
+          ))}
+        </List>
+      </Box>
+    </Page>
+  )
+}
+
+function Settings() {
+  return (
+    <Page title="Settings">
+      <Box title="Notifications" flush>
+        <Setting title="A ticket is blocked">
+          <Switch bare defaultChecked>
+            A ticket is blocked
+          </Switch>
+        </Setting>
+        <Setting title="The sprint ends">
+          <Switch bare>The sprint ends</Switch>
+        </Setting>
+      </Box>
+    </Page>
+  )
+}
+
+/** The panel of the ticket that is open, if one is. */
+function Details({
+  ticket,
+  onChange,
+  onFinish,
+  onClose,
+}: {
+  ticket: Ticket | undefined
+  onChange: (next: Partial<Ticket>) => void
+  onFinish: () => void
+  onClose: () => void
+}) {
+  return (
+    <Drawer
+      open={ticket !== undefined}
+      onClose={onClose}
+      title={ticket?.id}
+      footer={
+        ticket?.state !== 'done' && (
+          <Button variant="primary" icon="check" onClick={onFinish}>
+            Mark as done
+          </Button>
+        )
+      }
+    >
+      {ticket && (
+        <>
+          <p className="px-4 pt-4 pb-3 font-medium">{ticket.title}</p>
+          <Setting title="Status">
+            <Select
+              label="Status"
+              hideLabel
+              value={ticket.state}
+              onChange={(state) => onChange({ state: state as State })}
+              options={Object.entries(STATES).map(([value, state]) => ({ value, ...state }))}
+            />
+          </Setting>
+          <Setting title="Points">
+            <Stepper
+              label="Points"
+              min={1}
+              max={13}
+              value={ticket.points}
+              onChange={(points) => onChange({ points })}
+            />
+          </Setting>
+        </>
+      )}
+    </Drawer>
   )
 }

@@ -39,23 +39,24 @@ The packages go to npm, in public, the same way as starmap ([how a release happe
 
 ## Where things go
 
-| Folder                                         | Holds                                        |
-| ---------------------------------------------- | -------------------------------------------- |
-| `packages/ui-styles/tokens.json`               | The only source of colors, sizes and radii   |
-| `packages/ui-styles/accents.json`              | The accent of one app                        |
-| `packages/ui-styles/src/components.css`        | The style of every component, `ih-…` classes |
-| `packages/ui-styles/scripts/themes.ts`         | What is generated: CSS, Tailwind, HeroUI     |
-| `packages/ui-react/src/components/`            | One file per component                       |
-| `packages/ui-react/src/index.ts`, `desktop.ts` | What is exported                             |
-| `apps/web/src/examples/`, `catalog.ts`         | One example per file, listed in the gallery  |
-| `apps/web/src/docs.ts`                         | What each page says around its props         |
-| `brand/`                                       | The logo and the icons                       |
-| `apps/web/docs-reviews.json`                   | Which pages were read again, by a command    |
-| `apps/web/scripts/design-system.ts`            | The design system of claude.ai, built        |
-| `docs/design-system.json`                      | What the design system on claude.ai shows    |
-| `docs/`                                        | Guidelines, log, decisions, method           |
-| `scripts/`                                     | Versions, publishing, test of the packages   |
-| `tests/`                                       | Checks on the repository as a whole          |
+| Folder                                         | Holds                                       |
+| ---------------------------------------------- | ------------------------------------------- |
+| `packages/ui-styles/tokens.json`               | The only source of colors, sizes and radii  |
+| `packages/ui-styles/accents.json`              | The accent of one app                       |
+| `packages/ui-styles/src/components/`           | The `ih-…` classes, one file per component  |
+| `packages/ui-styles/src/components.css`        | The list of these files, in their order     |
+| `packages/ui-styles/scripts/themes.ts`         | What is generated: CSS, Tailwind, HeroUI    |
+| `packages/ui-react/src/components/`            | One file per component                      |
+| `packages/ui-react/src/index.ts`, `desktop.ts` | What is exported                            |
+| `apps/web/src/examples/`, `catalog.ts`         | One example per file, listed in the gallery |
+| `apps/web/src/docs.ts`                         | What each page says around its props        |
+| `brand/`                                       | The logo and the icons                      |
+| `apps/web/docs-reviews.json`                   | Which pages were read again, by a command   |
+| `apps/web/scripts/design-system/`              | The design system of claude.ai, built       |
+| `docs/design-system.json`                      | What the design system on claude.ai shows   |
+| `docs/`                                        | Guidelines, log, decisions, method          |
+| `scripts/`                                     | Versions, publishing, test of the packages  |
+| `tests/`                                       | Checks on the repository as a whole         |
 
 `packages/ui-native` does not exist yet: it will come with WargameApp, on HeroUI Native.
 
@@ -78,11 +79,11 @@ A change is done when `bun run check` passes, the result was looked at in the ga
 - **Behavior comes from React Aria** as soon as there is a list, a calendar or something that opens. Do not rewrite the keyboard or the focus by hand.
 - **No hard-coded color**, in CSS or in TSX: `var(--ih-…)`. A test checks it.
 - **The `--ih-` prefix is required.** Without it, `--accent` or `--muted` would change the colors of an app on HeroUI or shadcn.
-- **CSS stays in `@layer components`**, so that the Tailwind classes of an app win.
+- **CSS stays in `@layer components`**, so that the Tailwind classes of an app win: the build puts every rule of `packages/ui-styles/src/` there. What a finger, a phone, less motion or more contrast changes goes in the last files of the list.
 - **No word written in a component**: go through `useLabels()`, in English and French. Numbers go through `useFormat()`.
-- **`onChange` gives the value**, never the event. Exception: `Field` and `Checkbox`, which follow `<input>`.
+- **A callback gives the value**, never the event: `onChange(value)`, `onClose()`. Exceptions: `Button`, `Field` and `Checkbox`, which follow `<button>` and `<input>`.
 - **A desktop-only component** goes in `desktop.ts`. The package never depends on Tauri.
-- **A new component** comes with its style, its export, its example in the gallery (a file in `apps/web/src/examples/`, listed in `catalog.ts`, described in `docs.ts`, with its drawing in `site/pictos.tsx`), a test if it reacts to something, and a changeset. The steps, in order: [docs/component-docs.md](docs/component-docs.md#a-new-component).
+- **A new component** comes with its style, its export, its example in the gallery (a file in `apps/web/src/examples/`, listed in `catalog.ts`, described in `docs.ts`, with its drawing in `site/pictos.tsx`), its tests, and a changeset. The steps, in order: [docs/component-docs.md](docs/component-docs.md#a-new-component).
 - **claude.ai follows.** The design system on claude.ai is built from this repository. A change to the tokens, the guidelines, the logo, a component or an example is not finished until it shows there: follow [docs/design-system.md](docs/design-system.md), as part of the change, before its pull request is merged. A hook reminds you.
 - **A component and its page change together.** After any change to a component or its style, run `bun run docs:review` and follow [docs/component-docs.md](docs/component-docs.md): read the page again, correct it, look at it, then sign it with `bun run docs:review <names>`. Never sign a page you did not read. A test fails until it is done.
 - **Every prop has a comment** that says what it does: the site and the editors show it. A test checks it.

@@ -1,0 +1,108 @@
+/* Launch: some words, and below them an orbit with its moon. */
+
+.ih-launch {
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+}
+/* A file is held over the window. The margin takes back what the border adds. */
+.ih-launch--drop {
+  border: 2px solid var(--ih-accent);
+}
+.ih-launch--drop .ih-launch__text {
+  margin: -1px;
+}
+
+.ih-launch__text {
+  padding: 28px 28px 0;
+}
+.ih-launch__text > h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+}
+.ih-launch__title {
+  min-width: 0;
+}
+.ih-launch__text > .ih-launch__hero {
+  font-size: 56px;
+  line-height: 56px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.ih-launch__text > p {
+  max-width: 470px;
+  margin-top: 8px;
+  color: var(--ih-muted);
+}
+.ih-launch__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+/*
+ * The sky sits at the bottom when there is room for it. When there is not, its bottom is cut, never
+ * the names: they are in its first 15%.
+ */
+.ih-launch__view {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 96px;
+  margin-top: 16px;
+  padding-bottom: 15%;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.ih-launch__sky {
+  position: relative;
+  flex: none;
+  width: 100%;
+  margin: auto 0 -15%;
+  aspect-ratio: 816 / 365;
+}
+.ih-launch__sky svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ih-launch__land {
+  fill: var(--ih-land);
+  stroke: var(--ih-land-line);
+}
+.ih-launch__orbit {
+  fill: none;
+  stroke: var(--ih-track);
+}
+.ih-launch__point {
+  fill: var(--ih-ray-tip);
+}
+.ih-launch__moon {
+  fill: var(--ih-accent);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ih-launch__moon--busy {
+  animation: ih-orbit 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes ih-orbit {
+  from {
+    transform: rotate(-30deg);
+  }
+  to {
+    transform: rotate(30deg);
+  }
+}
+/* Too narrow for the names: the land alone. */
+@container (max-width: 520px) {
+  .ih-launch__point,
+  .ih-launch__sky .ih-caption,
+  .ih-launch__moon--point {
+    display: none;
+  }
+}

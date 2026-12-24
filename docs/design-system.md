@@ -5,7 +5,7 @@ The design system "Industrieh" on claude.ai is what Claude reads to draw mockups
 ## In short
 
 ```sh
-bun run design-system            # builds .design-system/project/
+bun run design-system            # builds the packages, then .design-system/project/
 bun run design-system --synced   # once it is sent: records what claude.ai shows
 bun run design-system --status   # is claude.ai behind?
 ```
@@ -14,7 +14,7 @@ bun run design-system --status   # is claude.ai behind?
 
 ## When
 
-As part of the change, before its pull request is merged: a change an app can see is not finished while claude.ai does not show it. The inputs are listed in `INPUTS`, at the top of `apps/web/scripts/design-system.ts`: tokens, accents, styles, fonts, components, examples, texts of the pages, guidelines, method, `brand/`.
+As part of the change, before its pull request is merged: a change an app can see is not finished while claude.ai does not show it. The inputs are listed in `INPUTS`, in `apps/web/scripts/design-system/record.ts`: tokens, accents, styles, fonts, components, examples, texts of the pages, guidelines, method, `brand/`, and the scripts that put them together.
 
 claude.ai can then be ahead of npm until the next release, as `main` is. That is accepted: it shows the design as decided.
 
@@ -24,8 +24,8 @@ Sending the files takes the tools of claude.ai artifacts, which only Claude has.
 
 1. Find the design system: `list_artifacts` with the type "Design System", the one titled "Industrieh".
 2. Read its `project/design-system.json` (`read_file`) into `.design-system/live/design-system.json`. The build keeps what only claude.ai holds: its marker, its title, its sections.
-3. `bun run design-system`. It builds `.design-system/project/`.
-4. If it lists pictures of `brand/` to upload: `upload_asset` them to the design system, write their ids in `.design-system/uploads.json` (`{ "<file>": { "blob", "size", "type", "sha" } }`, `sha` being the sha256 of the file in `brand/`), and run it again. The file is not committed: the ids belong to a private artifact. Lost, the pictures are uploaded again.
+3. `bun run design-system`. It builds the packages, then `.design-system/project/`.
+4. If it lists pictures of `brand/` to upload: `upload_asset` them to the design system, write their ids in `.design-system/uploads.json` (`{ "<file>": { "blob", "size", "type", "sha" } }`, `sha` being the sha256 of the file in `brand/`), and run it again. The file is not committed: the ids belong to a private artifact. Lost, it is written again from `list_assets`, where the `source_sha256` of a picture is our `sha`.
 5. Look at a few previews, in both themes: they are the examples of the site, run by the bundle.
 6. `publish_files` with `mode: "replace"`: every file of `.design-system/project/`, each `as` its path under `project/`, `design-system.json` included. "replace" removes what the repository no longer has.
 7. `bun run design-system --synced`, and commit `docs/design-system.json` with the change.
@@ -44,9 +44,11 @@ Sending the files takes the tools of claude.ai artifacts, which only Claude has.
 | `components/index.d.ts`                 | The types of `ui-react`                                                                 |
 | `components/<Component>/README.md`      | The page of the site: about, when to use it, props, keys, accessibility                 |
 | `components/<Component>/preview.html`   | The examples of its page that show it, compiled                                         |
-| `components/Cover/preview.html`         | `apps/web/scripts/design-system-cover.html`                                             |
+| `components/Cover/preview.html`         | `apps/web/scripts/design-system/cover.html`                                             |
 | `assets/Logo`, `assets/Icons` (uploads) | `brand/logo/*.svg`, `brand/favicon.svg`, `brand/*.png`                                  |
 | `design-system.json`                    | The index read from claude.ai, with the assets, the libraries and `lastChange`          |
+
+The command is `build.ts`, in `apps/web/scripts/design-system/`. Next to it, one file for each kind of thing it writes: the texts, the scripts, the previews, the pictures.
 
 In mockups, the tokens have no prefix (`var(--block)`); in the bundle and in apps, they have it (`var(--ih-block)`). Both are defined in a preview.
 

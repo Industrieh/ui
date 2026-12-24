@@ -1,0 +1,21 @@
+/* Tooltip. */
+
+.ih-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* Near an edge of the page, the browser would only give it the room that is left there. */
+  width: max-content;
+  max-width: 260px;
+  overflow-wrap: anywhere;
+  padding: 5px 10px;
+  border: 1px solid var(--ih-button-line);
+  border-radius: var(--ih-radius-inner);
+  background: var(--ih-head);
+  font: 400 14px/20px var(--ih-font-sans);
+  box-shadow: var(--ih-shadow);
+  transition: opacity var(--ih-fast);
+}
+.ih-tip:is([data-entering], [data-exiting]) {
+  opacity: 0;
+}

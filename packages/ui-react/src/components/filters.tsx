@@ -1,7 +1,7 @@
 import * as React from 'react'
 
-import { type IconName } from '../icons'
-import { toneIcon, type Tone } from '../lib/tone'
+import type { IconName } from '../icons'
+import { lookOf, type Tone } from '../lib/tone'
 import { useValue } from '../lib/use-value'
 import { Icon } from './icon'
 
@@ -22,27 +22,31 @@ export interface FiltersProps {
   /** The state that is on, when the app holds it. `null`: none. */
   value?: string | null
   /** The state that turns on, or `null` when it turns off. */
-  onChange?: (v: string | null) => void
+  onChange?: (value: string | null) => void
 }
 
-/** Sums up states and lets you highlight one. A second click turns it off. */
+/** Sums up states and lets you choose one: the app filters its list. A second click lets it go. */
 export function Filters({ label, options, value, onChange }: FiltersProps): React.JSX.Element {
-  const [cur, set] = useValue<string | null>(value, null, onChange)
+  const [current, setCurrent] = useValue<string | null>(value, null, onChange)
   return (
     <div className="ih-filter" role="group" aria-label={label}>
-      {options.map((o) => (
-        <button
-          key={o.value}
-          type="button"
-          aria-pressed={o.value === cur}
-          onClick={() => set(o.value === cur ? null : o.value)}
-        >
-          <span className={`ih-${o.tone ?? 'muted'}`}>
-            <Icon name={o.icon ?? toneIcon[o.tone ?? 'muted']} size={14} />
-          </span>
-          {o.label}
-        </button>
-      ))}
+      {options.map((option) => {
+        const { tone, icon } = lookOf(option)
+        const on = option.value === current
+        return (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={on}
+            onClick={() => setCurrent(on ? null : option.value)}
+          >
+            <span className={`ih-${tone}`}>
+              <Icon name={icon} size={14} />
+            </span>
+            {option.label}
+          </button>
+        )
+      })}
     </div>
   )
 }

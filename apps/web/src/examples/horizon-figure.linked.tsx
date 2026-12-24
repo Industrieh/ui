@@ -10,11 +10,12 @@ const DAYS = [
 ]
 
 export default function HorizonLinkedExample() {
-  const [day, setDay] = useState(2)
+  const [selected, setSelected] = useState(2)
+  const day = DAYS[selected]
   return (
     <Box screen title="Visits">
-      <Figure value={DAYS[day]!.value} label={`visits on ${DAYS[day]!.name}`} />
-      <Horizon unit="visits" data={DAYS} selected={day} onSelect={setDay} />
+      {day && <Figure value={day.value} label={`visits on ${day.name}`} />}
+      <Horizon unit="visits" data={DAYS} selected={selected} onSelect={setSelected} />
     </Box>
   )
 }

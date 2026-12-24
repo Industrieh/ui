@@ -23,12 +23,12 @@ export function Switch({
   bare,
   children,
 }: SwitchProps): React.JSX.Element {
-  const [on, set] = useValue(checked, defaultChecked, onChange),
-    id = React.useId()
+  const [on, setOn] = useValue(checked, defaultChecked, onChange)
+  const id = React.useId()
   // In a label, a click on the text turns it too.
   const Frame = bare ? 'div' : 'label'
   return (
-    <Frame className={bare ? 'ih-switch-only' : 'ih-setting'}>
+    <Frame className={bare ? undefined : 'ih-setting'}>
       {/* `hidden` still names the button, without being read a second time after the title. */}
       <span id={id} hidden={bare}>
         {children}
@@ -39,7 +39,7 @@ export function Switch({
         aria-checked={on}
         aria-labelledby={id}
         className="ih-switch"
-        onClick={() => set(!on)}
+        onClick={() => setOn(!on)}
       >
         <span />
       </button>

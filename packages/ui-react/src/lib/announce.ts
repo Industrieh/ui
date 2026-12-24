@@ -1,17 +1,27 @@
 import * as React from 'react'
 
-/** The two places screen readers listen to, created on the first use. */
-const places: { polite?: HTMLElement; assertive?: HTMLElement } = {}
+import { topDialog } from './dialogs'
 
-function listen(politeness: 'polite' | 'assertive'): HTMLElement {
+type Politeness = 'polite' | 'assertive'
+
+/** The two places screen readers listen to, created on the first use. */
+const places = new Map<Politeness, HTMLElement>()
+
+function placeOf(politeness: Politeness): HTMLElement {
+  const known = places.get(politeness)
+  if (known) return known
+  const place = document.createElement('div')
+  place.className = 'ih-hidden'
+  place.setAttribute('aria-live', politeness)
+  places.set(politeness, place)
+  return place
+}
+
+/** The place for a message, in what is being read. */
+function listen(politeness: Politeness): HTMLElement {
   // Behind an open dialog, nothing is read: the place moves into it.
-  const home = [...document.querySelectorAll('dialog[open]')].at(-1) ?? document.body
-  let place = places[politeness]
-  if (!place) {
-    place = places[politeness] = document.createElement('div')
-    place.className = 'ih-hidden'
-    place.setAttribute('aria-live', politeness)
-  }
+  const home = topDialog() ?? document.body
+  const place = placeOf(politeness)
   if (place.parentElement !== home) home.append(place)
   return place
 }

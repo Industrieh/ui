@@ -1,7 +1,8 @@
+import { ACCENTS } from '../site/accents'
 import { Code } from '../site/code'
 import { Install } from '../site/install'
 import { source } from '../site/links'
-import { Part } from '../site/section'
+import { Part } from '../site/part'
 
 const STYLES = `@import 'tailwindcss';
 @import '@industrieh/ui-react/styles.css';
@@ -35,8 +36,19 @@ export function App() {
   )
 }`
 
+const ROUTER = `import { UiProvider } from '@industrieh/ui-react'
+import { useNavigate } from 'react-router'
+
+export function App() {
+  const navigate = useNavigate()
+  return <UiProvider navigate={navigate}>…</UiProvider>
+}`
+
 const ACCENT = `@import '@industrieh/ui-react/styles.css';
 @import '@industrieh/ui-styles/accents/violet.css';`
+
+/** violet, blue, teal, orchid or rose */
+const ACCENT_NAMES = new Intl.ListFormat('en-GB', { type: 'disjunction' }).format(ACCENTS)
 
 const DESKTOP = `import { Launch, WindowBar } from '@industrieh/ui-react/desktop'`
 
@@ -50,6 +62,7 @@ const PLAIN = `<html lang="en" data-theme="dark">
 
 const HEROUI = `@import '@industrieh/ui-styles/heroui.css';`
 
+/** From an empty app to a first screen. */
 export function Start() {
   return (
     <div className="flex max-w-[760px] flex-col gap-10">
@@ -86,8 +99,15 @@ export function Start() {
       </Part>
 
       <Part
+        title="With a client router"
+        intro="Give its navigation to `UiProvider`: the links of the components then change the page without loading it again. In Next.js, it is the `push` of `useRouter`."
+      >
+        <Code title="app.tsx" code={ROUTER} />
+      </Part>
+
+      <Part
         title="An accent for your app"
-        intro="It replaces bone for the main button and what is chosen. Five exist: violet, blue, teal, orchid and rose. Import one after the styles. The colors of the states never change."
+        intro={`It replaces bone for the main button and what is chosen: ${ACCENT_NAMES}. Import one after the styles. The colors of the states never change.`}
       >
         <Code title="app.css" code={ACCENT} />
       </Part>

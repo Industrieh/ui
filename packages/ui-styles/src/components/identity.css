@@ -1,0 +1,30 @@
+/* Identity: a swatch of one of the five colors, then a name. */
+
+.ih-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.ih-identity__swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.ih-identity--1 .ih-identity__swatch {
+  background: var(--ih-identity-1);
+}
+.ih-identity--2 .ih-identity__swatch {
+  background: var(--ih-identity-2);
+}
+.ih-identity--3 .ih-identity__swatch {
+  background: var(--ih-identity-3);
+}
+.ih-identity--4 .ih-identity__swatch {
+  background: var(--ih-identity-4);
+}
+.ih-identity--5 .ih-identity__swatch {
+  background: var(--ih-identity-5);
+}

@@ -1,0 +1,102 @@
+/* Box: a header, a body, a footer. */
+
+.ih-box {
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid var(--ih-line);
+  border-radius: var(--ih-radius-block);
+  background: var(--ih-block);
+}
+.ih-box__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 48px;
+  padding: 5px 16px;
+  border-bottom: 1px solid var(--ih-line);
+  background: var(--ih-head);
+}
+/* The title, or the empty place it leaves, pushes the rest to the right. */
+.ih-box__head > :first-child {
+  margin-right: auto;
+}
+/*
+ * The title keeps 9em at least, or its own width when it is shorter. Without room for that, what is
+ * on the right goes below, and the title stays where it is in a header of 48px.
+ */
+.ih-box__head > :is(h2, h3, h4, h5, h6) {
+  display: flex;
+  flex: 1 1 9em;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: max-content;
+  min-height: 37px;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.ih-box__aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-width: 0;
+}
+/* As far from the side as from the top: the corners of the button follow the ones of the box. */
+.ih-box__head > :is(.ih-btn--ghost, .ih-seg--plain, .ih-stepper):last-child,
+.ih-box__aside:has(> :is(.ih-btn--ghost, .ih-seg--plain, .ih-stepper):last-child) {
+  margin-right: -8px;
+}
+.ih-box__body {
+  padding: 16px;
+}
+.ih-box__body--flush {
+  padding: 0;
+}
+.ih-box__foot {
+  padding: 11px 16px;
+  border-top: 1px solid var(--ih-line);
+}
+.ih-box__foot--end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/*
+ * What touches the edges of a box: the ring of the focus is inside, and as round as the box, whose
+ * corners would cut a square one.
+ */
+.ih-row:has(.ih-row__name a:focus-visible),
+.ih-accordion > li > button:focus-visible,
+.ih-stats > li > a:focus-visible,
+.ih-box > [role="tabpanel"]:focus-visible {
+  outline-offset: -2px;
+  border-radius: calc(var(--ih-radius-block) - 1px);
+}
+
+/* `screen`: a figure at the top, a drawing at the bottom. */
+.ih-screen {
+  display: flex;
+  flex-direction: column;
+}
+.ih-screen > .ih-box__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0 0;
+}
+.ih-screen .ih-horizon {
+  margin-top: auto;
+}
+/* The drawing goes up behind the figure: it still gets the pointer. */
+.ih-screen .ih-figure {
+  position: relative;
+  z-index: 1;
+  padding: 0 16px;
+  pointer-events: none;
+}

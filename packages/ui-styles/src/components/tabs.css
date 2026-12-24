@@ -1,0 +1,22 @@
+/* Tabs: the row is in `nav.css`. */
+
+.ih-nav--tabs {
+  padding: 0;
+  border-bottom: 1px solid var(--ih-line);
+}
+.ih-tabpanel {
+  padding-top: 16px;
+}
+
+/* `boxed`: the header of a box. */
+.ih-nav--box {
+  gap: 0;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--ih-line);
+  background: var(--ih-head);
+}
+.ih-nav--box > * {
+  min-height: 48px;
+  padding: 0 10px;
+  gap: 6px;
+}

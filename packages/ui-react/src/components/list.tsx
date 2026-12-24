@@ -1,11 +1,13 @@
 import * as React from 'react'
 
-import { type IconName } from '../icons'
+import type { IconName } from '../icons'
 import { cx } from '../lib/cx'
+import { hasContent } from '../lib/has-content'
 import { toneIcon, type Tone, useToneLabel } from '../lib/tone'
 import { Icon } from './icon'
+import { Link } from './link'
 
-export interface ListRowProps extends Omit<React.LiHTMLAttributes<HTMLLIElement>, 'title'> {
+export interface ListRowProps extends Omit<React.ComponentProps<'li'>, 'title'> {
   /** The state of the item: colors its icon. */
   tone?: Tone
   /** Replaces the icon of the tone. */
@@ -15,9 +17,9 @@ export interface ListRowProps extends Omit<React.LiHTMLAttributes<HTMLLIElement>
    * a general word by default: "To check". Empty when the row already says it.
    */
   iconLabel?: string
-  /** The name of the item. */
+  /** The name of the item, or a link of your own around it, in place of `href`. */
   title: React.ReactNode
-  /** Makes the title a link. */
+  /** Makes the title a link: the whole row can then be pressed. */
   href?: string
   /** After the title: one or two `Tag`. */
   tags?: React.ReactNode
@@ -45,27 +47,32 @@ export function ListRow({
   return (
     <li
       {...rest}
-      className={cx('ih-row', !detail && 'ih-row--compact', !mark && 'ih-row--plain', className)}
+      className={cx(
+        'ih-row',
+        !hasContent(detail) && 'ih-row--compact',
+        !mark && 'ih-row--plain',
+        className,
+      )}
     >
       {mark && (
         <span className={cx('ih-row__icon', tone && `ih-${tone}`)}>
           <Icon name={mark} label={iconLabel ?? toneLabel(tone)} />
         </span>
       )}
-      <div className="ih-row__main">
+      <div>
         <div className="ih-row__title">
-          {href ? <a href={href}>{title}</a> : <span>{title}</span>}
+          <span className="ih-row__name">{href ? <Link href={href}>{title}</Link> : title}</span>
           {tags}
         </div>
-        {detail && <div className="ih-row__detail">{detail}</div>}
+        {hasContent(detail) && <div className="ih-row__detail">{detail}</div>}
       </div>
-      {aside !== undefined && <span className="ih-row__aside">{aside}</span>}
+      {hasContent(aside) && <span className="ih-row__aside">{aside}</span>}
     </li>
   )
 }
 
 export interface ListProps {
-  /** The `ListRow`. */
+  /** The rows, each one a `ListRow`. */
   children: React.ReactNode
 }
 

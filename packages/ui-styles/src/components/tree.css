@@ -1,0 +1,123 @@
+/* Tree: nodes in columns, tied by lines. The component gives every node its place. */
+
+.ih-tree {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 16px 16px;
+}
+.ih-tree > div {
+  margin: 0 auto;
+}
+.ih-tree__plan {
+  position: relative;
+  transform-origin: 0 0;
+}
+.ih-tree__column {
+  position: absolute;
+  top: 0;
+  color: var(--ih-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.ih-tree__column b {
+  margin-left: 4px;
+  color: var(--ih-ink);
+  font-weight: 500;
+}
+
+/* The lines, and not the icons of the nodes. */
+.ih-tree svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.ih-tree svg path {
+  fill: none;
+  stroke: var(--ih-land-line);
+  stroke-width: 1.5;
+}
+.ih-tree svg .ih-tree__lit {
+  stroke: var(--ih-accent);
+  stroke-width: 2;
+}
+.ih-tree .ih-node svg {
+  position: static;
+}
+.ih-tree .ih-node svg path {
+  stroke: currentColor;
+}
+.ih-tree .ih-node svg[fill="currentColor"] path {
+  fill: currentColor;
+}
+
+/* `tree-layout.ts`, in ui-react, counts with the same width and the same height. */
+.ih-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 184px;
+  height: 62px;
+  padding: 0 12px;
+  border: 1px solid var(--ih-button-line);
+  border-radius: var(--ih-radius-control);
+  background: var(--ih-land);
+  line-height: 20px;
+  text-align: left;
+  transition:
+    color var(--ih-fast),
+    background-color var(--ih-fast),
+    border-color var(--ih-fast);
+}
+.ih-node--dim {
+  border-color: var(--ih-line);
+  background: var(--ih-block);
+  color: var(--ih-muted);
+}
+.ih-node.ih-node--dim * {
+  color: inherit;
+}
+@media (hover: hover) {
+  .ih-node:hover {
+    background: var(--ih-button);
+    border-color: var(--ih-control);
+  }
+}
+.ih-node[aria-pressed="true"] {
+  border-color: var(--ih-accent);
+  box-shadow: 0 0 0 1px var(--ih-accent);
+}
+.ih-node > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.ih-node__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.ih-node__name i {
+  color: var(--ih-muted);
+  font-style: normal;
+  font-weight: 400;
+}
+.ih-node__detail {
+  color: var(--ih-muted);
+  font-size: 14px;
+}
+.ih-node__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* On the right of its row. The cards of a Board use it too. */
+.ih-node__end {
+  margin-left: auto;
+  flex: none;
+}

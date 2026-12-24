@@ -10,15 +10,12 @@ const PACKAGES = ['@industrieh/ui-react', '@industrieh/ui-styles']
   .map((name) => (channel ? `${name}@${channel}` : name))
   .join(' ')
 
-const COMMANDS: Record<string, string> = {
-  bun: `bun add ${PACKAGES}`,
-  npm: `npm install ${PACKAGES}`,
-  pnpm: `pnpm add ${PACKAGES}`,
-}
+const TOOLS = { bun: 'bun add', npm: 'npm install', pnpm: 'pnpm add' }
+type Tool = keyof typeof TOOLS
 
 /** The install command, for the package manager of the visitor. */
 export function Install() {
-  const [tool, setTool] = useState('bun')
+  const [tool, setTool] = useState<Tool>('bun')
   return (
     <Code
       language="shell"
@@ -28,11 +25,11 @@ export function Install() {
           label="Package manager"
           variant="filter"
           value={tool}
-          onChange={setTool}
-          options={Object.keys(COMMANDS).map((value) => ({ value, label: value }))}
+          onChange={(value) => setTool(value as Tool)}
+          options={Object.keys(TOOLS).map((value) => ({ value, label: value }))}
         />
       }
-      code={COMMANDS[tool]!}
+      code={`${TOOLS[tool]} ${PACKAGES}`}
     />
   )
 }

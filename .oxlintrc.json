@@ -18,6 +18,43 @@
     "react/no-array-index-key": "off",
     // A new object is exactly what React expects.
     "oxc/no-map-spread": "off",
-    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }]
-  }
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+
+    // Beyond the categories: what keeps the code easy to read.
+    // Types that check something.
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/array-type": "error",
+    "typescript/consistent-type-definitions": "error",
+    "eslint/eqeqeq": "error",
+    // One name for one thing, that keeps its value.
+    "eslint/no-shadow": "error",
+    "eslint/no-var": "error",
+    "eslint/prefer-const": "error",
+    "eslint/no-param-reassign": "error",
+    "eslint/no-multi-assign": "error",
+    "eslint/one-var": ["error", "never"],
+    // Few branches, read from top to bottom.
+    "eslint/complexity": ["error", 16],
+    "eslint/max-depth": ["error", 3],
+    "eslint/no-else-return": "error",
+    "eslint/no-lonely-if": "error",
+    "eslint/no-nested-ternary": "error",
+    "unicorn/no-array-for-each": "error",
+    // Files that depend on each other in one direction only.
+    "import/no-cycle": "error",
+    "import/no-duplicates": "error",
+    "import/no-mutable-exports": "error",
+    "unicorn/prefer-node-protocol": "error",
+    // Without a type, a button sends the form it is in.
+    "react/button-has-type": "error",
+    "react/rules-of-hooks": "error",
+    "react/jsx-no-useless-fragment": "error",
+    "react/jsx-boolean-value": "error",
+    "react/self-closing-comp": "error"
+  },
+  "overrides": [
+    // A test that finds nothing where something is expected fails by itself.
+    { "files": ["**/tests/**"], "rules": { "typescript/no-non-null-assertion": "off" } }
+  ]
 }

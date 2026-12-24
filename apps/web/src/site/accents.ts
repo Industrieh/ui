@@ -4,7 +4,7 @@ import tokens from '@industrieh/ui-styles/tokens.json'
 // build of `ui-styles`, to switch the accent on the fly. An app imports one file instead.
 import accents from '../../../../packages/ui-styles/accents.json'
 
-const css = import.meta.glob<string>('../../../../packages/ui-styles/dist/accents/*.css', {
+const files = import.meta.glob<string>('../../../../packages/ui-styles/dist/accents/*.css', {
   query: '?inline',
   import: 'default',
   eager: true,
@@ -19,16 +19,19 @@ export interface AccentChoice {
   css?: string
 }
 
-const action = tokens.color.tokens.find((t) => t.name === 'action')!.value
+const action = tokens.color.tokens.find((token) => token.name === 'action')
+if (!action) throw new Error('tokens.json has no color for the main button')
 
-export const ACCENT_CHOICES: AccentChoice[] = [
-  { id: 'bone', label: 'Bone', colors: action },
-  ...Object.entries(accents).map(([id, accent]) => ({
+/** The accents that an app can import: `violet`, and so on. */
+export const ACCENTS: string[] = Object.keys(accents)
+
+/** The accents of the site: bone, the default, then the ones to import. */
+export const ACCENT_CHOICES: [AccentChoice, ...AccentChoice[]] = [
+  { id: 'bone', label: 'Bone', colors: action.value },
+  ...Object.entries(accents).map(([id, { dark, light }]) => ({
     id,
     label: id.charAt(0).toUpperCase() + id.slice(1),
-    colors: { dark: accent.dark.action, light: accent.light.action },
-    css: css[`../../../../packages/ui-styles/dist/accents/${id}.css`],
+    colors: { dark: dark.action, light: light.action },
+    css: files[`../../../../packages/ui-styles/dist/accents/${id}.css`],
   })),
 ]
-
-export const ACCENT_IDS: string[] = ACCENT_CHOICES.map((c) => c.id)

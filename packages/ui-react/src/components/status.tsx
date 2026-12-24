@@ -1,6 +1,6 @@
 import * as React from 'react'
 
-import { type IconName } from '../icons'
+import type { IconName } from '../icons'
 import { cx } from '../lib/cx'
 import { toneIcon, type Tone } from '../lib/tone'
 import { Icon } from './icon'

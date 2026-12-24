@@ -1,0 +1,12 @@
+/* Timeline: the names of the days. The drawing is the one of `horizon.css`. */
+
+.ih-timeline__day {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: var(--ih-muted);
+  font-weight: 500;
+}
+.ih-timeline__day--on {
+  color: var(--ih-accent);
+  font-weight: 600;
+}

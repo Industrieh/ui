@@ -1,0 +1,53 @@
+/* Setting: what it is on the left, the control on the right. Not `.ih-setting`: the line of a Switch. */
+
+.ih-set {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  min-height: 60px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--ih-line);
+}
+.ih-set:last-child {
+  border-bottom: 0;
+}
+/*
+ * A hint needs room to be read. A title alone stays on the line of its control, even in a narrow
+ * panel.
+ */
+.ih-set__text {
+  flex: 999 1 auto;
+  min-width: 0;
+  font-weight: 500;
+}
+.ih-set__text:has(> p) {
+  flex-basis: 220px;
+}
+.ih-set__text > p {
+  color: var(--ih-muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+.ih-set__control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.ih-set__control > .ih-stepper {
+  margin-right: -8px;
+}
+/* A field takes 240px next to its text, and the whole width under it. */
+.ih-set__control:has(> .ih-field) {
+  flex: 1 1 240px;
+}
+.ih-set__control > .ih-field {
+  flex: 1 1 0;
+}
+.ih-set .ih-seg button {
+  flex: none;
+}

@@ -1,11 +1,12 @@
 import * as React from 'react'
 
 import { cx } from '../lib/cx'
+import { hasContent } from '../lib/has-content'
 import { LevelContext, useHeading } from '../lib/level'
 import { Counter } from './counter'
 
-export interface BoxProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
-  /** The header. Without `title` nor `aside`, there is none. */
+export interface BoxProps extends Omit<React.ComponentProps<'section'>, 'title'> {
+  /** The header. There is none when `title` and `aside` are both missing. */
   title?: React.ReactNode
   /**
    * The level of the title, for screen readers: one below what holds the box by default, 2 in a page.
@@ -37,33 +38,34 @@ export function Box({
   children,
   ...rest
 }: BoxProps): React.JSX.Element {
-  const { Heading, level: own } = useHeading(level)
+  const { Heading, inside } = useHeading({ title, level })
+  const titled = hasContent(title)
   return (
     <section
       {...rest}
       {...(screen ? { 'data-theme': 'dark' } : {})}
       className={cx('ih-box', screen && 'ih-screen', className)}
     >
-      {(title || aside) && (
+      {(titled || hasContent(aside)) && (
         <div className="ih-box__head">
-          {title ? (
+          {titled ? (
             <Heading>
               {title}
-              {count !== undefined && <Counter>{count}</Counter>}
+              {hasContent(count) && <Counter>{count}</Counter>}
             </Heading>
           ) : (
+            // Keeps `aside` on the right.
             <span />
           )}
-          {aside}
+          {hasContent(aside) && <div className="ih-box__aside">{aside}</div>}
         </div>
       )}
-      {children !== undefined && (
+      {hasContent(children) && (
         <div className={cx('ih-box__body', flush && 'ih-box__body--flush')}>
-          {/* A box without a title adds no level: what it holds is still under the title above. */}
-          {title ? <LevelContext value={own}>{children}</LevelContext> : children}
+          <LevelContext value={inside}>{children}</LevelContext>
         </div>
       )}
-      {footer && <div className="ih-box__foot">{footer}</div>}
+      {hasContent(footer) && <div className="ih-box__foot">{footer}</div>}
     </section>
   )
 }

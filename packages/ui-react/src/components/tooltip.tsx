@@ -1,8 +1,8 @@
 import * as React from 'react'
-import { Tooltip as AriaTooltip, TooltipTrigger } from 'react-aria-components'
+import { Pressable, Tooltip as AriaTooltip, TooltipTrigger } from 'react-aria-components'
 
+import { AboveContext } from '../lib/above'
 import { Kbd } from './kbd'
-import { Pressable } from './pressable'
 
 export interface TooltipProps {
   /** A few words. Never the only way to learn something important. */
@@ -15,18 +15,24 @@ export interface TooltipProps {
   children: React.ComponentProps<typeof Pressable>['children']
 }
 
-/** The name of a button without text, on hover and focus. */
+/** What a button without text does, on hover and focus. */
 export function Tooltip({
   text,
   shortcut,
   side = 'top',
   children,
 }: TooltipProps): React.JSX.Element {
+  const above = React.useContext(AboveContext)
   return (
     // It stays a moment after the pointer leaves, long enough to reach the text and read it zoomed in.
     <TooltipTrigger delay={500} closeDelay={200}>
       <Pressable>{children}</Pressable>
-      <AriaTooltip offset={6} placement={side} className="ih-root ih-tip">
+      <AriaTooltip
+        offset={6}
+        placement={side}
+        UNSTABLE_portalContainer={above ?? undefined}
+        className="ih-root ih-tip"
+      >
         {text}
         {shortcut && <Kbd>{shortcut}</Kbd>}
       </AriaTooltip>

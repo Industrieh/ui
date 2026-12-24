@@ -1,8 +1,8 @@
 import * as React from 'react'
 
-import { type IconName } from '../icons'
-import { useAnnounce } from '../lib/announce'
+import type { IconName } from '../icons'
 import { cx } from '../lib/cx'
+import { useFieldNote } from './field-note'
 import { Icon } from './icon'
 import { Kbd } from './kbd'
 
@@ -31,28 +31,29 @@ export function Field({
   shortcut,
   id,
   className,
-  ...p
+  'aria-describedby': describedBy,
+  ...rest
 }: FieldProps): React.JSX.Element {
-  const auto = React.useId(),
-    i = id ?? auto,
-    note = error ?? hint
-  useAnnounce(error && `${label}: ${error}`)
+  const ownId = React.useId()
+  const inputId = id ?? ownId
+  const noteId = `${inputId}-note`
+  const note = useFieldNote(label, { hint, error })
   return (
     <div className={cx('ih-field', error && 'ih-field--error', className)}>
       {!hideLabel && (
-        <label htmlFor={i} className="ih-field__label">
+        <label htmlFor={inputId} className="ih-field__label">
           {label}
         </label>
       )}
       <div className="ih-input">
         {icon && <Icon name={icon} />}
         <input
-          id={i}
+          id={inputId}
           aria-label={hideLabel ? label : undefined}
           aria-invalid={error ? true : undefined}
-          aria-describedby={note ? `${i}-n` : undefined}
+          aria-describedby={[note && noteId, describedBy].filter(Boolean).join(' ') || undefined}
           aria-keyshortcuts={shortcut}
-          {...p}
+          {...rest}
         />
         {shortcut && (
           <span aria-hidden>
@@ -61,8 +62,7 @@ export function Field({
         )}
       </div>
       {note && (
-        <span id={`${i}-n`} className="ih-field__note">
-          {error && <Icon name="error" />}
+        <span id={noteId} className="ih-field__note">
           {note}
         </span>
       )}

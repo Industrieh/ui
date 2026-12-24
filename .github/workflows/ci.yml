@@ -30,8 +30,8 @@ on:
         default: ''
 
 # A new push to a branch makes the previous run pointless — cancel it. `main` is
-# left alone: its history is what the release workflow reuses. A run called with
-# a `ref` gets a group of its own, so checking the version branch never queues
+# left alone: each of its commits keeps a result of its own. A run called with a
+# `ref` gets a group of its own, so checking the version branch never queues
 # behind — or cancels — the run of the `main` commit that produced it.
 concurrency:
   group: ci-${{ inputs.ref || github.ref }}

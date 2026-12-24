@@ -1,0 +1,63 @@
+/* AppBar: the logo and the actions, then the pages of the app. */
+
+.ih-appbar {
+  /* On a wide screen, the bar lines up with the page: what is left on each side of the page. */
+  --ih-aside: max(0px, (100% - var(--ih-page-width)) / 2);
+
+  position: relative;
+  border-bottom: 1px solid var(--ih-line);
+  background: var(--ih-bar);
+}
+.ih-appbar:has(~ .ih-page--wide),
+.ih-appbar--compact {
+  --ih-aside: 0px;
+}
+.ih-appbar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  padding: 0 calc(24px + var(--ih-aside));
+}
+.ih-appbar__home {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ih-appbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+/* The search, not a field of what opened from the bar. */
+.ih-appbar__actions .ih-field:not(.ih-dialog *, .ih-drawer *) {
+  width: 260px;
+}
+.ih-appbar > .ih-nav {
+  padding-inline: calc(12px + var(--ih-aside));
+}
+
+/* A single row, below a WindowBar. */
+.ih-appbar--compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding-right: 16px;
+}
+.ih-appbar--compact .ih-nav {
+  align-self: flex-end;
+}
+.ih-appbar--compact .ih-nav > * {
+  min-height: 46px;
+}
+.ih-appbar--compact .ih-appbar__actions {
+  gap: 4px;
+}
+.ih-appbar--compact .ih-field:not(.ih-dialog *, .ih-drawer *) {
+  width: 240px;
+  margin-right: 4px;
+}

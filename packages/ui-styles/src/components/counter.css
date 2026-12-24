@@ -1,0 +1,15 @@
+/* Counter: a number next to a title or a tab. */
+
+.ih-counter {
+  flex: none;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: var(--ih-radius-tag);
+  background: var(--ih-line);
+  color: var(--ih-ink);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,85 @@
+/*
+ * Horizon, and the land it shares with Timeline. There are two drawings, for a wide screen and for a
+ * phone: only one is shown.
+ */
+
+.ih-horizon__arc {
+  position: relative;
+}
+.ih-horizon__arc svg {
+  display: block;
+  width: 100%;
+}
+/* The sky of the drawing goes up behind the Figure above. */
+.ih-horizon__wide {
+  margin-top: -64px;
+}
+.ih-horizon__narrow {
+  display: none;
+  margin-top: 8px;
+}
+
+.ih-horizon__land {
+  fill: var(--ih-land);
+}
+.ih-horizon__line {
+  fill: none;
+  stroke: var(--ih-land-line);
+}
+.ih-horizon__ray {
+  stroke: var(--ih-ray);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.ih-horizon__ray--on {
+  stroke: var(--ih-accent);
+  stroke-width: 3;
+}
+.ih-horizon__tip {
+  fill: var(--ih-ray-tip);
+}
+.ih-horizon__tip--on {
+  fill: var(--ih-accent);
+}
+/* New values: the rays grow or shrink to them. */
+.ih-horizon :is(path, circle) {
+  transition:
+    d 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    cx 0.35s,
+    cy 0.35s,
+    r 0.2s,
+    stroke var(--ih-move),
+    fill var(--ih-move);
+}
+
+/* Holds the caption of the lit value. */
+.ih-horizon__value {
+  position: absolute;
+  inset-inline: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.ih-horizon__arc button {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--ih-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .ih-horizon__arc button:hover {
+    color: var(--ih-ink);
+  }
+}
+.ih-horizon__arc button[aria-pressed="true"] {
+  color: var(--ih-accent);
+}
+.ih-horizon__arc button:focus-visible {
+  outline-offset: -2px;
+}

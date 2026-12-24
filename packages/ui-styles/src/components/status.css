@@ -1,0 +1,9 @@
+/* Status: an icon, and one or two words. */
+
+.ih-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+  white-space: nowrap;
+}

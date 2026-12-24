@@ -1,374 +1,173 @@
 import { Icon, type IconName, Logo } from '@industrieh/ui-react'
 import type { ReactNode } from 'react'
 
-/*
- * A small drawing of each component, for the overview of the components. Drawn with the colors
- * of the tokens, as Tailwind classes (`fill-block`, `stroke-line`): they follow the theme and
- * the accent. Every drawing sits in a 160 by 100 box. Lines stay 1px, whatever the size.
- */
+import type { PageId } from '../catalog'
+import {
+  Bar,
+  Btn,
+  Check,
+  Chevron,
+  Disc,
+  Drawing,
+  Horizon,
+  Hovered,
+  Input,
+  Panel,
+  Raised,
+  Ray,
+  Ring,
+  Rule,
+  Text,
+  THIN,
+  Titled,
+  Toggle,
+  Warning,
+  Well,
+} from './picto-parts'
 
-const THIN = { strokeWidth: 1, vectorEffect: 'non-scaling-stroke' } as const
+const ICONS: IconName[] = [
+  'branch',
+  'merge',
+  'ticket',
+  'calendar',
+  'shape-target',
+  'shape-triangle',
+  'shape-star',
+  'shape-diamond',
+]
 
-/** An avatar or a counter. */
-const PILL = 'fill-line'
-
-/** A surface with a thin line around it. */
-function Panel({
-  x,
-  y,
-  w,
-  h,
-  r = 5,
-  fill = 'fill-block',
-  stroke = 'stroke-line',
-}: {
-  x: number
-  y: number
-  w: number
-  h: number
-  r?: number
-  fill?: string
-  stroke?: string
-}) {
-  return <rect x={x} y={y} width={w} height={h} rx={r} className={`${fill} ${stroke}`} {...THIN} />
-}
-
-/** A line of text. */
-function Text({
-  x,
-  y,
-  w,
-  h = 4,
-  tone = 'fill-muted',
-}: {
-  x: number
-  y: number
-  w: number
-  h?: number
-  tone?: string
-}) {
-  return <rect x={x} y={y} width={w} height={h} rx={h / 2} className={tone} />
-}
-
-const BUTTONS = {
-  primary: ['fill-action', 'stroke-action', 'fill-on-action'],
-  secondary: ['fill-button', 'stroke-button-line', 'fill-ink'],
-  danger: ['fill-button', 'stroke-button-line', 'fill-danger'],
-  solid: ['fill-danger', 'stroke-danger', 'fill-on-danger'],
-} as const
-
-function Btn({
-  x,
-  y,
-  w,
-  h = 14,
-  kind = 'secondary',
-}: {
-  x: number
-  y: number
-  w: number
-  h?: number
-  kind?: keyof typeof BUTTONS
-}) {
-  const [fill, stroke, text] = BUTTONS[kind]
-  return (
-    <g>
-      <Panel x={x} y={y} w={w} h={h} r={4} fill={fill} stroke={stroke} />
-      <Text x={x + 7} y={y + h / 2 - 2} w={w - 14} tone={text} />
-    </g>
-  )
-}
-
-/** A field: label, then the input. */
-function Input({
-  x,
-  y,
-  w,
-  label = true,
-  error,
-  children,
-}: {
-  x: number
-  y: number
-  w: number
-  label?: boolean
-  error?: boolean
-  children?: ReactNode
-}) {
-  return (
-    <g>
-      {label && <Text x={x} y={y} w={w * 0.35} tone="fill-ink" />}
-      <Panel
-        x={x}
-        y={y + 8}
-        w={w}
-        h={16}
-        r={4}
-        fill="fill-well"
-        stroke={error ? 'stroke-danger' : 'stroke-control'}
-      />
-      {children}
-    </g>
-  )
-}
-
-/** A switch, on or off. */
-function Toggle({ x, y, on }: { x: number; y: number; on?: boolean }) {
-  return (
-    <g>
-      <Panel
-        x={x}
-        y={y}
-        w={22}
-        h={13}
-        r={6.5}
-        fill={on ? 'fill-action' : 'fill-switch-off'}
-        stroke={on ? 'stroke-action' : 'stroke-control'}
-      />
-      <circle
-        cx={on ? x + 15.5 : x + 6.5}
-        cy={y + 6.5}
-        r={4.5}
-        className={on ? 'fill-on-action' : 'fill-switch-knob'}
-      />
-    </g>
-  )
-}
-
-function Chevron({ x, y }: { x: number; y: number }) {
-  return (
-    <path
-      d={`M${x} ${y}l3 3 3-3`}
-      className="fill-none stroke-muted"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...THIN}
-    />
-  )
-}
-
-function Check({ x, y, tone = 'stroke-on-action' }: { x: number; y: number; tone?: string }) {
-  return (
-    <path
-      d={`M${x} ${y}l2.5 2.5 4.5-5`}
-      className={`fill-none ${tone}`}
-      strokeWidth={1.6}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  )
-}
-
-function Svg({ children, dark }: { children: ReactNode; dark?: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 160 100"
-      className="h-full w-full"
-      aria-hidden
-      // A Box screen stays dark in both themes: its drawing too.
-      {...(dark ? { 'data-theme': 'dark' } : {})}
-    >
-      {children}
-    </svg>
-  )
-}
-
-/** The horizon: the land, and rays standing on it. */
-function Horizon({ rays, accent }: { rays: number[]; accent: number }) {
-  const cx = 80,
-    cy = 190,
-    r = 110
-  return (
-    <g>
-      <circle cx={cx} cy={cy} r={r} className="fill-land stroke-land-line" {...THIN} />
-      {rays.map((len, i) => {
-        const a = ((i / (rays.length - 1)) * 70 - 35) * (Math.PI / 180)
-        const x1 = cx + r * Math.sin(a),
-          y1 = cy - r * Math.cos(a),
-          x2 = cx + (r + len) * Math.sin(a),
-          y2 = cy - (r + len) * Math.cos(a)
-        const on = i === accent
-        return (
-          <g key={i}>
-            <line
-              x1={x1}
-              y1={y1}
-              x2={x2}
-              y2={y2}
-              className={on ? 'stroke-accent' : 'stroke-ray'}
-              strokeWidth={on ? 1.5 : 1}
-            />
-            <circle
-              cx={x2}
-              cy={y2}
-              r={on ? 2.2 : 1.4}
-              className={on ? 'fill-accent' : 'fill-ray-tip'}
-            />
-          </g>
-        )
-      })}
-    </g>
-  )
-}
-
-const PICTOS: Record<string, ReactNode> = {
+/** A small drawing of each component, for the overview. Its parts are in `picto-parts.tsx`. */
+export const PICTOS: Record<PageId, ReactNode> = {
   button: (
-    <Svg>
+    <Drawing>
       <Btn x={18} y={43} w={44} kind="primary" />
       <Btn x={68} y={43} w={36} />
       <Text x={114} y={48} w={26} />
-    </Svg>
+    </Drawing>
   ),
 
   tooltip: (
-    <Svg>
-      <Panel x={46} y={22} w={68} h={20} r={5} fill="fill-button" stroke="stroke-button-line" />
+    <Drawing>
+      <Raised x={46} y={22} w={68} h={20} />
       <Text x={53} y={30} w={34} tone="fill-ink" />
-      <Panel x={93} y={27} w={14} h={10} r={3} fill="fill-button" stroke="stroke-button-line" />
+      <Raised x={93} y={27} w={14} h={10} r={3} />
       <path d="M76 42l4 4 4-4" className="fill-button stroke-button-line" {...THIN} />
-      <Panel x={71} y={54} w={18} h={18} r={4} fill="fill-button" stroke="stroke-button-line" />
+      <Raised x={71} y={54} w={18} h={18} r={4} />
       <circle cx={80} cy={63} r={3.5} className="fill-none stroke-ink" {...THIN} />
-    </Svg>
+    </Drawing>
   ),
 
   menu: (
-    <Svg>
-      <Panel x={40} y={12} w={18} h={14} r={4} fill="fill-button" stroke="stroke-button-line" />
+    <Drawing>
+      <Raised x={40} y={12} w={18} h={14} r={4} />
       {[45, 49, 53].map((x) => (
         <circle key={x} cx={x} cy={19} r={1} className="fill-ink" />
       ))}
-      <Panel x={40} y={30} w={84} h={60} r={6} fill="fill-button" stroke="stroke-button-line" />
-      <Panel x={44} y={34} w={76} h={12} r={3} fill="fill-button-hover" stroke="stroke-none" />
+      <Raised x={40} y={30} w={84} h={60} r={6} />
+      <Hovered x={44} y={34} w={76} h={12} />
       {[38, 51].map((y) => (
         <g key={y}>
           <circle cx={51} cy={y + 2} r={2} className="fill-muted" />
           <Text x={57} y={y} w={36} tone="fill-ink" />
         </g>
       ))}
-      <line x1={44} y1={63} x2={120} y2={63} className="stroke-line" {...THIN} />
+      <Rule x={44} y={63} w={76} />
       <circle cx={51} cy={76} r={2} className="fill-danger" />
       <Text x={57} y={74} w={26} tone="fill-danger" />
-    </Svg>
+    </Drawing>
   ),
 
   segmented: (
-    <Svg>
-      <Panel x={26} y={40} w={108} h={20} r={5} fill="fill-head" stroke="stroke-line" />
+    <Drawing>
+      <Panel x={26} y={40} w={108} h={20} fill="fill-head" />
       <Panel x={28} y={42} w={34} h={16} r={4} fill="fill-selected" stroke="stroke-control" />
       <Text x={36} y={48} w={18} tone="fill-ink" />
       <Text x={72} y={48} w={18} />
       <Text x={106} y={48} w={18} />
-    </Svg>
+    </Drawing>
   ),
 
   filters: (
-    <Svg>
-      <circle cx={31} cy={50} r={4} className="fill-none stroke-ok" strokeWidth={1.4} />
+    <Drawing>
+      <Ring x={31} y={50} r={4} tone="stroke-ok" />
       <Text x={40} y={48} w={28} />
-      <Panel x={80} y={38} w={56} h={24} r={5} fill="fill-selected" stroke="stroke-control" />
-      <path
-        d="M91 46l4 7h-8z"
-        className="fill-none stroke-warn"
-        strokeWidth={1.4}
-        strokeLinejoin="round"
-      />
+      <Panel x={80} y={38} w={56} h={24} fill="fill-selected" stroke="stroke-control" />
+      <Warning x={91} y={46} w={8} h={7} />
       <Text x={100} y={48} w={28} tone="fill-ink" />
-    </Svg>
+    </Drawing>
   ),
 
   field: (
-    <Svg>
-      <Input x={24} y={14} w={112}>
-        <Text x={32} y={28} w={30} tone="fill-ink" />
-      </Input>
-      <Input x={24} y={52} w={112} error>
-        <Text x={32} y={66} w={40} tone="fill-ink" />
-      </Input>
+    <Drawing>
+      <Input x={24} y={14} w={112} />
+      <Text x={32} y={28} w={30} tone="fill-ink" />
+      <Input x={24} y={52} w={112} error />
+      <Text x={32} y={66} w={40} tone="fill-ink" />
       <circle cx={27} cy={86} r={2.5} className="fill-danger" />
       <Text x={33} y={84} w={56} tone="fill-danger" />
-    </Svg>
+    </Drawing>
   ),
 
   select: (
-    <Svg>
-      <Input x={30} y={8} w={100}>
-        <path d="M38 26.5l3-5 3 5z" className="fill-warn" />
-        <Text x={48} y={22} w={30} tone="fill-ink" />
-        <Chevron x={119} y={22.5} />
-      </Input>
-      <Panel x={30} y={38} w={100} h={54} r={6} fill="fill-button" stroke="stroke-button-line" />
-      {[42, 58, 74].map((y, i) => (
+    <Drawing>
+      <Input x={30} y={8} w={100} />
+      <path d="M38 26.5l3-5 3 5z" className="fill-warn" />
+      <Text x={48} y={22} w={30} tone="fill-ink" />
+      <Chevron x={119} y={22.5} />
+      <Raised x={30} y={38} w={100} h={54} r={6} />
+      <Hovered x={34} y={58} w={92} h={14} />
+      {[
+        { y: 42, w: 26, tone: 'fill-muted' },
+        { y: 58, w: 30, tone: 'fill-warn' },
+        { y: 74, w: 22, tone: 'fill-ok' },
+      ].map(({ y, w, tone }) => (
         <g key={y}>
-          {i === 1 && (
-            <Panel x={34} y={y} w={92} h={14} r={3} fill="fill-button-hover" stroke="stroke-none" />
-          )}
-          <circle
-            cx={42}
-            cy={y + 7}
-            r={2.5}
-            className={['fill-muted', 'fill-warn', 'fill-ok'][i]}
-          />
-          <Text x={48} y={y + 5} w={[26, 30, 22][i]!} tone="fill-ink" />
+          <circle cx={42} cy={y + 7} r={2.5} className={tone} />
+          <Text x={48} y={y + 5} w={w} tone="fill-ink" />
         </g>
       ))}
       <Check x={113} y={65} tone="stroke-ink" />
-    </Svg>
+    </Drawing>
   ),
 
   combobox: (
-    <Svg>
-      <Input x={30} y={8} w={100}>
-        <Text x={38} y={22} w={22} tone="fill-ink" />
-        <line x1={62} y1={20} x2={62} y2={28} className="stroke-ink" {...THIN} />
-        <Chevron x={119} y={22.5} />
-      </Input>
-      <Panel x={30} y={38} w={100} h={44} r={6} fill="fill-button" stroke="stroke-button-line" />
-      <Panel x={34} y={42} w={92} h={14} r={3} fill="fill-button-hover" stroke="stroke-none" />
-      <Text x={41} y={47} w={14} tone="fill-ink" />
-      <Text x={55} y={47} w={26} />
-      <Text x={41} y={63} w={14} tone="fill-ink" />
-      <Text x={55} y={63} w={20} />
-    </Svg>
+    <Drawing>
+      <Input x={30} y={8} w={100} />
+      <Text x={38} y={22} w={22} tone="fill-ink" />
+      <line x1={62} y1={20} x2={62} y2={28} className="stroke-ink" {...THIN} />
+      <Chevron x={119} y={22.5} />
+      <Raised x={30} y={38} w={100} h={44} r={6} />
+      <Hovered x={34} y={42} w={92} h={14} />
+      <Text x={41} y={47} w={40} tone="fill-ink" />
+      <Text x={41} y={63} w={34} tone="fill-ink" />
+    </Drawing>
   ),
 
   'date-field': (
-    <Svg>
-      <Input x={24} y={6} w={84} label={false}>
-        <Text x={31} y={20} w={10} tone="fill-ink" />
-        <Text x={44} y={20} w={10} tone="fill-ink" />
-        <Text x={57} y={20} w={18} tone="fill-ink" />
+    <Drawing>
+      <Well x={24} y={14} w={84} h={16} />
+      <Text x={31} y={20} w={10} tone="fill-ink" />
+      <Text x={44} y={20} w={10} tone="fill-ink" />
+      <Text x={57} y={20} w={18} tone="fill-ink" />
+      <Panel x={95} y={18} w={7} h={7} r={1.5} fill="fill-none" stroke="stroke-muted" />
+      <Raised x={24} y={34} w={112} h={60} r={6} />
+      {/* Three weeks, one day chosen. */}
+      {Array.from({ length: 21 }, (_, day) => (
         <rect
-          x={95}
-          y={18}
-          width={7}
-          height={7}
-          rx={1.5}
-          className="fill-none stroke-muted"
-          {...THIN}
+          key={day}
+          x={32 + (day % 7) * 14}
+          y={42 + Math.floor(day / 7) * 16}
+          width={10}
+          height={10}
+          rx={2.5}
+          className={day === 10 ? 'fill-action' : 'fill-line'}
         />
-      </Input>
-      <Panel x={24} y={34} w={112} h={60} r={6} fill="fill-button" stroke="stroke-button-line" />
-      {Array.from({ length: 21 }, (_, i) => {
-        const col = i % 7,
-          row = Math.floor(i / 7)
-        const on = i === 10
-        return (
-          <rect
-            key={i}
-            x={32 + col * 14}
-            y={42 + row * 16}
-            width={10}
-            height={10}
-            rx={2.5}
-            className={on ? 'fill-action' : 'fill-line'}
-          />
-        )
-      })}
-    </Svg>
+      ))}
+    </Drawing>
   ),
 
   'checkbox-switch': (
-    <Svg>
+    <Drawing>
       <rect x={30} y={18} width={12} height={12} rx={3} className="fill-action" />
       <Check x={33} y={24} />
       <Text x={50} y={22} w={36} tone="fill-ink" />
@@ -387,276 +186,234 @@ const PICTOS: Record<string, ReactNode> = {
       <Toggle x={108} y={58.5} on />
       <Text x={30} y={83} w={44} tone="fill-ink" />
       <Toggle x={108} y={78.5} />
-    </Svg>
+    </Drawing>
   ),
 
   'slider-stepper': (
-    <Svg>
+    <Drawing>
       <Text x={24} y={18} w={30} tone="fill-ink" />
       <Text x={120} y={18} w={16} />
       <rect x={24} y={33.25} width={112} height={1.5} className="fill-control" />
       <rect x={24} y={32} width={48} height={4} rx={2} className="fill-accent" />
       <circle cx={72} cy={34} r={6} className="fill-switch-knob stroke-control" {...THIN} />
-      <Panel x={46} y={60} w={20} h={20} r={4} fill="fill-button" stroke="stroke-button-line" />
-      <line x1={52} y1={70} x2={60} y2={70} className="stroke-ink" strokeWidth={1.4} />
+      <Raised x={46} y={60} w={20} h={20} r={4} />
+      <path d="M52 70h8" className="stroke-ink" strokeWidth={1.4} />
       <Text x={72} y={68} w={16} />
-      <Panel x={94} y={60} w={20} h={20} r={4} fill="fill-button" stroke="stroke-button-line" />
+      <Raised x={94} y={60} w={20} h={20} r={4} />
       <path d="M100 70h8M104 66v8" className="stroke-ink" strokeWidth={1.4} />
-    </Svg>
+    </Drawing>
   ),
 
   'status-tag': (
-    <Svg>
-      <circle cx={30} cy={32} r={4.5} className="fill-none stroke-ok" strokeWidth={1.4} />
+    <Drawing>
+      <Ring x={30} y={32} tone="stroke-ok" />
       <Text x={38} y={30} w={22} tone="fill-ok" />
-      <path
-        d="M72 27l5 9h-10z"
-        className="fill-none stroke-warn"
-        strokeWidth={1.4}
-        strokeLinejoin="round"
-      />
+      <Warning x={72} y={27} />
       <Text x={82} y={30} w={22} tone="fill-warn" />
-      <circle cx={116} cy={32} r={4.5} className="fill-none stroke-danger" strokeWidth={1.4} />
+      <Ring x={116} y={32} tone="stroke-danger" />
       <Text x={124} y={30} w={14} tone="fill-danger" />
       <Panel x={24} y={56} w={34} h={14} r={7} fill="fill-none" stroke="stroke-button-line" />
       <Text x={31} y={61} w={20} />
       <Panel x={64} y={56} w={40} h={14} r={7} fill="fill-ok-ground" stroke="stroke-ok-line" />
       <Text x={71} y={61} w={26} tone="fill-ok" />
-      <rect x={110} y={56} width={14} height={14} rx={7} className={PILL} />
-      <circle cx={134} cy={63} r={7} className={PILL} />
-    </Svg>
+      <Disc x={117} y={63} r={7} />
+      <Disc x={134} y={63} r={7} />
+    </Drawing>
   ),
 
   tier: (
-    <Svg>
+    <Drawing>
       {[
-        [26, 1],
-        [46, 2],
-        [66, 4],
-      ].map(([y, on]) => (
+        { y: 26, level: 1 },
+        { y: 46, level: 2 },
+        { y: 66, level: 4 },
+      ].map(({ y, level }) => (
         <g key={y}>
-          {[0, 1, 2, 3].map((i) => (
-            <rect
-              key={i}
-              x={34 + i * 7}
-              y={i < on! ? y : y! + 5}
-              width={4}
-              height={i < on! ? 14 : 4}
-              rx={2}
-              className={i < on! ? 'fill-ink' : 'fill-control'}
-            />
-          ))}
-          <Text x={72} y={y! + 5} w={54} />
+          {[1, 2, 3, 4].map((bar) => {
+            const on = bar <= level
+            return (
+              <rect
+                key={bar}
+                x={27 + bar * 7}
+                y={on ? y : y + 5}
+                width={4}
+                height={on ? 14 : 4}
+                rx={2}
+                className={on ? 'fill-ink' : 'fill-control'}
+              />
+            )
+          })}
+          <Text x={72} y={y + 5} w={54} />
         </g>
       ))}
-    </Svg>
+    </Drawing>
   ),
 
   identity: (
-    <Svg>
+    <Drawing>
       {[
-        [26, 'fill-identity-1', 44],
-        [46, 'fill-identity-2', 34],
-        [66, 'fill-identity-3', 50],
-      ].map(([y, fill, w]) => (
-        <g key={y as number}>
-          <rect
-            x={30}
-            y={(y as number) + 1}
-            width={12}
-            height={12}
-            rx={3}
-            className={fill as string}
-          />
-          <Text x={50} y={(y as number) + 5} w={w as number} tone="fill-ink" />
+        { y: 26, w: 44, color: 'fill-identity-1' },
+        { y: 46, w: 34, color: 'fill-identity-2' },
+        { y: 66, w: 50, color: 'fill-identity-3' },
+      ].map(({ y, w, color }) => (
+        <g key={y}>
+          <rect x={30} y={y + 1} width={12} height={12} rx={3} className={color} />
+          <Text x={50} y={y + 5} w={w} tone="fill-ink" />
         </g>
       ))}
-    </Svg>
+    </Drawing>
   ),
 
   notice: (
-    <Svg>
+    <Drawing>
       <Panel x={14} y={34} w={132} h={32} r={7} fill="fill-warn-ground" stroke="stroke-warn-line" />
-      <path
-        d="M25 44l5 9h-10z"
-        className="fill-none stroke-warn"
-        strokeWidth={1.4}
-        strokeLinejoin="round"
-      />
+      <Warning x={25} y={44} />
       <Text x={36} y={44} w={40} tone="fill-ink" />
       <Text x={36} y={52} w={56} />
       <Btn x={108} y={43} w={30} />
-    </Svg>
+    </Drawing>
   ),
 
   toast: (
-    <Svg>
+    <Drawing>
       <Text x={20} y={16} w={60} tone="fill-line" />
       <Text x={20} y={26} w={100} tone="fill-line" />
       <Text x={20} y={36} w={84} tone="fill-line" />
-      <Panel x={28} y={62} w={104} h={24} r={7} fill="fill-button" stroke="stroke-button-line" />
+      <Raised x={28} y={62} w={104} h={24} r={7} />
       <Text x={38} y={72} w={50} tone="fill-ink" />
       <Text x={100} y={72} w={22} tone="fill-accent" />
-    </Svg>
+    </Drawing>
   ),
 
   dialog: (
-    <Svg>
+    <Drawing>
       <rect x={0} y={0} width={160} height={100} className="fill-ground" />
-      <Panel x={26} y={14} w={108} h={72} r={8} fill="fill-block" stroke="stroke-line" />
-      <path d="M27 30v-8a7 7 0 0 1 7-7h92a7 7 0 0 1 7 7v8z" className="fill-head" />
-      <line x1={26} y1={30} x2={134} y2={30} className="stroke-line" {...THIN} />
+      <Titled x={26} y={14} w={108} h={72} r={8} band={16} />
       <Text x={34} y={21} w={36} tone="fill-ink" />
       <Text x={34} y={40} w={88} />
       <Text x={34} y={48} w={60} />
-      <line x1={26} y1={62} x2={134} y2={62} className="stroke-line" {...THIN} />
+      <Rule x={26} y={62} w={108} />
       <Btn x={70} y={67} w={28} />
       <Btn x={102} y={67} w={26} kind="solid" />
-    </Svg>
+    </Drawing>
   ),
 
   'save-bar': (
-    <Svg>
+    <Drawing>
       {[14, 30, 46].map((y) => (
         <g key={y}>
           <Text x={20} y={y} w={40} tone="fill-ink" />
           <Toggle x={116} y={y - 4.5} on={y === 30} />
         </g>
       ))}
-      <Panel x={14} y={66} w={132} h={24} r={7} fill="fill-button" stroke="stroke-button-line" />
+      <Raised x={14} y={66} w={132} h={24} r={7} />
       <Text x={24} y={76} w={40} tone="fill-ink" />
       <Text x={84} y={76} w={18} />
       <Btn x={108} y={71} w={32} kind="primary" />
-    </Svg>
+    </Drawing>
   ),
 
   'empty-state': (
-    <Svg>
+    <Drawing>
       <Panel x={20} y={10} w={120} h={80} r={8} />
-      <rect
-        x={72}
-        y={22}
-        width={16}
-        height={16}
-        rx={4}
-        className="fill-none stroke-muted"
-        {...THIN}
-      />
+      <Panel x={72} y={22} w={16} h={16} r={4} fill="fill-none" stroke="stroke-muted" />
       <Text x={56} y={46} w={48} tone="fill-ink" />
       <Text x={48} y={54} w={64} />
       <Btn x={62} y={66} w={36} />
-    </Svg>
+    </Drawing>
   ),
 
   'box-list': (
-    <Svg>
-      <Panel x={16} y={8} w={128} h={84} r={8} />
-      <path d="M17 24v-8a7 7 0 0 1 7-7h112a7 7 0 0 1 7 7v8z" className="fill-head" />
-      <line x1={16} y1={24} x2={144} y2={24} className="stroke-line" {...THIN} />
+    <Drawing>
+      <Titled x={16} y={8} w={128} h={84} r={8} band={16} />
       <Text x={24} y={14} w={30} tone="fill-ink" />
-      {[30, 52, 74].map((y, i) => (
+      <Rule x={16} y={49} w={128} />
+      <Rule x={16} y={71} w={128} />
+      {[
+        { y: 30, tone: 'stroke-ok' },
+        { y: 52, tone: 'stroke-warn' },
+        { y: 74, tone: 'stroke-ok' },
+      ].map(({ y, tone }) => (
         <g key={y}>
-          {i > 0 && (
-            <line x1={16} y1={y - 3} x2={144} y2={y - 3} className="stroke-line" {...THIN} />
-          )}
-          <circle
-            cx={27}
-            cy={y + 6}
-            r={3.5}
-            className={`fill-none ${i === 1 ? 'stroke-warn' : 'stroke-ok'}`}
-            strokeWidth={1.4}
-          />
+          <Ring x={27} y={y + 6} r={3.5} tone={tone} />
           <Text x={36} y={y + 1} w={34} tone="fill-ink" />
           <Text x={36} y={y + 9} w={50} />
           <Text x={116} y={y + 4} w={20} />
         </g>
       ))}
-    </Svg>
+    </Drawing>
   ),
 
   'stats-progress': (
-    <Svg>
+    <Drawing>
       <Panel x={14} y={14} w={132} h={44} r={7} />
-      <line x1={58} y1={14} x2={58} y2={58} className="stroke-line" {...THIN} />
-      <line x1={102} y1={14} x2={102} y2={58} className="stroke-line" {...THIN} />
+      <path d="M58 14v44M102 14v44" className="stroke-line" {...THIN} />
       {[
-        [22, 'fill-muted', 'fill-ink'],
-        [66, 'fill-warn', 'fill-ink'],
-        [110, 'fill-ok', 'fill-ink'],
-      ].map(([x, label, value]) => (
-        <g key={x as number}>
-          <Text x={x as number} y={24} w={22} tone={label as string} />
-          <Text x={x as number} y={36} w={12} h={12} tone={value as string} />
+        { x: 22, tone: 'fill-muted' },
+        { x: 66, tone: 'fill-warn' },
+        { x: 110, tone: 'fill-ok' },
+      ].map(({ x, tone }) => (
+        <g key={x}>
+          <Text x={x} y={24} w={22} tone={tone} />
+          <Text x={x} y={36} w={12} h={12} tone="fill-ink" />
         </g>
       ))}
       <rect x={14} y={74} width={96} height={6} rx={3} className="fill-track" />
       <rect x={14} y={74} width={30} height={6} rx={3} className="fill-ok-bar" />
       <rect x={46} y={74} width={16} height={6} className="fill-warn-bar" />
       <rect x={64} y={74} width={20} height={6} className="fill-muted" />
-    </Svg>
+    </Drawing>
   ),
 
   tabs: (
-    <Svg>
+    <Drawing>
       <Text x={20} y={20} w={28} tone="fill-ink" />
       <Text x={60} y={20} w={28} />
       <Text x={100} y={20} w={24} />
-      <line x1={14} y1={34} x2={146} y2={34} className="stroke-line" {...THIN} />
+      <Rule x={14} y={34} w={132} />
       <rect x={14} y={32} width={40} height={2.5} rx={1} className="fill-accent" />
       <Text x={20} y={48} w={110} tone="fill-line" />
       <Text x={20} y={58} w={90} tone="fill-line" />
       <Text x={20} y={68} w={100} tone="fill-line" />
-    </Svg>
+    </Drawing>
   ),
 
   accordion: (
-    <Svg>
+    <Drawing>
       <Panel x={16} y={8} w={128} h={84} r={8} />
       <Text x={26} y={18} w={42} tone="fill-ink" />
       <Text x={106} y={18} w={22} />
-      <path
-        d="M134 18l3 3 3-3"
-        className="fill-none stroke-muted"
-        {...THIN}
-        transform="translate(-4 0)"
-      />
+      <Chevron x={130} y={18} />
       <Btn x={26} y={32} w={34} />
       {[54, 74].map((y) => (
         <g key={y}>
-          <line x1={16} y1={y} x2={144} y2={y} className="stroke-line" {...THIN} />
+          <Rule x={16} y={y} w={128} />
           <Text x={26} y={y + 8} w={38} tone="fill-ink" />
-          <path d={`M132 ${y + 7}l3 3-3 3`} className="fill-none stroke-muted" {...THIN} />
+          <Chevron x={132} y={y + 7} right />
         </g>
       ))}
-    </Svg>
+    </Drawing>
   ),
 
   drawer: (
-    <Svg>
+    <Drawing>
       <Text x={14} y={16} w={50} tone="fill-line" />
       <Text x={14} y={28} w={66} tone="fill-line" />
       <Text x={14} y={40} w={58} tone="fill-line" />
       <Text x={14} y={52} w={66} tone="fill-line" />
-      <rect
-        x={90}
-        y={0}
-        width={70}
-        height={100}
-        className="fill-block stroke-button-line"
-        {...THIN}
-      />
+      <Panel x={90} y={0} w={70} h={100} r={0} stroke="stroke-button-line" />
       <Text x={98} y={10} w={28} tone="fill-ink" />
-      <line x1={90} y1={22} x2={160} y2={22} className="stroke-line" {...THIN} />
+      <Rule x={90} y={22} w={70} />
       <Text x={98} y={32} w={24} />
-      <Panel x={98} y={40} w={54} h={14} r={4} fill="fill-well" stroke="stroke-control" />
+      <Well x={98} y={40} w={54} h={14} />
       <Text x={98} y={64} w={24} />
-      <Panel x={98} y={72} w={54} h={14} r={4} fill="fill-well" stroke="stroke-control" />
-    </Svg>
+      <Well x={98} y={72} w={54} h={14} />
+    </Drawing>
   ),
 
   'app-bar': (
-    <Svg>
-      <rect x={0} y={24} width={160} height={46} className="fill-bar stroke-line" {...THIN} />
+    <Drawing>
+      <Bar y={24} h={46} />
       <circle cx={18} cy={37} r={5} className="fill-logo" />
       <Text x={28} y={35} w={26} tone="fill-ink" />
       <circle cx={142} cy={37} r={6} className="fill-button-hover" />
@@ -664,43 +421,41 @@ const PICTOS: Record<string, ReactNode> = {
       <Text x={50} y={56} w={24} />
       <Text x={86} y={56} w={24} />
       <rect x={10} y={67.5} width={32} height={2.5} rx={1} className="fill-accent" />
-    </Svg>
+    </Drawing>
   ),
 
   page: (
-    <Svg>
+    <Drawing>
       <Text x={16} y={16} w={44} h={8} tone="fill-ink" />
       <Text x={66} y={18} w={20} />
       <Btn x={108} y={13} w={36} kind="primary" />
-      <Panel x={16} y={36} w={128} h={54} r={7} />
-      <path d="M17 50v-7a6 6 0 0 1 6-6h114a6 6 0 0 1 6 6v7z" className="fill-head" />
-      <line x1={16} y1={50} x2={144} y2={50} className="stroke-line" {...THIN} />
+      <Titled x={16} y={36} w={128} h={54} r={7} band={14} />
       <Text x={24} y={41} w={28} tone="fill-ink" />
       <Text x={24} y={60} w={84} tone="fill-line" />
       <Text x={24} y={74} w={60} tone="fill-line" />
-    </Svg>
+    </Drawing>
   ),
 
   'side-nav': (
-    <Svg>
-      <Panel x={12} y={14} w={46} h={16} r={4} fill="fill-button" stroke="stroke-button-line" />
+    <Drawing>
+      <Raised x={12} y={14} w={46} h={16} r={4} />
       <Text x={18} y={20} w={26} tone="fill-ink" />
       <Text x={18} y={40} w={22} />
       <Text x={18} y={56} w={28} />
       <Text x={18} y={72} w={20} />
       <Panel x={68} y={14} w={80} h={72} r={7} />
-      <line x1={68} y1={50} x2={148} y2={50} className="stroke-line" {...THIN} />
+      <Rule x={68} y={50} w={80} />
       <Text x={76} y={26} w={26} tone="fill-ink" />
       <Text x={76} y={34} w={20} />
       <Toggle x={118} y={24.5} on />
       <Text x={76} y={62} w={22} tone="fill-ink" />
       <Text x={76} y={70} w={26} />
-      <Panel x={112} y={60} w={28} h={14} r={4} fill="fill-well" stroke="stroke-control" />
-    </Svg>
+      <Well x={112} y={60} w={28} h={14} />
+    </Drawing>
   ),
 
   'ui-provider': (
-    <Svg>
+    <Drawing>
       <rect
         x={14}
         y={12}
@@ -719,55 +474,49 @@ const PICTOS: Record<string, ReactNode> = {
       <Text x={92} y={34} w={34} tone="fill-ink" />
       <Text x={92} y={44} w={22} />
       <Btn x={92} y={56} w={34} kind="primary" />
-    </Svg>
+    </Drawing>
   ),
 
   'horizon-figure': (
-    <Svg dark>
-      <rect x={0} y={0} width={160} height={100} rx={8} className="fill-block" />
+    <Drawing screen>
       <Text x={14} y={12} w={40} h={12} tone="fill-ink" />
       <Text x={14} y={30} w={34} />
-      <Horizon rays={[18, 22, 30, 20, 36, 26, 16]} accent={4} />
-    </Svg>
+      <Horizon rays={[18, 22, 30, 20, 36, 26, 16]} lit={4} />
+    </Drawing>
   ),
 
   timeline: (
-    <Svg dark>
-      <rect x={0} y={0} width={160} height={100} rx={8} className="fill-block" />
+    <Drawing screen>
       <Text x={14} y={12} w={36} tone="fill-ink" />
       <Text x={70} y={26} w={30} tone="fill-accent" />
-      <Horizon rays={[8, 4, 12, 12, 26, 2, 2, 2, 2, 2]} accent={4} />
-    </Svg>
+      <Horizon rays={[8, 4, 12, 12, 26, 2, 2, 2, 2, 2]} lit={4} />
+    </Drawing>
   ),
 
   dial: (
-    <Svg>
-      {Array.from({ length: 27 }, (_, i) => {
-        const a = ((i / 26) * 270 - 135) * (Math.PI / 180)
-        const on = i < 11
-        return (
-          <line
-            key={i}
-            x1={80 + 30 * Math.sin(a)}
-            y1={50 - 30 * Math.cos(a)}
-            x2={80 + 38 * Math.sin(a)}
-            y2={50 - 38 * Math.cos(a)}
-            className={on ? 'stroke-accent' : 'stroke-track'}
-            strokeWidth={1.6}
-            strokeLinecap="round"
-          />
-        )
-      })}
+    <Drawing>
+      {Array.from({ length: 27 }, (_, i) => (
+        <Ray
+          key={i}
+          center={{ x: 80, y: 50 }}
+          angle={(i / 26) * 270 - 135}
+          from={30}
+          to={38}
+          tone={i < 11 ? 'stroke-accent' : 'stroke-track'}
+          width={1.6}
+          round
+        />
+      ))}
       <Text x={70} y={42} w={20} h={12} tone="fill-ink" />
       <Text x={74} y={58} w={12} />
-    </Svg>
+    </Drawing>
   ),
 
   'window-bar': (
-    <Svg>
-      <rect x={0} y={30} width={160} height={30} className="fill-bar stroke-line" {...THIN} />
+    <Drawing>
+      <Bar y={30} h={30} />
       {[12, 21, 30].map((x) => (
-        <circle key={x} cx={x} cy={45} r={3} className="fill-line" />
+        <Disc key={x} x={x} y={45} r={3} />
       ))}
       <circle cx={46} cy={45} r={5} className="fill-logo" />
       <Panel x={58} y={37} w={40} h={16} r={4} fill="fill-selected" stroke="stroke-button-line" />
@@ -776,12 +525,11 @@ const PICTOS: Record<string, ReactNode> = {
       <path d="M144 45h8M148 41v8" className="stroke-muted" strokeWidth={1.2} />
       <Text x={14} y={72} w={80} tone="fill-line" />
       <Text x={14} y={82} w={56} tone="fill-line" />
-    </Svg>
+    </Drawing>
   ),
 
   launch: (
-    <Svg dark>
-      <rect x={0} y={0} width={160} height={100} rx={8} className="fill-block" />
+    <Drawing screen>
       <Text x={14} y={12} w={44} h={10} tone="fill-ink" />
       <Text x={14} y={28} w={70} />
       <Btn x={14} y={38} w={44} kind="primary" />
@@ -793,95 +541,70 @@ const PICTOS: Record<string, ReactNode> = {
       <circle cx={58} cy={75.5} r={2} className="fill-ray-tip" />
       <circle cx={102} cy={75.5} r={2} className="fill-ray-tip" />
       <circle cx={80} cy={74} r={4} className="fill-accent" />
-    </Svg>
+    </Drawing>
   ),
 
   board: (
-    <Svg>
-      {[10, 60, 110].map((x, col) => (
+    <Drawing>
+      {[
+        { x: 10, cards: [22, 58], tone: 'fill-muted' },
+        { x: 60, cards: [22], tone: 'fill-muted' },
+        { x: 110, cards: [22], tone: 'fill-ok' },
+      ].map(({ x, cards, tone }) => (
         <g key={x}>
-          <circle cx={x + 3} cy={12} r={2.5} className={col === 2 ? 'fill-ok' : 'fill-muted'} />
+          <circle cx={x + 3} cy={12} r={2.5} className={tone} />
           <Text x={x + 9} y={10} w={24} tone="fill-ink" />
-          {Array.from({ length: [2, 1, 1][col]! }, (_, i) => (
-            <g key={i}>
-              <Panel x={x} y={22 + i * 36} w={42} h={30} r={5} />
-              <Text x={x + 6} y={28 + i * 36} w={16} />
-              <Text x={x + 6} y={36 + i * 36} w={28} tone="fill-ink" />
-              <circle cx={x + 9} cy={46 + i * 36} r={3} className={PILL} />
+          {cards.map((y) => (
+            <g key={y}>
+              <Panel x={x} y={y} w={42} h={30} />
+              <Text x={x + 6} y={y + 6} w={16} />
+              <Text x={x + 6} y={y + 14} w={28} tone="fill-ink" />
+              <Disc x={x + 9} y={y + 24} r={3} />
             </g>
           ))}
         </g>
       ))}
-    </Svg>
+    </Drawing>
   ),
 
   tree: (
-    <Svg dark>
-      <rect x={0} y={0} width={160} height={100} rx={8} className="fill-block" />
+    <Drawing screen>
       <path
-        d="M38 30h12v20h12M38 30h12v46h12M100 50h12v0h4"
+        d="M38 30h12v20h12M38 30h12v46h12M100 50h16"
         className="fill-none stroke-land-line"
         {...THIN}
       />
       {[
-        [8, 22, 'shape-target'],
-        [62, 42, 'shape-triangle'],
-        [62, 68, 'shape-diamond'],
-        [116, 42, 'shape-star'],
-      ].map(([x, y]) => (
-        <g key={`${x}-${y}`}>
-          <Panel
-            x={x as number}
-            y={y as number}
-            w={36}
-            h={16}
-            r={4}
-            fill="fill-land"
-            stroke="stroke-button-line"
-          />
-          <circle cx={(x as number) + 7} cy={(y as number) + 8} r={2.5} className="fill-ink" />
-          <Text x={(x as number) + 13} y={(y as number) + 6} w={18} tone="fill-ink" />
+        { x: 8, y: 22 },
+        { x: 62, y: 42 },
+        { x: 62, y: 68 },
+        { x: 116, y: 42 },
+      ].map(({ x, y }) => (
+        <g key={`${x} ${y}`}>
+          <Panel x={x} y={y} w={36} h={16} r={4} fill="fill-land" stroke="stroke-button-line" />
+          <circle cx={x + 7} cy={y + 8} r={2.5} className="fill-ink" />
+          <Text x={x + 13} y={y + 6} w={18} tone="fill-ink" />
         </g>
       ))}
-    </Svg>
+    </Drawing>
   ),
 
-  logo: (
-    <div className="flex items-center gap-3">
-      <Logo size={44} />
-    </div>
-  ),
+  logo: <Logo size={44} />,
 
   'another-logo': (
-    <Svg>
-      <rect x={0} y={34} width={160} height={32} className="fill-bar stroke-line" {...THIN} />
+    <Drawing>
+      <Bar y={34} h={32} />
       <path d="M14 58l9-16 5 9 3-4 9 11z" className="fill-ink" />
       <Text x={46} y={48} w={26} tone="fill-ink" />
-      <circle cx={140} cy={50} r={6} className={PILL} />
-    </Svg>
+      <Disc x={140} y={50} r={6} />
+    </Drawing>
   ),
 
   icon: (
     <div className="grid grid-cols-4 gap-x-5 gap-y-4 text-ink">
-      {(
-        [
-          'branch',
-          'merge',
-          'ticket',
-          'calendar',
-          'shape-target',
-          'shape-triangle',
-          'shape-star',
-          'shape-diamond',
-        ] as IconName[]
-      ).map((name) => (
+      {ICONS.map((name) => (
         <Icon key={name} name={name} size={20} />
       ))}
     </div>
   ),
-}
-
-/** The drawing of a component, or nothing when it has none yet. */
-export function Picto({ id }: { id: string }) {
-  return PICTOS[id] ?? null
 }

@@ -1,0 +1,102 @@
+/* Button, or a link with the look of one. */
+
+.ih-btn {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: var(--ih-control-height);
+  padding: 4px 14px;
+  border: 1px solid var(--ih-button-line);
+  border-radius: var(--ih-radius-control);
+  background: var(--ih-button);
+  color: var(--ih-ink);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--ih-fast),
+    border-color var(--ih-fast),
+    color var(--ih-fast);
+}
+.ih-btn--primary {
+  border-color: transparent;
+  background: var(--ih-action);
+  color: var(--ih-on-action);
+}
+.ih-btn--ghost {
+  border-color: transparent;
+  background: none;
+  color: var(--ih-muted);
+}
+.ih-btn--danger {
+  color: var(--ih-danger);
+}
+.ih-btn--danger-solid {
+  border-color: transparent;
+  background: var(--ih-danger);
+  color: var(--ih-on-danger);
+}
+
+/* An icon alone. */
+.ih-btn--square {
+  width: var(--ih-control-height);
+  padding: 0;
+}
+/* An icon is lighter than a letter: closer to the edge, both sides look the same. */
+.ih-btn--icon {
+  padding-left: 12px;
+}
+.ih-btn--small {
+  min-height: var(--ih-control-height-small);
+  padding: 3px 12px;
+  border-radius: var(--ih-radius-inner);
+  font-size: 14px;
+}
+.ih-btn--small.ih-btn--square {
+  width: var(--ih-control-height-small);
+  padding: 0;
+}
+.ih-btn--small.ih-btn--icon {
+  padding-left: 10px;
+}
+
+@media (hover: hover) {
+  .ih-btn:where(:not(.ih-btn--busy)):hover {
+    background: var(--ih-button-hover);
+  }
+  .ih-btn--primary:where(:not(.ih-btn--busy)):hover {
+    background: var(--ih-action-hover);
+  }
+  .ih-btn--ghost:where(:not(.ih-btn--busy)):hover {
+    color: var(--ih-ink);
+  }
+  .ih-btn--danger:where(:not(.ih-btn--busy)):hover {
+    border-color: var(--ih-danger-line);
+    background: var(--ih-danger-ground);
+  }
+  .ih-btn--danger-solid:where(:not(.ih-btn--busy)):hover {
+    background: var(--ih-danger);
+    filter: brightness(1.08);
+  }
+}
+
+.ih-btn--busy {
+  opacity: 0.7;
+  cursor: progress;
+}
+/* Busy, it is `aria-disabled` too, but keeps its look. */
+.ih-btn:is(:disabled, [aria-disabled="true"]:not(.ih-btn--busy)) {
+  border-color: var(--ih-line);
+  background: none;
+  color: var(--ih-muted);
+  filter: none;
+  cursor: not-allowed;
+}
+.ih-btn--ghost:is(:disabled, [aria-disabled="true"]:not(.ih-btn--busy)) {
+  border-color: transparent;
+  opacity: 0.5;
+}

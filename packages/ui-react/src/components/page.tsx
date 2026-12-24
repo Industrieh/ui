@@ -1,6 +1,7 @@
 import * as React from 'react'
 
 import { cx } from '../lib/cx'
+import { hasContent } from '../lib/has-content'
 import { LevelContext } from '../lib/level'
 
 export interface PageProps {
@@ -23,17 +24,17 @@ const InPage = React.createContext(false)
 export function Page({ title, note, wide, action, children }: PageProps): React.JSX.Element {
   // A document has one `<main>` and one `<h1>`: a page shown inside another, in a demo, has neither.
   const inside = React.useContext(InPage)
-  const Body = inside ? 'div' : 'main',
-    Title = inside ? 'h2' : 'h1'
+  const Body = inside ? 'div' : 'main'
+  const Title = inside ? 'h2' : 'h1'
   return (
     <Body className={cx('ih-page', wide && 'ih-page--wide')}>
       {title && (
         <div className="ih-page__head">
           <div className="ih-page__title">
             <Title>{title}</Title>
-            {note && <span className="ih-muted">{note}</span>}
+            {hasContent(note) && <span className="ih-muted">{note}</span>}
           </div>
-          {action && <div className="ih-page__actions">{action}</div>}
+          {hasContent(action) && <div className="ih-page__actions">{action}</div>}
         </div>
       )}
       <InPage value>

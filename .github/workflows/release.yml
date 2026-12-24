@@ -58,8 +58,7 @@ jobs:
       - name: Install
         run: bun install --frozen-lockfile
 
-      # Only the two published packages: the gallery has nothing to do with a
-      # release.
+      # Only the two published packages: the `site` job below builds the gallery.
       - name: Build the packages
         run: bun run --filter './packages/*' build
 

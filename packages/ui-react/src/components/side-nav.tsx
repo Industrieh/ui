@@ -1,5 +1,8 @@
 import * as React from 'react'
 
+import { hasContent } from '../lib/has-content'
+import { LinkOrButton } from './link-or-button'
+
 export interface SideNavProps {
   /** The name of the menu, for screen readers. */
   label: string
@@ -27,47 +30,37 @@ export interface SideNavProps {
 
 /** The table of contents of a settings page, on the left. */
 export function SideNav({ label, groups, value, onSelect }: SideNavProps): React.JSX.Element {
-  const base = React.useId()
+  const baseId = React.useId()
   return (
     <nav className="ih-side" aria-label={label}>
-      {groups.map((g, i) => (
-        <div key={g.title ?? i}>
-          {/* Not a heading: the ones of the page start with its title. It names the list. */}
-          {g.title && (
-            <p id={`${base}-${i}`} className="ih-side__title">
-              {g.title}
-            </p>
-          )}
-          <ul role="list" aria-labelledby={g.title ? `${base}-${i}` : undefined}>
-            {g.items.map((t) => {
-              const props = {
-                className: 'ih-side__item',
-                'aria-current': t.id === value ? ('page' as const) : undefined,
-                onClick: () => onSelect?.(t.id),
-              }
-              const inner = (
-                <>
-                  <span>{t.label}</span>
-                  {t.value !== undefined && <span className="ih-side__value">{t.value}</span>}
-                </>
-              )
-              return (
-                <li key={t.id}>
-                  {t.href ? (
-                    <a href={t.href} {...props}>
-                      {inner}
-                    </a>
-                  ) : (
-                    <button type="button" {...props}>
-                      {inner}
-                    </button>
-                  )}
+      {groups.map(({ title, items }, i) => {
+        const titleId = title ? `${baseId}-${i}` : undefined
+        return (
+          <div key={title || i}>
+            {/* Not a heading: the ones of the page start with its title. It names the list. */}
+            {title && (
+              <p id={titleId} className="ih-side__title">
+                {title}
+              </p>
+            )}
+            <ul role="list" aria-labelledby={titleId}>
+              {items.map((item) => (
+                <li key={item.id}>
+                  <LinkOrButton
+                    className="ih-side__item"
+                    href={item.href}
+                    current={item.id === value}
+                    onSelect={() => onSelect?.(item.id)}
+                  >
+                    <span>{item.label}</span>
+                    {hasContent(item.value) && <span className="ih-side__value">{item.value}</span>}
+                  </LinkOrButton>
                 </li>
-              )
-            })}
-          </ul>
-        </div>
-      ))}
+              ))}
+            </ul>
+          </div>
+        )
+      })}
     </nav>
   )
 }

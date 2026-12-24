@@ -11,187 +11,169 @@
  * What a review is: `docs/component-docs.md`.
  */
 import { createHash } from 'node:crypto'
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 
+import { componentsCss, readRules } from '../../../packages/ui-styles/scripts/components'
+import { CATALOG } from '../src/catalog'
 import { readApi } from './api'
 
-const root = fileURLToPath(new URL('../../..', import.meta.url))
-const COMPONENTS = 'packages/ui-react/src/components'
-const CSS = 'packages/ui-styles/src/components.css'
-const REVIEWS = join(root, 'apps/web/docs-reviews.json')
+const ROOT = join(import.meta.dirname, '../../..')
+const COMPONENTS = join(ROOT, 'packages/ui-react/src/components')
+const REVIEWS = join(ROOT, 'apps/web/docs-reviews.json')
 
 /** Classes that any component can carry: a change there says nothing about one of them. */
 const SHARED = new Set(['ih-root', 'ih-hidden', 'ih-ok', 'ih-warn', 'ih-danger', 'ih-muted'])
 
-export interface Fingerprint {
+interface Fingerprint {
   code: string
   style: string
 }
 
-export interface Pending {
-  /** The file of the component, without `.tsx`. */
-  file: string
-  /** Its page on the site, unless it has none yet. */
-  page?: string
-  why: 'new' | 'code' | 'style' | 'code and style' | 'removed'
-}
+/** By file of `components/`, without its extension. */
+type Fingerprints = Record<string, Fingerprint>
 
-export interface Rule {
-  /** The selector, after the `@media` or `@container` around it. */
-  selector: string
-  text: string
+/** A page to read again. */
+export interface Change {
+  /** The file of the component, without its extension. */
+  file: string
+  why: 'new' | 'code' | 'style' | 'code and style' | 'removed'
 }
 
 const hash = (text: string) =>
   // Not the spaces: the formatter moves them.
   createHash('sha256').update(text.replace(/\s+/g, '')).digest('hex').slice(0, 12)
 
-/** The rules of a style sheet, each with the conditions around it. */
-export function readRules(css: string): Rule[] {
-  const rules: Rule[] = []
-  const around: string[] = []
-  let from = 0
-  const code = css.replace(/\/\*[\s\S]*?\*\//g, '')
-  for (let i = 0; i < code.length; i++) {
-    const char = code[i]
-    if (char === '{') {
-      around.push(code.slice(from, i).trim())
-      from = i + 1
-    } else if (char === '}') {
-      const body = code.slice(from, i).trim()
-      const selector = around.at(-1) ?? ''
-      if (body && !/^@(media|container|layer|supports)/.test(selector)) {
-        rules.push({ selector, text: `${around.join('{')}{${body}` })
-      }
-      around.pop()
-      from = i + 1
-    } else if (char === ';' && around.length === 0) from = i + 1
-  }
-  return rules
-}
+/**
+ * `ih-btn` in `ih-btn--small` and `ih-btn__icon`: what a component calls its own. In code, a name can
+ * end with a value, like the tone of a Tag: `ih-fill-` stands for every block that starts that way.
+ */
+export const blocksIn = (text: string): Set<string> =>
+  new Set([...text.matchAll(/\bih-[a-z]+(?:-[a-z]+)*(?:-(?=\$\{))?/g)].map((m) => m[0]))
 
-/** `ih-btn` in `ih-btn--small` and `ih-btn__icon`: what a component calls its own. */
-export const blocks = (text: string): Set<string> =>
-  new Set([...text.matchAll(/\bih-[a-z]+(?:-[a-z]+)*/g)].map((m) => m[0]))
-
-/** The fingerprint of every component that the packages export, by file. */
-export function fingerprints(): Record<string, Fingerprint> {
-  const rules = readRules(readFileSync(join(root, CSS), 'utf8')).map((rule) => ({
-    ...rule,
-    blocks: blocks(rule.selector),
-  }))
-  const files = new Set(readApi().map((c) => c.file))
-  const helpers = new Set(
-    readdirSync(join(root, COMPONENTS))
-      .map((name) => name.replace(/\.tsx?$/, ''))
-      .filter((name) => !files.has(name)),
+/** Whether a rule is about a component, from the blocks of both. */
+const isAbout = (rule: Set<string>, component: string[]) =>
+  component.some((name) =>
+    name.endsWith('-') ? [...rule].some((block) => block.startsWith(name)) : rule.has(name),
   )
-  const read = (file: string) => readFileSync(join(root, COMPONENTS, `${file}.tsx`), 'utf8')
 
-  /** A file, with the ones it uses that are not exported: they have no page of their own. */
-  const whole = (file: string, seen = new Set<string>()): string => {
+/** The fingerprint of every component that the packages export. */
+function fingerprints(): Fingerprints {
+  const api = readApi()
+  const exported = new Set(api.map((component) => component.file))
+  const files = new Map(
+    readdirSync(COMPONENTS).map((name) => [
+      name.replace(/\.tsx?$/, ''),
+      readFileSync(join(COMPONENTS, name), 'utf8'),
+    ]),
+  )
+  const rules = readRules(componentsCss()).map((rule) => ({
+    text: JSON.stringify(rule),
+    blocks: blocksIn(rule.selector),
+  }))
+
+  /** The code of a file, then of the ones it uses that are not exported: they have no page. */
+  const codeOf = (file: string, seen = new Set<string>()): string => {
+    if (seen.has(file)) return ''
     seen.add(file)
-    const code = read(file)
-    const used = [...code.matchAll(/from '\.\/([\w-]+)'/g)].map((m) => m[1]!)
-    return [
-      code,
-      ...used.filter((f) => helpers.has(f) && !seen.has(f)).map((f) => whole(f, seen)),
-    ].join('\n')
+    const code = files.get(file) ?? ''
+    const helpers = [...code.matchAll(/from '\.\/([\w-]+)'/g)]
+      .flatMap(([, name]) => name ?? [])
+      .filter((name) => !exported.has(name))
+    return [code, ...helpers.map((name) => codeOf(name, seen))].join('\n')
   }
 
   return Object.fromEntries(
-    [...files].toSorted().map((file) => {
-      const code = whole(file)
-      const own = [...blocks(code)].filter((block) => !SHARED.has(block))
-      const style = rules.filter((rule) => own.some((block) => rule.blocks.has(block)))
-      return [file, { code: hash(code), style: hash(style.map((r) => r.text).join('\n')) }]
+    [...exported].toSorted().map((file) => {
+      const code = codeOf(file)
+      // Some props are written next to another component: most of the ones of Combobox, by Select.
+      const props = JSON.stringify(api.filter((component) => component.file === file))
+      const own = [...blocksIn(code)].filter((block) => !SHARED.has(block))
+      const style = rules.filter(({ blocks }) => isAbout(blocks, own))
+      return [
+        file,
+        { code: hash(code + props), style: hash(style.map((rule) => rule.text).join('\n')) },
+      ]
     }),
   )
 }
 
-export const readReviews = (): Record<string, Fingerprint> =>
-  existsSync(REVIEWS) ? JSON.parse(readFileSync(REVIEWS, 'utf8')) : {}
+const readReviews = (): Fingerprints => JSON.parse(readFileSync(REVIEWS, 'utf8'))
 
 /** What changed since the last review. */
-export function compare(
-  now: Record<string, Fingerprint>,
-  reviewed: Record<string, Fingerprint>,
-): Omit<Pending, 'page'>[] {
-  const changed = Object.entries(now).flatMap(([file, print]): Omit<Pending, 'page'>[] => {
+export function compare(now: Fingerprints, reviewed: Fingerprints): Change[] {
+  const changed = Object.entries(now).flatMap(([file, print]): Change[] => {
     const before = reviewed[file]
     if (!before) return [{ file, why: 'new' }]
     const code = before.code !== print.code
     const style = before.style !== print.style
     if (code && style) return [{ file, why: 'code and style' }]
-    return code ? [{ file, why: 'code' }] : style ? [{ file, why: 'style' }] : []
+    if (code) return [{ file, why: 'code' }]
+    return style ? [{ file, why: 'style' }] : []
   })
-  const removed = Object.keys(reviewed)
-    .filter((file) => !(file in now))
-    .map((file) => ({ file, why: 'removed' as const }))
-  return [...changed, ...removed]
-}
-
-/** The page of each component file, as `catalog.ts` lists them: only Vite can load it. */
-function pages(): Record<string, string> {
-  const catalog = readFileSync(join(root, 'apps/web/src/catalog.ts'), 'utf8')
-  return Object.fromEntries(
-    [...catalog.matchAll(/\bid: '([^']+)',[^{}]*?\bfiles: \[([^\]]*)\]/g)].flatMap(([, id, list]) =>
-      [...list!.matchAll(/'([^']+)'/g)].map((m) => [m[1]!, id!]),
-    ),
-  )
+  const removed = Object.keys(reviewed).filter((file) => !(file in now))
+  return [...changed, ...removed.map((file): Change => ({ file, why: 'removed' }))]
 }
 
 /** The pages to read again. */
-export function pending(): Pending[] {
-  const page = pages()
-  return compare(fingerprints(), readReviews()).map((p) => ({ ...p, page: page[p.file] }))
-}
+export const pending = (): Change[] => compare(fingerprints(), readReviews())
+
+/** The id of the page that describes a file. */
+const pageOf = (file: string): string | undefined =>
+  CATALOG.flatMap(({ entries }) => entries).find(({ files }) => files.includes(file))?.id
 
 /** One line per page to read again. */
-export const describe = (list: Pending[]): string =>
-  list
-    .map(({ file, page, why }) => {
-      const where = page ? `page "${page}"` : why === 'removed' ? 'to take off' : 'no page yet'
-      return `  ${file}: ${why}${why === 'new' || why === 'removed' ? '' : ' changed'}, ${where}`
+export function describe(changes: Change[]): string {
+  return changes
+    .map(({ file, why }) => {
+      if (why === 'removed') return `  ${file}: removed, to take off`
+      const page = pageOf(file)
+      const where = page ? `page "${page}"` : 'no page yet'
+      return `  ${file}: ${why === 'new' ? 'new' : `${why} changed`}, ${where}`
     })
     .join('\n')
+}
 
-function run(names: string[]) {
-  const list = pending()
+/** Signs these pages, or says why it cannot. */
+function sign(names: string[], changes: Change[]): string | undefined {
+  const unknown = names.filter((name) => !changes.some(({ file }) => file === name))
+  if (unknown.length > 0)
+    return `Nothing to review for: ${unknown.join(', ')}. Pending:\n${describe(changes)}`
+
+  const now = fingerprints()
+  const homeless = names.filter((name) => now[name] && !pageOf(name))
+  if (homeless.length > 0) return `No page in catalog.ts for: ${homeless.join(', ')}`
+
+  const reviews = new Map(Object.entries(readReviews()))
+  for (const name of names) {
+    const print = now[name]
+    if (print) reviews.set(name, print)
+    else reviews.delete(name)
+  }
+  const sorted = [...reviews].toSorted(([a], [b]) => a.localeCompare(b))
+  writeFileSync(REVIEWS, `${JSON.stringify(Object.fromEntries(sorted), null, 2)}\n`)
+  return undefined
+}
+
+function run(names: string[]): void {
+  const changes = pending()
   if (names.length === 0) {
-    if (list.length === 0) return console.log('Every page is up to date with its component.')
-    console.log(`Pages to read again:\n${describe(list)}\n`)
+    if (changes.length === 0) {
+      console.log('Every page is up to date with its component.')
+      return
+    }
+    console.log(`Pages to read again:\n${describe(changes)}\n`)
     console.log('Follow docs/component-docs.md, then: bun run docs:review <names>')
     process.exitCode = 1
     return
   }
 
-  const unknown = names.filter((name) => !list.some((p) => p.file === name))
-  if (unknown.length > 0) {
-    console.error(`Nothing to review for: ${unknown.join(', ')}. Pending:\n${describe(list)}`)
+  const problem = sign(names, changes)
+  if (problem) {
+    console.error(problem)
     process.exitCode = 1
     return
   }
-  const homeless = list.filter((p) => names.includes(p.file) && !p.page && p.why !== 'removed')
-  if (homeless.length > 0) {
-    console.error(`No page in catalog.ts for: ${homeless.map((p) => p.file).join(', ')}`)
-    process.exitCode = 1
-    return
-  }
-
-  const now = fingerprints()
-  const reviews = readReviews()
-  for (const name of names) {
-    const print = now[name]
-    if (print) reviews[name] = print
-    else delete reviews[name]
-  }
-  const sorted = Object.fromEntries(
-    Object.entries(reviews).toSorted(([a], [b]) => a.localeCompare(b)),
-  )
-  writeFileSync(REVIEWS, `${JSON.stringify(sorted, null, 2)}\n`)
   console.log(`Reviewed: ${names.join(', ')}. Commit apps/web/docs-reviews.json with the change.`)
 }
 

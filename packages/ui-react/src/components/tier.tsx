@@ -1,5 +1,8 @@
 import * as React from 'react'
 
+import { hasContent } from '../lib/has-content'
+import { clamp } from '../lib/number'
+
 export interface TierProps {
   /** Its place, from 1, the lowest, to `max`. */
   value: number
@@ -13,10 +16,10 @@ export interface TierProps {
 
 /** A level among a few, told by a count of marks: no color, no shape. Scans down a column. */
 export function Tier({ value, max, children, label }: TierProps): React.JSX.Element {
-  const on = Math.max(0, Math.min(max, Math.round(value)))
+  const on = clamp(Math.round(value), 0, max)
   return (
     <span className="ih-tier" role="img" aria-label={label}>
-      {children !== undefined && <span className="ih-tier__name">{children}</span>}
+      {hasContent(children) && <span className="ih-tier__name">{children}</span>}
       <span className="ih-tier__marks">
         {Array.from({ length: max }, (_, i) => (
           <span key={i} className={i < on ? 'ih-tier__on' : undefined} />

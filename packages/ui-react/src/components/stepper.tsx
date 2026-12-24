@@ -2,7 +2,8 @@ import * as React from 'react'
 
 import { useFormat } from '../lib/format'
 import { useLabels } from '../lib/labels'
-import { useValue } from '../lib/use-value'
+import { clamp, tidy } from '../lib/number'
+import { useNumber } from '../lib/use-value'
 import { Button } from './button'
 
 export interface StepperProps {
@@ -25,7 +26,7 @@ export interface StepperProps {
   /** The name of that button. "Back to the start" by default. */
   resetLabel?: string
   /** The new value. */
-  onChange?: (v: number) => void
+  onChange?: (value: number) => void
 }
 
 /** A value adjusted step by step: zoom, quantity. */
@@ -43,8 +44,8 @@ export function Stepper({
 }: StepperProps): React.JSX.Element {
   const { withUnit } = useFormat()
   const labels = useLabels()
-  const [v, set] = useValue(value, defaultValue, onChange),
-    to = (n: number) => set(Math.max(min, Math.min(max, n)))
+  const [current, setCurrent] = useNumber({ value, defaultValue, min, max, onChange })
+  const goTo = (wanted: number) => setCurrent(clamp(tidy(wanted), min, max))
   return (
     <div className="ih-stepper" role="group" aria-label={label}>
       <Button
@@ -52,26 +53,26 @@ export function Stepper({
         size="small"
         icon="minus"
         label={`${labels.less}, ${label}`}
-        aria-disabled={v <= min}
-        onClick={() => to(v - step)}
+        aria-disabled={current <= min}
+        onClick={() => goTo(current - step)}
       />
-      <output>{withUnit(v, unit)}</output>
+      <output>{withUnit(current, unit)}</output>
       <Button
         variant="ghost"
         size="small"
         icon="plus"
         label={`${labels.more}, ${label}`}
-        aria-disabled={v >= max}
-        onClick={() => to(v + step)}
+        aria-disabled={current >= max}
+        onClick={() => goTo(current + step)}
       />
-      {reset !== undefined && (
+      {typeof reset === 'number' && (
         <Button
           variant="ghost"
           size="small"
           icon="expand"
-          label={resetLabel ?? labels.reset}
+          label={`${resetLabel ?? labels.reset}, ${label}`}
           title={resetLabel ?? labels.reset}
-          onClick={() => to(reset)}
+          onClick={() => goTo(reset)}
         />
       )}
     </div>

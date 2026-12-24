@@ -17,7 +17,7 @@ const fr = {
   noResult: 'Aucun résultat',
   nothing: 'Rien ici',
   ok: 'En ordre',
-  opened: 'Ouverts',
+  opened: 'Projets ouverts',
   reset: 'Revenir au départ',
   running: 'En cours',
   save: 'Enregistrer',
@@ -43,7 +43,7 @@ const en: typeof fr = {
   noResult: 'No result',
   nothing: 'Nothing here',
   ok: 'All good',
-  opened: 'Opened',
+  opened: 'Open projects',
   reset: 'Back to the start',
   running: 'Running',
   save: 'Save changes',
@@ -55,9 +55,10 @@ const en: typeof fr = {
 /**
  * The words the components write themselves, in English or French.
  *
- * The language comes from `UiProvider`, or from the browser. Any language other
- * than French falls back to English.
+ * The language comes from `UiProvider`, or from the browser. Any language other than French falls
+ * back to English.
  */
 export function useLabels(): typeof fr {
-  return useLocale().locale.startsWith('fr') ? fr : en
+  const { locale } = useLocale()
+  return /^fr\b/.test(locale) ? fr : en
 }

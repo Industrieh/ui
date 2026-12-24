@@ -7,8 +7,10 @@ import { phoneScreen } from './site/route'
 
 import './style.css'
 
-const screen = phoneScreen()
+const place = document.querySelector('#app')
+if (!place) throw new Error('index.html has no #app')
+const screen = phoneScreen(location.search)
 
-createRoot(document.getElementById('app')!).render(
+createRoot(place).render(
   <StrictMode>{screen === null ? <App /> : <PhoneScreen screen={screen} />}</StrictMode>,
 )

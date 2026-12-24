@@ -4,6 +4,6 @@
   "singleQuote": true,
   "printWidth": 100,
   "sortImports": true,
-  "ignorePatterns": ["packages/ui-styles/src/components.css", "packages/ui-styles/tokens.json"],
+  "ignorePatterns": ["packages/ui-styles/tokens.json"],
   "overrides": [{ "files": ["**/*.css"], "options": { "singleQuote": false } }]
 }

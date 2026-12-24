@@ -3,17 +3,19 @@ import {
   Menu as AriaMenu,
   MenuItem as AriaItem,
   MenuTrigger,
+  Pressable,
   Separator,
 } from 'react-aria-components'
 
 import type { IconName } from '../icons'
 import { cx } from '../lib/cx'
+import { hasContent } from '../lib/has-content'
 import { Button, type ButtonProps } from './button'
 import { Icon } from './icon'
 import { Kbd } from './kbd'
 import { Popover } from './popover'
-import { Pressable } from './pressable'
 
+/** An action of the menu. */
 export interface MenuItem {
   /** Starts with a verb. Unique in the menu. */
   label: string
@@ -64,7 +66,12 @@ export function Menu({
   return (
     <MenuTrigger defaultOpen={defaultOpen}>
       <Pressable>
-        <Button variant={variant} size={size} icon={icon} label={children ? undefined : label}>
+        <Button
+          variant={variant}
+          size={size}
+          icon={icon}
+          label={hasContent(children) ? undefined : label}
+        >
           {children}
         </Button>
       </Pressable>

@@ -1,0 +1,63 @@
+/* Stats: numbers side by side in one box. */
+
+.ih-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  padding: 0;
+  list-style: none;
+}
+/*
+ * A line on the right and below each number. The ones at the edge go past the box, which hides them.
+ * The last number has none on its right: when its row is not full, what is left is not an empty cell.
+ */
+.ih-stats > li {
+  border: solid var(--ih-line);
+  border-width: 0 1px 1px 0;
+  margin: 0 -1px -1px 0;
+}
+.ih-stats > li:last-child {
+  border-right: 0;
+}
+.ih-stats > li > * {
+  display: block;
+  padding: 14px 16px;
+  transition: background-color var(--ih-fast);
+}
+@media (hover: hover) {
+  .ih-stats > li > a:hover {
+    background: var(--ih-hover);
+  }
+}
+/* Its lines on the right and at the bottom go under the edge of the box, by 1px: so does the ring. */
+.ih-stats > li > a:focus-visible {
+  outline-offset: -3px;
+}
+/* A word that is a bit too long takes 8px of the margin on its right, before it is cut in two. */
+.ih-stats__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: -8px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 500;
+}
+/* A number is never cut: it goes over the margin, however long it is. */
+.ih-stats__name + b {
+  display: block;
+  margin-top: 6px;
+  overflow-wrap: normal;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* In a flush box, the numbers are a part of it: no box in a box. */
+.ih-box__body--flush > .ih-stats {
+  border: 0;
+  border-radius: 0;
+}
+.ih-box__body--flush > .ih-stats:not(:last-child) {
+  border-bottom: 1px solid var(--ih-line);
+}

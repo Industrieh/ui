@@ -1,0 +1,861 @@
+import { fireEvent, screen } from '@testing-library/react'
+import type * as React from 'react'
+import { describe, expect, test } from 'vitest'
+
+import { componentsCss } from '../../ui-styles/scripts/components.ts'
+import { Launch, WindowBar } from '../src/desktop'
+import {
+  Accordion,
+  AppBar,
+  Avatar,
+  Board,
+  type BoardCard,
+  Box,
+  Button,
+  Checkbox,
+  Combobox,
+  Counter,
+  DateField,
+  Dial,
+  Dialog,
+  Drawer,
+  EmptyState,
+  Field,
+  Figure,
+  Filters,
+  HealthBars,
+  Horizon,
+  Icon,
+  type IconName,
+  Identity,
+  Kbd,
+  ListRow,
+  Logo,
+  Menu,
+  Notice,
+  Page,
+  Progress,
+  SaveBar,
+  Section,
+  Segmented,
+  Select,
+  Setting,
+  SideNav,
+  Slider,
+  Stats,
+  Status,
+  Stepper,
+  Switch,
+  Tabs,
+  Tag,
+  Tier,
+  Timeline,
+  Toast,
+  type Tone,
+  Tree,
+  type TreeNode,
+} from '../src/index'
+import { toneIcon } from '../src/lib/tone'
+import { show } from './show'
+
+/*
+ * What an app gives to a component is on the page, once, in the order of the design. A prop that is
+ * no longer shown, or a class without a style, fails here.
+ */
+
+const no = () => {}
+
+/** What is written, in the order of the page. An icon, or a whole drawing, is a `*`. */
+const read = (element: Element): string =>
+  [...element.childNodes]
+    .map((child) => {
+      if (child instanceof SVGElement) return '*'
+      // React Aria hides one in the page, for the browser to fill it.
+      if (child instanceof HTMLSelectElement) return ''
+      // The space before a unit is not a plain one.
+      return child instanceof Element ? read(child) : child.textContent!.trim().replace(/\s/g, ' ')
+    })
+    .filter(Boolean)
+    .join(' ')
+
+interface Written {
+  name: string
+  /** With everything it can show, each thing under the name of its prop. */
+  component: React.ReactNode
+  written: string
+}
+
+const WRITTEN: Written[] = [
+  {
+    name: 'Accordion',
+    component: (
+      <Accordion
+        defaultValue="a"
+        items={[
+          { id: 'a', title: 'title', aside: 'aside', detail: 'detail', content: 'content' },
+          { id: 'b', title: 'closed', content: 'not there' },
+        ]}
+      />
+    ),
+    written: 'title aside * detail content closed *',
+  },
+  {
+    name: 'AppBar',
+    component: (
+      <AppBar name="name" nav={[{ label: 'page', icon: 'search', count: 3, href: '/' }]}>
+        children
+      </AppBar>
+    ),
+    written: 'Skip to the content * name children * page 3',
+  },
+  {
+    name: 'AppBar, compact',
+    component: (
+      <AppBar name="name" compact nav={[{ label: 'page', href: '/' }]}>
+        children
+      </AppBar>
+    ),
+    written: 'page children',
+  },
+  { name: 'Avatar', component: <Avatar name="Ada King Lovelace" />, written: 'AK' },
+  { name: 'Avatar of nobody', component: <Avatar />, written: '' },
+  {
+    name: 'Board',
+    component: (
+      <Board
+        label="label"
+        empty="empty"
+        columns={[
+          { id: 'a', label: 'first', aside: 'aside' },
+          { id: 'b', label: 'second' },
+        ]}
+        cards={[
+          {
+            id: '1',
+            column: 'a',
+            icon: 'search',
+            code: 'code',
+            aside: 'end',
+            title: 'title',
+            who: 'Ada',
+            note: 'note',
+          },
+          { id: '2', column: 'a', title: 'bare' },
+        ]}
+      />
+    ),
+    written: '* first 2 aside * code end title A note bare * second 0 empty',
+  },
+  {
+    name: 'Box',
+    component: (
+      <Box title="title" count="count" aside="aside" footer="footer">
+        children
+      </Box>
+    ),
+    written: 'title count aside children footer',
+  },
+  { name: 'Button', component: <Button icon="plus">children</Button>, written: '* children' },
+  {
+    name: 'Button, a link',
+    component: (
+      <Button href="/" icon="plus">
+        children
+      </Button>
+    ),
+    written: '* children',
+  },
+  { name: 'Checkbox', component: <Checkbox label="label" />, written: 'label' },
+  {
+    name: 'Checkbox, its label hidden',
+    component: <Checkbox label="label" hideLabel />,
+    written: '',
+  },
+  {
+    name: 'Combobox',
+    component: <Combobox label="label" hint="hint" options={['a']} />,
+    written: 'label * hint',
+  },
+  { name: 'Counter', component: <Counter>children</Counter>, written: 'children' },
+  {
+    name: 'DateField',
+    component: <DateField label="label" hint="hint" defaultValue="2026-12-31" />,
+    written: 'label 31 / 12 / 2026 * hint',
+  },
+  {
+    name: 'Dial',
+    component: <Dial label="label" unit="km" defaultValue={40} />,
+    written: '* 40 km * *',
+  },
+  {
+    name: 'Dial, without buttons',
+    component: <Dial label="label" defaultValue={40} buttons={false} />,
+    written: '* 40',
+  },
+  {
+    name: 'Dialog',
+    component: (
+      <Dialog inline open onClose={no} title="title" actions={<Button>actions</Button>}>
+        children
+      </Dialog>
+    ),
+    written: 'title * children actions',
+  },
+  {
+    name: 'Drawer',
+    component: (
+      <Drawer inline open onClose={no} title="title" footer="footer">
+        children
+      </Drawer>
+    ),
+    written: 'title * children footer',
+  },
+  {
+    name: 'EmptyState',
+    component: (
+      <EmptyState title="title" action={<Button>action</Button>}>
+        children
+      </EmptyState>
+    ),
+    written: 'title children action',
+  },
+  {
+    name: 'Field',
+    component: <Field label="label" icon="search" shortcut="/" hint="hint" />,
+    written: 'label * / hint',
+  },
+  {
+    name: 'Field, in error',
+    component: <Field label="label" hint="hint" error="error" />,
+    written: 'label * error',
+  },
+  {
+    name: 'Figure',
+    component: <Figure value={1234} label="label" trend="trend" />,
+    written: '1,234 label trend',
+  },
+  {
+    name: 'Figure, of words',
+    component: <Figure value="4 days" label="label" />,
+    written: '4 days label',
+  },
+  {
+    name: 'Filters',
+    component: <Filters label="label" options={[{ value: 'a', label: 'option', tone: 'ok' }]} />,
+    written: '* option',
+  },
+  {
+    name: 'Horizon',
+    component: (
+      <Horizon
+        unit="visits"
+        data={[
+          { label: 'Mon', value: 1200 },
+          { label: 'Tue', value: 800 },
+        ]}
+      />
+    ),
+    // Twice: for a wide screen, then for a narrow one. The style shows one of them.
+    written: '* 1,200 Mon Tue * 1,200 Mon Tue',
+  },
+  { name: 'Identity', component: <Identity color={1}>children</Identity>, written: 'children' },
+  { name: 'Kbd', component: <Kbd>children</Kbd>, written: 'children' },
+  {
+    name: 'Launch',
+    component: (
+      <Launch title="title" text="text" tone="danger" points={['point', 'other']}>
+        children
+      </Launch>
+    ),
+    written: '* title text children * point',
+  },
+  {
+    name: 'ListRow',
+    component: <ListRow icon="branch" title="title" tags="tags" detail="detail" aside="aside" />,
+    written: '* title tags detail aside',
+  },
+  {
+    name: 'ListRow, a link with a state',
+    component: <ListRow tone="ok" title="title" href="/" />,
+    written: '* title',
+  },
+  {
+    name: 'Menu',
+    component: (
+      <Menu label="label" items={[]}>
+        children
+      </Menu>
+    ),
+    written: '* children',
+  },
+  {
+    name: 'Notice',
+    component: (
+      <Notice title="title" action={<Button>action</Button>}>
+        children
+      </Notice>
+    ),
+    written: '* title children action',
+  },
+  {
+    name: 'Page',
+    component: (
+      <Page title="title" note="note" action="action">
+        children
+      </Page>
+    ),
+    written: 'title note action children',
+  },
+  {
+    name: 'SaveBar',
+    component: (
+      <SaveBar onDiscard={no} onSave={no} discardLabel="discard" saveLabel="save">
+        children
+      </SaveBar>
+    ),
+    written: 'children discard save',
+  },
+  {
+    name: 'Section',
+    component: <Section title="title">children</Section>,
+    written: 'title children',
+  },
+  {
+    name: 'Segmented',
+    component: <Segmented label="label" options={[{ value: 'a', label: 'option', count: 3 }]} />,
+    written: 'option 3',
+  },
+  {
+    name: 'Select',
+    component: (
+      <Select
+        label="label"
+        defaultValue="a"
+        options={[{ value: 'a', label: 'option', icon: 'search' }]}
+      />
+    ),
+    // The icon of the choice, its check mark, which the style only shows in the list, and the arrow.
+    written: 'label * option * *',
+  },
+  {
+    name: 'Select, nothing chosen',
+    component: <Select label="label" options={['a']} placeholder="placeholder" />,
+    written: 'label placeholder *',
+  },
+  {
+    name: 'Setting',
+    component: (
+      <Setting title="title" hint="hint">
+        children
+      </Setting>
+    ),
+    written: 'title hint children',
+  },
+  {
+    name: 'SideNav',
+    component: (
+      <SideNav
+        label="label"
+        value="a"
+        groups={[{ title: 'title', items: [{ id: 'a', label: 'page', value: 'value' }] }]}
+      />
+    ),
+    written: 'title page value',
+  },
+  {
+    name: 'Slider',
+    component: <Slider label="label" unit="%" defaultValue={40} />,
+    written: 'label 40%',
+  },
+  {
+    name: 'Stats',
+    component: <Stats label="label" items={[{ label: 'late', value: 3 }]} />,
+    written: '* late 3',
+  },
+  { name: 'Status', component: <Status tone="ok">children</Status>, written: '* children' },
+  {
+    name: 'Stepper',
+    component: <Stepper label="label" unit="kg" defaultValue={2} />,
+    written: '* 2 kg *',
+  },
+  {
+    name: 'Stepper, with a way back',
+    component: <Stepper label="label" defaultValue={2} reset={1} />,
+    written: '* 2 * *',
+  },
+  { name: 'Switch', component: <Switch>children</Switch>, written: 'children' },
+  {
+    name: 'Tabs',
+    component: (
+      <Tabs
+        label="label"
+        items={[
+          { id: 'a', label: 'tab', icon: 'search', count: 3, content: 'content' },
+          { id: 'b', label: 'other', content: 'not there' },
+        ]}
+      />
+    ),
+    written: '* tab 3 other content',
+  },
+  { name: 'Tag', component: <Tag>children</Tag>, written: 'children' },
+  {
+    name: 'Tier',
+    component: (
+      <Tier value={1} max={3} label="label">
+        children
+      </Tier>
+    ),
+    written: 'children',
+  },
+  {
+    name: 'Timeline',
+    component: (
+      <Timeline
+        label="label"
+        today={0}
+        caption="caption"
+        days={[
+          { label: '24', value: 0 },
+          { label: '25', value: 0 },
+        ]}
+      />
+    ),
+    // Twice, like Horizon.
+    written: '* caption 24 25 * caption 24 25',
+  },
+  {
+    name: 'Toast',
+    component: (
+      <Toast onClose={no} action={{ label: 'action', onSelect: no }}>
+        children
+      </Toast>
+    ),
+    written: '* children action *',
+  },
+  {
+    name: 'Tree',
+    component: (
+      <Tree
+        label="label"
+        columns={['column', 'next']}
+        nodes={[
+          { id: 'a', parent: null, column: 0, prefix: 'main/', title: 'root' },
+          {
+            id: 'b',
+            parent: 'a',
+            column: 1,
+            icon: 'branch',
+            prefix: 'prefix/',
+            title: 'title',
+            tag: 'tag',
+            detail: 'detail',
+            aside: 'aside',
+          },
+        ]}
+      />
+    ),
+    written:
+      'column 1 next 1 * main/ root * prefix/ title tag detail aside , attached to main/ root',
+  },
+  {
+    name: 'WindowBar',
+    component: (
+      <WindowBar
+        value={null}
+        addLabel="add"
+        onClose={no}
+        tabs={[
+          { id: 'a', label: 'busy', state: 'busy' },
+          { id: 'b', label: 'failed', state: 'error' },
+        ]}
+      >
+        children
+      </WindowBar>
+    ),
+    written: 'Skip to the content * * busy * * failed * * add children',
+  },
+]
+
+/** A Board with one card, and a Tree with one object: this and a title. */
+const card = (content: Partial<BoardCard> = {}) => (
+  <Board
+    label="x"
+    columns={[{ id: 'a', label: 'x' }]}
+    cards={[{ id: '1', column: 'a', title: 'x', ...content }]}
+  />
+)
+const object = (content: Partial<TreeNode> = {}) => (
+  <Tree
+    label="x"
+    columns={['x']}
+    nodes={[{ id: '1', parent: null, column: 0, title: 'x', ...content }]}
+  />
+)
+
+interface Drawn {
+  /** What is there because of the prop, as a style would find it. */
+  adds: string
+  component: React.ReactNode
+  without: React.ReactNode
+}
+
+/** What a prop changes without a word. */
+const DRAWN: Drawn[] = [
+  { adds: '.ih-nav', component: <AppBar nav={[{ label: 'x' }]} />, without: <AppBar nav={[]} /> },
+  { adds: '.ih-avatar--none', component: <Avatar />, without: <Avatar name="Ada" /> },
+  {
+    // Its icon, and its name.
+    adds: '.ih-ok + .ih-ok',
+    component: <Board label="x" columns={[{ id: 'a', label: 'x', tone: 'ok' }]} cards={[]} />,
+    without: <Board label="x" columns={[{ id: 'a', label: 'x' }]} cards={[]} />,
+  },
+  {
+    // Without a tone, the name is not in gray.
+    adds: '.ih-board__label:not(.ih-muted, .ih-ok)',
+    component: <Board label="x" columns={[{ id: 'a', label: 'x' }]} cards={[]} />,
+    without: <Board label="x" columns={[{ id: 'a', label: 'x', tone: 'ok' }]} cards={[]} />,
+  },
+  { adds: '.ih-card__top', component: card({ code: 'x' }), without: card() },
+  { adds: '.ih-card__top', component: card({ icon: 'search' }), without: card() },
+  { adds: '.ih-card__top', component: card({ aside: 'x' }), without: card() },
+  { adds: '.ih-card__foot', component: card({ who: 'x' }), without: card() },
+  { adds: '.ih-card__foot', component: card({ note: 'x' }), without: card() },
+  {
+    adds: '.ih-card__top > span',
+    component: card({ icon: 'search', code: 'x' }),
+    without: card({ icon: 'search' }),
+  },
+  {
+    // Nobody yet, which is not the same as nothing.
+    adds: '.ih-avatar--none',
+    component: card({ note: 'x', who: '' }),
+    without: card({ note: 'x' }),
+  },
+  { adds: '.ih-box__head', component: <Box title="x">x</Box>, without: <Box>x</Box> },
+  { adds: '.ih-box__head', component: <Box aside="x">x</Box>, without: <Box>x</Box> },
+  { adds: '.ih-box__body--flush', component: <Box flush>x</Box>, without: <Box>x</Box> },
+  { adds: '.ih-screen', component: <Box screen>x</Box>, without: <Box>x</Box> },
+  { adds: '.ih-btn--busy', component: <Button busy>x</Button>, without: <Button>x</Button> },
+  {
+    adds: '.ih-btn--icon',
+    component: <Button icon="plus">x</Button>,
+    without: <Button icon="plus" label="x" />,
+  },
+  {
+    adds: '.ih-btn--small',
+    component: <Button size="small">x</Button>,
+    without: <Button>x</Button>,
+  },
+  {
+    adds: '.ih-btn--square',
+    component: <Button icon="plus" label="x" />,
+    without: <Button icon="plus">x</Button>,
+  },
+  {
+    adds: '.ih-field--error',
+    component: <Combobox label="x" options={[]} error="x" />,
+    without: <Combobox label="x" options={[]} />,
+  },
+  {
+    adds: '.ih-dial__text > span',
+    component: <Dial label="x" unit="x" />,
+    without: <Dial label="x" />,
+  },
+  {
+    adds: '.ih-drawer--inline',
+    component: (
+      <Drawer open inline onClose={no} title="x">
+        x
+      </Drawer>
+    ),
+    without: (
+      <Drawer open onClose={no} title="x">
+        x
+      </Drawer>
+    ),
+  },
+  {
+    adds: '.ih-field--error',
+    component: <DateField label="x" error="x" />,
+    without: <DateField label="x" />,
+  },
+  {
+    adds: '.ih-field--error',
+    component: <Field label="x" error="x" />,
+    without: <Field label="x" />,
+  },
+  { adds: 'kbd', component: <Field label="x" shortcut="x" />, without: <Field label="x" /> },
+  { adds: '.ih-launch__moon', component: <Launch title="x" busy />, without: <Launch title="x" /> },
+  { adds: '.ih-launch__moon', component: <Launch title="x" drop />, without: <Launch title="x" /> },
+  {
+    adds: '.ih-launch__moon--busy',
+    component: <Launch title="x" busy points={['a']} />,
+    without: <Launch title="x" points={['a']} />,
+  },
+  {
+    adds: '.ih-launch__moon--point',
+    component: <Launch title="x" points={['a']} />,
+    without: <Launch title="x" busy points={['a']} />,
+  },
+  {
+    adds: '.ih-launch--drop',
+    component: <Launch title="x" drop />,
+    without: <Launch title="x" />,
+  },
+  {
+    adds: '.ih-ok',
+    component: <ListRow title="x" tone="ok" />,
+    without: <ListRow title="x" icon="branch" />,
+  },
+  {
+    adds: '.ih-row--compact',
+    component: <ListRow title="x" />,
+    without: <ListRow title="x" detail="x" />,
+  },
+  {
+    adds: '.ih-row--plain',
+    component: <ListRow title="x" />,
+    without: <ListRow title="x" tone="ok" />,
+  },
+  { adds: '.ih-brand', component: <Logo name="x" />, without: <Logo /> },
+  {
+    adds: '.ih-page--wide',
+    component: (
+      <Page title="x" wide>
+        x
+      </Page>
+    ),
+    without: <Page title="x">x</Page>,
+  },
+  {
+    adds: '.ih-progress--small',
+    component: <Progress label="x" total={1} parts={[]} size="small" />,
+    without: <Progress label="x" total={1} parts={[]} />,
+  },
+  { adds: '.ih-fill-ok', component: <Tag tone="ok">x</Tag>, without: <Tag>x</Tag> },
+  {
+    adds: '.ih-toast--inline',
+    component: (
+      <Toast inline onClose={no}>
+        x
+      </Toast>
+    ),
+    without: <Toast onClose={no}>x</Toast>,
+  },
+  { adds: '.ih-node__name > i', component: object({ prefix: 'x' }), without: object() },
+  { adds: '.ih-node__detail', component: object({ detail: 'x' }), without: object() },
+  { adds: '.ih-node__detail', component: object({ aside: 'x' }), without: object() },
+  {
+    // The current project.
+    adds: '.ih-wtab--on:first-child',
+    component: <WindowBar tabs={[{ id: 'a', label: 'x' }]} value="a" addLabel="x" />,
+    without: <WindowBar tabs={[{ id: 'a', label: 'x' }]} value={null} addLabel="x" />,
+  },
+  {
+    // The button that opens one.
+    adds: '.ih-wtab--on:last-child',
+    component: <WindowBar tabs={[{ id: 'a', label: 'x' }]} value={null} addLabel="x" />,
+    without: <WindowBar tabs={[{ id: 'a', label: 'x' }]} value="a" addLabel="x" />,
+  },
+  {
+    adds: '.ih-window__bar--lights',
+    component: <WindowBar tabs={[]} value={null} addLabel="x" lights />,
+    without: <WindowBar tabs={[]} value={null} addLabel="x" />,
+  },
+]
+
+interface Look {
+  tone: Tone
+  icon?: IconName
+}
+
+/** What has a tone, and may have an icon of its own. */
+const LOOKS: [name: string, draw: (look: Look) => React.ReactNode][] = [
+  ['Board', (look) => <Board label="x" columns={[{ id: 'a', label: 'x', ...look }]} cards={[]} />],
+  ['Filters', (look) => <Filters label="x" options={[{ value: 'a', label: 'x', ...look }]} />],
+  ['ListRow', (look) => <ListRow title="x" {...look} />],
+  ['Stats', (look) => <Stats label="x" items={[{ label: 'x', value: 1, ...look }]} />],
+  ['Status', (look) => <Status {...look}>x</Status>],
+]
+/** Its first drawing. */
+const drawingIn = (component: React.ReactNode) => {
+  const { container, unmount } = show(component)
+  const drawing = container.querySelector('svg')!.innerHTML
+  unmount()
+  return drawing
+}
+
+describe('a component', () => {
+  test.each(WRITTEN)('writes what it is given: $name', ({ component, written }) => {
+    expect(read(show(component).container)).toBe(written)
+  })
+
+  test.each(DRAWN)('gets $adds from its prop, and loses it', ({ adds, component, without }) => {
+    const drawn = () => document.querySelector(adds) !== null
+    const { rerender } = show(component)
+    expect(drawn()).toBe(true)
+    rerender(without)
+    expect(drawn()).toBe(false)
+  })
+
+  test.each(LOOKS)('has the icon of its tone, unless it is given one: %s', (_, draw) => {
+    expect(drawingIn(draw({ tone: 'ok' }))).toBe(drawingIn(<Icon name={toneIcon.ok} />))
+    const own = draw({ tone: 'ok', icon: 'branch' })
+    expect(drawingIn(own)).toBe(drawingIn(<Icon name="branch" />))
+  })
+
+  test('only has classes that ui-styles knows', () => {
+    const styled = new Set(componentsCss().match(/\.ih-[\w-]+/g))
+    const classes = [...WRITTEN, ...DRAWN].flatMap(({ component }) => {
+      const { container, unmount } = show(component)
+      const names = [...container.querySelectorAll('[class]')].flatMap((it) => [...it.classList])
+      unmount()
+      return names
+    })
+    const plain = classes.filter((name) => name.startsWith('ih-') && !styled.has(`.${name}`))
+    // A secondary button is a button as it comes, and Timeline looks like Horizon.
+    expect([...new Set(plain)].toSorted()).toEqual(['ih-btn--secondary', 'ih-timeline'])
+  })
+})
+
+test('Menu: its list writes what it is given, and says what cannot be undone', () => {
+  show(
+    <Menu
+      label="Actions"
+      defaultOpen
+      items={[
+        { label: 'Open' },
+        'separator',
+        { label: 'Delete', icon: 'trash', shortcut: '⌫', danger: true },
+      ]}
+    />,
+  )
+  const menu = screen.getByRole('menu')
+  expect(read(menu)).toBe('Open * Delete ⌫')
+  expect([...menu.querySelectorAll('.ih-danger')].map(read)).toEqual(['* Delete ⌫'])
+  expect([...menu.querySelectorAll('kbd')].map(read)).toEqual(['⌫'])
+})
+
+test('Board: the menu of a card has every column, and the arrows that do the same', async () => {
+  const columns = ['To do', 'Doing', 'Done'].map((label) => ({ id: label, label }))
+  const cards = [{ id: '1', column: 'Doing', title: 'Pay' }]
+  show(<Board label="Tickets" columns={columns} cards={cards} onMove={no} />)
+  fireEvent.click(screen.getByRole('button', { name: 'Move Pay' }))
+  const items = await screen.findAllByRole('menuitem')
+  expect(items.map(read)).toEqual(['* To do ←', '* Doing', '* Done →'])
+})
+
+/** For each of these elements, whether it has the class of what is lit. */
+const lit = (selector: string, className: string) =>
+  [...document.querySelectorAll(selector)].map((element) => element.classList.contains(className))
+
+/** How long each of these lines is. Below zero, it goes down. */
+const lengthsOf = (selector: string) =>
+  [...document.querySelectorAll(selector)].map((line) => {
+    const [x1, y1, x2, y2] = line
+      .getAttribute('d')!
+      .match(/-?[\d.]+/g)!
+      .map(Number)
+    return Math.sign(y1! - y2!) * Math.hypot(x2! - x1!, y2! - y1!)
+  })
+/** The same, out of this for the longest one. */
+const sharesOf = (selector: string, total: number) => {
+  const lengths = lengthsOf(selector)
+  return lengths.map((length) => Math.round((length / Math.max(...lengths)) * total))
+}
+
+/** How many marks a Dial lights for this value, from the first one. The last of them is longer. */
+const marksOf = (value: number) => {
+  const { unmount } = show(<Dial label="Volume" value={value} />)
+  const marks = lit('.ih-dial__face path', 'ih-dial__on')
+  const lengths = lengthsOf('.ih-dial__face path').map(Math.abs)
+  unmount()
+  expect(marks.indexOf(false)).toBe(value === 100 ? -1 : marks.lastIndexOf(true) + 1)
+  expect(lengths.indexOf(Math.max(...lengths))).toBe(marks.lastIndexOf(true))
+  return `${marks.filter(Boolean).length} of ${marks.length}`
+}
+
+/** The words above each drawing, and where they are. */
+const captions = () =>
+  [...document.querySelectorAll('.ih-caption')].map(
+    ({ outerHTML, parentElement }) => outerHTML + parentElement!.getAttribute('style'),
+  )
+
+describe('a drawing', () => {
+  test('Horizon: one ray per value, and the selected one is lit', () => {
+    const data = [3, 9, 5].map((value, i) => ({ label: `Day ${i}`, value }))
+    show(<Horizon unit="visits" selected={2} data={data} />)
+    const rays = lit('.ih-horizon__wide .ih-horizon__ray', 'ih-horizon__ray--on')
+    expect(rays).toEqual([false, false, true])
+    expect(lit('.ih-horizon__wide .ih-horizon__tip', 'ih-horizon__tip--on')).toEqual(rays)
+    expect(document.querySelectorAll('.ih-horizon__land + .ih-horizon__line')).toHaveLength(2)
+  })
+
+  // The page says so: a ray starts from zero, and two of them can be compared.
+  test.each(['wide', 'narrow'])(
+    'Horizon and Timeline: a ray is as long as its value, %s',
+    (size) => {
+      const days = [-3, 0, 2, 4, 8].map((value, i) => ({ label: `Day ${i}`, value }))
+      const rays = `.ih-horizon__${size} .ih-horizon__ray`
+      const { unmount } = show(<Horizon unit="GB" data={days} />)
+      expect(sharesOf(rays, 8)).toEqual([0, 0, 2, 4, 8])
+      unmount()
+      show(<Timeline label="Sprint" caption="Day 4" today={4} days={days.slice(1)} />)
+      expect(sharesOf(rays, 8)).toEqual([2, 4, 8])
+    },
+  )
+
+  test('Launch: its names go from one side to the other, and one alone is in the middle', () => {
+    const { rerender } = show(null)
+    const places = [['shop'], ['shop', 'api'], ['api', 'shop']].map((points) => {
+      rerender(<Launch title="x" points={points} selected={points.indexOf('shop')} />)
+      return screen.getByText('shop').style.getPropertyValue('--ih-x')
+    })
+    expect(places).toEqual(['50.0cqi', '13.6cqi', '86.4cqi'])
+  })
+
+  test('Horizon, Launch and Timeline: a place past the end is the last one', () => {
+    const days = [1, 2].map((value) => ({ label: `Day ${value}`, value }))
+    const past = (at: number) => (
+      <>
+        <Horizon unit="GB" data={days} selected={at} />
+        <Launch title="x" points={['shop', 'api']} selected={at} />
+        <Timeline label="Sprint" caption="Today" days={days} today={at} />
+      </>
+    )
+    const { rerender } = show(past(1))
+    const last = captions()
+    rerender(past(9))
+    expect(captions()).toEqual(last)
+  })
+
+  test('Timeline: a ray for a day with something in it and for today, a point for the others', () => {
+    const days = [3, 0, 0, 2].map((value, i) => ({ label: `Day ${i}`, value }))
+    show(<Timeline label="Sprint" today={1} caption="Day 1" days={days} />)
+    const rays = lit('.ih-horizon__wide .ih-horizon__ray', 'ih-horizon__ray--on')
+    expect(rays).toEqual([false, true, false])
+    const tips = lit('.ih-horizon__wide .ih-horizon__tip', 'ih-horizon__tip--on')
+    expect(tips).toEqual([false, true, false, false])
+    const names = lit('.ih-horizon__wide .ih-timeline__day', 'ih-timeline__day--on')
+    expect(names).toEqual([false, true, false, false])
+  })
+
+  test('Dial: its marks are lit up to the value', () => {
+    const marks = ['1 of 46', '10 of 46', '24 of 46', '46 of 46']
+    expect([0, 20, 50, 100].map(marksOf)).toEqual(marks)
+  })
+
+  test('HealthBars: one bar per day, shorter when it went badly', () => {
+    show(<HealthBars label="Last days" days={['ok', 'warn', 'danger', 'none']} />)
+    const bars = [...document.querySelectorAll('.ih-health rect')]
+    expect(bars.map((bar) => bar.getAttribute('class'))).toEqual([
+      'ih-health--ok',
+      'ih-health--warn',
+      'ih-health--danger',
+      'ih-health--none',
+    ])
+    const [ok, warn, danger] = bars.map((bar) => Number(bar.getAttribute('height')))
+    expect(ok).toBeGreaterThan(warn!)
+    expect(warn).toBeGreaterThan(danger!)
+  })
+})

@@ -2,7 +2,7 @@ import * as React from 'react'
 
 import { cx } from '../lib/cx'
 
-export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
+export interface CheckboxProps extends Omit<React.ComponentProps<'input'>, 'type'> {
   /** What it selects or accepts. */
   label: string
   /** Hides the text on screen. Screen readers still read it. */
@@ -11,22 +11,27 @@ export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputE
   partial?: boolean
 }
 
+type Input = HTMLInputElement | null
+
 /** To select rows, or to accept. For a setting that applies right away, use Switch. */
 export function Checkbox({
   label,
   hideLabel,
   partial,
   className,
-  ...p
+  ref,
+  ...rest
 }: CheckboxProps): React.JSX.Element {
-  const ref = React.useRef<HTMLInputElement>(null)
-  // On every render: the browser clears this state on click.
+  const input = React.useRef<HTMLInputElement>(null)
+  // Both need the box: the app, for the focus or a form library, and the state below.
+  React.useImperativeHandle<Input, Input>(ref, () => input.current, [])
+  // There is no attribute for this state. On every render: the browser clears it on click.
   React.useEffect(() => {
-    if (ref.current) ref.current.indeterminate = !!partial
+    if (input.current) input.current.indeterminate = !!partial
   })
   return (
     <label className={cx('ih-check', className)}>
-      <input ref={ref} type="checkbox" aria-label={hideLabel ? label : undefined} {...p} />
+      <input ref={input} type="checkbox" aria-label={hideLabel ? label : undefined} {...rest} />
       {!hideLabel && <span>{label}</span>}
     </label>
   )

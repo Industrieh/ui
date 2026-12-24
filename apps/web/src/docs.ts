@@ -1,8 +1,10 @@
+import type { PageId } from './catalog'
+
 /**
  * What the page of each component says around its examples and its props. The props themselves
  * are not here: they are read in the types of `ui-react`, with their comments.
  *
- * Texts between backticks show as code.
+ * In a text, what is between backticks shows as code, and between double asterisks in bold.
  */
 export interface Doc {
   /** What it is and how it behaves, one paragraph per item. */
@@ -10,7 +12,7 @@ export interface Doc {
   /** When to use it. */
   use: string[]
   /** When another component does it better: the need, then the page of that component. */
-  instead?: [need: string, id: string][]
+  instead?: [need: string, id: PageId][]
   /** The other examples, in `examples/<id>.<file>.tsx`. */
   examples?: { file: string; title: string; note: string }[]
   /** The keys it answers to, then what they do. */
@@ -18,7 +20,7 @@ export interface Doc {
   /** What it does for screen readers and the keyboard, and what is left to the app. */
   accessibility: string[]
   /** Pages worth reading next. */
-  related: string[]
+  related: PageId[]
 }
 
 const PRESS: [string[], string] = [['Enter', 'Space'], 'Presses the button that has the focus.']
@@ -35,7 +37,7 @@ const RANGE_KEYS: [string[], string][] = [
   [['Home', 'End'], 'Goes to `min` or `max`.'],
 ]
 
-export const docs: Record<string, Doc> = {
+export const docs: Record<PageId, Doc> = {
   button: {
     about: [
       'Does something on click: create, send, delete. Its text starts with a verb and says what will happen, so that it can be read on its own.',
@@ -65,7 +67,7 @@ export const docs: Record<string, Doc> = {
       {
         file: 'link',
         title: 'As a link',
-        note: 'With `href` it is a real `<a>`: it opens in a new tab with a middle click. `disabled` and `busy` have no effect on it.',
+        note: 'With `href` it is a real `<a>`: it opens in a new tab with a middle click. It takes neither `disabled` nor `busy`.',
       },
     ],
     keys: [PRESS],
@@ -82,7 +84,7 @@ export const docs: Record<string, Doc> = {
       'A few words above an element, half a second after the pointer stops on it, or right away when the keyboard reaches it.',
       'It wraps a single element that takes the focus, a Button or a link, and adds nothing around it.',
     ],
-    use: ['The name of a button that only has an icon.', 'The key that does the same thing.'],
+    use: ['What a button that only has an icon does.', 'The key that does the same thing.'],
     instead: [
       ['Something the user has to know', 'notice'],
       ['Help to fill in a field: its `hint`', 'field'],
@@ -155,7 +157,7 @@ export const docs: Record<string, Doc> = {
 
   filters: {
     about: [
-      'Counts by state, above a list. A click keeps only that state, a second one brings everything back.',
+      'Counts by state, above a list. A click chooses a state, and a second one lets it go: the app keeps only its items, or dims the others in a Tree.',
       'It is both the summary and the filter: with nothing to report, there is nothing to click.',
     ],
     use: ['Above a list or a tree whose items have a state.'],
@@ -249,7 +251,7 @@ export const docs: Record<string, Doc> = {
       ['A free text', 'field'],
     ],
     keys: [
-      [['A–Z'], 'Filters the list.'],
+      [['A–Z'], 'Keeps the choices that hold these letters.'],
       [['↑', '↓'], 'Moves in the list.'],
       [['Enter'], 'Chooses.'],
       [['Esc'], 'Closes the list.'],
@@ -283,7 +285,7 @@ export const docs: Record<string, Doc> = {
       [['0–9'], 'Fills the part that has the focus, then goes to the next one.'],
       [['↑', '↓'], 'Changes the day, the month or the year by one.'],
       [['←', '→'], 'Goes from one part to the other.'],
-      [['Alt', '↓'], 'Opens the calendar.'],
+      [['Alt + ↓'], 'Opens the calendar.'],
       [['Page Up', 'Page Down'], 'In the calendar, changes the month.'],
       [['Esc'], 'Closes the calendar.'],
     ],
@@ -512,7 +514,7 @@ export const docs: Record<string, Doc> = {
     ],
     keys: [
       [['Tab'], 'Goes around the dialog, never to the page behind.'],
-      [['Esc'], 'Closes it, like the close button.'],
+      [['Esc'], 'Closes it, like the close button. A list opened in it closes first.'],
     ],
     accessibility: [
       'The title names the dialog, and its text is read with it. The focus goes back to the button that opened it.',
@@ -600,7 +602,7 @@ export const docs: Record<string, Doc> = {
     accessibility: [
       'Titles follow each other by themselves: `<h1>` for the Page, `<h2>` for a Box in it, `<h3>` for a Section in the Box. Under a title of your own, give the Box its `level`.',
       'The icon of a row says its tone in a word, "To check". `iconLabel` says it better, "Online", or stays empty when the row already says it.',
-      'With `href`, only the title of a row is a link: buttons can sit next to it.',
+      'With `href`, the whole row can be pressed, but only its title is a link: a button, a check box or another link still works in it. A link of your own, in `title`, covers the row too.',
       'HealthBars is an image: `label` says it in one sentence. The worse the day, the shorter the bar.',
       'A table wider than its Box scrolls inside it: nothing is cut on a phone.',
     ],
@@ -743,10 +745,10 @@ export const docs: Record<string, Doc> = {
     accessibility: [
       'The first Tab goes past the bar, for whoever reads the page with the keyboard. It needs a Page below, or a `<main>` of your own.',
       'The pages are links in a navigation, and the current one says so.',
-      'With a client router, `onSelect` is called on top of the link. Give `href` too: the link still opens in a new tab.',
+      'A page with an `href` is a link, which a middle click opens in a new tab. With a client router, give its `navigate` to UiProvider. A page without an `href` is a button: `onSelect` does the rest.',
       'With `name` next to it, the logo is decorative.',
     ],
-    related: ['page', 'window-bar', 'another-logo'],
+    related: ['page', 'window-bar', 'another-logo', 'ui-provider'],
   },
 
   page: {
@@ -781,7 +783,7 @@ export const docs: Record<string, Doc> = {
     ],
     keys: [[['Tab'], 'Goes from one page to the next.'], PRESS],
     accessibility: [
-      'SideNav is a navigation named by `label`, and the current page says so. Give `href` when the pages have an address: they become links, which open in a new tab.',
+      'SideNav is a navigation named by `label`, and the current page says so. Give `href` when the pages have an address: they become links, which a middle click opens in a new tab.',
       'The title of a Setting does not name its control: give it the same `label`, hidden with `hideLabel` or `bare`.',
       'On a phone, a Select does the same job in less space.',
     ],
@@ -792,14 +794,16 @@ export const docs: Record<string, Doc> = {
     about: [
       'Goes around the app, once. It sets the language of the words the components write themselves, and the format of dates and numbers.',
       'Without it, the components follow the browser. They speak English and French: any other language shows English words, with its own dates and numbers.',
+      'An app that has a client router and lives under a path, `/shop` for example, writes this path in each `href`, and takes it off in `navigate`: its router adds it.',
     ],
     use: [
       'The app chooses its language.',
-      'The app has a client router, given to `navigate`: links in menus then change pages without a reload.',
+      'The app has a client router, given to `navigate`: the links of the components then change the page without loading it again.',
     ],
     accessibility: [
       'Set `lang` on `<html>` too: that is what tells a screen reader how to pronounce the page.',
       'It has no effect on the texts of the app: they are yours to translate.',
+      'With `navigate`, a link stays a link: a middle click still opens it in a new tab.',
       'The theme is not here: it is `data-theme` on `<html>`.',
     ],
     related: ['date-field', 'menu', 'app-bar'],
@@ -892,7 +896,7 @@ export const docs: Record<string, Doc> = {
         note: 'With a `value` of `null`, the plus tab is the current one, with its text: the Launch goes below. Open blog, which failed: its tab turns for a moment, then has nothing to say.',
       },
     ],
-    keys: [[['Tab'], 'Goes from one tab to the next, then to its close button.'], PRESS],
+    keys: [[['Tab'], 'Goes from a tab to its close button, then to the next tab.'], PRESS],
     accessibility: [
       'The first Tab shows "Skip to the content", as in AppBar.',
       'The state of a tab is read with its name.',
@@ -947,7 +951,7 @@ export const docs: Record<string, Doc> = {
     accessibility: [
       'Each column is a named part, with its number of cards.',
       'The Move menu is for a finger, and for whoever cannot drag. A mouse sees it on the card it is on.',
-      'A move is said out loud, "Moved to Done", and the focus follows the card. On a narrow screen, the board scrolls to it.',
+      'Once the app has moved the card, it is said out loud, "Moved to Done", and the focus follows. On a narrow screen, the board scrolls to it.',
       'Confirm a move with a Toast and its "Undo": it is easy to drop a card in the wrong place.',
       'The order inside a column is the one of `cards`: it does not change by dragging.',
     ],
@@ -957,7 +961,7 @@ export const docs: Record<string, Doc> = {
   tree: {
     about: [
       'Objects attached to each other, one level per column: branches, folders, a family. Hovering one lights up where it comes from and what depends on it.',
-      'It places the nodes itself: each one only gives its parent and its column.',
+      'It places the nodes itself: each one only gives its parent and its column, further right. A node whose parent is not there starts a tree of its own.',
     ],
     use: ['A few dozen objects whose links matter more than their order.'],
     instead: [

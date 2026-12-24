@@ -1,5 +1,8 @@
 import * as React from 'react'
 
+import { AboveContext } from '../lib/above'
+import { showDialog } from '../lib/dialogs'
+import { hasContent } from '../lib/has-content'
 import { useLabels } from '../lib/labels'
 import { LevelContext } from '../lib/level'
 import { Button } from './button'
@@ -27,58 +30,64 @@ export function Dialog({
   actions,
   children,
   inline,
-}: DialogProps): React.JSX.Element {
+}: DialogProps): React.JSX.Element | null {
   const labels = useLabels()
-  const ref = React.useRef<HTMLDialogElement>(null),
-    foot = React.useRef<HTMLDivElement>(null),
-    id = React.useId()
+  const dialog = React.useRef<HTMLDialogElement>(null)
+  const buttons = React.useRef<HTMLDivElement>(null)
+  const [above, setAbove] = React.useState<HTMLElement | null>(null)
+  const titleId = React.useId()
+  const textId = `${titleId}-text`
+  const explained = hasContent(children)
+
   React.useLayoutEffect(() => {
-    const d = ref.current
-    if (!d || !open) return
-    d.showModal()
+    const element = dialog.current
+    if (!element || !open) return
+    const close = showDialog(element)
     // The first button, the one that keeps everything: Enter pressed too fast deletes nothing.
-    foot.current?.querySelector<HTMLElement>('button, a[href]')?.focus()
+    buttons.current?.querySelector<HTMLElement>('button, a[href]')?.focus()
     // The browser gives the focus back to where it was, even when the app stops rendering it.
-    return () => d.close()
+    return close
   }, [open])
-  const inner = (
-    <>
-      <div className="ih-box__head">
-        <h2 id={id}>{title}</h2>
-        <Button variant="ghost" icon="close" label={labels.close} onClick={onClose} />
-      </div>
-      {children && (
-        <div id={`${id}-text`} className="ih-box__body">
-          <LevelContext value={2}>{children}</LevelContext>
-        </div>
-      )}
-      <div ref={foot} className="ih-box__foot ih-box__foot--end">
-        {actions}
-      </div>
-    </>
-  )
-  const props = {
+
+  const shared = {
     role: 'alertdialog',
-    'aria-labelledby': id,
-    'aria-describedby': children ? `${id}-text` : undefined,
+    'aria-labelledby': titleId,
+    'aria-describedby': explained ? textId : undefined,
     className: 'ih-box ih-dialog',
+    children: (
+      <AboveContext value={above}>
+        <div className="ih-box__head">
+          <h2 id={titleId}>{title}</h2>
+          <Button variant="ghost" icon="close" label={labels.close} onClick={() => onClose()} />
+        </div>
+        {explained && (
+          <div id={textId} className="ih-box__body">
+            <LevelContext value={2}>{children}</LevelContext>
+          </div>
+        )}
+        <div ref={buttons} className="ih-box__foot ih-box__foot--end">
+          {actions}
+        </div>
+        {!inline && <div ref={setAbove} className="ih-dialog__above" />}
+      </AboveContext>
+    ),
   }
-  if (inline) return <div {...props}>{inner}</div>
+  if (inline) return open ? <div {...shared} /> : null
   return (
     <dialog
-      ref={ref}
-      {...props}
-      // Escape asks, and `open` decides. A second Escape closes it whatever the app says: it is told.
+      ref={dialog}
+      {...shared}
+      // Escape asks, and `open` decides.
       onCancel={(e) => {
+        // A field for files has a `cancel` of its own, which comes through here.
         if (e.target !== e.currentTarget) return
         e.preventDefault()
         onClose()
       }}
+      // A second Escape closes it whatever the app says: it is told.
       onClose={() => {
-        if (open && !ref.current?.open) onClose()
+        if (open && !dialog.current?.open) onClose()
       }}
-    >
-      {inner}
-    </dialog>
+    />
   )
 }

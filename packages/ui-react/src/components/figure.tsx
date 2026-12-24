@@ -1,6 +1,7 @@
 import * as React from 'react'
 
 import { useFormat } from '../lib/format'
+import { hasContent } from '../lib/has-content'
 
 export interface FigureProps {
   /** A number is written in the language of the app. A text is shown as is. */
@@ -20,7 +21,7 @@ export function Figure({ value, label, trend, trendTone = 'ok' }: FigureProps): 
     <div className="ih-figure">
       <div className="ih-figure__n">{typeof value === 'number' ? number(value) : value}</div>
       <p>{label}</p>
-      {trend && <p className={`ih-${trendTone}`}>{trend}</p>}
+      {hasContent(trend) && <p className={`ih-${trendTone}`}>{trend}</p>}
     </div>
   )
 }

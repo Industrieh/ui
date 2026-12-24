@@ -1,24 +1,15 @@
 import * as React from 'react'
-import {
-  Button as AriaButton,
-  ComboBox,
-  Input,
-  Label,
-  ListBox,
-  ListBoxItem,
-  Text,
-} from 'react-aria-components'
+import { Button as AriaButton, ComboBox, Input, Label, Text } from 'react-aria-components'
 
-import { useAnnounce } from '../lib/announce'
 import { cx } from '../lib/cx'
 import { useLabels } from '../lib/labels'
+import { useFieldNote } from './field-note'
 import { Icon } from './icon'
+import { OptionList, toOption } from './option'
 import { Popover } from './popover'
-import { type Option, OptionContent, type SelectProps, toOption } from './select'
+import type { SelectProps } from './select'
 
-export interface ComboboxProps extends Omit<SelectProps, 'onChange' | 'value' | 'defaultValue'> {
-  /** The chosen value, when the app holds it. `null`: nothing. */
-  value?: string | null
+export interface ComboboxProps extends Omit<SelectProps, 'onChange' | 'defaultValue'> {
   /** The value at first, when the component keeps the state itself. */
   defaultValue?: string | null
   /** The new choice, or `null` when the field is cleared. */
@@ -29,7 +20,7 @@ export interface ComboboxProps extends Omit<SelectProps, 'onChange' | 'value' | 
   error?: string
 }
 
-/** A choice in a long list, by typing the first letters. */
+/** A choice in a long list, by typing a part of its name. */
 export function Combobox({
   label,
   hideLabel,
@@ -46,9 +37,7 @@ export function Combobox({
 }: ComboboxProps): React.JSX.Element {
   const labels = useLabels()
   const frame = React.useRef<HTMLDivElement>(null)
-  const list: Option[] = options.map(toOption)
-  const note = error ?? hint
-  useAnnounce(error && `${label}: ${error}`)
+  const note = useFieldNote(label, { hint, error })
   return (
     <ComboBox
       className={cx('ih-field', error && 'ih-field--error', className)}
@@ -57,7 +46,7 @@ export function Combobox({
       defaultValue={defaultValue}
       onChange={(key) => onChange?.(key === null ? null : String(key))}
       isDisabled={disabled}
-      isInvalid={error !== undefined}
+      isInvalid={!!error}
       name={name}
       menuTrigger="focus"
       allowsEmptyCollection
@@ -71,27 +60,15 @@ export function Combobox({
       </div>
       {note && (
         <Text slot="description" className="ih-field__note">
-          {error && <Icon name="error" />}
           {note}
         </Text>
       )}
+      {/* As wide as the whole field, its button included. */}
       <Popover triggerRef={frame} className="ih-pop--combo">
-        <ListBox
-          className="ih-options"
+        <OptionList
+          options={options.map(toOption)}
           renderEmptyState={() => <p className="ih-options__empty">{labels.noResult}</p>}
-        >
-          {list.map((option) => (
-            <ListBoxItem
-              key={option.value}
-              id={option.value}
-              textValue={option.label}
-              isDisabled={option.disabled}
-              className="ih-option"
-            >
-              <OptionContent option={option} />
-            </ListBoxItem>
-          ))}
-        </ListBox>
+        />
       </Popover>
     </ComboBox>
   )

@@ -1,9 +1,10 @@
 import * as React from 'react'
 
-import { type IconName } from '../icons'
+import type { IconName } from '../icons'
 import { cx } from '../lib/cx'
-import { toneIcon, type Tone } from '../lib/tone'
+import { lookOf, type Tone } from '../lib/tone'
 import { Icon } from './icon'
+import { Link } from './link'
 
 export interface StatsProps {
   /** What the numbers are about, for screen readers. */
@@ -27,18 +28,22 @@ export interface StatsProps {
 export function Stats({ label, items }: StatsProps): React.JSX.Element {
   return (
     <ul role="list" className="ih-box ih-stats" aria-label={label}>
-      {items.map((s) => {
-        const tone = s.tone ?? 'muted',
-          inner = (
-            <>
-              <span className={cx('ih-stats__name', `ih-${tone}`)}>
-                <Icon name={s.icon ?? toneIcon[tone]} size={14} />
-                {s.label}
-              </span>
-              <b>{s.value}</b>
-            </>
-          )
-        return <li key={s.label}>{s.href ? <a href={s.href}>{inner}</a> : <div>{inner}</div>}</li>
+      {items.map((item, i) => {
+        const { tone, icon } = lookOf(item)
+        const content = (
+          <>
+            <span className={cx('ih-stats__name', `ih-${tone}`)}>
+              <Icon name={icon} size={14} />
+              {item.label}
+            </span>
+            <b>{item.value}</b>
+          </>
+        )
+        return (
+          <li key={i}>
+            {item.href ? <Link href={item.href}>{content}</Link> : <div>{content}</div>}
+          </li>
+        )
       })}
     </ul>
   )

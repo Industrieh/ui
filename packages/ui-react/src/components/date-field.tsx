@@ -1,4 +1,4 @@
-import { parseDate } from '@internationalized/date'
+import { type CalendarDate, parseDate } from '@internationalized/date'
 import * as React from 'react'
 import {
   Button as AriaButton,
@@ -18,9 +18,9 @@ import {
   Text,
 } from 'react-aria-components'
 
-import { useAnnounce } from '../lib/announce'
 import { cx } from '../lib/cx'
 import { useLabels } from '../lib/labels'
+import { useFieldNote } from './field-note'
 import { Icon } from './icon'
 import { Popover } from './popover'
 
@@ -51,8 +51,14 @@ export interface DateFieldProps {
   className?: string
 }
 
-const toDate = (value: string | null | undefined) =>
-  value ? parseDate(value) : value === undefined ? undefined : null
+/** To React Aria, `undefined` and `null` differ: it holds the date itself, or there is none. */
+function toDate(value: string | null | undefined): CalendarDate | null | undefined {
+  if (value === undefined) return undefined
+  return value ? parseDate(value) : null
+}
+
+/** The look of a small Button: React Aria needs its own around the title of the calendar. */
+const ARROW = 'ih-btn ih-btn--ghost ih-btn--square ih-btn--small'
 
 /** A date, typed or picked in a calendar. The order of day, month and year follows the locale. */
 export function DateField({
@@ -70,8 +76,7 @@ export function DateField({
   className,
 }: DateFieldProps): React.JSX.Element {
   const labels = useLabels()
-  const note = error ?? hint
-  useAnnounce(error && `${label}: ${error}`)
+  const note = useFieldNote(label, { hint, error })
   return (
     <DatePicker
       className={cx('ih-field', error && 'ih-field--error', className)}
@@ -79,10 +84,11 @@ export function DateField({
       value={toDate(value)}
       defaultValue={toDate(defaultValue)}
       onChange={(date) => onChange?.(date ? date.toString() : null)}
-      minValue={min ? parseDate(min) : undefined}
-      maxValue={max ? parseDate(max) : undefined}
+      minValue={toDate(min)}
+      maxValue={toDate(max)}
       isDisabled={disabled}
-      isInvalid={error === undefined ? undefined : true}
+      // Without an error of the app, React Aria checks `min` and `max` by itself.
+      isInvalid={error ? true : undefined}
       name={name}
       shouldForceLeadingZeros
     >
@@ -97,7 +103,6 @@ export function DateField({
       </Group>
       {note && (
         <Text slot="description" className="ih-field__note">
-          {error && <Icon name="error" />}
           {note}
         </Text>
       )}
@@ -105,14 +110,11 @@ export function DateField({
         <Dialog className="ih-calendar">
           <Calendar>
             <header>
-              <AriaButton
-                slot="previous"
-                className="ih-btn ih-btn--ghost ih-btn--square ih-btn--small"
-              >
+              <AriaButton slot="previous" className={ARROW}>
                 <Icon name="chevron-left" />
               </AriaButton>
               <Heading />
-              <AriaButton slot="next" className="ih-btn ih-btn--ghost ih-btn--square ih-btn--small">
+              <AriaButton slot="next" className={ARROW}>
                 <Icon name="chevron-right" />
               </AriaButton>
             </header>
