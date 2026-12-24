@@ -2,7 +2,7 @@ import * as React from 'react'
 import { I18nProvider, RouterProvider } from 'react-aria-components'
 
 export interface UiProviderProps {
-  /** Language of the components and format of dates and numbers: "en-GB", "fr-FR". Defaults to the browser's. */
+  /** Language of the components and format of dates and numbers: `en-GB`, `fr-FR`. Defaults to the browser's. */
   locale?: string
   /** The app's navigation (React Router, Next.js), for links in menus. */
   navigate?: (path: string) => void

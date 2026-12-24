@@ -1,11 +1,15 @@
 import * as React from 'react'
 
 import { type IconName } from '../icons'
+import { announce } from '../lib/announce'
 import { cx } from '../lib/cx'
+import { useFocusInView } from '../lib/in-view'
 import { useLabels } from '../lib/labels'
+import { useHeading } from '../lib/level'
 import { toneIcon, type Tone } from '../lib/tone'
 import { Avatar } from './avatar'
 import { Icon } from './icon'
+import { Menu } from './menu'
 
 export interface BoardColumn {
   /** What `column` of a card points to. */
@@ -50,13 +54,13 @@ export interface BoardProps {
   selected?: string | null
   /** A card was clicked, most often to open its details. */
   onSelect?: (id: string) => void
-  /** The card moved to another column, with the mouse or the arrow keys. */
+  /** The card moved to another column: dragged, with the arrow keys, or from its Move menu. */
   onMove?: (id: string, column: string) => void
   /** The text of a column without cards. "Nothing here" by default. */
   empty?: string
 }
 
-/** Cards sorted by step. Drag them, or move them with the left and right arrow keys. */
+/** Cards sorted by step. Drag them, move them with the left and right arrow keys, or from their menu. */
 export function Board({
   label,
   columns,
@@ -67,10 +71,13 @@ export function Board({
   empty,
 }: BoardProps): React.JSX.Element {
   const labels = useLabels()
+  const { Heading } = useHeading()
+  const base = React.useId()
   const [held, hold] = React.useState<string | null>(null),
     [over, aim] = React.useState<string | null>(null),
     root = React.useRef<HTMLDivElement>(null),
     refocus = React.useRef<string | null>(null)
+  useFocusInView(root)
   React.useEffect(() => {
     const id = refocus.current
     if (!id) return
@@ -82,7 +89,10 @@ export function Board({
     aim(null)
   }
   const move = (id: string, to: string) => {
-    if (cards.find((c) => c.id === id)?.column !== to) onMove?.(id, to)
+    if (cards.find((c) => c.id === id)?.column === to) return
+    refocus.current = id
+    onMove?.(id, to)
+    announce(`${labels.movedTo} ${columns.find((k) => k.id === to)?.label ?? to}`)
   }
   return (
     <div ref={root} className="ih-board" role="group" aria-label={label}>
@@ -91,9 +101,10 @@ export function Board({
           const own = cards.filter((c) => c.column === k.id),
             tone = k.tone ?? 'muted'
           return (
-            <section
+            <div
               key={k.id}
-              aria-label={k.label}
+              role="group"
+              aria-labelledby={`${base}-${i}`}
               className={cx(
                 'ih-board__col',
                 held !== null && over === k.id && 'ih-board__col--over',
@@ -109,24 +120,26 @@ export function Board({
                 drop()
               }}
             >
-              <h2>
+              <Heading className="ih-board__name">
                 <span className={`ih-${tone}`}>
                   <Icon name={k.icon ?? toneIcon[tone]} size={15} />
                 </span>
-                <span className={tone === 'muted' ? undefined : `ih-${tone}`}>{k.label}</span>
+                <span id={`${base}-${i}`} className={tone === 'muted' ? undefined : `ih-${tone}`}>
+                  {k.label}
+                </span>
                 <i>{own.length}</i>
                 {k.aside !== undefined && <i className="ih-node__end">{k.aside}</i>}
-              </h2>
+              </Heading>
               {own.length ? (
-                <ul>
+                <ul role="list">
                   {own.map((c) => (
-                    <li key={c.id}>
+                    <li key={c.id} className="ih-card-place">
                       <button
                         type="button"
                         data-card={c.id}
                         draggable={!!onMove}
                         className={cx('ih-card', held === c.id && 'ih-card--held')}
-                        aria-pressed={c.id === selected}
+                        aria-pressed={onSelect && c.id === selected}
                         onClick={() => onSelect?.(c.id)}
                         onDragStart={(e) => {
                           e.dataTransfer.setData('text/plain', c.id)
@@ -139,7 +152,6 @@ export function Board({
                             to = d && onMove ? columns[i + d] : undefined
                           if (!to) return
                           e.preventDefault()
-                          refocus.current = c.id
                           move(c.id, to.id)
                         }}
                       >
@@ -162,13 +174,29 @@ export function Board({
                           </span>
                         )}
                       </button>
+                      {onMove && (
+                        <div className="ih-card__move">
+                          <Menu
+                            label={`${labels.move} ${c.title}`}
+                            size="small"
+                            variant="ghost"
+                            items={columns.map((to, at) => ({
+                              label: to.label,
+                              icon: to.icon ?? toneIcon[to.tone ?? 'muted'],
+                              disabled: to.id === k.id,
+                              shortcut: at === i + 1 ? '→' : at === i - 1 ? '←' : undefined,
+                              onSelect: () => move(c.id, to.id),
+                            }))}
+                          />
+                        </div>
+                      )}
                     </li>
                   ))}
                 </ul>
               ) : (
                 <p>{empty ?? labels.nothing}</p>
               )}
-            </section>
+            </div>
           )
         })}
       </div>

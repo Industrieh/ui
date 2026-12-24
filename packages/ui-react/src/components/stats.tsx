@@ -26,7 +26,7 @@ export interface StatsProps {
 /** Two to six numbers of the same kind, side by side in a single box. */
 export function Stats({ label, items }: StatsProps): React.JSX.Element {
   return (
-    <ul className="ih-box ih-stats" aria-label={label}>
+    <ul role="list" className="ih-box ih-stats" aria-label={label}>
       {items.map((s) => {
         const tone = s.tone ?? 'muted',
           inner = (

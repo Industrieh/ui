@@ -1,11 +1,17 @@
 import * as React from 'react'
 
 import { cx } from '../lib/cx'
+import { LevelContext, useHeading } from '../lib/level'
 import { Counter } from './counter'
 
 export interface BoxProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
   /** The header. Without `title` nor `aside`, there is none. */
   title?: React.ReactNode
+  /**
+   * The level of the title, for screen readers: one below what holds the box by default, 2 in a page.
+   * Give it when the box is under a title of your own.
+   */
+  level?: 2 | 3 | 4 | 5 | 6
   /** A number next to the title: how many items it holds. */
   count?: React.ReactNode
   /** Right side of the header: a button, a link or a filter. */
@@ -21,6 +27,7 @@ export interface BoxProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title
 /** The box: a thin line, a header, some content. */
 export function Box({
   title,
+  level,
   count,
   aside,
   flush,
@@ -30,6 +37,7 @@ export function Box({
   children,
   ...rest
 }: BoxProps): React.JSX.Element {
+  const { Heading, level: own } = useHeading(level)
   return (
     <section
       {...rest}
@@ -38,15 +46,22 @@ export function Box({
     >
       {(title || aside) && (
         <div className="ih-box__head">
-          <h2>
-            {title}
-            {count !== undefined && <Counter>{count}</Counter>}
-          </h2>
+          {title ? (
+            <Heading>
+              {title}
+              {count !== undefined && <Counter>{count}</Counter>}
+            </Heading>
+          ) : (
+            <span />
+          )}
           {aside}
         </div>
       )}
       {children !== undefined && (
-        <div className={cx('ih-box__body', flush && 'ih-box__body--flush')}>{children}</div>
+        <div className={cx('ih-box__body', flush && 'ih-box__body--flush')}>
+          {/* A box without a title adds no level: what it holds is still under the title above. */}
+          {title ? <LevelContext value={own}>{children}</LevelContext> : children}
+        </div>
       )}
       {footer && <div className="ih-box__foot">{footer}</div>}
     </section>

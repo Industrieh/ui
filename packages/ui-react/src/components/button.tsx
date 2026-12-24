@@ -14,9 +14,15 @@ type ButtonOwn = {
   icon?: IconName
   /** `small`: 32px, in the header or footer of a box. */
   size?: 'normal' | 'small'
-  /** Name read by screen readers. Required without text. */
+  /**
+   * Name read by screen readers. Required without text. With one, it starts with the same words: that
+   * is what someone who dictates will say.
+   */
   label?: string
-  /** Action in progress: the button stays readable but no longer responds. Not for a link. */
+  /**
+   * Action in progress: the icon turns, the button stays readable but no longer responds. Not for a
+   * link.
+   */
   busy?: boolean
 }
 export type ButtonProps = ButtonOwn &
@@ -42,12 +48,21 @@ export function Button({
     'ih-btn',
     `ih-btn--${variant}`,
     !children && 'ih-btn--square',
+    !!children && !!icon && 'ih-btn--icon',
     size === 'small' && 'ih-btn--small',
+    busy && 'ih-btn--busy',
     className,
   )
   const inner = (
     <>
-      {icon && <Icon name={icon} />}
+      {icon &&
+        (busy ? (
+          <span className="ih-spin">
+            <Icon name="refresh" />
+          </span>
+        ) : (
+          <Icon name={icon} />
+        ))}
       {children}
     </>
   )
@@ -62,13 +77,15 @@ export function Button({
       </a>
     )
   const { onClick, ...b } = rest as React.ButtonHTMLAttributes<HTMLButtonElement>
+  // `aria-disabled` stops the action like `disabled`, but keeps the focus on the button.
+  const off = busy || b['aria-disabled'] === true || b['aria-disabled'] === 'true'
   return (
     <button
       type="button"
       aria-label={label}
-      aria-disabled={busy || undefined}
       {...b}
-      onClick={busy ? (e) => e.preventDefault() : onClick}
+      aria-disabled={off || undefined}
+      onClick={off ? (e) => e.preventDefault() : onClick}
       className={cls}
     >
       {inner}

@@ -88,6 +88,7 @@ export function Select({
   return (
     <AriaSelect
       className={cx('ih-field', className)}
+      aria-label={hideLabel ? label : undefined}
       value={value}
       defaultValue={defaultValue}
       onChange={(key) => onChange?.(String(key))}
@@ -95,7 +96,7 @@ export function Select({
       isDisabled={disabled}
       name={name}
     >
-      <Label className={hideLabel ? 'ih-hidden' : undefined}>{label}</Label>
+      {!hideLabel && <Label className="ih-field__label">{label}</Label>}
       <AriaButton className="ih-input ih-input--button">
         <SelectValue className="ih-input__value">
           {({ isPlaceholder, defaultChildren, state }) => {

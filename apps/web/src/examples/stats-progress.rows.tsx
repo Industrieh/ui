@@ -32,9 +32,8 @@ export default function ProgressRowsExample() {
                     total={100}
                     limit={d.limit}
                     parts={[{ value: d.left, tone: tone(d.left) }]}
-                    label={
-                      d.limit < 100 ? `${d.left}%, can be repaired up to ${d.limit}%` : `${d.left}%`
-                    }
+                    // The share is written next to the bar. Its ceiling is not.
+                    label={d.limit < 100 ? `Can be repaired up to ${d.limit}%` : ''}
                   />
                 </span>
               </td>

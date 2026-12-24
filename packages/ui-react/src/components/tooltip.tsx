@@ -23,7 +23,8 @@ export function Tooltip({
   children,
 }: TooltipProps): React.JSX.Element {
   return (
-    <TooltipTrigger delay={500} closeDelay={0}>
+    // It stays a moment after the pointer leaves, long enough to reach the text and read it zoomed in.
+    <TooltipTrigger delay={500} closeDelay={200}>
       <Pressable>{children}</Pressable>
       <AriaTooltip offset={6} placement={side} className="ih-root ih-tip">
         {text}

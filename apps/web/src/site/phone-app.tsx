@@ -82,9 +82,10 @@ export function PhoneApp() {
       </AppBar>
 
       {page === 'Tickets' ? (
-        <Page title="Sprint 1">
+        <Page title="Sprint 1" note={`${points(inState('done'))} points out of ${points(tickets)}`}>
           <Progress
-            label={`${points(inState('done'))} points out of ${points(tickets)}`}
+            label=""
+            className="w-full"
             total={points(tickets)}
             parts={[
               { value: points(inState('done')), tone: 'ok' },
@@ -113,7 +114,7 @@ export function PhoneApp() {
                     icon={STATES[t.state].icon}
                     title={t.title}
                     aside={
-                      <Button size="small" onClick={() => setOpen(t.id)}>
+                      <Button size="small" label={`Open ${t.title}`} onClick={() => setOpen(t.id)}>
                         Open
                       </Button>
                     }
@@ -176,7 +177,7 @@ export function PhoneApp() {
 
       {before && (
         <Toast
-          duration={6000}
+          duration={20000}
           onClose={() => setBefore(null)}
           action={{
             label: 'Undo',

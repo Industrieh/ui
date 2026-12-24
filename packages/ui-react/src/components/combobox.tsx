@@ -9,6 +9,7 @@ import {
   Text,
 } from 'react-aria-components'
 
+import { useAnnounce } from '../lib/announce'
 import { cx } from '../lib/cx'
 import { useLabels } from '../lib/labels'
 import { Icon } from './icon'
@@ -24,7 +25,7 @@ export interface ComboboxProps extends Omit<SelectProps, 'onChange' | 'value' | 
   onChange?: (value: string | null) => void
   /** Help below the field, in gray. */
   hint?: string
-  /** Replaces the hint and says how to fix it. */
+  /** Replaces the hint and says how to fix it. Screen readers read it as soon as it appears. */
   error?: string
 }
 
@@ -47,9 +48,11 @@ export function Combobox({
   const frame = React.useRef<HTMLDivElement>(null)
   const list: Option[] = options.map(toOption)
   const note = error ?? hint
+  useAnnounce(error && `${label}: ${error}`)
   return (
     <ComboBox
       className={cx('ih-field', error && 'ih-field--error', className)}
+      aria-label={hideLabel ? label : undefined}
       value={value}
       defaultValue={defaultValue}
       onChange={(key) => onChange?.(key === null ? null : String(key))}
@@ -59,7 +62,7 @@ export function Combobox({
       menuTrigger="focus"
       allowsEmptyCollection
     >
-      <Label className={hideLabel ? 'ih-hidden' : undefined}>{label}</Label>
+      {!hideLabel && <Label className="ih-field__label">{label}</Label>}
       <div ref={frame} className="ih-input ih-input--combo">
         <Input placeholder={placeholder} />
         <AriaButton aria-label={labels.showAll} className="ih-input__open">

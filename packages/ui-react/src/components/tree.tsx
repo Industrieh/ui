@@ -2,6 +2,8 @@ import * as React from 'react'
 
 import { type IconName } from '../icons'
 import { cx } from '../lib/cx'
+import { useFocusInView } from '../lib/in-view'
+import { useLabels } from '../lib/labels'
 import { Icon } from './icon'
 
 export interface TreeNode {
@@ -55,6 +57,9 @@ export function Tree({
   dim,
   zoom = 100,
 }: TreeProps): React.JSX.Element {
+  const labels = useLabels()
+  const root = React.useRef<HTMLDivElement>(null)
+  useFocusInView(root)
   const [hover, setHover] = React.useState<string | null>(null)
   const { at, links, height, up } = React.useMemo(() => {
     const ids = new Set(nodes.map((n) => n.id)),
@@ -121,7 +126,7 @@ export function Tree({
   const width = columns.length * (NW + GAP) - GAP,
     k = zoom / 100
   return (
-    <div className="ih-tree">
+    <div ref={root} className="ih-tree">
       <div style={{ width: width * k, height: height * k }}>
         <div
           className="ih-tree__plan"
@@ -148,31 +153,52 @@ export function Tree({
           </svg>
           {[...at.values()]
             .toSorted((a, b) => a.n.column - b.n.column || a.y - b.y)
-            .map(({ n, x, y }) => (
-              <button
-                key={n.id}
-                type="button"
-                className={cx('ih-node', ((focus && !lit.has(n.id)) || dim?.(n)) && 'ih-node--dim')}
-                aria-pressed={n.id === selected}
-                style={{ left: x, top: y }}
-                onClick={() => onSelect?.(n.id === selected ? null : n.id)}
-                onPointerEnter={() => setHover(n.id)}
-                onPointerLeave={() => setHover(null)}
-              >
-                <span>
-                  {n.icon && <Icon name={n.icon} size={14} />}
-                  <span className="ih-node__name">
-                    {n.prefix && <i>{n.prefix}</i>}
-                    {n.title}
+            .map(({ n, x, y }) => {
+              const parent = at.get(up.get(n.id) ?? '')?.n
+              return (
+                <button
+                  key={n.id}
+                  type="button"
+                  className={cx(
+                    'ih-node',
+                    ((focus && !lit.has(n.id)) || dim?.(n)) && 'ih-node--dim',
+                  )}
+                  aria-pressed={onSelect && n.id === selected}
+                  style={{ left: x, top: y }}
+                  onClick={() => onSelect?.(n.id === selected ? null : n.id)}
+                  onPointerEnter={(e) => {
+                    setHover(n.id)
+                    // The end of a long name is cut: the mouse shows it whole.
+                    const name = e.currentTarget.querySelector('.ih-node__name')
+                    const cut = name && name.scrollWidth > name.clientWidth
+                    e.currentTarget.title = cut ? (name.textContent ?? '') : ''
+                  }}
+                  onPointerLeave={() => setHover(null)}
+                >
+                  <span>
+                    {n.icon && <Icon name={n.icon} size={14} />}
+                    <span className="ih-node__name">
+                      {n.prefix && <i>{n.prefix}</i>}
+                      {n.title}
+                    </span>
+                    {n.tag && <span className="ih-node__end">{n.tag}</span>}
                   </span>
-                  {n.tag && <span className="ih-node__end">{n.tag}</span>}
-                </span>
-                <span className="ih-node__detail">
-                  {n.detail && <span className="ih-node__text">{n.detail}</span>}
-                  {n.aside !== undefined && <span className="ih-node__end">{n.aside}</span>}
-                </span>
-              </button>
-            ))}
+                  {(n.detail || n.aside !== undefined) && (
+                    <span className="ih-node__detail">
+                      {n.detail && <span className="ih-node__text">{n.detail}</span>}
+                      {n.aside !== undefined && <span className="ih-node__end">{n.aside}</span>}
+                    </span>
+                  )}
+                  {/* What the line says to the eye. */}
+                  {parent && (
+                    <span className="ih-hidden">
+                      , {labels.attachedTo} {parent.prefix}
+                      {parent.title}
+                    </span>
+                  )}
+                </button>
+              )
+            })}
         </div>
       </div>
     </div>

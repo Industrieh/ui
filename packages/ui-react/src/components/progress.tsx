@@ -3,7 +3,10 @@ import * as React from 'react'
 import { cx } from '../lib/cx'
 
 export interface ProgressProps {
-  /** Says the total in words: "8 points out of 25". With `limit`, says it too: "64%, can be repaired up to 80%". */
+  /**
+   * Says the total in words: "8 points out of 25". With `limit`, says it too: "64%, can be repaired up
+   * to 80%". Empty when the number next to the bar already says all of it.
+   */
   label: string
   /** What a full bar stands for. */
   total: number
@@ -18,6 +21,8 @@ export interface ProgressProps {
   limit?: number
   /** `small`: 96px wide and thinner, for one bar on each row of a list or a table. */
   size?: 'normal' | 'small'
+  /** Added to the bar, for its width: 240px by default. */
+  className?: string
 }
 
 /** Progress in a single bar, split by state. Always next to the number. */
@@ -27,13 +32,13 @@ export function Progress({
   parts,
   limit,
   size = 'normal',
+  className,
 }: ProgressProps): React.JSX.Element {
   const share = (value: number) => `${Math.min(100, (value / Math.max(total, 1)) * 100)}%`
   return (
     <div
-      className={cx('ih-progress', size === 'small' && 'ih-progress--small')}
-      role="img"
-      aria-label={label}
+      className={cx('ih-progress', size === 'small' && 'ih-progress--small', className)}
+      {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
     >
       {parts
         .filter((p) => p.value > 0)

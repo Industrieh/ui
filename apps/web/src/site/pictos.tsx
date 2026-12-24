@@ -9,8 +9,8 @@ import type { ReactNode } from 'react'
 
 const THIN = { strokeWidth: 1, vectorEffect: 'non-scaling-stroke' } as const
 
-/** An avatar or a counter: darker in the light theme, as `.ih-avatar` and `.ih-counter` are. */
-const PILL = 'fill-button-hover [[data-theme=light]_&]:fill-line'
+/** An avatar or a counter. */
+const PILL = 'fill-line'
 
 /** A surface with a thin line around it. */
 function Panel({
@@ -108,6 +108,29 @@ function Input({
         stroke={error ? 'stroke-danger' : 'stroke-control'}
       />
       {children}
+    </g>
+  )
+}
+
+/** A switch, on or off. */
+function Toggle({ x, y, on }: { x: number; y: number; on?: boolean }) {
+  return (
+    <g>
+      <Panel
+        x={x}
+        y={y}
+        w={22}
+        h={13}
+        r={6.5}
+        fill={on ? 'fill-action' : 'fill-switch-off'}
+        stroke={on ? 'stroke-action' : 'stroke-control'}
+      />
+      <circle
+        cx={on ? x + 15.5 : x + 6.5}
+        cy={y + 6.5}
+        r={4.5}
+        className={on ? 'fill-on-action' : 'fill-switch-knob'}
+      />
     </g>
   )
 }
@@ -231,7 +254,7 @@ const PICTOS: Record<string, ReactNode> = {
   segmented: (
     <Svg>
       <Panel x={26} y={40} w={108} h={20} r={5} fill="fill-head" stroke="stroke-line" />
-      <Panel x={28} y={42} w={34} h={16} r={4} fill="fill-selected" stroke="stroke-button-line" />
+      <Panel x={28} y={42} w={34} h={16} r={4} fill="fill-selected" stroke="stroke-control" />
       <Text x={36} y={48} w={18} tone="fill-ink" />
       <Text x={72} y={48} w={18} />
       <Text x={106} y={48} w={18} />
@@ -240,17 +263,16 @@ const PICTOS: Record<string, ReactNode> = {
 
   filters: (
     <Svg>
-      <Panel x={20} y={38} w={56} h={24} r={5} fill="fill-ok-ground" stroke="stroke-ok-line" />
       <circle cx={31} cy={50} r={4} className="fill-none stroke-ok" strokeWidth={1.4} />
-      <Text x={40} y={48} w={28} tone="fill-ok" />
-      <Panel x={84} y={38} w={56} h={24} r={5} fill="fill-block" stroke="stroke-line" />
+      <Text x={40} y={48} w={28} />
+      <Panel x={80} y={38} w={56} h={24} r={5} fill="fill-selected" stroke="stroke-control" />
       <path
-        d="M95 46l4 7h-8z"
+        d="M91 46l4 7h-8z"
         className="fill-none stroke-warn"
         strokeWidth={1.4}
         strokeLinejoin="round"
       />
-      <Text x={104} y={48} w={28} tone="fill-warn" />
+      <Text x={100} y={48} w={28} tone="fill-ink" />
     </Svg>
   ),
 
@@ -270,9 +292,9 @@ const PICTOS: Record<string, ReactNode> = {
   select: (
     <Svg>
       <Input x={30} y={8} w={100}>
-        <path d="M38 24l3-5 3 5z" className="fill-warn" />
+        <path d="M38 26.5l3-5 3 5z" className="fill-warn" />
         <Text x={48} y={22} w={30} tone="fill-ink" />
-        <Chevron x={119} y={21} />
+        <Chevron x={119} y={22.5} />
       </Input>
       <Panel x={30} y={38} w={100} h={54} r={6} fill="fill-button" stroke="stroke-button-line" />
       {[42, 58, 74].map((y, i) => (
@@ -298,7 +320,7 @@ const PICTOS: Record<string, ReactNode> = {
       <Input x={30} y={8} w={100}>
         <Text x={38} y={22} w={22} tone="fill-ink" />
         <line x1={62} y1={20} x2={62} y2={28} className="stroke-ink" {...THIN} />
-        <Chevron x={119} y={21} />
+        <Chevron x={119} y={22.5} />
       </Input>
       <Panel x={30} y={38} w={100} h={44} r={6} fill="fill-button" stroke="stroke-button-line" />
       <Panel x={34} y={42} w={92} h={14} r={3} fill="fill-button-hover" stroke="stroke-none" />
@@ -362,11 +384,9 @@ const PICTOS: Record<string, ReactNode> = {
       />
       <Text x={50} y={42} w={48} tone="fill-ink" />
       <Text x={30} y={63} w={56} tone="fill-ink" />
-      <rect x={106} y={59} width={24} height={14} rx={7} className="fill-action" />
-      <circle cx={123} cy={66} r={5} className="fill-on-action" />
+      <Toggle x={108} y={58.5} on />
       <Text x={30} y={83} w={44} tone="fill-ink" />
-      <rect x={106} y={79} width={24} height={14} rx={7} className="fill-switch-off" />
-      <circle cx={113} cy={86} r={5} className="fill-switch-knob" />
+      <Toggle x={108} y={78.5} />
     </Svg>
   ),
 
@@ -374,7 +394,7 @@ const PICTOS: Record<string, ReactNode> = {
     <Svg>
       <Text x={24} y={18} w={30} tone="fill-ink" />
       <Text x={120} y={18} w={16} />
-      <rect x={24} y={32} width={112} height={4} rx={2} className="fill-track" />
+      <rect x={24} y={33.25} width={112} height={1.5} className="fill-control" />
       <rect x={24} y={32} width={48} height={4} rx={2} className="fill-accent" />
       <circle cx={72} cy={34} r={6} className="fill-switch-knob stroke-control" {...THIN} />
       <Panel x={46} y={60} w={20} h={20} r={4} fill="fill-button" stroke="stroke-button-line" />
@@ -419,11 +439,11 @@ const PICTOS: Record<string, ReactNode> = {
             <rect
               key={i}
               x={34 + i * 7}
-              y={y}
+              y={i < on! ? y : y! + 5}
               width={4}
-              height={14}
+              height={i < on! ? 14 : 4}
               rx={2}
-              className={i < on! ? 'fill-ink' : 'fill-track'}
+              className={i < on! ? 'fill-ink' : 'fill-control'}
             />
           ))}
           <Text x={72} y={y! + 5} w={54} />
@@ -500,20 +520,7 @@ const PICTOS: Record<string, ReactNode> = {
       {[14, 30, 46].map((y) => (
         <g key={y}>
           <Text x={20} y={y} w={40} tone="fill-ink" />
-          <rect
-            x={116}
-            y={y - 4}
-            width={22}
-            height={12}
-            rx={6}
-            className={y === 30 ? 'fill-action' : 'fill-switch-off'}
-          />
-          <circle
-            cx={y === 30 ? 132 : 122}
-            cy={y + 2}
-            r={4}
-            className={y === 30 ? 'fill-on-action' : 'fill-switch-knob'}
-          />
+          <Toggle x={116} y={y - 4.5} on={y === 30} />
         </g>
       ))}
       <Panel x={14} y={66} w={132} h={24} r={7} fill="fill-button" stroke="stroke-button-line" />
@@ -585,7 +592,7 @@ const PICTOS: Record<string, ReactNode> = {
       <rect x={14} y={74} width={96} height={6} rx={3} className="fill-track" />
       <rect x={14} y={74} width={30} height={6} rx={3} className="fill-ok-bar" />
       <rect x={46} y={74} width={16} height={6} className="fill-warn-bar" />
-      <rect x={64} y={74} width={20} height={6} className="fill-control" />
+      <rect x={64} y={74} width={20} height={6} className="fill-muted" />
     </Svg>
   ),
 
@@ -685,8 +692,7 @@ const PICTOS: Record<string, ReactNode> = {
       <line x1={68} y1={50} x2={148} y2={50} className="stroke-line" {...THIN} />
       <Text x={76} y={26} w={26} tone="fill-ink" />
       <Text x={76} y={34} w={20} />
-      <rect x={118} y={25} width={22} height={12} rx={6} className="fill-action" />
-      <circle cx={134} cy={31} r={4} className="fill-on-action" />
+      <Toggle x={118} y={24.5} on />
       <Text x={76} y={62} w={22} tone="fill-ink" />
       <Text x={76} y={70} w={26} />
       <Panel x={112} y={60} w={28} h={14} r={4} fill="fill-well" stroke="stroke-control" />
@@ -779,8 +785,11 @@ const PICTOS: Record<string, ReactNode> = {
       <Text x={14} y={12} w={44} h={10} tone="fill-ink" />
       <Text x={14} y={28} w={70} />
       <Btn x={14} y={38} w={44} kind="primary" />
-      <circle cx={80} cy={250} r={176} className="fill-none stroke-track" {...THIN} />
-      <circle cx={80} cy={250} r={164} className="fill-land stroke-land-line" {...THIN} />
+      {/* An svg inside another cuts what goes past it: the orbit is wider than the screen. */}
+      <svg width={160} height={100}>
+        <circle cx={80} cy={250} r={176} className="fill-none stroke-track" {...THIN} />
+        <circle cx={80} cy={250} r={164} className="fill-land stroke-land-line" {...THIN} />
+      </svg>
       <circle cx={58} cy={75.5} r={2} className="fill-ray-tip" />
       <circle cx={102} cy={75.5} r={2} className="fill-ray-tip" />
       <circle cx={80} cy={74} r={4} className="fill-accent" />

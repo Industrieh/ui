@@ -52,7 +52,7 @@ export function Stepper({
         size="small"
         icon="minus"
         label={`${labels.less}, ${label}`}
-        disabled={v <= min}
+        aria-disabled={v <= min}
         onClick={() => to(v - step)}
       />
       <output>{withUnit(v, unit)}</output>
@@ -61,7 +61,7 @@ export function Stepper({
         size="small"
         icon="plus"
         label={`${labels.more}, ${label}`}
-        disabled={v >= max}
+        aria-disabled={v >= max}
         onClick={() => to(v + step)}
       />
       {reset !== undefined && (

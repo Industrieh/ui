@@ -7,19 +7,28 @@ const STYLES = `@import 'tailwindcss';
 @import '@industrieh/ui-react/styles.css';
 @import '@industrieh/ui-styles/tailwind.css';`
 
-const ROOT = `<html data-theme="dark">
+const ROOT = `<html lang="en" data-theme="dark">
   <body class="ih-root">
     <div id="app"></div>
   </body>
 </html>`
 
-const APP = `import { AppBar, Box, Button, Page, UiProvider } from '@industrieh/ui-react'
+const APP = `import {
+  AppBar,
+  Box,
+  Button,
+  Page,
+  UiProvider,
+} from '@industrieh/ui-react'
 
 export function App() {
   return (
     <UiProvider locale="en-GB">
       <AppBar name="shop" />
-      <Page title="Tickets" action={<Button variant="primary">Create a ticket</Button>}>
+      <Page
+        title="Tickets"
+        action={<Button variant="primary">Create a ticket</Button>}
+      >
         <Box title="Sprint 1">…</Box>
       </Page>
     </UiProvider>
@@ -33,7 +42,7 @@ const DESKTOP = `import { Launch, WindowBar } from '@industrieh/ui-react/desktop
 
 const LOGO = `<AppBar name="acme" logo={<img src="/acme.svg" alt="" />} />`
 
-const PLAIN = `<html data-theme="dark">
+const PLAIN = `<html lang="en" data-theme="dark">
   <body class="ih-root">
     <button class="ih-btn ih-btn--primary">Create</button>
   </body>
@@ -57,21 +66,21 @@ export function Start() {
 
       <Part
         title="2. Import the styles"
-        intro="With Tailwind 4, the third line adds its classes: bg-block, text-muted, border-line. Without Tailwind, the second line is enough."
+        intro="With Tailwind 4, the third line adds its classes: `bg-block`, `text-muted`, `border-line`. Without Tailwind, the second line is enough."
       >
         <Code title="app.css" code={STYLES} />
       </Part>
 
       <Part
         title="3. Mark the page"
-        intro="data-theme is dark or light. Without it, the page follows the computer."
+        intro="`data-theme` is `dark` or `light`. Without it, the page follows the computer. `lang` is the language of the page, for screen readers."
       >
         <Code title="index.html" code={ROOT} />
       </Part>
 
       <Part
         title="4. Build a screen"
-        intro="UiProvider sets the language of the words written by the components, and the format of dates and numbers."
+        intro="`UiProvider` sets the language of the words written by the components, and the format of dates and numbers."
       >
         <Code title="app.tsx" code={APP} />
       </Part>
@@ -92,21 +101,21 @@ export function Start() {
 
       <Part
         title="Your own logo"
-        intro="The visor skull belongs to Industrieh. AppBar and WindowBar take yours, and give it the height of the skull. logo={null} shows none."
+        intro="The visor skull belongs to Industrieh. `AppBar` and `WindowBar` take yours, and give it the height of the skull. `logo={null}` shows none."
       >
         <Code title="app.tsx" code={LOGO} />
       </Part>
 
       <Part
         title="Without React"
-        intro="@industrieh/ui-styles holds the CSS on its own. Import @industrieh/ui-styles/styles.css, then every component is an ih- class."
+        intro="`@industrieh/ui-styles` holds the CSS on its own. Import `@industrieh/ui-styles/styles.css`, then every component is an `ih-` class."
       >
         <Code title="index.html" code={PLAIN} />
       </Part>
 
       <Part
         title="On HeroUI"
-        intro="The same colors, as a HeroUI theme, for the web or for HeroUI Native. Both also exist with each accent: heroui.violet.css, heroui.teal.css and so on."
+        intro="The same colors, as a HeroUI theme, for the web or for HeroUI Native. Both also exist with each accent: `heroui.violet.css`, `heroui.teal.css` and so on."
       >
         <Code title="app.css" code={HEROUI} />
       </Part>

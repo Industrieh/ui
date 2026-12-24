@@ -1,5 +1,6 @@
 import { AppBar, Button, Menu, Page, Segmented, Select, UiProvider } from '@industrieh/ui-react'
 
+import { entries } from './catalog'
 import { Components } from './pages/components'
 import { Foundations } from './pages/foundations'
 import { Home } from './pages/home'
@@ -7,7 +8,7 @@ import { Start } from './pages/start'
 import { AccentStyle } from './site/accent-style'
 import { ACCENT_CHOICES } from './site/accents'
 import { npm, REPO } from './site/links'
-import { href, type Route, useRoute } from './site/route'
+import { href, type Route, usePage, useRoute } from './site/route'
 import { SettingsProvider, useSettings } from './site/settings'
 
 const PAGES: { label: string; route: Route }[] = [
@@ -16,6 +17,20 @@ const PAGES: { label: string; route: Route }[] = [
   { label: 'Foundations', route: { page: 'foundations' } },
   { label: 'Components', route: { page: 'components' } },
 ]
+
+const ELSEWHERE = [
+  ['GitHub', REPO],
+  ['ui-react on npm', npm('@industrieh/ui-react')],
+  ['ui-styles on npm', npm('@industrieh/ui-styles')],
+] as const
+
+/** The name of the browser tab: what is on the page first, the site second. */
+function titleOf(route: Route): string {
+  const component =
+    route.page === 'components' && entries.find((entry) => entry.id === route.id)?.name
+  const page = component || PAGES.find((p) => p.route.page === route.page)!.label
+  return route.page === 'home' ? 'Industrieh UI' : `${page} - Industrieh UI`
+}
 
 export function App() {
   return (
@@ -28,6 +43,7 @@ export function App() {
 function Shell() {
   const route = useRoute()
   const { theme, accent, locale, setTheme, setAccent, setLocale } = useSettings()
+  usePage(route, titleOf(route))
 
   return (
     <UiProvider locale={locale}>
@@ -102,22 +118,18 @@ function Shell() {
       <Page title="">
         {route.page === 'home' && <Home />}
         {route.page === 'start' && <Start />}
-        {route.page === 'foundations' && <Foundations />}
+        {route.page === 'foundations' && <Foundations section={route.section} />}
         {route.page === 'components' && <Components id={route.id} section={route.section} />}
       </Page>
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-(--ih-page-width) flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-6 text-sm text-muted">
+        <div className="mx-auto flex max-w-(--ih-page-width) flex-wrap items-center justify-between gap-x-6 gap-y-2 px-3 py-6 text-sm text-muted md:px-6">
           <p>MIT license, except the logo: the visor skull belongs to Industrieh.</p>
-          <nav aria-label="Elsewhere" className="flex flex-wrap gap-x-5 gap-y-1">
-            <a className="hover:text-ink" href={REPO}>
-              GitHub
-            </a>
-            <a className="hover:text-ink" href={npm('@industrieh/ui-react')}>
-              ui-react on npm
-            </a>
-            <a className="hover:text-ink" href={npm('@industrieh/ui-styles')}>
-              ui-styles on npm
-            </a>
+          <nav aria-label="Elsewhere" className="flex flex-wrap gap-x-5">
+            {ELSEWHERE.map(([label, to]) => (
+              <a key={to} className="py-1 underline hover:text-ink" href={to}>
+                {label}
+              </a>
+            ))}
           </nav>
         </div>
       </footer>

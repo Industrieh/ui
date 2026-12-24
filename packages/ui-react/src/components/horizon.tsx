@@ -6,7 +6,7 @@ import { f, rad } from '../lib/geometry'
 export interface HorizonPoint {
   /** Short: "Mon". */
   label: string
-  /** Read by screen readers: "Monday". */
+  /** Read by screen readers after the short one, when it is cut: "Monday". */
   name?: string
   /** Counted from zero. */
   value: number
@@ -14,7 +14,7 @@ export interface HorizonPoint {
 export interface HorizonProps {
   /** Three to nine values, from left to right. */
   data: HorizonPoint[]
-  /** Name of what is counted: "visits". */
+  /** Name of what is counted: "visits". Names the group for screen readers. */
   unit: string
   /** The index of the lit value, when the app holds it. */
   selected?: number
@@ -68,7 +68,7 @@ function Arc({
   })
   const s = rays[sel]
   return (
-    <div className={`ih-horizon__arc ${className}`}>
+    <div role="group" aria-label={unit} className={`ih-horizon__arc ${className}`}>
       <svg aria-hidden viewBox={`0 0 ${W} ${H}`}>
         <path
           className="ih-horizon__land"
@@ -91,7 +91,9 @@ function Arc({
         ))}
       </svg>
       {s && (
+        // The button of the same value already says it.
         <span
+          aria-hidden
           className="ih-horizon__value"
           style={{ left: `${f((s.x2 / W) * 100)}%`, top: `${f(((s.y2 - 14) / H) * 100)}%` }}
         >
@@ -103,7 +105,10 @@ function Arc({
           key={r.i}
           type="button"
           aria-pressed={r.i === sel}
-          aria-label={`${r.d.name ?? r.d.label}, ${format(r.d.value)} ${unit}`}
+          // What is written comes first: it is what someone who dictates says.
+          aria-label={[r.d.label, r.d.name, `${format(r.d.value)} ${unit}`]
+            .filter(Boolean)
+            .join(', ')}
           style={{ left: r.left, top: r.top }}
           onClick={() => pick(r.i)}
         >

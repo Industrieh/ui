@@ -17,7 +17,7 @@ const FILL = { 1: 'fill-identity-1', 2: 'fill-identity-2', 3: 'fill-identity-3' 
 export default function IdentityMapExample() {
   return (
     <Box screen title="Sites">
-      <div className="flex flex-col gap-4 px-5 pb-5">
+      <div className="flex flex-col gap-4 px-4 pb-4">
         <svg viewBox="0 0 280 140" className="w-full max-w-md" role="img" aria-label="Six sites">
           <rect width={280} height={140} rx={8} className="fill-land" />
           {SITES.map((s) => (

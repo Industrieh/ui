@@ -12,6 +12,8 @@
     "jsx-a11y/prefer-tag-over-role": "off",
     "jsx-a11y/interactive-supports-focus": "off",
     "jsx-a11y/no-noninteractive-element-interactions": "off",
+    // Safari no longer reads a list without bullets as a list: the role says it again.
+    "jsx-a11y/no-redundant-roles": ["error", { "ul": ["list"] }],
     // Lines and dots drawn in order: their rank is their identity.
     "react/no-array-index-key": "off",
     // A new object is exactly what React expects.

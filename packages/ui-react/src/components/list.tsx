@@ -2,7 +2,7 @@ import * as React from 'react'
 
 import { type IconName } from '../icons'
 import { cx } from '../lib/cx'
-import { toneIcon, type Tone } from '../lib/tone'
+import { toneIcon, type Tone, useToneLabel } from '../lib/tone'
 import { Icon } from './icon'
 
 export interface ListRowProps extends Omit<React.LiHTMLAttributes<HTMLLIElement>, 'title'> {
@@ -10,6 +10,11 @@ export interface ListRowProps extends Omit<React.LiHTMLAttributes<HTMLLIElement>
   tone?: Tone
   /** Replaces the icon of the tone. */
   icon?: IconName
+  /**
+   * What the icon says, for screen readers: a state, "Online", or a kind, "Release". With a `tone`,
+   * a general word by default: "To check". Empty when the row already says it.
+   */
+  iconLabel?: string
   /** The name of the item. */
   title: React.ReactNode
   /** Makes the title a link. */
@@ -26,6 +31,7 @@ export interface ListRowProps extends Omit<React.LiHTMLAttributes<HTMLLIElement>
 export function ListRow({
   tone,
   icon,
+  iconLabel,
   title,
   href,
   tags,
@@ -34,6 +40,7 @@ export function ListRow({
   className,
   ...rest
 }: ListRowProps): React.JSX.Element {
+  const toneLabel = useToneLabel()
   const mark = icon ?? (tone && toneIcon[tone])
   return (
     <li
@@ -42,7 +49,7 @@ export function ListRow({
     >
       {mark && (
         <span className={cx('ih-row__icon', tone && `ih-${tone}`)}>
-          <Icon name={mark} />
+          <Icon name={mark} label={iconLabel ?? toneLabel(tone)} />
         </span>
       )}
       <div className="ih-row__main">
@@ -64,5 +71,10 @@ export interface ListProps {
 
 /** Rows of the same kind. Goes in a flush Box. */
 export function List({ children }: ListProps): React.JSX.Element {
-  return <ul className="ih-list">{children}</ul>
+  // Safari forgets that a list without bullets is a list: the role says it again.
+  return (
+    <ul role="list" className="ih-list">
+      {children}
+    </ul>
+  )
 }

@@ -1,3 +1,8 @@
 @import "tailwindcss";
 @import "@industrieh/ui-react/styles.css";
 @import "@industrieh/ui-styles/tailwind.css";
+
+/* Where a link of the site leads: a title, a part of the page. Not a control, so no ring. */
+main :is(h1, section):focus {
+  outline: none;
+}

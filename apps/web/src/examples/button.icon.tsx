@@ -6,7 +6,7 @@ export default function ButtonIconExample() {
       title="Branches"
       count={3}
       aside={
-        <div className="flex gap-1">
+        <div className="flex gap-2">
           <Tooltip text="Fetch everything">
             <Button size="small" variant="ghost" icon="refresh" label="Fetch everything" />
           </Tooltip>

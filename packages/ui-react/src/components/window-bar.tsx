@@ -1,9 +1,11 @@
 import * as React from 'react'
 
 import { cx } from '../lib/cx'
+import { useCurrentInView } from '../lib/in-view'
 import { useLabels } from '../lib/labels'
 import { Brand } from './brand'
 import { Icon } from './icon'
+import { SkipLink } from './skip-link'
 
 export interface WindowTab {
   /** Given to `onSelect` and `onClose`. */
@@ -52,13 +54,16 @@ export function WindowBar({
   children,
 }: WindowBarProps): React.JSX.Element {
   const labels = useLabels()
+  const row = React.useRef<HTMLElement>(null)
+  useCurrentInView(row, value === null ? tabs.length : tabs.findIndex((t) => t.id === value))
   return (
     <div
       className={cx('ih-window__bar', lights && 'ih-window__bar--lights')}
       data-tauri-drag-region=""
     >
+      <SkipLink />
       <Brand size={19} logo={logo} />
-      <nav aria-label={labels.opened}>
+      <nav ref={row} aria-label={labels.opened}>
         {tabs.map((t) => (
           <span
             key={t.id}

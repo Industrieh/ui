@@ -38,7 +38,7 @@ The two HeroUI themes also exist with each accent: `heroui.violet.css`, `heroui-
 ```
 
 ```html
-<html data-theme="dark">
+<html lang="en" data-theme="dark">
   <body class="ih-root">
     <button class="ih-btn ih-btn--primary">Create</button>
   </body>

@@ -37,7 +37,7 @@ Keep `@beta` while the versions are betas: without it, npm gives the first one, 
 ```
 
 ```html
-<html data-theme="dark">
+<html lang="en" data-theme="dark">
   <body class="ih-root">
 ```
 

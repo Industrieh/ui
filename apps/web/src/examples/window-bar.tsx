@@ -9,7 +9,7 @@ export default function WindowBarExample() {
       onClose={() => {}}
       tabs={[
         { id: 'shop', label: 'shop' },
-        { id: 'blog', label: 'blog', state: 'busy' },
+        { id: 'blog', label: 'blog' },
       ]}
     />
   )
