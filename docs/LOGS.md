@@ -78,6 +78,8 @@ What was done, day by day, the most recent at the top. Choices and their reasons
   - a `DateField` whose calendar is opened again within a tenth of a second after a day was chosen loses the focus. A script does it, not a hand;
   - thirteen classes that apps can use and that nothing in this repository uses or mentions: `ih-link`, `ih-stack`, `ih-columns--side-400`, `ih-fill`, `ih-filters`, `ih-bar`, `ih-toolbar`, `ih-toolbar__end`, `ih-choices`, `ih-settings`, `ih-drawer__title`, `ih-figure--end`, `ih-wide-only`. They are on npm since the first beta: to document, or to remove before leaving the beta;
   - two pairs of classes with names that mislead: `ih-setting` is the line of a `Switch` when the component `Setting` is `ih-set`, `ih-filter` is the component `Filters` when `ih-filters` is a search and its fields. A comment says so in each file. To rename before leaving the beta: an app without React writes them.
+- **Sent to claude.ai:** the 87 files that differ, among them the guidelines, the styles, the components and their pages. The colors, the sizes and the logo are the same. Its previews run without an error in both themes, and ten were looked at. Opened in a check of its real page: Overview in light and dark, Components and Assets in dark, no error.
+- **Shown:** the built site, as a private page on claude.ai, for the user to decide on the merge.
 - **Not checked:** `scripts/publish.ts`, which was changed: only the answers of `npm view` it now tells apart were tried, never the script. Safari, Firefox, a real phone, a screen reader, a real Tauri window.
 
 ## 2026-12-23
