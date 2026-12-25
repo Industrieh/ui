@@ -46,8 +46,7 @@
   text-decoration: none;
   text-underline-offset: 3px;
 }
-:where(.ih-root) :where(p) :where(a),
-.ih-link {
+:where(.ih-root) :where(p) :where(a) {
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -58,8 +57,7 @@
   scroll-margin: 8px;
 }
 /* A link in a text has no box: its ring is round like the others, on each line when it wraps. */
-:where(.ih-root) :where(p) :where(a):focus-visible,
-.ih-link:focus-visible {
+:where(.ih-root) :where(p) :where(a):focus-visible {
   border-radius: 2px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;

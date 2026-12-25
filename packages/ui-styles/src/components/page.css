@@ -52,9 +52,6 @@
   max-width: 1800px;
   padding-bottom: 24px;
 }
-.ih-page--wide > .ih-columns {
-  flex: 1 0 auto;
-}
 .ih-page--wide > .ih-page__head {
   flex: none;
 }

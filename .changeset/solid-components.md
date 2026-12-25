@@ -41,4 +41,5 @@ To look at when you update:
 - without React, `.ih-slider` reads `--ih-filled` instead of `--v`, and `.ih-board` reads `--ih-columns` instead of `--n`;
 - without React, the name of a row goes in an `ih-row__name`, inside `ih-row__title`: its link covers the row from there. The words above a drawing are an `ih-caption`, inside `ih-horizon__value` or `ih-launch__sky`;
 - without React, what is on the right of the header of a box goes in an `ih-box__aside`, to go below the title as one;
-- the classes `ih-row__main` and `ih-switch-only`, which had no style, are gone.
+- the classes `ih-row__main` and `ih-switch-only`, which had no style, are gone;
+- without React, the classes that no component used are gone too: `ih-link`, `ih-stack`, `ih-columns` and `ih-columns--side-400`, `ih-fill`, `ih-filters`, `ih-bar`, `ih-toolbar` and `ih-toolbar__end`, `ih-choices`, `ih-settings`, `ih-drawer__title`, `ih-figure--end`, `ih-wide-only`. If you wrote one, copy its rules from the version you have into your own styles, or use Tailwind. `ih-filter`, `ih-setting` and `ih-fill-warn`, `-info` and `-danger` stay.

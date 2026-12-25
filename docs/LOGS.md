@@ -22,14 +22,28 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] When leaving the beta (`bunx changeset pre exit`), take `@beta` off the READMEs. A test asks for it.
 - [ ] Protect `main` of starmap too: it has no ruleset.
 - [ ] Bring to starmap the correction of `scripts/publish.ts` made on 2026-12-24: when npm does not answer, nothing is published. In both, `distTag`, which keeps a beta away from `latest`, has no test. Two comments of its workflows, corrected here the same day, may be wrong there too.
-- [ ] Add Node 26 to the CI: it is the long-term version since October 2026, and the packages load on it, tried by hand. Node 20, the oldest one promised, gets no more fixes since April 2026: decide whether the packages still promise it when they leave the beta. Both change the ruleset of `main`, and concern starmap.
-- [ ] Before leaving the beta, decide what becomes of the thirteen classes that nothing here uses or mentions: document them, or remove them. Rename the two pairs whose names mislead. Both lists are in the entry of 2026-12-24.
+- [ ] Require `Node 26 · packed packages` in the ruleset of `main`: Settings, Rules, `main`. The job runs on every pull request, but does not block one yet. Add Node 26 to starmap too.
+- [ ] Node 20, the oldest one promised, gets no more fixes since April 2026: decide whether the packages still promise it when they leave the beta. It changes the ruleset of `main`, and concerns starmap.
+- [ ] Before leaving the beta, rename `ih-setting`, the line of a `Switch`, or `ih-set`, the component `Setting`: the two names mislead.
 - [ ] Move Orbit to `@industrieh/ui-react`.
 - [ ] Draw the Releases page of Orbit.
 - [ ] Try the components in a real Tauri window.
 - [ ] Go through the site with a screen reader, VoiceOver and NVDA, then in Safari and in Firefox.
 - [ ] Decide whether the checks made in a browser (focus, contrast, size of the targets) join the CI: it means Playwright as a dependency.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
+
+## 2026-12-25
+
+### Unused classes removed, Node 26 in the CI
+
+- **Request:** remove the classes that are not used, add Node 26, open the pull request, and merge it once everything is right.
+- **Done:**
+  - the thirteen classes listed the day before are gone, and a fourteenth, `ih-columns`, that the list had missed: a variable of `Board` has the same name. `layout.css` held nothing else, so it is gone too. The changeset names them all, with what to do;
+  - one of the two pairs of misleading names went with them: `ih-filters` no longer exists, `ih-filter` is the component `Filters`;
+  - the CI tries the packed packages on Node 26, and the README lists the check.
+- **Checked:** `bun run check`. The published CSS before and after: only these rules are gone. 600 pictures of the built site, 1280 and 390px, dark and light, bone and violet: the same to the pixel. The texts of the pages of the components concerned were read again: none spoke of these classes, none had to change.
+- **Sent to claude.ai:** @@SENT@@
+- **Not done:** the ruleset of `main` does not require the job of Node 26 yet. It is a setting of the repository, left to the user.
 
 ## 2026-12-24
 

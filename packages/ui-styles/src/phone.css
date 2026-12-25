@@ -1,7 +1,6 @@
 /* A narrow screen: smaller margins, one column, and what does not fit goes below or away. */
 
 @media (max-width: 760px) {
-  .ih-wide-only,
   .ih-input .ih-kbd {
     display: none;
   }
@@ -56,11 +55,6 @@
   }
   .ih-nav--tabs {
     padding: 0;
-  }
-
-  .ih-filters > *,
-  .ih-filters > :first-child {
-    flex: 1 1 100%;
   }
 
   /* In a row with an icon and a detail, what is on the right goes below them. */

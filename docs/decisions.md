@@ -2,6 +2,12 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-25: no class without a use, and Node 26
+
+**A class that no component writes is not published.** Fourteen of them laid out the pages of an app, a toolbar, two columns, a settings page. Nothing here used, showed or tested them, and a beta is the time to remove them. An app lays out its pages with Tailwind or its own styles. Ruled out: documenting them, which is one more thing to keep right for nobody known; an example for each, for the same reason. `ih-table` and `ih-number` stay: they have no component, but they have an example. So do the values of a prop, like `ih-btn--danger`, whose name is put together in the code.
+
+**The packages are tried on Node 26 too**, the long-term version since October 2026. Node 20 stays the oldest one promised: whether to keep it is decided when leaving the beta.
+
 ## 2026-12-24: code that is easy to read, and hard to break
 
 The user asked for the whole code to be gone through: as correct as it can be, easy to understand, well documented, and without errors or problems to come. The design does not move: [the log](LOGS.md) says how that was checked.

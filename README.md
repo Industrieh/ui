@@ -143,7 +143,7 @@ The repository is in pre-release mode ([`.changeset/pre.json`](.changeset/pre.js
 5. Settings, Rules, Rulesets: create `main`, active, on the default branch, with nobody in the bypass list. Tick:
    - Restrict deletions, Block force pushes, Require linear history;
    - Require a pull request before merging: 0 approvals, squash and rebase only;
-   - Require status checks to pass: `build · format · lint · types · tests`, `Node 20 · packed packages`, `Node 22 · packed packages` and `Node 24 · packed packages`. Without the `CI /` that pull requests show in front: with it, the checks never match and every pull request stays blocked.
+   - Require status checks to pass: `build · format · lint · types · tests`, `Node 20 · packed packages`, `Node 22 · packed packages`, `Node 24 · packed packages` and `Node 26 · packed packages`. Without the `CI /` that pull requests show in front: with it, the checks never match and every pull request stays blocked.
 6. Settings, Advanced Security: turn on Secret scanning and Push protection.
 
 ## Going further
