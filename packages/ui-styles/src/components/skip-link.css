@@ -1,0 +1,17 @@
+/* The first Tab of a page, to go past the bar: out of sight until then. */
+
+.ih-skip {
+  position: absolute;
+  z-index: 40;
+  top: 8px;
+  left: 12px;
+  box-shadow: var(--ih-shadow);
+}
+.ih-skip:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+/* A bar inside a page is a demo: there is nothing to skip. */
+main .ih-skip {
+  display: none;
+}

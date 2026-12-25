@@ -1,0 +1,63 @@
+/*
+ * A finger, on a phone or on a tablet: 44px to aim at. A small control looks smaller, and answers
+ * around it.
+ */
+
+@media (max-width: 760px), (pointer: coarse) {
+  /* Not on :root: tokens.css sets it there, outside the layers, and would win. */
+  .ih-root {
+    --ih-control-height: var(--ih-control-height-touch);
+  }
+
+  /* Below 16px, Safari zooms in on the field that gets the focus. */
+  .ih-input :is(input, select),
+  :is(.ih-input--button, .ih-input--combo) {
+    font-size: 16px;
+  }
+
+  .ih-seg button,
+  .ih-btn--small,
+  .ih-filter button {
+    min-height: 40px;
+  }
+  .ih-btn--small.ih-btn--square {
+    width: 40px;
+  }
+  .ih-seg button,
+  .ih-filter button {
+    position: relative;
+  }
+  :is(.ih-btn--small, .ih-seg button, .ih-filter button)::after {
+    content: "";
+    position: absolute;
+    inset: -3px -1px;
+  }
+  .ih-btn--small.ih-btn--square::after {
+    inset: -3px;
+  }
+
+  .ih-check {
+    min-width: 44px;
+  }
+  :is(.ih-check, .ih-setting) {
+    min-height: 44px;
+  }
+  .ih-slider input {
+    height: 44px;
+  }
+  .ih-card-place > .ih-card__move {
+    right: 0;
+    bottom: 4px;
+  }
+  .ih-card__move button:focus-visible {
+    outline-offset: -4px;
+  }
+  /* Seven days side by side, even on the narrowest phone. */
+  .ih-day {
+    width: min(44px, calc((100vw - 44px) / 7));
+    height: 44px;
+  }
+  .ih-calendar table {
+    border-spacing: 0;
+  }
+}

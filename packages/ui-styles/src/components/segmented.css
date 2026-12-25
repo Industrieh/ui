@@ -1,0 +1,72 @@
+/* Segmented: two to four choices, side by side. */
+
+.ih-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.ih-seg button {
+  flex: 1;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--ih-radius-inner);
+  background: none;
+  color: var(--ih-muted);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color var(--ih-fast),
+    color var(--ih-fast);
+}
+@media (hover: hover) {
+  .ih-seg button:hover {
+    color: var(--ih-ink);
+  }
+}
+.ih-seg button[aria-pressed="true"] {
+  border-color: var(--ih-control);
+  background: var(--ih-selected);
+  color: var(--ih-ink);
+}
+/* Side by side: outside, the ring would cover the outline of the next one. */
+.ih-seg button:focus-visible {
+  outline-offset: -2px;
+}
+.ih-seg__n {
+  margin-left: 3px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ih-seg--framed {
+  padding: 2px;
+  border: 1px solid var(--ih-line);
+  border-radius: var(--ih-radius-control);
+  background: var(--ih-head);
+}
+.ih-seg--plain button {
+  flex: none;
+  min-height: 32px;
+}
+/* A text only. The first one lines up with what is above. */
+.ih-seg--filter {
+  margin-left: -10px;
+}
+.ih-seg--filter button {
+  flex: none;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  font-size: 15px;
+}
+@media (hover: hover) {
+  .ih-seg--filter button:hover {
+    background: var(--ih-button-hover);
+  }
+}
+.ih-seg--filter button[aria-pressed="true"] {
+  background: none;
+  font-weight: 600;
+}

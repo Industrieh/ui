@@ -15,8 +15,9 @@ export function useFormat(): Format {
     number,
     withUnit: (value, unit) => {
       if (!unit) return number(value)
-      const gap = unit === '%' && !locale.startsWith('fr') ? '' : '\u00A0'
-      return `${number(value)}${gap}${unit}`
+      // Each language has its own way with this one: a space or none, after the number or before.
+      if (unit === '%') return value.toLocaleString(locale, { style: 'unit', unit: 'percent' })
+      return `${number(value)}\u00A0${unit}`
     },
   }
 }

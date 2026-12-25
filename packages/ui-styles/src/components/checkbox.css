@@ -1,0 +1,51 @@
+/* Checkbox: the box is the `<input>` itself, its mark is drawn inside. */
+
+.ih-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 24px;
+  max-width: 100%;
+  min-height: 24px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.ih-check > span {
+  min-width: 0;
+}
+.ih-check input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid var(--ih-control);
+  border-radius: 5px;
+  background: var(--ih-well);
+  cursor: pointer;
+}
+.ih-check input:is(:checked, :indeterminate) {
+  border-color: var(--ih-action);
+  background: var(--ih-action);
+}
+/* Two sides of a rectangle, turned: a check mark. */
+.ih-check input:checked::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  margin-top: -3px;
+  border: solid var(--ih-on-action);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+.ih-check input:indeterminate::after {
+  content: "";
+  width: 8px;
+  height: 2px;
+  margin: 0;
+  border: 0;
+  background: var(--ih-on-action);
+  transform: none;
+}

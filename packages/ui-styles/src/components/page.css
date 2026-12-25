@@ -1,0 +1,57 @@
+/* Page: the width, the margins, then the title and its action. */
+
+.ih-page {
+  max-width: var(--ih-page-width);
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+}
+.ih-page__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  margin-bottom: 16px;
+}
+.ih-page__title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+.ih-page__title > * {
+  max-width: 100%;
+}
+:is(.ih-page h1, .ih-page__title > h2) {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.ih-page__title > .ih-muted {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ih-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+/* The button that skips a bar brings the focus here: nothing to press, so no ring. */
+:is(.ih-page, .ih-page h1, .ih-launch__text > h1):focus {
+  outline: 0;
+}
+
+/* `wide`: a workspace, whose content fills the height. */
+.ih-page--wide {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1800px;
+  padding-bottom: 24px;
+}
+.ih-page--wide > .ih-page__head {
+  flex: none;
+}

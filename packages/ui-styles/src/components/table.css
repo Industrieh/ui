@@ -1,0 +1,50 @@
+/* A table, for an app to put on its own `<table>`: `.ih-table`, in a flush Box. */
+
+.ih-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+.ih-table :is(th, td) {
+  height: 49px;
+  padding: 0 0 0 16px;
+  border-bottom: 1px solid var(--ih-line);
+  font-weight: 400;
+}
+.ih-table :is(th, td):last-child {
+  padding-right: 16px;
+  text-align: right;
+}
+.ih-table :is(tbody th, td) {
+  white-space: nowrap;
+}
+.ih-table tbody th {
+  font-weight: 500;
+}
+.ih-table thead th {
+  height: 40px;
+  background: var(--ih-head);
+  color: var(--ih-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.ih-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+@media (hover: hover) {
+  .ih-table tbody tr:hover {
+    background: var(--ih-hover);
+  }
+}
+.ih-table td {
+  font-variant-numeric: tabular-nums;
+}
+/* Numbers to compare: their last digits line up. On the title of the column and on its cells. */
+.ih-table .ih-number {
+  text-align: right;
+}
+/* A wide table scrolls in its box: cut, its last columns would be lost on a phone or zoomed in. */
+.ih-box__body:has(> .ih-table) {
+  overflow-x: auto;
+}

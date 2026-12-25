@@ -1,0 +1,25 @@
+/* Tag: a short word. In a state, its background and its outline are a `.ih-fill-…` of `fill.css`. */
+
+.ih-tag {
+  display: inline-block;
+  padding: 0 9px;
+  border: 1px solid var(--ih-button-line);
+  border-radius: var(--ih-radius-tag);
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--ih-muted);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ih-tag.ih-fill-ok {
+  color: var(--ih-ok);
+}
+.ih-tag.ih-fill-warn {
+  color: var(--ih-warn);
+}
+.ih-tag.ih-fill-danger {
+  color: var(--ih-danger);
+}

@@ -1,0 +1,36 @@
+/* Toast: a message above the page, at the bottom. */
+
+.ih-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 5px 5px 5px 14px;
+  border: 1px solid var(--ih-button-line);
+  border-radius: var(--ih-radius-notice);
+  background: var(--ih-button);
+  color: var(--ih-ink);
+  font: 400 15px/1.45 var(--ih-font-sans);
+  box-shadow: var(--ih-shadow);
+  transform: translateX(-50%);
+}
+.ih-toast--inline {
+  position: static;
+  max-width: 100%;
+  transform: none;
+}
+.ih-toast__text {
+  min-width: 0;
+  margin: 0 8px 0 6px;
+  overflow-wrap: anywhere;
+}
+.ih-toast__action {
+  color: var(--ih-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

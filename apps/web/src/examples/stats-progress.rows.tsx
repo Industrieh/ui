@@ -1,7 +1,10 @@
 import { Box, Progress } from '@industrieh/ui-react'
 
 // The bar stays gray while all is well. It only takes a color below a threshold.
-const tone = (left: number) => (left < 20 ? 'danger' : left < 40 ? 'warn' : 'muted')
+function toneOf(left: number) {
+  if (left < 20) return 'danger'
+  return left < 40 ? 'warn' : 'muted'
+}
 
 const DISKS = [
   { name: 'atlas-1', left: 92, limit: 100 },
@@ -31,7 +34,7 @@ export default function ProgressRowsExample() {
                     size="small"
                     total={100}
                     limit={d.limit}
-                    parts={[{ value: d.left, tone: tone(d.left) }]}
+                    parts={[{ value: d.left, tone: toneOf(d.left) }]}
                     // The share is written next to the bar. Its ceiling is not.
                     label={d.limit < 100 ? `Can be repaired up to ${d.limit}%` : ''}
                   />

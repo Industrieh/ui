@@ -58,6 +58,6 @@ export const icons = {
   'shape-dot': 'M8 4.2a3.8 3.8 0 1 0 0 7.6a3.8 3.8 0 0 0 0-7.6',
   'shape-diamond': 'M8 2L14 8L8 14L2 8ZM8 7.2a.8.8 0 1 0 0 1.6a.8.8 0 0 0 0-1.6',
 } as const
-/** Solid shapes: they tell what kind of object it is, without color. */
-export const solid: readonly string[] = ['shape-triangle', 'shape-star', 'shape-dot']
 export type IconName = keyof typeof icons
+/** The icons that are filled in. The others are drawn with a line. */
+export const solid: readonly IconName[] = ['shape-triangle', 'shape-star', 'shape-dot']

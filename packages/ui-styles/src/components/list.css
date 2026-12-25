@@ -1,0 +1,100 @@
+/* List and ListRow: an icon, a title with its detail, then a value on the right. */
+
+.ih-list {
+  list-style: none;
+  padding: 0;
+}
+.ih-row {
+  position: relative;
+  display: grid;
+  /* What is on the right takes its own width, and half of the row at most: the name keeps the rest. */
+  grid-template-columns: 16px minmax(0, 1fr) fit-content(50%);
+  gap: 2px 12px;
+  align-items: start;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--ih-line);
+  transition: background-color var(--ih-fast);
+}
+.ih-row:last-child {
+  border-bottom: 0;
+}
+.ih-row__icon {
+  padding-top: 4px;
+}
+.ih-row__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.ih-row__title > * {
+  max-width: 100%;
+}
+.ih-row__detail,
+.ih-row__aside {
+  color: var(--ih-muted);
+  font-size: 14px;
+}
+.ih-row__aside {
+  padding-top: 2px;
+  text-align: right;
+}
+
+/* The link of the name covers its row, which shows the focus in its place. */
+.ih-row__name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.ih-row__name a:focus-visible {
+  outline: 0;
+}
+.ih-row:has(.ih-row__name a:focus-visible) {
+  outline: 2px solid var(--ih-ink);
+}
+/* Whatever else can be pressed in the row is above that link. */
+:where(
+  .ih-row :is(a, button, label, input, select, summary, textarea, [tabindex]):not(.ih-row__name a)
+) {
+  position: relative;
+}
+/*
+ * What comes before it in the name, a check box to select the row, needs a number for that. The name
+ * keeps the number to itself: a header that stays in place would go under the check box.
+ */
+.ih-row__name:has(:is(button, label) ~ a) {
+  isolation: isolate;
+}
+.ih-row__name :is(button, label):has(~ a) {
+  z-index: 1;
+}
+@media (hover: hover) {
+  .ih-row__name a:hover {
+    text-decoration: underline;
+  }
+  /* Only a row that leads somewhere answers the mouse. */
+  .ih-row:has(.ih-row__name a):hover {
+    background: var(--ih-hover);
+  }
+}
+
+/* Without a detail: a single line. */
+.ih-row--compact {
+  align-items: center;
+  min-height: 46px;
+  padding-block: 6px;
+}
+.ih-row--compact .ih-row__title {
+  font-size: 15px;
+  font-weight: 400;
+}
+.ih-row--compact :is(.ih-row__icon, .ih-row__aside) {
+  padding-top: 0;
+}
+/* Without an icon. */
+.ih-row--plain,
+.ih-row--plain.ih-row--compact {
+  grid-template-columns: minmax(0, 1fr) fit-content(50%);
+}

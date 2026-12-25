@@ -1,0 +1,172 @@
+import { expect, test } from 'bun:test'
+import { readdirSync } from 'node:fs'
+import { join } from 'node:path'
+
+import { componentFiles, componentsCss, readRules, type CssRule } from '../scripts/components.ts'
+import { tokensCss } from '../scripts/themes.ts'
+import design from '../tokens.json'
+
+const css = componentsCss()
+const rules = readRules(css)
+const tokens = readRules(tokensCss())
+
+const under = (rule: CssRule, query: string) => rule.conditions.some((c) => c.includes(query))
+
+/** What a rule sets for a property. */
+const valueOf = (rule: CssRule, property: string) =>
+  rule.declarations.find(([name]) => name === property)?.[1]
+
+/** Where the rule of a selector is in the sheet, or -1. */
+const placeOf = (selector: string) => rules.findIndex((rule) => rule.selector === selector)
+
+const classesOf = (rule: CssRule) => rule.selector.match(/\.ih-[\w-]+/g) ?? []
+
+/** A rule for a reader who asked for more contrast. */
+const isAdapted = (rule: CssRule) =>
+  under(rule, 'prefers-contrast: more') || under(rule, 'forced-colors: active')
+
+/** The color of the system that a token becomes in a high contrast theme, by variable. */
+const forcedColors = new Map(
+  tokens
+    .filter((rule) => under(rule, 'forced-colors: active'))
+    .flatMap((rule) => rule.declarations)
+    .map(([name, value]) => [`var(${name})`, value.replace(' !important', '')]),
+)
+
+test('every file is in the list, once, and the wishes of the reader come last', () => {
+  const src = join(import.meta.dirname, '../src')
+  const written = readdirSync(src, { recursive: true, encoding: 'utf8' })
+    .filter((file) => file.endsWith('.css') && file !== 'components.css')
+    .map((file) => `./${file}`)
+  expect(componentFiles().toSorted()).toEqual(written.toSorted())
+  expect(componentFiles().slice(-4)).toEqual([
+    './touch.css',
+    './phone.css',
+    './motion.css',
+    './contrast.css',
+  ])
+})
+
+// They weigh the same: only the order says which outline is drawn.
+test('the colors of a state come after the component they are on', () => {
+  for (const component of ['.ih-tag', '.ih-notice']) {
+    expect(placeOf(component)).toBeGreaterThan(-1)
+    expect(placeOf('.ih-fill-ok')).toBeGreaterThan(placeOf(component))
+  }
+})
+
+test('the rules of a style sheet are read with their conditions', () => {
+  const sheet = '@import "a";.x,.y{a:b;c: d:e}/* } */@media (width<9px){@container (x){.z{a : b}}}'
+  expect(readRules(sheet)).toEqual([
+    {
+      conditions: [],
+      selector: '.x,.y',
+      declarations: [
+        ['a', 'b'],
+        ['c', 'd:e'],
+      ],
+    },
+    {
+      conditions: ['@media (width<9px)', '@container (x)'],
+      selector: '.z',
+      declarations: [['a', 'b']],
+    },
+  ])
+})
+
+// There, the system paints a band behind each text, in the color of the page: a text written on
+// Highlight is lost, and one on a white pill is ugly. Its element refuses the band, or drops the
+// background.
+test('in a high contrast theme, no text sits on a background of its own by accident', () => {
+  const full = rules
+    .filter((rule) => !isAdapted(rule) && valueOf(rule, 'color'))
+    .filter((rule) => {
+      // The system replaces a color of ours by the one of the page, and keeps its own ones.
+      const system = forcedColors.get(valueOf(rule, 'background') ?? '') ?? 'Canvas'
+      return system !== 'Canvas'
+    })
+    .flatMap((rule) => classesOf(rule)[0] ?? [])
+    .filter((name) => name !== '.ih-root')
+  expect(full).toContain('.ih-btn--primary')
+  expect(full).toContain('.ih-counter')
+
+  const handled = new Set(
+    rules
+      .filter(isAdapted)
+      .filter(
+        (rule) =>
+          valueOf(rule, 'forced-color-adjust') === 'none' || valueOf(rule, 'background') === 'none',
+      )
+      .flatMap(classesOf),
+  )
+  expect(full.filter((name) => !handled.has(name))).toEqual([])
+})
+
+// What is on is painted in Highlight there, and a ring of the usual color is lost on it.
+test('in a high contrast theme, the focus is seen on what is on', () => {
+  const forced = rules.filter((rule) => under(rule, 'forced-colors: active'))
+  const setting = (property: string, value: string) =>
+    forced.filter((rule) => valueOf(rule, property) === value).flatMap(classesOf)
+
+  // Highlight is how the first two show the focus, and the ring of a day is outside of it.
+  const without = new Set(['.ih-option', '.ih-date__part', '.ih-day'])
+  const on = setting('background', 'Highlight').filter((name) => !without.has(name))
+  const seen = new Set(setting('outline-color', 'HighlightText'))
+  expect(on).toContain('.ih-wtab--on')
+  expect(on.filter((name) => !seen.has(name))).toEqual([])
+})
+
+// Only the tokens know the themes: without data-theme, an app follows the one of the computer.
+test('no component asks which theme is on', () => {
+  expect(css).not.toContain('data-theme')
+})
+
+test('nothing is forced on an app, except to stop what moves', () => {
+  const forced = rules.filter((rule) =>
+    rule.declarations.some(([, value]) => value.includes('!important')),
+  )
+  expect(forced).not.toEqual([])
+  expect(forced.filter((rule) => !under(rule, 'prefers-reduced-motion: reduce'))).toEqual([])
+})
+
+/** 15px in `400 15px/1.45 var(--ih-font-sans)`, and in `min(56px, 22cqi)`, 56px: the largest. */
+const pixelsIn = (value?: string) => value?.match(/\d+px/)?.[0]
+
+// The styles write them in full: this is what keeps them in step with the tokens.
+test('the texts have the sizes of the tokens, and no other', () => {
+  const wanted = design.type.groups.flatMap((group) => group.styles.map((style) => style.fontSize))
+  const written = rules.flatMap((rule) => {
+    const size = valueOf(rule, 'font-size')
+    return pixelsIn(size) ?? size ?? pixelsIn(valueOf(rule, 'font')) ?? []
+  })
+  expect([...new Set(written)].toSorted()).toEqual(wanted.toSorted())
+})
+
+test('every variable in use exists', () => {
+  // A component gives them on its element: they depend on its props.
+  const given = ['--ih-filled', '--ih-columns', '--ih-letters', '--ih-x']
+  const defined = new Set([
+    ...given,
+    ...[...tokens, ...rules].flatMap((rule) => rule.declarations.map(([name]) => name)),
+  ])
+  const used = [...css.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]!)
+  // React Aria gives this one, on what a field opens.
+  expect(used.filter((name) => !defined.has(name) && name !== '--trigger-width')).toEqual([])
+})
+
+test('a variable of a component starts with --ih-, like the tokens', () => {
+  const set = rules.flatMap((rule) => rule.declarations.map(([name]) => name))
+  expect(set.filter((name) => name.startsWith('--') && !name.startsWith('--ih-'))).toEqual([])
+})
+
+// The gallery cannot show it: there, everything is inside the `ih-root` of the page.
+test('an ih-root counts its own padding in its width: a list that opens is one', () => {
+  const sized = rules.filter((rule) => valueOf(rule, 'box-sizing') === 'border-box')
+  expect(sized.flatMap((rule) => rule.selector.split(','))).toContain('.ih-root')
+})
+
+test('on a phone, the controls are taller', () => {
+  const touch = rules.filter((rule) => under(rule, 'pointer: coarse'))
+  const root = touch.find((rule) => rule.selector === '.ih-root')
+  expect(root && valueOf(root, '--ih-control-height')).toBe('var(--ih-control-height-touch)')
+})

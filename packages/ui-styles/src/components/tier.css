@@ -1,0 +1,28 @@
+/* Tier: as many tall marks as the level. */
+
+.ih-tier {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.ih-tier__name {
+  min-width: 12px;
+  font-weight: 500;
+}
+.ih-tier__marks {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.ih-tier__marks span {
+  width: 4px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ih-control);
+}
+.ih-tier__marks .ih-tier__on {
+  height: 12px;
+  background: var(--ih-ink);
+}

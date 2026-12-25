@@ -1,0 +1,91 @@
+/* A narrow screen: smaller margins, one column, and what does not fit goes below or away. */
+
+@media (max-width: 760px) {
+  .ih-input .ih-kbd {
+    display: none;
+  }
+
+  .ih-page {
+    padding: 16px 12px 28px;
+  }
+  .ih-page__title {
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+
+  .ih-appbar__top {
+    padding: 0 12px;
+  }
+  /* The search of the bar goes below, over the whole width. */
+  :is(.ih-appbar__top, .ih-appbar--compact):has(.ih-field:not(.ih-dialog *, .ih-drawer *)) {
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+  :is(.ih-appbar__top, .ih-appbar--compact)
+    > .ih-appbar__actions:has(.ih-field:not(.ih-dialog *, .ih-drawer *)) {
+    display: contents;
+  }
+  :is(.ih-appbar__top, .ih-appbar--compact) > :is(.ih-appbar__home, .ih-nav) {
+    margin-right: auto;
+  }
+  .ih-appbar__actions .ih-field:not(.ih-dialog *, .ih-drawer *) {
+    order: 1;
+    flex: 1 1 100%;
+    width: auto;
+    padding-bottom: 8px;
+  }
+  .ih-appbar--compact {
+    padding-right: 12px;
+  }
+  .ih-appbar--compact .ih-field:not(.ih-dialog *, .ih-drawer *) {
+    margin: 8px 0 0 12px;
+  }
+
+  .ih-nav,
+  .ih-appbar > .ih-nav {
+    gap: 0;
+    padding: 0 4px;
+  }
+  .ih-nav > * {
+    min-height: 44px;
+    padding: 0 9px;
+  }
+  .ih-nav .ih-icon {
+    display: none;
+  }
+  .ih-nav--tabs {
+    padding: 0;
+  }
+
+  /* In a row with an icon and a detail, what is on the right goes below them. */
+  .ih-row:not(.ih-row--compact, .ih-row--plain) {
+    grid-template-columns: 16px minmax(0, 1fr);
+  }
+  .ih-row:not(.ih-row--compact, .ih-row--plain) > .ih-row__aside {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .ih-stats > li > * {
+    padding: 12px;
+  }
+  .ih-stats__name {
+    gap: 6px;
+  }
+
+  /* The bar has two rows there. */
+  :where(.ih-root:has(.ih-savebar)) :where(a, button, input, select, textarea, [tabindex]) {
+    scroll-margin-bottom: 132px;
+  }
+
+  .ih-launch__text {
+    padding: 20px 16px 0;
+  }
+
+  .ih-horizon__wide {
+    display: none;
+  }
+  .ih-horizon__narrow {
+    display: block;
+  }
+}

@@ -1,0 +1,143 @@
+/* Field, and the frame it shares with Select, Combobox and DateField. */
+
+.ih-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.ih-field__label {
+  font-weight: 500;
+}
+.ih-field__note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ih-muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.ih-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--ih-control-height);
+  padding: 0 12px;
+  border: 1px solid var(--ih-control);
+  border-radius: var(--ih-radius-control);
+  background: var(--ih-well);
+  color: var(--ih-ink);
+}
+/*
+ * A high contrast theme drops the shadows and colors the transparent outlines: the ring is there for
+ * everyone.
+ */
+.ih-input:focus-within {
+  border-color: var(--ih-ink);
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 1px var(--ih-ink);
+}
+.ih-input > .ih-icon {
+  color: var(--ih-muted);
+}
+.ih-input :is(input, select) {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  /* As high as the frame, less its border. */
+  height: calc(var(--ih-control-height) - 2px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  appearance: none;
+}
+.ih-input input::placeholder {
+  color: var(--ih-muted);
+  opacity: 1;
+}
+
+.ih-field--error .ih-input {
+  border-color: var(--ih-danger);
+}
+.ih-field--error .ih-input:is(:focus-within, :focus-visible, [aria-expanded="true"]) {
+  box-shadow: 0 0 0 2px var(--ih-ink);
+}
+.ih-field--error .ih-field__note {
+  color: var(--ih-danger);
+}
+
+/* Select: the whole frame is a button. */
+.ih-input--button {
+  padding: 0 10px 0 12px;
+  text-align: left;
+}
+.ih-input--button:focus-visible,
+.ih-input--button[aria-expanded="true"] {
+  border-color: var(--ih-ink);
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 1px var(--ih-ink);
+}
+.ih-input__value {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ih-input__value[data-placeholder] {
+  display: block;
+  color: var(--ih-muted);
+  text-overflow: ellipsis;
+}
+/* The check mark of the list says nothing here. */
+.ih-input__value .ih-option__check {
+  display: none;
+}
+
+/* Combobox and DateField: something to type, then a button that opens. */
+.ih-input--combo {
+  gap: 0;
+  padding: 0;
+}
+.ih-input--combo > :first-child {
+  padding-left: 12px;
+}
+.ih-input--combo > .ih-date {
+  padding-left: 10px;
+}
+.ih-input__open {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--ih-control-height);
+  height: calc(var(--ih-control-height) - 2px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ih-radius-inner);
+  background: none;
+  color: var(--ih-muted);
+}
+@media (hover: hover) {
+  .ih-input__open:hover {
+    color: var(--ih-ink);
+  }
+}
+.ih-input__open:focus-visible {
+  outline-offset: -3px;
+}
+
+/* After the error: a field that is off is only that. */
+.ih-input--button:disabled,
+.ih-input:has(input:disabled),
+.ih-input[data-disabled] {
+  border-color: var(--ih-line);
+  background: none;
+  color: var(--ih-muted);
+  cursor: not-allowed;
+}

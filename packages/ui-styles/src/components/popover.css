@@ -1,0 +1,81 @@
+/* What opens above the page, a menu, a list or a calendar, and the rows of a list. */
+
+.ih-pop {
+  overflow: auto;
+  min-width: 208px;
+  padding: 6px;
+  border: 1px solid var(--ih-button-line);
+  border-radius: var(--ih-radius-notice);
+  outline: 0;
+  background: var(--ih-block);
+  box-shadow: var(--ih-shadow);
+  transition: opacity var(--ih-fast);
+}
+.ih-pop:is([data-entering], [data-exiting]) {
+  opacity: 0;
+}
+/* As wide as the field that opens it. React Aria gives the width. */
+.ih-pop--field {
+  min-width: var(--trigger-width);
+}
+/* A Combobox is measured inside the outline of its field: 1px less on each side. */
+.ih-pop--combo {
+  min-width: calc(var(--trigger-width) + 2px);
+}
+
+.ih-options {
+  outline: 0;
+}
+.ih-options__line {
+  height: 1px;
+  margin: 6px -6px;
+  border: 0;
+  background: var(--ih-line);
+}
+.ih-options__empty {
+  padding: 8px 10px;
+  color: var(--ih-muted);
+  font-size: 14px;
+}
+
+.ih-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--ih-control-height);
+  padding: 0 10px;
+  border-radius: var(--ih-radius-inner);
+  outline: 0;
+  cursor: pointer;
+}
+.ih-option:is([data-focused], [data-hovered], [data-open]) {
+  background: var(--ih-button-hover);
+}
+.ih-option[data-focus-visible] {
+  outline: 2px solid var(--ih-ink);
+  outline-offset: -2px;
+}
+.ih-option[data-disabled] {
+  color: var(--ih-muted);
+  cursor: not-allowed;
+}
+.ih-option__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* It keeps its place when the row is not chosen: the texts stay aligned. */
+.ih-option__check {
+  display: flex;
+  visibility: hidden;
+}
+.ih-option[data-selected] .ih-option__check {
+  visibility: visible;
+}
+/* In the list, and in the Select once chosen. It takes the color of the state. */
+.ih-option__icon {
+  display: flex;
+  flex: none;
+}

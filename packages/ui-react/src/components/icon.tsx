@@ -1,6 +1,6 @@
 import * as React from 'react'
 
-import { icons, solid, type IconName } from '../icons'
+import { type IconName, icons, solid } from '../icons'
 
 export interface IconProps {
   /** One of the icons of the set. */
@@ -10,6 +10,7 @@ export interface IconProps {
   /** Required when the icon stands alone. */
   label?: string
 }
+
 /** An icon of the set. It takes the color of the text around it. */
 export function Icon({ name, size = 16, label }: IconProps): React.JSX.Element {
   return (

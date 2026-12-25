@@ -1,0 +1,38 @@
+/* The row of an AppBar and of Tabs: it scrolls sideways when it is too long. */
+
+.ih-nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ih-nav > * {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--ih-muted);
+  white-space: nowrap;
+  transition:
+    color var(--ih-fast),
+    border-color var(--ih-fast);
+}
+@media (hover: hover) {
+  .ih-nav > :hover {
+    border-color: var(--ih-button-line);
+    color: var(--ih-ink);
+  }
+}
+.ih-nav > :is([aria-current], [aria-selected="true"]) {
+  border-color: var(--ih-accent);
+  color: var(--ih-ink);
+  font-weight: 600;
+}
+.ih-nav > :focus-visible {
+  outline-offset: -3px;
+}

@@ -1,0 +1,25 @@
+/* Logo, or the one of an app at the same size, with a name on its right. */
+
+.ih-logo {
+  display: block;
+  flex: none;
+}
+.ih-mark {
+  display: flex;
+  flex: none;
+}
+.ih-mark > img,
+.ih-mark > svg {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 100%;
+}
+.ih-brand {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}

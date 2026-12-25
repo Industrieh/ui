@@ -1,0 +1,43 @@
+/*
+ * Filters: states to count, one of which can be chosen. The text of the first one lines up with what
+ * is above.
+ */
+
+.ih-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-left: -11px;
+}
+.ih-filter button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--ih-control-height-small);
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--ih-radius-inner);
+  background: none;
+  color: var(--ih-muted);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color var(--ih-fast),
+    color var(--ih-fast);
+}
+@media (hover: hover) {
+  .ih-filter button:hover {
+    background: var(--ih-button-hover);
+    color: var(--ih-ink);
+  }
+}
+.ih-filter button[aria-pressed="true"] {
+  border-color: var(--ih-control);
+  background: var(--ih-selected);
+  color: var(--ih-ink);
+}
+/* Side by side: outside, the ring would cover the outline of the next one. */
+.ih-filter button:focus-visible {
+  outline-offset: -2px;
+}

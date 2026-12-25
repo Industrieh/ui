@@ -1,0 +1,30 @@
+/* Notice: a message in the page. Its colors are the `.ih-fill-…` of `fill.css`. */
+
+.ih-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 44px;
+  padding: 10px 12px 10px 16px;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: var(--ih-radius-notice);
+  color: var(--ih-ink);
+}
+.ih-notice__body {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.ih-notice__body > span {
+  padding-top: 3px;
+}
+.ih-notice__body > p {
+  min-width: 0;
+}
+.ih-notice strong {
+  font-weight: 600;
+}

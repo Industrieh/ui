@@ -8,22 +8,28 @@ export interface AvatarProps {
   name?: string
 }
 
+/** The first letters of the first two words. */
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    // Spread, a word gives whole characters: `word[0]` would cut an emoji in half.
+    .flatMap((word) => [...word].slice(0, 1))
+    .slice(0, 2)
+    .join('')
+    .toUpperCase()
+
 /** A person, by their initials. Never a random color. */
-export function Avatar({ name }: AvatarProps): React.JSX.Element {
+export function Avatar({ name = '' }: AvatarProps): React.JSX.Element {
   const labels = useLabels()
+  const label = name || labels.nobody
   return (
     <span
       role="img"
-      aria-label={name || labels.nobody}
-      title={name || labels.nobody}
+      aria-label={label}
+      title={label}
       className={cx('ih-avatar', !name && 'ih-avatar--none')}
     >
-      {name
-        ?.split(/\s+/)
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((m) => m[0].toUpperCase())
-        .join('')}
+      {name && initials(name)}
     </span>
   )
 }

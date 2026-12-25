@@ -76,6 +76,7 @@ A share on every row of a list, like the health of an item, is a number with a s
 - Five sizes are enough: `figure` 56, `page-title` 24, `block-title` 16, `body` 15, `detail` 14. `tag` (13) is for tags and counters only.
 - Sentence case everywhere. No spaced-out capitals and no small label above a title.
 - Numbers aligned in a column use `font-variant-numeric: tabular-nums`.
+- A word longer than its line, an address or a hash, is cut in two rather than going out of its box. A number never is. What has to stay on one line, like the name of a tab or of a column, is short.
 
 ## Shape and space
 
@@ -96,14 +97,14 @@ A share on every row of a list, like the health of an item, is a number with a s
 
 ## Accessibility
 
-Every component follows WCAG 2.2, level AA, and a new one has to. The tests run axe on every example and measure every pair of colors. What they cannot see is here.
+Every component follows WCAG 2.2, level AA, and a new one has to. The tests run axe on every example, and measure every color of text on every background and every mark on what is around it. What they cannot see is here.
 
 - **Contrast**: 4.5:1 for a text, 3:1 for what you must see to use a control or to read a bar: the outline of a field (`control`), the mark of what is on, each part of a `Progress`. `line` and `button-line` only separate things: nothing is told by them alone.
 - **Color never comes alone.** A word, an icon, a height or a count says the same thing. When the icon is all there is, its `label` says it: "To check".
-- **Keyboard**: Tab reaches everything, in the order of the page. The focus is never lost: what closes gives it back, and what covers it closes with Escape.
+- **Keyboard**: Tab reaches everything, in the order of the page. The focus is never lost: what closes gives it back, and what covers it closes with Escape. A key pressed with Ctrl, Alt or Cmd is left to the browser: Alt and an arrow go back to the page before.
 - **Pointer**: 24px to aim at, 44px for a finger. What is dragged can also be moved without dragging, with the arrow keys and from a menu.
 - **Said out loud**: what appears far from where the reader is, like an error, a toast or a save bar, is announced, without moving the focus. A name starts with the words on the screen.
-- **Time**: a message with a button stays 20 seconds at least. Better: it stays until it is closed.
+- **Time**: a message with a button stays 20 seconds at least. It waits while the pointer or the focus is on it, and for whoever is in another window. Better: it stays until it is closed.
 - **Zoom**: a page read at 400% is a page of 320px. What a computer shows is on a phone too, laid out in another way, or one tap away. A wide table, a board or a tree scrolls inside its box. What the keyboard reaches there is shown whole, and a row of tabs shows its current one.
 - **What the reader asks of the computer wins**, over the theme and over the accent: less motion, more contrast, a high contrast theme. The tokens answer for every component. With more contrast no text is gray, and a pale background becomes an outline: dashed for what is off or outside a filter.
 - **Only the tokens know the theme.** A rule that starts with `[data-theme=light]` misses the apps that follow the computer.
@@ -147,7 +148,7 @@ Everything sits in an `ih-window`, as tall as the window.
 4. With no open project, `Launch` and the list of recent projects.
 5. Plan for 800px wide: columns stack on top of each other.
 
-The Orbit mockups, linked from [the log](LOGS.md#mockups), show the expected result.
+Each piece runs on its page of the site: [WindowBar](https://industrieh.github.io/ui/#/components/window-bar), [Launch](https://industrieh.github.io/ui/#/components/launch), [Tree](https://industrieh.github.io/ui/#/components/tree).
 
 ### Keyboard
 

@@ -1,0 +1,164 @@
+import * as React from 'react'
+import { expect, test } from 'vitest'
+
+import { componentsCss, readRules } from '../../ui-styles/scripts/components.ts'
+import { Launch, WindowBar } from '../src/desktop'
+import {
+  Accordion,
+  AppBar,
+  Board,
+  Box,
+  Button,
+  Dialog,
+  Drawer,
+  EmptyState,
+  Field,
+  Figure,
+  ListRow,
+  Notice,
+  Page,
+  SaveBar,
+  Section,
+  Setting,
+  Stats,
+  Switch,
+  Tabs,
+  Toast,
+} from '../src/index'
+import { show } from './show'
+
+const no = () => {}
+
+/** Every component that takes content from the app, with this content in each of its places. */
+const PLACES: Record<string, (it: React.ReactNode) => React.ReactNode> = {
+  Accordion: (it) => (
+    <Accordion
+      defaultValue="a"
+      items={[{ id: 'a', title: it, detail: it, aside: it, content: it }]}
+    />
+  ),
+  AppBar: (it) => <AppBar name="shop">{it}</AppBar>,
+  'AppBar compact': (it) => (
+    <AppBar name="shop" compact>
+      {it}
+    </AppBar>
+  ),
+  Board: (it) => <Board label="Board" columns={[{ id: 'a', label: 'A', aside: it }]} cards={[]} />,
+  Box: (it) => (
+    <Box title={it} aside={it} footer={it}>
+      {it}
+    </Box>
+  ),
+  'Box screen': (it) => <Box screen>{it}</Box>,
+  Dialog: (it) => (
+    <Dialog inline open onClose={no} title="Dialog" actions={it}>
+      {it}
+    </Dialog>
+  ),
+  Drawer: (it) => (
+    <Drawer inline open onClose={no} title={it} footer={it}>
+      {it}
+    </Drawer>
+  ),
+  EmptyState: (it) => (
+    <EmptyState title="Nothing" action={it}>
+      {it}
+    </EmptyState>
+  ),
+  Figure: (it) => <Figure value={1} label={it} trend={it} />,
+  Launch: (it) => (
+    <Launch title={it} text={it}>
+      {it}
+    </Launch>
+  ),
+  ListRow: (it) => <ListRow title={it} tags={it} detail={it} aside={it} />,
+  Notice: (it) => (
+    <Notice title={it} action={it}>
+      {it}
+    </Notice>
+  ),
+  Page: (it) => (
+    <Page title="Page" note={it} action={it}>
+      {it}
+    </Page>
+  ),
+  SaveBar: (it) => (
+    <SaveBar onDiscard={no} onSave={no}>
+      {it}
+    </SaveBar>
+  ),
+  Section: (it) => <Section title={it}>{it}</Section>,
+  Setting: (it) => (
+    <Setting title="Setting" hint={it}>
+      {it}
+    </Setting>
+  ),
+  Stats: (it) => <Stats label="Stats" items={[{ label: 'A', value: it }]} />,
+  Switch: (it) => <Switch>{it}</Switch>,
+  Tabs: (it) => <Tabs label="Tabs" items={[{ id: 'a', label: 'A', content: it }]} />,
+  Toast: (it) => <Toast onClose={no}>{it}</Toast>,
+  WindowBar: (it) => (
+    <WindowBar tabs={[]} value={null} addLabel="Open">
+      {it}
+    </WindowBar>
+  ),
+}
+
+/** What an app writes by itself: every tag that a rule can reach by its name. */
+const TAGS = `
+  <h1></h1><h2></h2><h3></h3><h4></h4><p><strong></strong><b></b><i></i><em></em><span></span></p>
+  <strong></strong><b></b><i></i><span></span><a href="#"></a><button></button><div></div>
+  <ul><li><a href="#"></a></li><li><button></button></li></ul>
+  <label><input></label><select></select><textarea></textarea><svg><path /><circle /></svg>
+`
+
+/** The components of a dialog that opens from there. */
+const opened = () => {
+  const { container, unmount } = show(
+    <Dialog open onClose={no} title="Rename" actions={<Button>Save</Button>}>
+      <Field label="Name" hint="Short" error="Too long" />
+      <Setting title="Public" hint="On the site">
+        <Switch bare>Public</Switch>
+      </Setting>
+      <Section title="More">Nothing</Section>
+    </Dialog>,
+  )
+  // Closed: what a component says out loud goes to the dialog that is open.
+  const html = container.innerHTML.replace(' open=""', '')
+  unmount()
+  return html
+}
+
+/** What a component gives on purpose to what the app writes in it. */
+const WANTED = new Set([
+  // A strong word is as bold as the title.
+  '.ih-notice strong',
+  // Without a `title`, the page has the one that the app writes.
+  ':is(.ih-page h1, .ih-page__title > h2)',
+  // The details of an item: the names are gray, the values are not.
+  '.ih-drawer .ih-set__text',
+])
+
+const rules = readRules(componentsCss())
+  .map(({ selector }) => selector)
+  // The first are no element of the page. The others weigh nothing: a class of the app wins.
+  .filter((selector) => !selector.includes('::') && !selector.startsWith(':where('))
+
+/** The rules that reach what is written in a place. As text: any tag can then go anywhere. */
+const reaching = (place: (it: React.ReactNode) => React.ReactNode, html: string) => {
+  const { container, unmount } = show(
+    place(<span data-own="" dangerouslySetInnerHTML={{ __html: html }} />),
+  )
+  const own = [...container.querySelectorAll('[data-own] *')]
+  expect(own).not.toEqual([])
+  const reached = rules.filter((selector) => own.some((element) => element.matches(selector)))
+  unmount()
+  return reached
+}
+
+test.each(Object.entries(PLACES))('%s: its style stops at what it writes itself', (_, place) => {
+  for (const html of [TAGS, opened()]) {
+    const expected = new Set([...WANTED, ...reaching((it) => it, html)])
+    expect(reaching(place, html).filter((selector) => !expected.has(selector))).toEqual([])
+  }
+})

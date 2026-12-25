@@ -1,0 +1,83 @@
+/*
+ * Slider: a range `<input>`. What is set is a bar, what is left is a thin line, as strong as the
+ * outline of a field. The component gives `--ih-filled`, the part that is set. Chrome and Safari,
+ * then Firefox, each have their own names for the parts, and a rule cannot hold both.
+ */
+
+.ih-slider > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ih-slider label {
+  min-width: 0;
+  font-weight: 500;
+}
+.ih-slider output {
+  flex: none;
+  color: var(--ih-muted);
+  font-variant-numeric: tabular-nums;
+}
+.ih-slider input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.ih-slider input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, var(--ih-accent) var(--ih-filled), transparent var(--ih-filled)),
+    linear-gradient(90deg, transparent var(--ih-filled), var(--ih-control) var(--ih-filled))
+      center / 100% 2px no-repeat;
+}
+.ih-slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border: 1px solid var(--ih-control);
+  border-radius: 10px;
+  background: var(--ih-switch-knob);
+}
+
+.ih-slider input::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+      90deg,
+      transparent var(--ih-filled),
+      var(--ih-control) var(--ih-filled)
+    )
+    center / 100% 2px no-repeat;
+}
+.ih-slider input::-moz-range-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ih-accent);
+}
+.ih-slider input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--ih-control);
+  border-radius: 10px;
+  background: var(--ih-switch-knob);
+}
+
+/* The ring goes around the handle, not around the whole line. */
+.ih-slider input:focus-visible {
+  outline: 0;
+}
+.ih-slider input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--ih-ink);
+  outline-offset: 2px;
+}
+.ih-slider input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--ih-ink);
+  outline-offset: 2px;
+}

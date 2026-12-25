@@ -18,7 +18,7 @@
     "fmt:check": "oxfmt --check",
     "check": "bun run build && bun run fmt:check && bun run lint && bun run typecheck && bun run test",
     "docs:review": "bun run apps/web/scripts/reviews.ts",
-    "design-system": "bun run apps/web/scripts/design-system.ts",
+    "design-system": "bun run apps/web/scripts/design-system/build.ts",
     "changeset": "changeset",
     "changeset:status": "changeset status",
     "changeset:version": "changeset version && bun run scripts/relock.ts && oxfmt",

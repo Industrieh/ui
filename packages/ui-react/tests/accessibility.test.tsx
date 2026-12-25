@@ -12,11 +12,15 @@ import {
   Checkbox,
   Combobox,
   DateField,
+  Dial,
   Dialog,
   Drawer,
   Field,
+  Horizon,
+  Icon,
   List,
   ListRow,
+  Logo,
   Notice,
   Page,
   Progress,
@@ -29,6 +33,7 @@ import {
   Switch,
   Tabs,
   Toast,
+  Tooltip,
   Tree,
 } from '../src/index'
 import { show } from './show'
@@ -36,6 +41,8 @@ import { show } from './show'
 /** What screen readers are told outside of the page, politely or right away. */
 const said = (politeness: 'polite' | 'assertive' = 'polite') =>
   document.querySelector(`body > .ih-hidden[aria-live=${politeness}]`)?.textContent ?? ''
+
+const timesSaid = (words: string) => said().split(words).length - 1
 
 const button = (name: string | RegExp) => screen.getByRole('button', { name })
 const drawer = () => screen.queryByRole('complementary', { name: 'Ticket 44' })
@@ -47,7 +54,7 @@ const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms))
 /** Four items, for a row that has room for one and a half. */
 const NAMES = ['One', 'Two', 'Three', 'Four']
 const pages = (current: string) => (
-  <AppBar nav={NAMES.map((label) => ({ label, current: label === current }))} />
+  <AppBar nav={NAMES.map((label) => ({ label, href: `/${label}`, current: label === current }))} />
 )
 const projects = (current: string | null) => (
   <WindowBar
@@ -83,14 +90,43 @@ function MovingCard() {
   )
 }
 
+const question = (open: boolean, onClose = () => {}) => (
+  <Dialog open={open} onClose={onClose} title="Leave?" actions={<Button>Stay</Button>} />
+)
+/** A Dialog, and the question that opens above it although it is written before. */
+const editing = (leaving: boolean) => (
+  <>
+    {question(leaving)}
+    <Dialog open title="Edit shop" onClose={() => {}} actions={<Button>Save</Button>} />
+    {leaving && <Toast onClose={() => {}}>Draft saved</Toast>}
+  </>
+)
+const changes = (words: string) => (
+  <SaveBar onDiscard={() => {}} onSave={() => {}}>
+    {words}
+  </SaveBar>
+)
+const details = (open: boolean, onClose: () => void) => (
+  <Drawer open={open} onClose={onClose} title="Ticket 44">
+    <Select label="Status" options={['To do', 'Done']} />
+  </Drawer>
+)
+
+/** Two fields of a page, and what opens above it. */
+const twoFields = (above: React.ReactNode) => (
+  <>
+    <Field label="Before" />
+    <Field label="After" />
+    {above}
+  </>
+)
+
 function WithDrawer() {
   const [open, set] = React.useState(false)
   return (
     <>
       <Button onClick={() => set(true)}>Open</Button>
-      <Drawer open={open} onClose={() => set(false)} title="Ticket 44">
-        Nothing
-      </Drawer>
+      {details(open, () => set(false))}
     </>
   )
 }
@@ -164,6 +200,20 @@ describe('names', () => {
     expect(document.querySelectorAll('.ih-field__label')).toHaveLength(0)
   })
 
+  test('a drawing says something, or is hidden from who cannot see it', () => {
+    show(
+      <>
+        <Icon name="search" />
+        <Icon name="search" label="Search" />
+        <Logo />
+        <Logo name="orbit" />
+      </>,
+    )
+    const names = screen.getAllByRole('img').map((drawing) => drawing.getAttribute('aria-label'))
+    expect(names).toEqual(['Search', 'industrieh'])
+    expect(document.querySelectorAll('svg[aria-hidden=true]')).toHaveLength(2)
+  })
+
   test('a color and an icon are also a word', () => {
     show(
       <>
@@ -173,6 +223,15 @@ describe('names', () => {
           <ListRow tone="ok" iconLabel="Online" title="Blog" />
           <ListRow tone="ok" iconLabel="" title="Docs, online" />
         </List>
+        <WindowBar
+          value={null}
+          addLabel="Open"
+          tabs={[
+            { id: 'shop', label: 'shop', state: 'busy' },
+            { id: 'blog', label: 'blog', state: 'error' },
+            { id: 'docs', label: 'docs' },
+          ]}
+        />
       </>,
     )
     expect(within(screen.getByRole('alert')).getByRole('img', { name: 'Failed' })).toBeTruthy()
@@ -180,6 +239,9 @@ describe('names', () => {
     expect(within(shop!).getByRole('img', { name: 'To check' })).toBeTruthy()
     expect(within(blog!).getByRole('img', { name: 'Online' })).toBeTruthy()
     expect(within(docs!).queryByRole('img')).toBeNull()
+    expect(within(button(/shop/)).getByRole('img', { name: 'Running' })).toBeTruthy()
+    expect(within(button(/blog/)).getByRole('img', { name: 'Failed' })).toBeTruthy()
+    expect(within(button('docs')).queryByRole('img')).toBeNull()
   })
 
   test('Tree: an object says what it is attached to', () => {
@@ -195,6 +257,18 @@ describe('names', () => {
     )
     expect(button('main')).toBeTruthy()
     expect(button('feat/pay, attached to main')).toBeTruthy()
+  })
+
+  test('Horizon: a value says its day, its number and what is counted', () => {
+    const data = [
+      { label: 'Mon', name: 'Monday', value: 1640 },
+      { label: 'Tue', value: 0 },
+    ]
+    show(<Horizon unit="visits" data={data} />)
+    const names = screen.getAllByRole('button').map((value) => value.getAttribute('aria-label'))
+    // Twice: on a wide screen, and on a narrow one.
+    const each = ['Mon, Monday, 1,640 visits', 'Tue, 0 visits']
+    expect(names).toEqual([...each, ...each])
   })
 
   test('SideNav: pages with an address are links, in lists named by their title', () => {
@@ -241,7 +315,37 @@ describe('keyboard', () => {
     await user.tab()
     expect(document.activeElement).toBe(button('Skip to the content'))
     await user.keyboard('{Enter}')
-    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Services' }))
+    const title = screen.getByRole('heading', { name: 'Services' })
+    expect(document.activeElement).toBe(title)
+    // It is not one more stop for the keyboard.
+    expect(title.tabIndex).toBe(-1)
+  })
+
+  test('AppBar: it goes to the content, never to a title above the bar', async () => {
+    const user = userEvent.setup()
+    show(
+      <>
+        <h1>Shop</h1>
+        <AppBar name="shop" />
+        <main>Nothing</main>
+      </>,
+    )
+    await user.tab()
+    await user.keyboard('{Enter}')
+    expect(document.activeElement).toBe(screen.getByRole('main'))
+  })
+
+  test('WindowBar: it goes to the title of a Launch too, with no Page around it', async () => {
+    const user = userEvent.setup()
+    show(
+      <>
+        <WindowBar tabs={[]} value={null} addLabel="Open a project" />
+        <Launch title="Orbit" />
+      </>,
+    )
+    await user.tab()
+    await user.keyboard('{Enter}')
+    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Orbit' }))
   })
 
   test('Tabs: arrows go around, Home and End go to the ends, Tab reaches the content', async () => {
@@ -265,16 +369,41 @@ describe('keyboard', () => {
     expect(tab()).toBe('Team')
     await user.keyboard('{Home}')
     expect(tab()).toBe('Logs')
+    await user.keyboard('{ArrowRight}')
+    expect(tab()).toBe('Alerts')
+    await user.keyboard('{ArrowLeft}')
+    expect(tab()).toBe('Logs')
     expect(document.activeElement).toBe(screen.getByRole('tab', { selected: true }))
     // One stop for the tabs, then the content, which holds nothing to reach.
     await user.tab()
     expect(document.activeElement).toBe(screen.getByRole('tabpanel', { name: 'Logs' }))
   })
 
+  test('Tabs: Tab stops on the content only when it holds nothing to reach', () => {
+    show(
+      <Tabs
+        label="Service"
+        items={[
+          { id: 'logs', label: 'Logs', content: 'No error' },
+          { id: 'team', label: 'Team', content: <Field label="Name" /> },
+          { id: 'notes', label: 'Notes', content: <textarea aria-label="Notes" disabled /> },
+        ]}
+      />,
+    )
+    const content = screen.getByRole('tabpanel')
+    const stops = ['Logs', 'Team', 'Notes', 'Logs'].map((name) => {
+      fireEvent.click(screen.getByRole('tab', { name }))
+      return content.tabIndex === 0
+    })
+    expect(stops).toEqual([true, false, true, true])
+  })
+
   test('Board: the menu of a card moves it, says it, and the focus follows', async () => {
     const user = userEvent.setup()
     show(<MovingCard />)
     await user.click(button('Move Pay'))
+    const here = await screen.findByRole('menuitem', { name: 'To do' })
+    expect(here.getAttribute('aria-disabled')).toBe('true')
     // Its name ends with the arrow key that does the same.
     await user.click(await screen.findByRole('menuitem', { name: /^Done/ }))
     expect(within(screen.getByRole('group', { name: 'Done' })).getByText('Pay')).toBeTruthy()
@@ -291,6 +420,34 @@ describe('keyboard', () => {
       />,
     )
     expect(screen.getAllByRole('button')).toHaveLength(1)
+  })
+
+  test('Stepper: every button says what it changes', () => {
+    const zoom = <Stepper label="Zoom" defaultValue={100} reset={100} />
+    const { rerender } = show(zoom)
+    const names = screen.getAllByRole('button').map((each) => each.getAttribute('aria-label'))
+    expect(names).toEqual(['Less, Zoom', 'More, Zoom', 'Back to the start, Zoom'])
+    // Only an icon: the mouse shows what the last one does.
+    expect(button('Back to the start, Zoom').title).toBe('Back to the start')
+    rerender(React.cloneElement(zoom, { resetLabel: 'Real size' }))
+    expect(button('Real size, Zoom').title).toBe('Real size')
+  })
+
+  test.each([
+    ['Stepper', Stepper],
+    ['Dial', Dial],
+  ])('%s: at each end, the button that goes further is off', (_, Setting) => {
+    const { rerender } = show(null)
+    const off = [1, 2, 3].map((value) => {
+      rerender(<Setting label="Range" min={1} max={3} value={value} />)
+      const buttons = screen.getAllByRole('button')
+      return buttons.map((each) => each.getAttribute('aria-disabled') === 'true')
+    })
+    expect(off).toEqual([
+      [true, false],
+      [false, false],
+      [false, true],
+    ])
   })
 
   test('Stepper: at its end, a button stops responding and keeps the focus', async () => {
@@ -317,6 +474,34 @@ describe('keyboard', () => {
     await user.keyboard('{Enter}')
     expect(document.activeElement).toBe(button('Sending'))
     expect(onClick).not.toHaveBeenCalled()
+  })
+
+  test.each([true, 'true'] as const)('Button: off with aria-disabled={%j}, too', (off) => {
+    const onClick = vi.fn()
+    show(
+      <Button aria-disabled={off} onClick={onClick}>
+        Send
+      </Button>,
+    )
+    fireEvent.click(button('Send'))
+    expect(button('Send').getAttribute('aria-disabled')).toBe('true')
+    expect(onClick).not.toHaveBeenCalled()
+  })
+
+  test('Button: busy, it does not send its form a second time', () => {
+    const onSubmit = vi.fn((e: React.FormEvent) => e.preventDefault())
+    const form = (busy: boolean) => (
+      <form onSubmit={onSubmit}>
+        <Button type="submit" busy={busy}>
+          Send
+        </Button>
+      </form>
+    )
+    const { rerender } = show(form(false))
+    fireEvent.click(button('Send'))
+    rerender(form(true))
+    fireEvent.click(button('Send'))
+    expect(onSubmit).toHaveBeenCalledOnce()
   })
 
   test('Dialog: opens on the action that keeps everything, and Escape asks the app', async () => {
@@ -347,11 +532,83 @@ describe('keyboard', () => {
     expect(escape.defaultPrevented).toBe(true)
   })
 
+  test('Dialog: once the app closed it, it no longer blocks the page', () => {
+    const { rerender } = show(question(true))
+    const dialog = screen.getByRole<HTMLDialogElement>('alertdialog')
+    expect(dialog.open).toBe(true)
+    rerender(question(false))
+    expect(dialog.open).toBe(false)
+  })
+
+  test('Dialog: a message goes to the last one that opened, even written before the other', async () => {
+    const { rerender } = show(editing(false))
+    rerender(editing(true))
+    const above = screen.getByRole('alertdialog', { name: 'Leave?' })
+    await waitFor(() => expect(above.textContent).toContain('Draft saved'))
+  })
+
+  test('Dialog: a message goes into the one that the app made by itself, too', async () => {
+    show(
+      <>
+        <dialog open aria-label="Edit shop" />
+        <Toast onClose={() => {}}>Draft saved</Toast>
+      </>,
+    )
+    const dialog = screen.getByRole('dialog', { name: 'Edit shop' })
+    await waitFor(() => expect(dialog.textContent).toContain('Draft saved'))
+  })
+
+  test('Dialog: a choice of files that is given up does not close it', () => {
+    const onClose = vi.fn()
+    show(
+      <Dialog open onClose={onClose} title="Send a file?" actions={<Button>Cancel</Button>}>
+        <input type="file" aria-label="File" />
+      </Dialog>,
+    )
+    fireEvent(screen.getByLabelText('File'), new Event('cancel', { bubbles: true }))
+    expect(onClose).not.toHaveBeenCalled()
+  })
+
+  test('Dialog: what opens from it is in it, since everything else is blocked', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    show(
+      <Dialog
+        open
+        onClose={onClose}
+        title="Move shop?"
+        actions={
+          <Tooltip text="Nothing is lost">
+            <Button>Keep it</Button>
+          </Tooltip>
+        }
+      >
+        <Select label="Server" options={['Paris', 'Lyon']} />
+      </Dialog>,
+    )
+    const dialog = screen.getByRole('alertdialog')
+    expect(dialog.contains(await screen.findByRole('tooltip'))).toBe(true)
+    await user.click(button(/Server/))
+    expect(dialog.contains(screen.getByRole('listbox'))).toBe(true)
+    // One Escape closes one thing, the one on top.
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('listbox')).toBeNull()
+    expect(onClose).not.toHaveBeenCalled()
+  })
+
+  test('Dialog: the app is told when the browser closes it by itself, at a second Escape', async () => {
+    const onClose = vi.fn()
+    show(question(true, onClose))
+    screen.getByRole<HTMLDialogElement>('alertdialog').close()
+    await waitFor(() => expect(onClose).toHaveBeenCalled())
+  })
+
   test('Drawer: takes the focus, closes with Escape from the page, and gives it back', async () => {
     const user = userEvent.setup()
     show(<WithDrawer />)
     await user.click(button('Open'))
     expect(document.activeElement).toBe(drawer())
+    expect(drawer()!.tabIndex).toBe(-1)
     await user.click(button('Close'))
     expect(drawer()).toBeNull()
     expect(document.activeElement).toBe(button('Open'))
@@ -361,6 +618,41 @@ describe('keyboard', () => {
     await user.keyboard('{Escape}')
     expect(drawer()).toBeNull()
     expect(document.activeElement).toBe(button('Open'))
+  })
+
+  test('Drawer: a choice made in a list opened from it is not where the focus goes back', async () => {
+    const user = userEvent.setup()
+    show(<WithDrawer />)
+    await user.click(button('Open'))
+    await user.click(button(/Status/))
+    await user.click(await screen.findByRole('option', { name: 'Done' }))
+    await waitFor(() => expect(document.activeElement).toBe(button(/Status/)))
+    await user.keyboard('{Escape}')
+    expect(drawer()).toBeNull()
+    expect(document.activeElement).toBe(button('Open'))
+  })
+
+  test.each([
+    { name: 'Toast', opened: <Toast onClose={() => {}}>Moved</Toast> },
+    { name: 'Drawer', opened: details(true, () => {}) },
+  ])('$name: closed while the reader is elsewhere, it leaves them there', ({ opened }) => {
+    const { rerender } = show(twoFields(null))
+    act(() => screen.getByRole('textbox', { name: 'Before' }).focus())
+    rerender(twoFields(opened))
+    act(() => button('Close').focus())
+    const after = screen.getByRole('textbox', { name: 'After' })
+    act(() => after.focus())
+    rerender(twoFields(null))
+    expect(document.activeElement).toBe(after)
+  })
+
+  test('Drawer: once it is closed, Escape is no longer its own', () => {
+    const onClose = vi.fn()
+    const { rerender } = show(details(true, onClose))
+    rerender(details(false, onClose))
+    // Nothing takes the key: it is left to the app.
+    expect(fireEvent.keyDown(document.body, { key: 'Escape' })).toBe(true)
+    expect(onClose).not.toHaveBeenCalled()
   })
 })
 
@@ -431,6 +723,29 @@ describe('what changes is said', () => {
     await waitFor(() => expect(said()).toContain('Email: Add an extension, like .com'))
   })
 
+  test('Field: an error that is there from the start is read with the field, and not before', () => {
+    vi.useFakeTimers()
+    show(<Field label="Phone" error="Add the code of the country" />)
+    wait(200)
+    expect(said()).not.toContain('Add the code of the country')
+    vi.useRealTimers()
+  })
+
+  test('Combobox and DateField: so are they', async () => {
+    const error = 'Choose one of the list.'
+    show(
+      <>
+        <Combobox label="Branch" options={['main']} error={error} />
+        <DateField label="End" error={error} />
+      </>,
+    )
+    for (const field of [screen.getByRole('combobox'), ...screen.getAllByRole('spinbutton')]) {
+      const notes = field.getAttribute('aria-describedby')!.split(' ')
+      expect(notes.map((id) => document.getElementById(id)?.textContent)).toContain(error)
+      expect(field.getAttribute('aria-invalid')).toBe('true')
+    }
+  })
+
   test('Slider: says its own value, once', () => {
     show(<Slider label="Volume" defaultValue={40} unit="%" />)
     expect(screen.getByRole('slider', { name: 'Volume' }).getAttribute('aria-valuetext')).toBe(
@@ -440,12 +755,23 @@ describe('what changes is said', () => {
   })
 
   test('SaveBar: is read when it appears, far from what was changed', async () => {
-    show(
-      <SaveBar onDiscard={() => {}} onSave={() => {}}>
-        2 unsaved changes
-      </SaveBar>,
-    )
+    show(changes('2 unsaved changes'))
     await waitFor(() => expect(said()).toContain('2 unsaved changes'))
+  })
+
+  test('SaveBar: the same words are read once, and nobody finds them again at the end of the page', () => {
+    vi.useFakeTimers()
+    const { rerender } = show(changes('One change'))
+    wait(200)
+    rerender(changes('One change'))
+    wait(200)
+    expect(timesSaid('One change')).toBe(1)
+    rerender(changes('Two changes'))
+    wait(7000)
+    expect([timesSaid('One change'), timesSaid('Two changes')]).toEqual([0, 1])
+    wait(200)
+    expect(timesSaid('Two changes')).toBe(0)
+    vi.useRealTimers()
   })
 
   test('Launch: a start is read when it waits, and right away when it fails', async () => {

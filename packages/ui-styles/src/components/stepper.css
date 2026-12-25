@@ -1,0 +1,14 @@
+/* Stepper: a value between two buttons. */
+
+.ih-stepper {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.ih-stepper output {
+  min-width: 48px;
+  color: var(--ih-muted);
+  font-size: 14px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

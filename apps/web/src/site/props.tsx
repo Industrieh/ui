@@ -121,6 +121,7 @@ export function Props({ component }: { component: ComponentDoc }) {
           <h4>
             <code className={`${mono} font-medium`}>{shape.name}</code>
           </h4>
+          {shape.description && <p className="text-muted">{rich(shape.description)}</p>}
           <Box flush>
             <Table label={shape.name} props={shape.props} />
           </Box>

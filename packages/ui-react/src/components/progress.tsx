@@ -1,6 +1,7 @@
 import * as React from 'react'
 
 import { cx } from '../lib/cx'
+import { shareOf } from '../lib/number'
 
 export interface ProgressProps {
   /**
@@ -34,18 +35,18 @@ export function Progress({
   size = 'normal',
   className,
 }: ProgressProps): React.JSX.Element {
-  const share = (value: number) => `${Math.min(100, (value / Math.max(total, 1)) * 100)}%`
+  const share = (value: number) => `${shareOf(value, 0, total) * 100}%`
   return (
     <div
       className={cx('ih-progress', size === 'small' && 'ih-progress--small', className)}
       {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
     >
       {parts
-        .filter((p) => p.value > 0)
-        .map((p, i) => (
-          <span key={i} className={`ih-progress--${p.tone}`} style={{ width: share(p.value) }} />
+        .filter((part) => part.value > 0)
+        .map(({ value, tone }, i) => (
+          <span key={i} className={`ih-progress--${tone}`} style={{ width: share(value) }} />
         ))}
-      {limit !== undefined && limit < total && (
+      {typeof limit === 'number' && limit < total && (
         <i className="ih-progress__limit" style={{ left: share(limit) }} />
       )}
     </div>

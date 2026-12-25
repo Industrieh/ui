@@ -1,17 +1,20 @@
 import * as React from 'react'
 
-import { type IconName } from '../icons'
-import { useCurrentInView } from '../lib/in-view'
+import type { IconName } from '../icons'
+import { revealFocused, useCurrentInView } from '../lib/in-view'
 import { useLabels } from '../lib/labels'
 import { Brand } from './brand'
 import { Counter } from './counter'
 import { Icon } from './icon'
+import { Link } from './link'
+import { LinkOrButton } from './link-or-button'
 import { SkipLink } from './skip-link'
 
+/** A page of the app, as a tab of the bar. */
 export interface NavItem {
-  /** The name of the page. */
+  /** The name of the page. Unique in the bar. */
   label: string
-  /** Where the tab goes. */
+  /** Where the tab goes. Without it, the tab is a button, and `onSelect` does the rest. */
   href?: string
   /** Before the name. */
   icon?: IconName
@@ -22,6 +25,7 @@ export interface NavItem {
   /** Called on click, on top of following `href`. */
   onSelect?: () => void
 }
+
 export interface AppBarProps {
   /** The name of the app, next to the logo. */
   name?: string
@@ -30,7 +34,7 @@ export interface AppBarProps {
    * With `name` next to it, give it `alt=""` or `aria-hidden`. `null`: no logo.
    */
   logo?: React.ReactNode
-  /** Where the logo goes. */
+  /** Where the logo leads. */
   homeHref?: string
   /** The pages of the app, as tabs below the name. */
   nav?: NavItem[]
@@ -40,7 +44,10 @@ export interface AppBarProps {
   children?: React.ReactNode
 }
 
-/** The header, the same in every app: logo, name, actions, then tabs. Its first Tab skips it. */
+/**
+ * The header, the same in every app: logo, name, actions, then tabs. Its first Tab skips it, but
+ * when it is `compact`: the WindowBar above offers it already.
+ */
 export function AppBar({
   name = 'industrieh',
   logo,
@@ -51,40 +58,43 @@ export function AppBar({
 }: AppBarProps): React.JSX.Element {
   const labels = useLabels()
   const row = React.useRef<HTMLElement>(null)
-  useCurrentInView(row, nav?.findIndex((n) => n.current) ?? -1)
-  const links = nav !== undefined && nav.length > 0 && (
-    <nav ref={row} className="ih-nav" aria-label={labels.main}>
-      {nav.map((n) => (
-        <a
-          key={n.label}
-          href={n.href ?? '#'}
-          aria-current={n.current ? 'page' : undefined}
-          onClick={n.onSelect}
+  useCurrentInView(row, nav?.findIndex((item) => item.current) ?? -1)
+
+  const pages = nav && nav.length > 0 && (
+    <nav ref={row} className="ih-nav" aria-label={labels.main} onFocus={revealFocused}>
+      {nav.map((item) => (
+        <LinkOrButton
+          key={item.label}
+          href={item.href}
+          current={item.current}
+          onSelect={item.onSelect}
         >
-          {n.icon && <Icon name={n.icon} />}
-          {n.label}
-          {n.count ? <Counter>{n.count}</Counter> : null}
-        </a>
+          {item.icon && <Icon name={item.icon} />}
+          {item.label}
+          {item.count ? <Counter>{item.count}</Counter> : null}
+        </LinkOrButton>
       ))}
     </nav>
   )
+  const actions = <div className="ih-appbar__actions">{children}</div>
+
   if (compact)
     return (
       <header className="ih-appbar ih-appbar--compact">
-        {links}
-        <div className="ih-appbar__actions">{children}</div>
+        {pages}
+        {actions}
       </header>
     )
   return (
     <header className="ih-appbar">
       <SkipLink />
       <div className="ih-appbar__top">
-        <a href={homeHref} className="ih-appbar__home">
+        <Link href={homeHref} className="ih-appbar__home">
           <Brand size={26} name={name} logo={logo} />
-        </a>
-        <div className="ih-appbar__actions">{children}</div>
+        </Link>
+        {actions}
       </div>
-      {links}
+      {pages}
     </header>
   )
 }

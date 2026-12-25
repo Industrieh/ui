@@ -2,12 +2,12 @@ import { expect, test } from 'bun:test'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const root = join(import.meta.dir, '..')
+const root = join(import.meta.dirname, '..')
 
 /** This file, and the French translation shown by apps in French. The rest is in English. */
 const ALLOWED = new Set(['tests/english.test.ts', 'packages/ui-react/src/lib/labels.ts'])
 
-const TEXT = /\.(ts|tsx|css|json|md|html|yml|toml|svg|webmanifest)$|(^|\/)\.[a-z]+rc$/
+const TEXT = /\.(ts|tsx|mjs|css|json|md|html|yml|toml|svg|webmanifest)$|(^|\/)\.[a-z]+rc$/
 const FRENCH = /[àâçéèêëîïôùûœ«»]/i
 
 /** Lines that hold French characters, as `file:line: text`. */

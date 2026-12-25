@@ -5,37 +5,30 @@ const ROOM = 24
 
 /** Scrolls the box, and it alone: `scrollIntoView` would move the page too. */
 function reveal(box: HTMLElement, item: Element): void {
-  const around = box.getBoundingClientRect(),
-    at = item.getBoundingClientRect()
-  if (at.left - ROOM < around.left) box.scrollLeft -= around.left - at.left + ROOM
-  else if (at.right + ROOM > around.right) box.scrollLeft += at.right - around.right + ROOM
-  if (at.top - ROOM < around.top) box.scrollTop -= around.top - at.top + ROOM
-  else if (at.bottom + ROOM > around.bottom) box.scrollTop += at.bottom - around.bottom + ROOM
+  const frame = box.getBoundingClientRect()
+  const place = item.getBoundingClientRect()
+  if (place.left - ROOM < frame.left) box.scrollLeft -= frame.left - place.left + ROOM
+  else if (place.right + ROOM > frame.right) box.scrollLeft += place.right - frame.right + ROOM
+  if (place.top - ROOM < frame.top) box.scrollTop -= frame.top - place.top + ROOM
+  else if (place.bottom + ROOM > frame.bottom) box.scrollTop += place.bottom - frame.bottom + ROOM
 }
 
 /**
- * For what scrolls when it holds too much, like a board on a phone or in a page zoomed in: what the
- * keyboard reaches is shown whole. A browser stops as soon as a piece of it is in sight.
+ * The `onFocus` of what scrolls when it holds too much, like a board on a phone or in a page zoomed
+ * in: what the keyboard reaches is shown whole. A browser stops as soon as a piece of it is in sight.
  */
-export function useFocusInView(box: React.RefObject<HTMLElement | null>): void {
-  React.useEffect(() => {
-    const place = box.current
-    if (!place) return
-    const show = ({ target }: FocusEvent) => {
-      // Only with the keyboard: under a finger or a mouse, what is being pressed would move away.
-      if (target instanceof Element && target.matches(':focus-visible')) reveal(place, target)
-    }
-    place.addEventListener('focusin', show)
-    return () => place.removeEventListener('focusin', show)
-  }, [box])
+export function revealFocused({ currentTarget: box, target }: React.FocusEvent<HTMLElement>): void {
+  // React also sends here what happens in a menu opened from the box, which is elsewhere in the page.
+  if (!box.contains(target)) return
+  // Only with the keyboard: under a finger or a mouse, what is being pressed would move away.
+  if (target.matches(':focus-visible')) reveal(box, target)
 }
 
 /**
- * For a row that scrolls sideways, like the pages of an AppBar: its current item is in sight too, on
- * arrival and each time it changes. `index`: its place in the row.
+ * For a row that scrolls sideways, like the pages of an AppBar: its current item is in sight, on
+ * arrival and each time it changes. `index`: its place in the row, -1 for none.
  */
 export function useCurrentInView(row: React.RefObject<HTMLElement | null>, index: number): void {
-  useFocusInView(row)
   React.useEffect(() => {
     const item = row.current?.children[index]
     if (row.current && item) reveal(row.current, item)

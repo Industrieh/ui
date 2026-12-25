@@ -1,0 +1,50 @@
+/* Accordion: rows that open one at a time. */
+
+.ih-accordion {
+  padding: 0;
+  list-style: none;
+}
+.ih-accordion > li {
+  border-bottom: 1px solid var(--ih-line);
+}
+.ih-accordion > li:last-child {
+  border-bottom: 0;
+}
+.ih-accordion > li > button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 16px;
+  align-items: center;
+  gap: 0 12px;
+  width: 100%;
+  padding: 11px 16px;
+  border: 0;
+  background: none;
+  text-align: left;
+  transition: background-color var(--ih-fast);
+}
+@media (hover: hover) {
+  .ih-accordion > li > button:hover {
+    background: var(--ih-hover);
+  }
+}
+.ih-accordion__title {
+  font-weight: 600;
+}
+.ih-accordion__aside,
+.ih-accordion__detail {
+  color: var(--ih-muted);
+  font-size: 14px;
+}
+.ih-accordion__detail {
+  grid-column: 1 / -1;
+}
+.ih-accordion__mark {
+  color: var(--ih-muted);
+  transition: transform var(--ih-move);
+}
+[aria-expanded="true"] > .ih-accordion__mark {
+  transform: rotate(180deg);
+}
+.ih-accordion__body {
+  padding: 4px 16px 14px;
+}

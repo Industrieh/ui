@@ -1,0 +1,18 @@
+/* HealthBars: one bar a day. The component gives their heights. */
+
+.ih-health {
+  display: block;
+  max-width: 100%;
+}
+.ih-health--ok {
+  fill: var(--ih-ok-bar);
+}
+.ih-health--warn {
+  fill: var(--ih-warn-bar);
+}
+.ih-health--danger {
+  fill: var(--ih-danger);
+}
+.ih-health--none {
+  fill: var(--ih-control);
+}

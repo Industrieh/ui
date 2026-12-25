@@ -1,0 +1,45 @@
+/* Drawer: the details of an item, on the right, above the page or in a window. */
+
+.ih-drawer {
+  position: fixed;
+  z-index: 15;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  max-width: 100%;
+  border-left: 1px solid var(--ih-button-line);
+  background: var(--ih-block);
+  color: var(--ih-ink);
+  font: 400 15px/1.45 var(--ih-font-sans);
+  box-shadow: -8px 0 24px rgb(0 0 0 / 0.2);
+  outline: 0;
+}
+.ih-window .ih-drawer {
+  position: absolute;
+}
+.ih-drawer--inline {
+  position: relative;
+  min-height: 100%;
+  box-shadow: none;
+}
+.ih-drawer__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Its Setting rows: the name in gray, and more room for the value. */
+.ih-drawer .ih-set:last-child {
+  border-bottom: 1px solid var(--ih-line);
+}
+.ih-drawer .ih-set__text {
+  color: var(--ih-muted);
+  font-weight: 400;
+}
+.ih-drawer .ih-set__control:has(> .ih-field) {
+  flex-basis: 190px;
+}

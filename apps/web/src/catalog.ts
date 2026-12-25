@@ -1,78 +1,26 @@
-import type { ComponentType } from 'react'
+/**
+ * The pages of the components, by family, in the order of the site. What a page says is in `docs.ts`,
+ * its drawing in `site/pictos.tsx` and its examples in `examples/`: TypeScript or a test complains
+ * about a page that lacks one of them.
+ *
+ * Only data here: the scripts and the tests read it too, without the site.
+ */
 
-import { type Doc, docs } from './docs'
-
-/** An example that runs, and its source, shown as is. */
-export interface Example {
-  /** `button.tsx` */
-  file: string
-  /** `button` */
-  name: string
-  Live: ComponentType
-  code: string
-}
-
-/** One page of the components: its examples, what it says, and the components it describes. */
-export interface Entry {
+interface Listing {
+  /** Its address, and the name of its examples. */
   id: string
   name: string
   /** When to use it. */
   use: string
   /** The files in `packages/ui-react/src/components/` whose props it lists. One page per file. */
-  files: string[]
+  files: readonly string[]
   /** Only in `@industrieh/ui-react/desktop`. */
   desktop?: boolean
   /** On a phone, it touches the edges of the screen: a bar, a whole page. */
   edges?: boolean
-  main: Example
-  more: (Example & { title: string; note: string })[]
-  doc: Doc
 }
 
-export interface Group {
-  title: string
-  entries: Entry[]
-}
-
-// One file per example in `examples/`: what is shown is what runs.
-const modules = import.meta.glob<ComponentType>('./examples/*.tsx', {
-  eager: true,
-  import: 'default',
-})
-const sources = import.meta.glob<string>('./examples/*.tsx', {
-  eager: true,
-  query: '?raw',
-  import: 'default',
-})
-
-type Meta = Omit<Entry, 'main' | 'more' | 'doc'>
-
-/** An example by the name of its file: `button.busy`. */
-export const findExample = (name: string): Example | undefined => {
-  const path = `./examples/${name}.tsx`
-  const Live = modules[path]
-  const code = sources[path]
-  return Live && code !== undefined ? { file: `${name}.tsx`, name, Live, code } : undefined
-}
-
-const example = (name: string): Example => {
-  const found = findExample(name)
-  if (!found) throw new Error(`No example in examples/${name}.tsx`)
-  return found
-}
-
-const entry = (meta: Meta): Entry => {
-  const doc = docs[meta.id]
-  if (!doc) throw new Error(`Nothing about ${meta.id} in docs.ts`)
-  const more = (doc.examples ?? []).map(({ file, title, note }) => ({
-    ...example(`${meta.id}.${file}`),
-    title,
-    note,
-  }))
-  return { ...meta, doc, main: example(meta.id), more }
-}
-
-const GROUPS: { title: string; entries: Meta[] }[] = [
+const FAMILIES = [
   {
     title: 'Actions',
     entries: [
@@ -85,7 +33,7 @@ const GROUPS: { title: string; entries: Meta[] }[] = [
       {
         id: 'tooltip',
         name: 'Tooltip',
-        use: 'The name of a button without text, and its key. Never important information.',
+        use: 'What a button without text does, and its key. Never important information.',
         files: ['tooltip'],
       },
       { id: 'menu', name: 'Menu', use: 'The secondary actions of an item.', files: ['menu'] },
@@ -98,7 +46,7 @@ const GROUPS: { title: string; entries: Meta[] }[] = [
       {
         id: 'filters',
         name: 'Filters',
-        use: 'Sums up states and lets you highlight one.',
+        use: 'Sums up states and lets you choose one.',
         files: ['filters'],
       },
     ],
@@ -121,7 +69,7 @@ const GROUPS: { title: string; entries: Meta[] }[] = [
       {
         id: 'combobox',
         name: 'Combobox',
-        use: 'A choice in a long list, by typing the first letters.',
+        use: 'A choice in a long list, by typing a part of its name.',
         files: ['combobox'],
       },
       {
@@ -325,8 +273,14 @@ const GROUPS: { title: string; entries: Meta[] }[] = [
       },
     ],
   },
-]
+] as const satisfies readonly { title: string; entries: readonly Listing[] }[]
 
-export const groups: Group[] = GROUPS.map((g) => ({ ...g, entries: g.entries.map(entry) }))
+/** `button`, `date-field`: only the ids of the list above. */
+export type PageId = (typeof FAMILIES)[number]['entries'][number]['id']
 
-export const entries: Entry[] = groups.flatMap((g) => g.entries)
+/** One page of the components, as it is listed. */
+export interface Listed extends Listing {
+  id: PageId
+}
+
+export const CATALOG: readonly { title: string; entries: readonly Listed[] }[] = FAMILIES

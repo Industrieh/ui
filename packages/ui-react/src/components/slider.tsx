@@ -1,7 +1,8 @@
 import * as React from 'react'
 
 import { useFormat } from '../lib/format'
-import { useValue } from '../lib/use-value'
+import { shareOf } from '../lib/number'
+import { useNumber } from '../lib/use-value'
 
 export interface SliderProps {
   /** What it sets, above the bar. */
@@ -19,8 +20,9 @@ export interface SliderProps {
   /** After the number: "%", "km". */
   unit?: string
   /** The new value, on every step while sliding. */
-  onChange?: (v: number) => void
+  onChange?: (value: number) => void
 }
+
 /** A continuous setting, where the exact number matters less than the effect. */
 export function Slider({
   label,
@@ -33,15 +35,16 @@ export function Slider({
   onChange,
 }: SliderProps): React.JSX.Element {
   const { withUnit } = useFormat()
-  const [v, set] = useValue(value, defaultValue, onChange),
-    id = React.useId()
+  const [current, setCurrent] = useNumber({ value, defaultValue, min, max, onChange })
+  const id = React.useId()
+  const text = withUnit(current, unit)
   return (
     <div className="ih-slider">
       <div>
         <label htmlFor={id}>{label}</label>
         {/* The slider says its own value: read once, not twice. */}
         <output htmlFor={id} aria-live="off">
-          {withUnit(v, unit)}
+          {text}
         </output>
       </div>
       <input
@@ -50,10 +53,11 @@ export function Slider({
         min={min}
         max={max}
         step={step}
-        value={v}
-        aria-valuetext={withUnit(v, unit)}
-        onChange={(e) => set(+e.target.value)}
-        style={{ '--v': `${((v - min) / (max - min)) * 100}%` } as React.CSSProperties}
+        value={current}
+        aria-valuetext={text}
+        onChange={(e) => setCurrent(Number(e.target.value))}
+        // The part of the bar before the thumb.
+        style={{ '--ih-filled': `${shareOf(current, min, max) * 100}%` } as React.CSSProperties}
       />
     </div>
   )

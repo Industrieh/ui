@@ -3,21 +3,15 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { readApi } from '../apps/web/scripts/api'
-import { blocks, compare, describe, pending, readRules } from '../apps/web/scripts/reviews'
+import { blocksIn, compare, describe, pending } from '../apps/web/scripts/reviews'
+import { CATALOG } from '../apps/web/src/catalog'
 import { docs } from '../apps/web/src/docs'
 import { highlight, languageOf } from '../apps/web/src/site/highlight'
+import { href, parse, type Route } from '../apps/web/src/site/route'
 
-const web = join(import.meta.dir, '../apps/web/src')
+const web = join(import.meta.dirname, '../apps/web/src')
 const api = readApi()
-
-/** The entries of `catalog.ts`, which only Vite can load. */
-const catalog = [
-  ...readFileSync(join(web, 'catalog.ts'), 'utf8').matchAll(
-    /\bid: '([^']+)',[^{}]*?\bfiles: \[([^\]]*)\]/g,
-  ),
-].map(([, id, files]) => ({ id: id!, files: [...files!.matchAll(/'([^']+)'/g)].map((m) => m[1]!) }))
-
-const ids = catalog.map((e) => e.id)
+const pages = CATALOG.flatMap((group) => group.entries)
 
 /** The props of a component, by name. */
 const props = (name: string) =>
@@ -35,25 +29,29 @@ test('every prop of every component has a description', () => {
   expect(missing).toEqual([])
 })
 
+// TypeScript checks the rest of a page: its texts, its drawing, and the pages that it links to.
 test('every component is on one page of the site', () => {
-  const files = catalog.flatMap((e) => e.files).toSorted()
+  const files = pages.flatMap((page) => page.files).toSorted()
   expect(files).toEqual([...new Set(api.map((c) => c.file))].toSorted())
+  expect(new Set(pages.map((page) => page.id)).size).toBe(pages.length)
 })
 
-test('every page says something, and its links lead to a page', () => {
-  expect(Object.keys(docs).toSorted()).toEqual(ids.toSorted())
-  const links = Object.values(docs).flatMap((d) => [
-    ...d.related,
-    ...(d.instead ?? []).map(([, id]) => id),
-  ])
-  expect(links.filter((id) => !ids.includes(id))).toEqual([])
-})
-
-test('every page has its drawing on the overview', () => {
-  const file = readFileSync(join(web, 'site/pictos.tsx'), 'utf8')
-  const list = file.slice(file.indexOf('const PICTOS'))
-  const drawn = [...list.matchAll(/^  '?([a-z-]+)'?: /gm)].map((m) => m[1]!)
-  expect(drawn.toSorted()).toEqual(ids.toSorted())
+test('an address leads to the page it was made for', () => {
+  const routes: Route[] = [
+    { page: 'home' },
+    { page: 'start' },
+    { page: 'foundations' },
+    { page: 'foundations', section: 'icons' },
+    { page: 'components' },
+    { page: 'components', id: 'button' },
+    { page: 'components', id: 'button', section: 'props' },
+  ]
+  for (const route of routes) expect(parse(href(route))).toEqual(route)
+  expect(href({ page: 'components', id: 'button', section: 'props' })).toBe(
+    '#/components/button/props',
+  )
+  expect(parse('#/unknown')).toEqual({ page: 'home' })
+  expect(parse('')).toEqual({ page: 'home' })
 })
 
 test('every example is shown', () => {
@@ -75,22 +73,18 @@ test('defaults, unions and shared props are read', () => {
 })
 
 /** Every text of a page of `docs.ts`. */
-const texts = (value: unknown): string[] =>
-  typeof value === 'string'
-    ? [value]
-    : value && typeof value === 'object'
-      ? Object.values(value).flatMap(texts)
-      : []
+function texts(value: unknown): string[] {
+  if (typeof value === 'string') return [value]
+  return value && typeof value === 'object' ? Object.values(value).flatMap(texts) : []
+}
 
 /** Words of HTML and of the platform: they are not props, and do not change with the components. */
-const HTML = new Set(
-  'type form required autoComplete ref null true false lang alt disabled value min max step name fill'.split(
-    ' ',
-  ),
-)
+const HTML = new Set('type form required autoComplete ref null true false lang alt fill'.split(' '))
 
 test('the texts only name props and values that exist', () => {
-  const byPage = new Map(catalog.map((e) => [e.id, api.filter((c) => e.files.includes(c.file))]))
+  const byPage = new Map<string, typeof api>(
+    pages.map((page) => [page.id, api.filter((c) => page.files.includes(c.file))]),
+  )
   const wrong = Object.entries(docs).flatMap(([id, doc]) => {
     // A page can name a prop of a component it links to: "its `hint`", about Field.
     const linked = [id, ...doc.related, ...(doc.instead ?? []).map(([, to]) => to)]
@@ -142,17 +136,10 @@ test('a change of code or style asks for a review, and so does a component added
   ])
 })
 
-test('the style of a component is found, with its conditions', () => {
-  const css =
-    '@layer components{.ih-btn--small,.ih-x{a:b}/* } */@media(max-width:9px){.ih-btn{c:d}}}'
-  expect(readRules(css)).toEqual([
-    { selector: '.ih-btn--small,.ih-x', text: '@layer components{.ih-btn--small,.ih-x{a:b' },
-    { selector: '.ih-btn', text: '@layer components{@media(max-width:9px){.ih-btn{c:d' },
-  ])
-  expect([...blocks("cx('ih-btn', 'ih-btn--small', 'ih-date__part')")]).toEqual([
-    'ih-btn',
-    'ih-date',
-  ])
+test('the blocks of a component are found in its code', () => {
+  const code =
+    "cx('ih-btn', 'ih-btn--small', 'ih-date__part', `ih-tag--${size}`, `ih-fill-${tone}`)"
+  expect([...blocksIn(code)]).toEqual(['ih-btn', 'ih-date', 'ih-tag', 'ih-fill-'])
 })
 
 /** The code, put back together from its colored words. */

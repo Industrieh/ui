@@ -1,0 +1,154 @@
+/* Board: cards sorted in columns. */
+
+.ih-board {
+  flex: 1;
+  min-height: 0;
+  margin: 0 -6px;
+  overflow-x: auto;
+}
+.ih-board > div {
+  display: grid;
+  /* The component says how many columns there are. */
+  grid-template-columns: repeat(var(--ih-columns), minmax(184px, 1fr));
+  gap: 4px;
+  min-height: 100%;
+}
+.ih-board__col {
+  min-width: 0;
+  padding: 0 6px 6px;
+  border-radius: var(--ih-radius-notice);
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition:
+    background-color var(--ih-fast),
+    outline-color var(--ih-fast);
+}
+/* A card is held over it. */
+.ih-board__col--over {
+  background: var(--ih-hover);
+  outline-color: var(--ih-accent);
+}
+.ih-board__name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  margin: 0 0 8px;
+  border-bottom: 1px solid var(--ih-line);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* A long name never goes over the next column. */
+.ih-board__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ih-board__name > i {
+  color: var(--ih-muted);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+}
+.ih-board__col > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+.ih-board__col > p {
+  padding: 14px 8px;
+  color: var(--ih-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.ih-card {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--ih-line);
+  border-radius: var(--ih-radius-notice);
+  background: var(--ih-block);
+  text-align: left;
+  transition:
+    border-color var(--ih-fast),
+    opacity var(--ih-fast);
+}
+.ih-card[draggable="true"] {
+  cursor: grab;
+}
+@media (hover: hover) {
+  .ih-card:hover {
+    border-color: var(--ih-control);
+  }
+}
+.ih-card[aria-pressed="true"] {
+  border-color: var(--ih-accent);
+  box-shadow: 0 0 0 1px var(--ih-accent);
+}
+/* Where the card being dragged was. */
+.ih-card--held {
+  opacity: 0.35;
+}
+.ih-card__top,
+.ih-card__foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ih-muted);
+  font-size: 14px;
+}
+/* The number, or what is on its right, goes below when both do not fit. */
+.ih-card__top {
+  flex-wrap: wrap;
+}
+.ih-card__top > *,
+.ih-card__foot > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.ih-card__title {
+  display: block;
+  line-height: 1.35;
+  font-weight: 500;
+}
+.ih-card__top + .ih-card__title {
+  margin-top: 5px;
+}
+.ih-card__foot {
+  gap: 8px;
+  min-height: 26px;
+  margin-top: 9px;
+  line-height: 1.3;
+}
+
+/*
+ * The Move menu of a card, for a finger, a keyboard, or whoever cannot drag. A mouse sees it on the
+ * card only.
+ */
+.ih-card-place {
+  position: relative;
+}
+.ih-card-place:has(.ih-card__move) .ih-card > :last-child {
+  padding-right: 24px;
+}
+.ih-card__move {
+  position: absolute;
+  right: 4px;
+  bottom: 8px;
+  transition: opacity var(--ih-fast);
+}
+.ih-card-place:not(:has(.ih-card__foot)) > .ih-card__move {
+  bottom: 5px;
+}
+/* Inside: outside, the ring would cover the edge of the card. */
+.ih-card__move button:focus-visible {
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .ih-card-place:not(:hover, :focus-within) > .ih-card__move:not(:has([aria-expanded="true"])) {
+    opacity: 0;
+  }
+}

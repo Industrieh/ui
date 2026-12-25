@@ -1,0 +1,62 @@
+/* SideNav: the table of contents of a settings page. */
+
+.ih-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ih-side ul {
+  padding: 0;
+  list-style: none;
+}
+.ih-side__title {
+  margin-bottom: 4px;
+  padding: 0 13px;
+  color: var(--ih-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.ih-side__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--ih-control-height);
+  margin-bottom: 2px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--ih-radius-control);
+  background: none;
+  color: var(--ih-muted);
+  text-align: left;
+  transition:
+    background-color var(--ih-fast),
+    color var(--ih-fast);
+}
+@media (hover: hover) {
+  .ih-side__item:hover {
+    background: var(--ih-button-hover);
+    color: var(--ih-ink);
+  }
+}
+.ih-side__item[aria-current] {
+  border-color: var(--ih-button-line);
+  background: var(--ih-button);
+  color: var(--ih-ink);
+  font-weight: 600;
+}
+.ih-side__item > * {
+  max-width: 100%;
+}
+.ih-side__item:focus-visible {
+  outline-offset: -2px;
+}
+.ih-side__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ih-muted);
+  font-size: 14px;
+  font-weight: 400;
+}

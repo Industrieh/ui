@@ -1,6 +1,7 @@
 import * as React from 'react'
 
 import { cx } from '../lib/cx'
+import { hasContent } from '../lib/has-content'
 import { useValue } from '../lib/use-value'
 
 export interface SegmentedProps {
@@ -20,7 +21,7 @@ export interface SegmentedProps {
   /** The choice at first. The first option by default. */
   defaultValue?: string
   /** The value of the new choice. */
-  onChange?: (v: string) => void
+  onChange?: (value: string) => void
   /** `plain`: no frame, in the header of a box. `filter`: text only, to filter a list. */
   variant?: 'framed' | 'plain' | 'filter'
 }
@@ -34,18 +35,18 @@ export function Segmented({
   onChange,
   variant = 'framed',
 }: SegmentedProps): React.JSX.Element {
-  const [cur, set] = useValue(value, defaultValue ?? options[0].value, onChange)
+  const [current, setCurrent] = useValue(value, defaultValue ?? options[0]?.value, onChange)
   return (
     <div className={cx('ih-seg', `ih-seg--${variant}`)} role="group" aria-label={label}>
-      {options.map((o) => (
+      {options.map((option) => (
         <button
-          key={o.value}
+          key={option.value}
           type="button"
-          aria-pressed={o.value === cur}
-          onClick={() => set(o.value)}
+          aria-pressed={option.value === current}
+          onClick={() => setCurrent(option.value)}
         >
-          {o.label}
-          {o.count !== undefined && <span className="ih-seg__n"> {o.count}</span>}
+          {option.label}
+          {hasContent(option.count) && <span className="ih-seg__n"> {option.count}</span>}
         </button>
       ))}
     </div>

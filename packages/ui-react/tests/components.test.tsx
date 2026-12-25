@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import * as React from 'react'
 import { expect, test, vi } from 'vitest'
 
-import { WindowBar } from '../src/desktop'
+import { Launch, WindowBar } from '../src/desktop'
 import {
   AppBar,
   Board,
@@ -18,10 +18,13 @@ import {
   Select,
   Slider,
   Tier,
+  Timeline,
   Tooltip,
   Tree,
 } from '../src/index'
 import { show } from './show'
+
+import launchCss from '../../ui-styles/src/components/launch.css?raw'
 
 test('colors used in the components exist in ui-styles', () => {
   const files = import.meta.glob<string>('../src/**/*.tsx', {
@@ -35,6 +38,13 @@ test('colors used in the components exist in ui-styles', () => {
   const known = new Set(tokens.color.tokens.map((t) => `ih-${t.name}`))
   expect(names.length).toBeGreaterThan(0)
   expect(names.filter((name) => !known.has(name))).toEqual([])
+})
+
+test('Launch: the sky has the shape of its drawing, or its names would miss the orbit', () => {
+  show(<Launch title="Orbit" />)
+  const drawing = document.querySelector('.ih-launch__sky svg')!.getAttribute('viewBox')!
+  const [, , width, height] = drawing.split(' ')
+  expect(launchCss).toContain(`aspect-ratio: ${width} / ${height};`)
 })
 
 test('Menu: opens with the keyboard, moves through items and gives the focus back', async () => {
@@ -81,6 +91,8 @@ test('Select: gives the chosen value, not an event', async () => {
   await user.click(await screen.findByRole('option', { name: 'Blocked' }))
   expect(onChange).toHaveBeenCalledWith('blocked')
   expect(within(button).getByText('Blocked')).toBeTruthy()
+  // With its icon and its color, as in the list.
+  expect(button.querySelector('.ih-warn > svg')).toBeTruthy()
 })
 
 test('Combobox: filters as you type, and says when nothing matches', async () => {
@@ -121,7 +133,9 @@ test('Tooltip: names a button on focus', async () => {
     </Tooltip>,
   )
   await user.tab()
-  expect((await screen.findByRole('tooltip')).textContent).toContain('Fetch everything')
+  const tooltip = await screen.findByRole('tooltip')
+  expect(tooltip.textContent).toBe('Fetch everythingR')
+  expect(tooltip.querySelector('kbd')?.textContent).toBe('R')
 })
 
 test('the words of the components follow the locale', () => {
@@ -191,7 +205,7 @@ test('Board: a card changes column with the arrow keys', async () => {
   expect(onMove).toHaveBeenCalledWith('1', 'done')
 })
 
-test('Tree: two nodes that are each other’s parent do not freeze the page', async () => {
+test('Tree: two nodes that are each other’s parent are both shown, and do not freeze the page', async () => {
   const user = userEvent.setup()
   show(
     <Tree
@@ -204,8 +218,54 @@ test('Tree: two nodes that are each other’s parent do not freeze the page', as
       ]}
     />,
   )
-  await user.hover(screen.getByRole('button', { name: 'main' }))
-  expect(screen.getAllByRole('button')).toHaveLength(1)
+  await user.hover(screen.getByRole('button', { name: 'b' }))
+  expect(screen.getAllByRole('button').map((node) => node.textContent)).toEqual(['main', 'a', 'b'])
+})
+
+test('Tree: each level says how many it holds, and the zoom takes its own room', () => {
+  show(
+    <Tree
+      label="Branches"
+      columns={['Main', 'Feature', 'Fix']}
+      nodes={['main', 'pay', 'cart'].map((title, i) => ({
+        id: title,
+        parent: i ? 'main' : null,
+        column: i ? 1 : 0,
+        title,
+      }))}
+      zoom={50}
+    />,
+  )
+  const levels = [...document.querySelectorAll('.ih-tree__column')].map(
+    (level) => level.textContent,
+  )
+  expect(levels).toEqual(['Main 1', 'Feature 2', 'Fix 0'])
+  const plan = screen.getByRole('group', { name: 'Branches' })
+  expect(plan.style.transform).toBe('scale(0.5)')
+  const { width, height } = plan.parentElement!.style
+  const half = [plan.style.width, plan.style.height].map((side) => `${parseFloat(side) / 2}px`)
+  expect([width, height]).toEqual(half)
+})
+
+/** So many days, on the fourth one. */
+const period = (length: number) => (
+  <Timeline
+    label="A sprint"
+    caption="Today"
+    today={3}
+    days={Array.from({ length }, (_, i) => ({ label: `${i + 1}`, value: i < 4 ? 1 : null }))}
+  />
+)
+const daysOn = (size: 'wide' | 'narrow') =>
+  [...document.querySelectorAll(`.ih-horizon__${size} .ih-timeline__day`)]
+    .map((day) => day.textContent)
+    .join(' ')
+
+test('Timeline: on a phone, many days keep one name out of two, and the current one always', () => {
+  const { rerender } = show(period(9))
+  expect([daysOn('wide'), daysOn('narrow')]).toEqual(['1 2 3 4 5 6 7 8 9', '2 4 6 8'])
+  rerender(period(8))
+  expect(daysOn('narrow')).toBe('1 2 3 4 5 6 7 8')
 })
 
 test('Tier: lights as many marks as its value, and is read by its label', () => {
@@ -239,9 +299,10 @@ test('Progress: limit draws a mark at its place, small makes it thin', () => {
   expect(bar.querySelector<HTMLElement>('.ih-progress__limit')?.style.left).toBe('80%')
 })
 
-test('Progress: no mark when the limit is the whole bar', () => {
-  show(<Progress label="Full" total={100} limit={100} parts={[{ value: 50, tone: 'ok' }]} />)
-  expect(screen.getByRole('img', { name: 'Full' }).querySelector('.ih-progress__limit')).toBeNull()
+test('Progress: no mark when the limit is the whole bar, no piece for a part of nothing', () => {
+  const parts = [50, 0].map((value) => ({ value, tone: 'ok' as const }))
+  show(<Progress label="Full" total={100} limit={100} parts={parts} />)
+  expect(screen.getByRole('img', { name: 'Full' }).children).toHaveLength(1)
 })
 
 test('Identity: the name is read, the swatch is not', () => {

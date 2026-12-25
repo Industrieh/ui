@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { hasContent } from '../lib/has-content'
 import { useValue } from '../lib/use-value'
 import { Icon } from './icon'
 
@@ -32,30 +33,38 @@ export function Accordion({
   defaultValue = null,
   onChange,
 }: AccordionProps): React.JSX.Element {
-  const [cur, set] = useValue<string | null>(value, defaultValue, onChange),
-    base = React.useId()
+  const [openId, setOpenId] = useValue<string | null>(value, defaultValue, onChange)
+  const baseId = React.useId()
   return (
     <ul role="list" className="ih-accordion">
-      {items.map((t) => (
-        <li key={t.id}>
-          <button
-            type="button"
-            aria-expanded={t.id === cur}
-            aria-controls={`${base}-${t.id}`}
-            onClick={() => set(t.id === cur ? null : t.id)}
-          >
-            <span className="ih-accordion__title">{t.title}</span>
-            <span className="ih-accordion__aside">{t.aside}</span>
-            <span className="ih-accordion__mark">
-              <Icon name="chevron-down" />
-            </span>
-            {t.detail && <span className="ih-accordion__detail">{t.detail}</span>}
-          </button>
-          <div id={`${base}-${t.id}`} hidden={t.id !== cur} className="ih-accordion__body">
-            {t.id === cur && t.content}
-          </div>
-        </li>
-      ))}
+      {items.map((item, i) => {
+        const open = item.id === openId
+        // From its place, not from its own id: a space in it would point to two elements.
+        const bodyId = `${baseId}-${i}`
+        return (
+          <li key={item.id}>
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls={bodyId}
+              onClick={() => setOpenId(open ? null : item.id)}
+            >
+              <span className="ih-accordion__title">{item.title}</span>
+              {/* Even empty: it keeps the mark on the right. */}
+              <span className="ih-accordion__aside">{item.aside}</span>
+              <span className="ih-accordion__mark">
+                <Icon name="chevron-down" />
+              </span>
+              {hasContent(item.detail) && (
+                <span className="ih-accordion__detail">{item.detail}</span>
+              )}
+            </button>
+            <div id={bodyId} hidden={!open} className="ih-accordion__body">
+              {open && item.content}
+            </div>
+          </li>
+        )
+      })}
     </ul>
   )
 }

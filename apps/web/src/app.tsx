@@ -1,6 +1,15 @@
-import { AppBar, Button, Menu, Page, Segmented, Select, UiProvider } from '@industrieh/ui-react'
+import {
+  AppBar,
+  Button,
+  Menu,
+  type MenuItem,
+  Page,
+  Segmented,
+  Select,
+  UiProvider,
+} from '@industrieh/ui-react'
 
-import { entries } from './catalog'
+import { entries } from './entries'
 import { Components } from './pages/components'
 import { Foundations } from './pages/foundations'
 import { Home } from './pages/home'
@@ -8,41 +17,43 @@ import { Start } from './pages/start'
 import { AccentStyle } from './site/accent-style'
 import { ACCENT_CHOICES } from './site/accents'
 import { npm, REPO } from './site/links'
-import { href, type Route, usePage, useRoute } from './site/route'
-import { SettingsProvider, useSettings } from './site/settings'
+import { usePage, useRoute } from './site/navigation'
+import { href, type Route } from './site/route'
+import { asOptions, LOCALES, SettingsProvider, THEMES, useSettings } from './site/settings'
 
-const PAGES: { label: string; route: Route }[] = [
-  { label: 'Overview', route: { page: 'home' } },
-  { label: 'Get started', route: { page: 'start' } },
-  { label: 'Foundations', route: { page: 'foundations' } },
-  { label: 'Components', route: { page: 'components' } },
-]
+/** The pages of the bar, in order. */
+const PAGES: Record<Route['page'], string> = {
+  home: 'Overview',
+  start: 'Get started',
+  foundations: 'Foundations',
+  components: 'Components',
+}
 
-const ELSEWHERE = [
-  ['GitHub', REPO],
-  ['ui-react on npm', npm('@industrieh/ui-react')],
-  ['ui-styles on npm', npm('@industrieh/ui-styles')],
-] as const
+const ELSEWHERE = {
+  GitHub: REPO,
+  'ui-react on npm': npm('@industrieh/ui-react'),
+  'ui-styles on npm': npm('@industrieh/ui-styles'),
+}
 
 /** The name of the browser tab: what is on the page first, the site second. */
 function titleOf(route: Route): string {
+  if (route.page === 'home') return 'Industrieh UI'
   const component =
-    route.page === 'components' && entries.find((entry) => entry.id === route.id)?.name
-  const page = component || PAGES.find((p) => p.route.page === route.page)!.label
-  return route.page === 'home' ? 'Industrieh UI' : `${page} - Industrieh UI`
+    route.page === 'components' ? entries.find((entry) => entry.id === route.id) : undefined
+  return `${component?.name ?? PAGES[route.page]} - Industrieh UI`
 }
 
 export function App() {
   return (
     <SettingsProvider>
-      <Shell />
+      <Site />
     </SettingsProvider>
   )
 }
 
-function Shell() {
+function Site() {
   const route = useRoute()
-  const { theme, accent, locale, setTheme, setAccent, setLocale } = useSettings()
+  const { locale } = useSettings()
   usePage(route, titleOf(route))
 
   return (
@@ -50,69 +61,21 @@ function Shell() {
       <AccentStyle />
       <AppBar
         name="ui"
-        homeHref="#/"
-        nav={PAGES.map(({ label, route: to }) => ({
-          label,
-          href: href(to),
-          current: to.page === route.page,
+        homeHref={href({ page: 'home' })}
+        nav={(Object.keys(PAGES) as Route['page'][]).map((page) => ({
+          label: PAGES[page],
+          href: href({ page }),
+          current: page === route.page,
         }))}
       >
         <div className="hidden items-center gap-2 lg:flex">
-          {/* More than four accents: a list, not a Segmented. */}
-          <Select
-            label="Accent"
-            hideLabel
-            className="w-32"
-            value={accent}
-            onChange={setAccent}
-            options={ACCENT_CHOICES.map((c) => ({ value: c.id, label: c.label }))}
-          />
-          <Segmented
-            label="Theme"
-            value={theme}
-            onChange={setTheme}
-            options={[
-              { value: 'dark', label: 'Dark' },
-              { value: 'light', label: 'Light' },
-            ]}
-          />
-          <Segmented
-            label="Language of the components"
-            value={locale}
-            onChange={setLocale}
-            options={[
-              { value: 'en-GB', label: 'EN' },
-              { value: 'fr-FR', label: 'FR' },
-            ]}
-          />
+          <SettingsBar />
           <Button href={REPO} icon="external">
             GitHub
           </Button>
         </div>
         <div className="lg:hidden">
-          <Menu
-            label="Display"
-            icon="settings"
-            items={[
-              {
-                label: theme === 'dark' ? 'Light theme' : 'Dark theme',
-                icon: theme === 'dark' ? 'sun' : 'moon',
-                onSelect: () => setTheme(theme === 'dark' ? 'light' : 'dark'),
-              },
-              ...ACCENT_CHOICES.filter((c) => c.id !== accent).map((c) => ({
-                label: `${c.label} accent`,
-                icon: 'circle' as const,
-                onSelect: () => setAccent(c.id),
-              })),
-              {
-                label: locale === 'en-GB' ? 'Components in French' : 'Components in English',
-                icon: 'keyboard',
-                onSelect: () => setLocale(locale === 'en-GB' ? 'fr-FR' : 'en-GB'),
-              },
-              'separator',
-              { label: 'GitHub', icon: 'external', href: REPO },
-            ]}
-          />
+          <SettingsMenu />
         </div>
       </AppBar>
       <Page title="">
@@ -125,8 +88,8 @@ function Shell() {
         <div className="mx-auto flex max-w-(--ih-page-width) flex-wrap items-center justify-between gap-x-6 gap-y-2 px-3 py-6 text-sm text-muted md:px-6">
           <p>MIT license, except the logo: the visor skull belongs to Industrieh.</p>
           <nav aria-label="Elsewhere" className="flex flex-wrap gap-x-5">
-            {ELSEWHERE.map(([label, to]) => (
-              <a key={to} className="py-1 underline hover:text-ink" href={to}>
+            {Object.entries(ELSEWHERE).map(([label, address]) => (
+              <a key={label} className="py-1 underline hover:text-ink" href={address}>
                 {label}
               </a>
             ))}
@@ -135,4 +98,54 @@ function Shell() {
       </footer>
     </UiProvider>
   )
+}
+
+/** The settings of the site, side by side in the bar. */
+function SettingsBar() {
+  const { theme, accent, locale, setTheme, setAccent, setLocale } = useSettings()
+  return (
+    <>
+      {/* More than four accents: a list, not a Segmented. */}
+      <Select
+        label="Accent"
+        hideLabel
+        className="w-32"
+        value={accent}
+        onChange={setAccent}
+        options={asOptions(ACCENT_CHOICES)}
+      />
+      <Segmented label="Theme" value={theme} onChange={setTheme} options={asOptions(THEMES)} />
+      <Segmented
+        label="Language of the components"
+        value={locale}
+        onChange={setLocale}
+        options={LOCALES.map(({ id, short }) => ({ value: id, label: short }))}
+      />
+    </>
+  )
+}
+
+/** The same settings where the bar has no room for them: the choices that are not the current ones. */
+function SettingsMenu() {
+  const { theme, accent, locale, setTheme, setAccent, setLocale } = useSettings()
+  const items: (MenuItem | 'separator')[] = [
+    ...THEMES.filter(({ id }) => id !== theme).map(({ id, label, icon }) => ({
+      label: `${label} theme`,
+      icon,
+      onSelect: () => setTheme(id),
+    })),
+    ...ACCENT_CHOICES.filter(({ id }) => id !== accent).map(({ id, label }) => ({
+      label: `${label} accent`,
+      icon: 'circle' as const,
+      onSelect: () => setAccent(id),
+    })),
+    ...LOCALES.filter(({ id }) => id !== locale).map(({ id, label }) => ({
+      label: `Components in ${label}`,
+      icon: 'keyboard' as const,
+      onSelect: () => setLocale(id),
+    })),
+    'separator',
+    { label: 'GitHub', icon: 'external', href: REPO },
+  ]
+  return <Menu label="Display" icon="settings" items={items} />
 }

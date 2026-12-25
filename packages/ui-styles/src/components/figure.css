@@ -1,0 +1,15 @@
+/* Figure: the number the screen is there to give. */
+
+/* A number is never cut in two. */
+.ih-figure__n {
+  overflow-wrap: normal;
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.ih-figure > p:first-of-type {
+  margin-top: 8px;
+  color: var(--ih-muted);
+}

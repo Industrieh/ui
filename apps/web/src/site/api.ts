@@ -1,4 +1,4 @@
-/** What `scripts/api.ts` reads in the types of `ui-react`, for the tables of props. */
+/** What `scripts/api/` reads in the types of `ui-react`, for the tables of props. */
 export interface PropDoc {
   name: string
   type: string

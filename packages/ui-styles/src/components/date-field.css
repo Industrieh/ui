@@ -1,0 +1,95 @@
+/* DateField: the date, part by part, then its calendar. Its frame is in `field.css`. */
+
+.ih-date {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ih-date__part {
+  padding: 1px 2px;
+  border-radius: 4px;
+  line-height: 22px;
+  outline: 0;
+  caret-color: transparent;
+}
+.ih-date__part[data-type="literal"] {
+  padding-inline: 0;
+}
+.ih-date__part:is([data-placeholder], [data-type="literal"]) {
+  color: var(--ih-muted);
+}
+.ih-date__part[data-focused] {
+  background: var(--ih-action);
+  color: var(--ih-on-action);
+}
+
+.ih-calendar {
+  padding: 6px;
+  outline: 0;
+}
+.ih-calendar header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.ih-calendar header h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.ih-calendar header h2::first-letter {
+  text-transform: uppercase;
+}
+.ih-calendar table {
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+.ih-calendar th {
+  height: 28px;
+  color: var(--ih-muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+.ih-calendar td {
+  padding: 0;
+}
+
+.ih-day {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--ih-radius-inner);
+  outline: 0;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.ih-day[data-hovered] {
+  background: var(--ih-button-hover);
+}
+.ih-day[data-outside-month] {
+  visibility: hidden;
+}
+.ih-day[data-today] {
+  box-shadow: inset 0 0 0 1px var(--ih-control);
+}
+.ih-day[data-selected] {
+  background: var(--ih-action);
+  color: var(--ih-on-action);
+  font-weight: 600;
+}
+.ih-day[data-focus-visible] {
+  outline: 2px solid var(--ih-ink);
+  outline-offset: -2px;
+}
+.ih-day[data-selected][data-focus-visible] {
+  outline-offset: 1px;
+}
+.ih-day:is([data-disabled], [data-unavailable]) {
+  color: var(--ih-muted);
+  opacity: 0.5;
+  cursor: not-allowed;
+}

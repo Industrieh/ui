@@ -1,0 +1,156 @@
+/*
+ * More contrast: no text is gray any more, and a thin line is as strong as an outline. What a gray
+ * text or a gray background said is said by a line: dashed for what is off or out of the filter.
+ */
+@media (prefers-contrast: more) {
+  .ih-btn:is(:disabled, [aria-disabled="true"]:not(.ih-btn--busy)) {
+    border-color: var(--ih-control);
+    opacity: 1;
+  }
+  :is(
+    .ih-btn:is(:disabled, [aria-disabled="true"]:not(.ih-btn--busy)),
+    .ih-input--button:disabled,
+    .ih-input:has(input:disabled),
+    .ih-input[data-disabled],
+    .ih-node--dim
+  ) {
+    border-style: dashed;
+  }
+  .ih-option[data-disabled] {
+    opacity: 0.5;
+  }
+  .ih-seg--filter button[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 1px var(--ih-control);
+  }
+  .ih-dial__face svg path:not(.ih-dial__on) {
+    stroke: var(--ih-control);
+  }
+}
+
+/* In both: an outline in place of a pale background. */
+@media (prefers-contrast: more), (forced-colors: active) {
+  :is(.ih-counter, .ih-avatar:not(.ih-avatar--none)) {
+    background: none;
+    outline: 1px solid var(--ih-control);
+    outline-offset: -1px;
+  }
+  .ih-progress {
+    outline: 1px solid var(--ih-control);
+  }
+}
+
+/*
+ * A high contrast theme of Windows: the reader chose the colors, and tokens.css gives them to ours.
+ * The system drops the backgrounds, so what a background said is said again here: what is on, what
+ * has the focus, how far a bar goes. It also paints a band behind each text, which hides a text
+ * written on Highlight: forced-color-adjust takes the band off.
+ */
+@media (forced-colors: active) {
+  .ih-btn--primary {
+    forced-color-adjust: none;
+    border-color: Highlight;
+  }
+
+  /* What is drawn with a background keeps it. */
+  :is(
+    .ih-switch,
+    .ih-switch span,
+    .ih-check input,
+    .ih-slider input,
+    .ih-progress,
+    .ih-progress span,
+    .ih-progress__limit,
+    .ih-tier__marks span,
+    .ih-identity__swatch,
+    .ih-options__line
+  ) {
+    forced-color-adjust: none;
+  }
+  .ih-progress {
+    background: Canvas;
+  }
+  .ih-progress span {
+    background: CanvasText;
+  }
+  .ih-progress__limit {
+    outline: 1px solid Canvas;
+  }
+  .ih-dial__face svg path:not(.ih-dial__on) {
+    stroke-width: 1;
+  }
+  .ih-identity__swatch {
+    outline: 1px solid CanvasText;
+  }
+
+  /* What is on, among several: a transparent border is painted there, so the others lose theirs. */
+  :is(.ih-seg button, .ih-filter button):not([aria-pressed="true"]),
+  .ih-wtab:not(.ih-wtab--on),
+  .ih-side__item:not([aria-current]) {
+    border-color: Canvas;
+  }
+  :is(.ih-seg button, .ih-filter button)[aria-pressed="true"],
+  .ih-wtab--on,
+  .ih-side__item[aria-current],
+  .ih-day[data-selected],
+  .ih-date__part[data-focused],
+  .ih-option:is([data-focused], [data-hovered], [data-open]) {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  /* On Highlight, only HighlightText is seen: the ring too, further inside. */
+  :is(.ih-seg button, .ih-filter button)[aria-pressed="true"]:focus-visible,
+  .ih-side__item[aria-current]:focus-visible,
+  .ih-wtab--on:has(> button:first-child:focus-visible) {
+    outline-color: HighlightText;
+    outline-offset: -4px;
+  }
+  .ih-wtab--on .ih-wtab__close:focus-visible {
+    outline-color: HighlightText;
+  }
+  :is(.ih-seg button, .ih-filter button)[aria-pressed="true"] *,
+  .ih-wtab--on *,
+  .ih-side__item[aria-current] *,
+  .ih-option:is([data-focused], [data-hovered], [data-open]) * {
+    color: HighlightText;
+  }
+  .ih-nav > :not([aria-current], [aria-selected="true"]) {
+    border-color: Canvas;
+  }
+
+  .ih-day[data-today]:not([data-focus-visible]) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .ih-day[data-today][data-focus-visible] {
+    outline-offset: 1px;
+  }
+
+  /* What is off. */
+  .ih-option[data-disabled],
+  .ih-day:is([data-disabled], [data-unavailable]),
+  .ih-btn:is(:disabled, [aria-disabled="true"]:not(.ih-btn--busy)),
+  .ih-input--button:disabled,
+  .ih-input:has(input:disabled),
+  .ih-input[data-disabled] {
+    border-color: GrayText;
+    color: GrayText;
+    opacity: 1;
+  }
+
+  /* A card and a node: the selected one, then the one outside of a filter. */
+  .ih-board__col:not(.ih-board__col--over) {
+    outline: 0;
+  }
+  :is(.ih-card, .ih-node)[aria-pressed="true"] {
+    border-color: Highlight;
+    outline: 3px solid Highlight;
+  }
+  :is(.ih-card, .ih-node)[aria-pressed="true"]:focus-visible {
+    outline-color: CanvasText;
+  }
+  .ih-node--dim {
+    color: GrayText;
+  }
+}

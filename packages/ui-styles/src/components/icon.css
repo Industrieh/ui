@@ -1,0 +1,16 @@
+/* Icon. */
+
+.ih-icon {
+  display: block;
+  flex: none;
+}
+/* Around an icon that turns: something is running. */
+.ih-spin {
+  display: flex;
+  animation: ih-spin 1.2s linear infinite;
+}
+@keyframes ih-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

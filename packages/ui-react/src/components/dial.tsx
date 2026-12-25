@@ -1,8 +1,10 @@
 import * as React from 'react'
 
 import { useFormat } from '../lib/format'
-import { f, rad } from '../lib/geometry'
+import { angleOf, line, onCircle } from '../lib/geometry'
 import { useLabels } from '../lib/labels'
+import { shareOf, snap } from '../lib/number'
+import { useNumber } from '../lib/use-value'
 import { Button } from './button'
 
 export interface DialProps {
@@ -21,10 +23,23 @@ export interface DialProps {
   /** The gap between two values. */
   step?: number
   /** The new value, on every step while turning. */
-  onChange?: (v: number) => void
+  onChange?: (value: number) => void
   /** Minus and plus buttons below the dial. */
   buttons?: boolean
 }
+
+/** The drawing, in its own units: a circle cut into ticks, open at the bottom. */
+const WIDTH = 240
+const HEIGHT = 206
+const CENTER = { x: 120, y: 116 }
+const TICKS = 46
+const OUTER = 110
+const INNER = 90
+/** The tick of the current value is longer. */
+const INNER_CURRENT = 80
+/** From the lowest value to the highest, in degrees from the top. */
+const START = -135
+const END = 135
 
 /** An important setting, turned with the mouse, a finger or the keyboard. */
 export function Dial({
@@ -40,22 +55,31 @@ export function Dial({
 }: DialProps): React.JSX.Element {
   const { number, withUnit } = useFormat()
   const labels = useLabels()
-  const [own, set] = React.useState(defaultValue),
-    v = value ?? own,
-    hold = React.useRef(false)
-  const put = (n: number) => {
-    const r = Math.max(min, Math.min(max, +(Math.round((n - min) / step) * step + min).toFixed(6)))
-    if (r !== v) {
-      set(r)
-      onChange?.(r)
-    }
+  const [current, setCurrent] = useNumber({ value, defaultValue, min, max, onChange })
+  const turning = React.useRef(false)
+
+  const next = snap(current + step, min, max, step)
+  const previous = snap(current - step, min, max, step)
+  const set = (wanted: number) => {
+    const allowed = snap(wanted, min, max, step)
+    if (allowed !== current) setCurrent(allowed)
   }
-  const last = Math.round(((v - min) / (max - min)) * 45)
-  const aim = (e: React.PointerEvent<HTMLDivElement>) => {
-    const b = e.currentTarget.getBoundingClientRect(),
-      x = ((e.clientX - b.left) / b.width) * 240 - 120,
-      y = 116 - ((e.clientY - b.top) / b.height) * 206
-    put(min + ((Math.max(-135, Math.min(135, Math.atan2(x, y) / rad)) + 135) / 270) * (max - min))
+
+  const written = number(current)
+  /** How far the dial is turned, from 0 to 1. */
+  const share = shareOf(current, min, max)
+  const currentTick = Math.round(share * (TICKS - 1))
+
+  const angleAt = (e: React.PointerEvent<HTMLElement>) => {
+    const face = e.currentTarget.getBoundingClientRect()
+    return angleOf(CENTER, {
+      x: ((e.clientX - face.left) / face.width) * WIDTH,
+      y: ((e.clientY - face.top) / face.height) * HEIGHT,
+    })
+  }
+  const turnTo = (aimed: number) => set(min + aimed * (max - min))
+  const release = () => {
+    turning.current = false
   }
   return (
     <div className="ih-dial">
@@ -63,46 +87,49 @@ export function Dial({
         <input
           type="range"
           aria-label={label}
-          aria-valuetext={withUnit(v, unit)}
+          aria-valuetext={withUnit(current, unit)}
           min={min}
           max={max}
           step={step}
-          value={v}
-          onChange={(e) => put(+e.target.value)}
+          value={current}
+          onChange={(e) => set(Number(e.target.value))}
         />
         <div
           aria-hidden
           className="ih-dial__grip"
           onPointerDown={(e) => {
-            hold.current = true
+            // The other buttons of a mouse have a menu to open, or a page to scroll.
+            if (e.button !== 0) return
+            turning.current = true
             e.currentTarget.setPointerCapture(e.pointerId)
-            aim(e)
+            turnTo(shareOf(angleAt(e), START, END))
           }}
           onPointerMove={(e) => {
-            if (hold.current) aim(e)
+            if (!turning.current) return
+            const angle = angleAt(e)
+            // Below the two ends, it stays at the closest one: with a hand that turns a bit too far,
+            // it would jump from the highest value to the lowest.
+            const between = angle < START || angle > END
+            turnTo(between ? Math.round(share) : shareOf(angle, START, END))
           }}
-          onPointerUp={() => {
-            hold.current = false
-          }}
-          onPointerCancel={() => {
-            hold.current = false
-          }}
+          onPointerUp={release}
+          onPointerCancel={release}
         >
-          <svg viewBox="0 0 240 206">
-            {Array.from({ length: 46 }, (_, i) => {
-              const a = (-135 + i * 6) * rad,
-                r = i === last ? 80 : 90
+          <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`}>
+            {Array.from({ length: TICKS }, (_, i) => {
+              const angle = START + (i / (TICKS - 1)) * (END - START)
+              const inner = i === currentTick ? INNER_CURRENT : INNER
               return (
                 <path
                   key={i}
-                  className={i <= last ? 'ih-dial__on' : undefined}
-                  d={`M${f(120 + r * Math.sin(a))} ${f(116 - r * Math.cos(a))}L${f(120 + 110 * Math.sin(a))} ${f(116 - 110 * Math.cos(a))}`}
+                  className={i <= currentTick ? 'ih-dial__on' : undefined}
+                  d={line(onCircle(CENTER, inner, angle), onCircle(CENTER, OUTER, angle))}
                 />
               )
             })}
           </svg>
           <div className="ih-dial__text">
-            <b>{number(v)}</b>
+            <b style={{ '--ih-letters': written.length } as React.CSSProperties}>{written}</b>
             {unit && <span>{unit}</span>}
           </div>
         </div>
@@ -112,14 +139,14 @@ export function Dial({
           <Button
             icon="minus"
             label={`${labels.adjustLess}, ${label}`}
-            aria-disabled={v <= min}
-            onClick={() => put(v - step)}
+            aria-disabled={previous >= current}
+            onClick={() => set(previous)}
           />
           <Button
             icon="plus"
             label={`${labels.adjustMore}, ${label}`}
-            aria-disabled={v >= max}
-            onClick={() => put(v + step)}
+            aria-disabled={next <= current}
+            onClick={() => set(next)}
           />
         </div>
       )}

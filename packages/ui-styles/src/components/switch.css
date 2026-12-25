@@ -1,0 +1,53 @@
+/* Switch, and the line that also holds its text, `.ih-setting`. The component Setting is `.ih-set`. */
+
+.ih-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 30px;
+  cursor: pointer;
+}
+.ih-setting > span {
+  min-width: 0;
+}
+.ih-switch {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 42px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--ih-control);
+  border-radius: 13px;
+  background: var(--ih-switch-off);
+  transition:
+    background-color var(--ih-fast),
+    border-color var(--ih-fast);
+}
+/* It answers around it, to a finger. */
+.ih-switch::before {
+  content: "";
+  position: absolute;
+  inset: -10px -2px;
+}
+.ih-switch span {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--ih-switch-knob);
+  transition:
+    left var(--ih-move) cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color var(--ih-fast);
+}
+.ih-switch[aria-checked="true"] {
+  border-color: var(--ih-action);
+  background: var(--ih-action);
+}
+.ih-switch[aria-checked="true"] span {
+  left: 18px;
+  background: var(--ih-on-action);
+}

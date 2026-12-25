@@ -31,7 +31,7 @@
  * ```
  */
 
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -84,18 +84,24 @@ function distTag(version: string): string {
   return identifier === undefined || identifier === '' ? 'latest' : identifier
 }
 
-/** Whether this exact version is already on the registry. */
+/**
+ * Whether this exact version is already on the registry.
+ *
+ * Only a clear "not found" means no. Any other failure — no network, a registry
+ * that is down — stops the run here, while nothing is published yet: taken for
+ * a "no", it would only come out later, once a first package is online.
+ */
 function isPublished(name: string, version: string): boolean {
-  try {
-    const out = execFileSync('npm', ['view', `${name}@${version}`, 'version'], {
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    })
-    return out.trim() !== ''
-  } catch {
-    // `npm view` exits non-zero when the package or the version is unknown.
-    return false
-  }
+  const { error, status, stdout, stderr } = spawnSync(
+    'npm',
+    ['view', `${name}@${version}`, 'version'],
+    { encoding: 'utf8' },
+  )
+  if (error) throw error
+  if (status === 0) return stdout.trim() !== ''
+  // npm exits with this code when the package or the version is unknown.
+  if (stderr.includes('code E404')) return false
+  throw new Error(`npm could not say whether ${name}@${version} exists:\n${stderr}`)
 }
 
 /**

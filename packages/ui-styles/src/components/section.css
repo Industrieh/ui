@@ -1,0 +1,15 @@
+/* Section: a part of a flush box. */
+
+.ih-section {
+  padding: 14px 16px;
+  border-top: 1px solid var(--ih-line);
+}
+.ih-section:first-child {
+  border-top: 0;
+}
+.ih-section > :is(h2, h3, h4, h5, h6) {
+  margin: 0 0 6px;
+  color: var(--ih-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
