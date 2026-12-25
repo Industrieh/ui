@@ -42,7 +42,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
   - one of the two pairs of misleading names went with them: `ih-filters` no longer exists, `ih-filter` is the component `Filters`;
   - the CI tries the packed packages on Node 26, and the README lists the check.
 - **Checked:** `bun run check`. The published CSS before and after: only these rules are gone. 600 pictures of the built site, 1280 and 390px, dark and light, bone and violet: the same to the pixel. The texts of the pages of the components concerned were read again: none spoke of these classes, none had to change.
-- **Sent to claude.ai:** @@SENT@@
+- **Sent to claude.ai:** the four files that differ: the styles, and the three that name the commit they come from. Compared afterwards, the 115 files are the same as the ones built here. Its previews run without an error in both themes, and five were looked at. Its real page was not opened again.
 - **Not done:** the ruleset of `main` does not require the job of Node 26 yet. It is a setting of the repository, left to the user.
 
 ## 2026-12-24
