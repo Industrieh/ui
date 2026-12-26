@@ -1,6 +1,6 @@
 {
   "name": "@industrieh/ui-styles",
-  "version": "0.1.0-beta.2",
+  "version": "0.1.0-beta.3",
   "description": "Colors, font and CSS of the Industrieh components, without React.",
   "keywords": [
     "css",
