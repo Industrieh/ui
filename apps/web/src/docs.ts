@@ -1064,6 +1064,7 @@ export const docs: Record<PageId, Doc> = {
     instead: [
       ['A key to press', 'status-tag'],
       ['A text that the reader changes', 'field'],
+      ['What the code gives, next to it', 'preview'],
     ],
     examples: [
       {
@@ -1093,7 +1094,7 @@ export const docs: Record<PageId, Doc> = {
       'A long line scrolls in its block, and never makes the page wider. A command goes to the next line, between two words.',
       'A browser only gives the clipboard to a page in HTTPS, or on your own computer. Elsewhere the button does nothing: the text can still be selected.',
     ],
-    related: ['callout', 'prose', 'props-table', 'segmented'],
+    related: ['preview', 'prose', 'callout', 'props-table', 'segmented'],
   },
 
   callout: {
@@ -1160,7 +1161,7 @@ export const docs: Record<PageId, Doc> = {
       'When the router of the app keeps its own addresses after the `#`, `hrefOf` gives the ones of the parts.',
       'A link to a part of the page brings the focus to its title: Tab goes on from there.',
     ],
-    related: ['table-of-contents', 'code-block', 'callout', 'page'],
+    related: ['table-of-contents', 'steps', 'pager', 'code-block', 'callout', 'page'],
   },
 
   'table-of-contents': {
@@ -1187,7 +1188,7 @@ export const docs: Record<PageId, Doc> = {
       'Each `id` is the one of a title of the page. A part whose title is not there is never the current one.',
       'Near the end of the page, where nothing scrolls any more, the last parts still get their turn.',
     ],
-    related: ['prose', 'side-nav'],
+    related: ['prose', 'pager', 'side-nav'],
   },
 
   'props-table': {
@@ -1216,6 +1217,104 @@ export const docs: Record<PageId, Doc> = {
       'Stacked, the titles of the columns are gone: the order says it, and "Default" is written before its value.',
     ],
     related: ['prose', 'code-block', 'box-list'],
+  },
+
+  steps: {
+    about: [
+      'A guide to follow with the hands: each **Step** has its number, a title that says what to do, then how. The numbers come by themselves, so that one more step in the middle moves the others along.',
+      'What a Step holds is a text to read, like in a Prose: bare tags have their look there, and so does what Markdown gives.',
+      'They come from `@industrieh/ui-react/docs`.',
+    ],
+    use: [
+      'An installation, a first project: three to six steps, that only work in this order.',
+      'Steps that hold a code or a picture.',
+    ],
+    instead: [
+      ['One short sentence per step: a bare `<ol>`', 'prose'],
+      ['Where something stands, day by day', 'timeline'],
+      ['A number to raise or to lower', 'slider-stepper'],
+    ],
+    examples: [
+      {
+        file: 'links',
+        title: 'With a link to each one',
+        note: 'With an `id`, the title is a link to its place, like a Heading, and can go in a TableOfContents.',
+      },
+    ],
+    accessibility: [
+      'It is a list: a screen reader says how many steps there are, then the number of each one.',
+      'Each title is a real one, of `level` 3 by default: `level={2}` when nothing but the `<h1>` is above. It looks the same.',
+      'The title starts with a verb: "Import the styles", not "Styles".',
+    ],
+    related: ['prose', 'code-block', 'table-of-contents'],
+  },
+
+  preview: {
+    about: [
+      'What a reader is about to write, already running, and its code: the two are read together, in one frame. The code is a CodeBlock, with its button to copy it.',
+      'With `tabs`, the code has a tab of its own. The pages of this site use it that way.',
+      'It comes from `@industrieh/ui-react/docs`.',
+    ],
+    use: [
+      'A component, a drawing, a chart, next to the few lines that give it.',
+      'With `tabs`, a code of more than ten lines.',
+    ],
+    instead: [
+      ['A code with nothing to show', 'code-block'],
+      ['A part of a screen', 'box-list'],
+    ],
+    examples: [
+      {
+        file: 'tabs',
+        title: 'The code in a tab',
+        note: 'For a long code, which would push the rest of the page away.',
+      },
+      {
+        file: 'picture',
+        title: 'A picture, without its code',
+        note: '`flush` takes the space around it away: it goes to the edges of the frame.',
+      },
+    ],
+    keys: [
+      [['Tab'], 'Goes through what is shown, then to the button of the code.'],
+      [['←', '→'], 'With `tabs`, goes from one tab to the other.'],
+    ],
+    accessibility: [
+      'It is a figure named by `label`: say what is shown, not "Example".',
+      'A drawing needs a name of its own, as an image does. `label` does not replace it.',
+      'Take the code from the file that runs, and the two never differ: with Vite, `import code from "./deploy.tsx?raw"`.',
+    ],
+    related: ['code-block', 'prose', 'tabs'],
+  },
+
+  pager: {
+    about: [
+      'At the end of a page to read, where the reader looks for what comes next. The page before is on the left, the page after on the right, each one by its title.',
+      'The app knows the order of its pages, and gives the two around this one. The first page has no `previous`, the last one no `next`.',
+      'It comes from `@industrieh/ui-react/docs`.',
+    ],
+    use: ['The pages of a guide, read one after the other.', 'At the end of a Prose, once.'],
+    instead: [
+      ['The parts of the page itself', 'table-of-contents'],
+      ['The main pages of the app', 'app-bar'],
+    ],
+    examples: [
+      {
+        file: 'first',
+        title: 'On the first page',
+        note: 'The next one stays on the right.',
+      },
+    ],
+    keys: [
+      [['Tab'], 'Goes to the page before, then to the page after.'],
+      [['Enter'], 'Opens it.'],
+    ],
+    accessibility: [
+      'It is a navigation named "Previous and next pages", or by `label`.',
+      'A screen reader hears which one it is after the title: "Deploy a site, next page". The arrow says it to everyone else.',
+      'With a client router, given to UiProvider, the page opens without loading everything again.',
+    ],
+    related: ['prose', 'table-of-contents', 'button', 'ui-provider'],
   },
 
   logo: {

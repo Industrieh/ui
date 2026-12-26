@@ -1,7 +1,10 @@
 /* Code: a word of code in a sentence. A bare `<code>` of a text to read has the same look. */
 
 .ih-inline-code,
-:where(.ih-props__text, .ih-prose > :is(h2, h3, h4, p, ul, ol, blockquote, table))
+:where(
+    .ih-props__text,
+    .ih-prose > :is(h2, h3, h4, p, ul, ol, blockquote, table):not([class*="ih-"])
+  )
   :where(code):where(:not(pre > *)) {
   padding: 2px 3px;
   border-radius: 5px;

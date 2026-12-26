@@ -1,10 +1,11 @@
-import { CodeBlock } from '@industrieh/ui-react/docs'
+import { CodeBlock, Step, Steps } from '@industrieh/ui-react/docs'
 
 import { ACCENTS } from '../site/accents'
 import { Install } from '../site/install'
 import { source } from '../site/links'
 import { useSection } from '../site/navigation'
 import { Part } from '../site/part'
+import { rich } from '../site/rich'
 import { href } from '../site/route'
 
 const STYLES = `@import 'tailwindcss';
@@ -108,30 +109,35 @@ export function Start({ section }: { section?: string }) {
         </p>
       </div>
 
-      <Part title="1. Install the packages">
-        <Install />
-      </Part>
-
-      <Part
-        title="2. Import the styles"
-        intro="With Tailwind 4, the third line adds its classes: `bg-block`, `text-muted`, `border-line`. Without Tailwind, the second line is enough."
-      >
-        <CodeBlock title="app.css" code={STYLES} />
-      </Part>
-
-      <Part
-        title="3. Mark the page"
-        intro="`data-theme` is `dark` or `light`. Without it, the page follows the computer. `lang` is the language of the page, for screen readers."
-      >
-        <CodeBlock title="index.html" code={ROOT} />
-      </Part>
-
-      <Part
-        title="4. Build a screen"
-        intro="`UiProvider` sets the language of the words written by the components, and the format of dates and numbers."
-      >
-        <CodeBlock title="app.tsx" code={APP} />
-      </Part>
+      <Steps>
+        <Step level={2} title="Install the packages">
+          <Install />
+        </Step>
+        <Step level={2} title="Import the styles">
+          <p className="text-muted">
+            {rich(
+              'With Tailwind 4, the third line adds its classes: `bg-block`, `text-muted`, `border-line`. Without Tailwind, the second line is enough.',
+            )}
+          </p>
+          <CodeBlock title="app.css" code={STYLES} />
+        </Step>
+        <Step level={2} title="Mark the page">
+          <p className="text-muted">
+            {rich(
+              '`data-theme` is `dark` or `light`. Without it, the page follows the computer. `lang` is the language of the page, for screen readers.',
+            )}
+          </p>
+          <CodeBlock title="index.html" code={ROOT} />
+        </Step>
+        <Step level={2} title="Build a screen">
+          <p className="text-muted">
+            {rich(
+              '`UiProvider` sets the language of the words written by the components, and the format of dates and numbers.',
+            )}
+          </p>
+          <CodeBlock title="app.tsx" code={APP} />
+        </Step>
+      </Steps>
 
       <Part
         title="With a client router"

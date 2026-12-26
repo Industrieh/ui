@@ -289,6 +289,24 @@ const FAMILIES = [
         use: 'The props of a component, the options of a function, the fields of an object.',
         files: ['props-table'],
       },
+      {
+        id: 'steps',
+        name: 'Steps',
+        use: 'What to do, in order, one numbered step at a time.',
+        files: ['steps'],
+      },
+      {
+        id: 'preview',
+        name: 'Preview',
+        use: 'Something that runs in the page, and the code that gives it.',
+        files: ['preview'],
+      },
+      {
+        id: 'pager',
+        name: 'Pager',
+        use: 'The way to the page before and to the page after.',
+        files: ['pager'],
+      },
     ],
   },
   {

@@ -1,0 +1,66 @@
+/*
+ * Steps: what to do, in order. The numbers come from the list, so that one more step in the middle
+ * moves the others along. What a Step holds is a text to read, with the rules of `prose.css`.
+ */
+
+/* It has no weight: in a Prose, it gets the space of the next rule. */
+:where(.ih-steps) {
+  margin: 0;
+}
+:where(.ih-prose > * + .ih-steps) {
+  margin-top: 24px;
+}
+.ih-steps {
+  padding: 0;
+  /* Not `none`: Safari would no longer say that it is a list. */
+  list-style: "";
+  counter-reset: ih-step;
+}
+.ih-step {
+  position: relative;
+  padding: 0 0 32px 44px;
+  counter-increment: ih-step;
+}
+.ih-step:last-child {
+  padding-bottom: 0;
+}
+.ih-step::before {
+  content: counter(ih-step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--ih-control);
+  border-radius: var(--ih-radius-round);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+/* From a number to the next one. */
+.ih-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 34px;
+  bottom: 6px;
+  left: 14px;
+  width: 1px;
+  background: var(--ih-line);
+}
+/* In the middle of its number, on its first line. */
+.ih-step__title {
+  padding: 3px 0 4px;
+  border: 0;
+  font-size: 16px;
+  line-height: 21px;
+}
+/* A text goes with its title. A code or a picture has an edge of its own, and needs more room. */
+:where(.ih-step__title + *) {
+  margin-top: 8px;
+}
+:where(.ih-step__title + p) {
+  margin-top: 2px;
+}

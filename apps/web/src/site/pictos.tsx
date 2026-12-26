@@ -677,6 +677,48 @@ export const PICTOS: Record<PageId, ReactNode> = {
     </Drawing>
   ),
 
+  steps: (
+    <Drawing>
+      <rect x={30.5} y={30} width={1} height={14} className="fill-line" />
+      <rect x={30.5} y={60} width={1} height={14} className="fill-line" />
+      {[21, 52, 82].map((y, i) => (
+        <g key={y}>
+          <circle cx={31} cy={y} r={7} className="fill-none stroke-control" {...THIN} />
+          <circle cx={31} cy={y} r={2} className="fill-ink" />
+          <Text x={48} y={y - 5} w={[44, 56, 36][i] ?? 0} h={5} tone="fill-ink" />
+          <Text x={48} y={y + 5} w={[84, 70, 78][i] ?? 0} tone="fill-line" />
+        </g>
+      ))}
+    </Drawing>
+  ),
+
+  preview: (
+    <Drawing>
+      <Panel x={22} y={14} w={116} h={72} r={7} fill="fill-none" />
+      <circle cx={80} cy={36} r={11} className="fill-accent" />
+      <path d="M22 58h116v21a7 7 0 0 1-7 7H29a7 7 0 0 1-7-7Z" className="fill-block" />
+      <Rule x={22} y={58} w={116} />
+      <Text x={32} y={65} w={22} tone="fill-code-keyword" />
+      <Text x={58} y={65} w={40} tone="fill-ink" />
+      <Text x={32} y={75} w={52} tone="fill-code-string" />
+    </Drawing>
+  ),
+
+  pager: (
+    <Drawing>
+      <Text x={24} y={16} w={104} tone="fill-line" />
+      <Text x={24} y={26} w={112} tone="fill-line" />
+      <Text x={24} y={36} w={64} tone="fill-line" />
+      <Rule x={24} y={50} w={112} />
+      <Raised x={24} y={62} w={46} h={18} r={5} />
+      <path d="m33.5 67.5-3.5 3.5 3.5 3.5" className="fill-none stroke-muted" strokeWidth={1.5} />
+      <Text x={39} y={69} w={23} tone="fill-ink" />
+      <Raised x={84} y={62} w={52} h={18} r={5} />
+      <Text x={92} y={69} w={29} tone="fill-ink" />
+      <path d="m126.5 67.5 3.5 3.5-3.5 3.5" className="fill-none stroke-muted" strokeWidth={1.5} />
+    </Drawing>
+  ),
+
   logo: <Logo size={44} />,
 
   'another-logo': (

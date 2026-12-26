@@ -2,8 +2,9 @@
  * Prose: a text to read, and what stands beside it.
  *
  * It gives their look to the bare tags that an app writes, or that Markdown gives. Only to the ones
- * that it holds itself: what is in a component stays as it is. And but for the title of the page, these
- * rules weigh nothing, thanks to :where(): a component wins over them, and so does a class of the app.
+ * that it holds itself: a component stays as it is, and so does what is in it. But for the title of
+ * the page, these rules weigh nothing, thanks to :where(): a component wins over them, and so does a
+ * class of the app.
  */
 
 /*
@@ -34,7 +35,7 @@
 }
 
 /* A longer line is hard to follow back to its start. */
-:where(.ih-prose > :is(p, blockquote, ul:not([class*="ih-"]), ol)) {
+:where(.ih-prose > :is(p, blockquote, ul, ol):not([class*="ih-"])) {
   max-width: 72ch;
   line-height: 1.6;
 }
@@ -84,22 +85,22 @@
   outline: 0;
 }
 
-:where(.ih-prose > :is(ul:not([class*="ih-"]), ol)),
-:where(.ih-prose > :is(ul:not([class*="ih-"]), ol) li > :is(ul:not([class*="ih-"]), ol)) {
+:where(.ih-prose > :is(ul, ol):not([class*="ih-"])),
+:where(.ih-prose > :is(ul, ol):not([class*="ih-"]) li > :is(ul, ol):not([class*="ih-"])) {
   padding-left: 22px;
 }
 :where(.ih-prose > ul:not([class*="ih-"])),
-:where(.ih-prose > :is(ul:not([class*="ih-"]), ol) li > ul:not([class*="ih-"])) {
+:where(.ih-prose > :is(ul, ol):not([class*="ih-"]) li > ul:not([class*="ih-"])) {
   list-style: disc;
 }
-:where(.ih-prose > ol),
-:where(.ih-prose > :is(ul:not([class*="ih-"]), ol) li > ol) {
+:where(.ih-prose > ol:not([class*="ih-"])),
+:where(.ih-prose > :is(ul, ol):not([class*="ih-"]) li > ol:not([class*="ih-"])) {
   list-style: decimal;
 }
-:where(.ih-prose > :is(ul:not([class*="ih-"]), ol)) :where(li + li, li > * + *, li > :is(ul, ol)) {
+:where(.ih-prose > :is(ul, ol):not([class*="ih-"])) :where(li + li, li > * + *, li > :is(ul, ol)) {
   margin-top: 8px;
 }
-:where(.ih-prose > :is(ul:not([class*="ih-"]), ol)) :where(li)::marker {
+:where(.ih-prose > :is(ul, ol):not([class*="ih-"])) :where(li)::marker {
   color: var(--ih-muted);
 }
 
@@ -111,8 +112,7 @@
   font-weight: 500;
 }
 
-:where(.ih-prose > :is(ul:not([class*="ih-"]), ol, blockquote, table:not([class*="ih-"])))
-  :where(a) {
+:where(.ih-prose > :is(ul, ol, blockquote, table):not([class*="ih-"])) :where(a) {
   font-weight: 500;
   text-decoration: underline;
 }

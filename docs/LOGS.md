@@ -27,7 +27,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Node 20, the oldest one promised, gets no more fixes since April 2026: decide whether the packages still promise it when they leave the beta. It changes the ruleset of `main`, and concerns starmap.
 - [ ] Before leaving the beta, rename `ih-setting`, the line of a `Switch`, or `ih-set`, the component `Setting`: the two names mislead.
 - [ ] Decide what a `DateField` left with a part erased gives: the last whole date, as React Aria does now, or `null`, as a date field of the browser.
-- [ ] Write the other components that starmap has on its side, in the order of [the decision](decisions.md#2026-12-26-the-components-for-a-site-of-docs-and-their-order): `Steps`, `Pager` and `Preview` next, in one pull request.
+- [ ] Write the other components that starmap has on its side, in the order of [the decision](decisions.md#2026-12-26-the-components-for-a-site-of-docs-and-their-order): `SideNav` on a phone, `Footer` and `ThemeSwitch` next, in one pull request, then `CommandPalette`.
 - [ ] Once the corrections of 2026-12-26 are on npm, tell the user: starmap puts a `Combobox` back on its home page, and drops its copies as the components come.
 - [ ] `Combobox`: Tab to one that is out of the window opens its list, and the browser, which scrolls to the field, closes it at once. The arrows or a letter open it again.
 - [ ] Move Orbit to `@industrieh/ui-react`.
@@ -40,6 +40,22 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
 
 ## 2026-12-26
+
+### Steps, Preview and Pager
+
+- **Request:** the third set of [the components for a site of docs](decisions.md#2026-12-26-the-components-for-a-site-of-docs-and-their-order), once the second one was merged.
+- **Done:**
+  - in `@industrieh/ui-react/docs`: `Steps` with `Step`, `Preview` and `Pager`. Three pages on the site, seven examples, three drawings, a changeset, `minor`;
+  - the site uses them: the four steps to get started, the frame of every example, the links to the next component;
+  - the guidelines, the README of `ui-react` and the test of the installed packages follow. The choices are in [the decisions](decisions.md#2026-12-26-steps-preview-and-pager).
+- **Corrected on the way**, seen in a browser: `Steps` and `Preview` lost the space above them in a `Prose`; a very long word went out of its button in `Pager`; a code was too close to the title of its step.
+- **Checked, in Chrome:**
+  - the three pages, the overview, `Button` and "Get started": dark and light, bone and violet, 1280px, 390px and the "Phone" switch. No error, nothing wider than the page. The three pages in Glass and Blade Runner too.
+  - eleven steps, titles of 60 letters in one word, a part of a table of contents that leads to a step: the focus goes to its title;
+  - a page made from MDX without Tailwind, at 900px and at 390px, with a list, a code and a preview in a step: the spaces between the blocks were measured.
+- **Checked elsewhere:** six pages read again next to the code, and signed: `Code`, `Pager`, `Preview`, `PropsTable`, `Prose` and `Steps`. The two packages, packed then installed by npm in an empty project, draw the three components on a server. In the tree Chrome gives to a screen reader, `Steps` is a list, and each of its items has its number, then its title. Format, lint, types, both builds and tests, on Windows: 78 in `tests/`, 3,303 in `ui-styles`, 1,312 in `ui-react` (1 skipped).
+- **Not checked:** Safari, where the list has to stay a list without its own numbers, Firefox, a real phone, a screen reader.
+- **claude.ai:** updated, seven files changed and eight new ones, `preview.html` and `README.md` for `Steps`, `Step`, `Preview` and `Pager`. The version online was the last one sent from here. Read back, its 139 files are the ones built here. The previews of seven components ran in both themes without an error, and four of these pictures were looked at. The page itself was not opened on claude.ai.
 
 ### Prose, TableOfContents and PropsTable
 
