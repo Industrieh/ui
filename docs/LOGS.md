@@ -14,7 +14,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | `ui-native`             | Not started, only its theme exists       |
 | claude.ai               | Built from here, sent with each change   |
 | Accessibility           | WCAG 2.2 AA, but no screen reader yet    |
-| Themes                  | One file, and its editor on the site     |
+| Themes                  | One file, its editor, and one to import  |
 | Orbit                   | Mockups done, code not changed yet       |
 | Other apps              | Not started                              |
 
@@ -34,11 +34,31 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Decide whether the checks made in a browser (focus, contrast, size of the targets) join the CI: it means Playwright as a dependency.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
 - [ ] On a window wider than 1800px, line `AppBar` up with a `wide` `Page`: the bar goes to the edges, the page does not.
-- [ ] Decide whether to ship a theme next to the default one, "glass" for example. Each one in its own pull request.
+- [ ] Before the next release, settle the name of the theme Blade Runner 2042: it is close to the one of a film, and a published name is hard to change.
+- [ ] Decide whether to ship other themes, "glass" for example. Each one in its own pull request.
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
 - [ ] Give starmap the same `.gitattributes`: it probably has the same CRLF on Windows.
 
 ## 2026-12-26
+
+### Blade Runner 2042, a theme to import
+
+- **Request:** after trying several styles, make one of them official, from the file that the editor wrote: a city in the rain when it is dark, a farm under a gray sky when it is light.
+- **Done:**
+  - `@industrieh/ui-styles/themes/blade-runner-2042.css`, one file to import. The default theme does not move;
+  - "Start from" in the Quick tab of the editor: Default, or Blade Runner 2042;
+  - Checks no longer takes a drawing of a few pixels for the background of the page;
+  - the page Start, the READMEs, the guidelines and a changeset;
+  - why it is made this way is in [the decisions](decisions.md#2026-12-26-blade-runner-2042-the-first-theme-next-to-the-default-one).
+- **Corrected in the file that was asked:** its gray text was under 4.5 on 23% of the page in light and on 10% in dark. A weaker light behind the title, a lighter ash and thirteen values of texts and marks bring it to 0.4% at most on a computer and 1.4% on a phone: what is left is the tree, the tent, the car and the lit windows. The two versions were compared side by side at 1920px, the look is the same.
+- **Checked:**
+  - in Chrome, a small app built by Vite with the packages and this theme: the 83 variables of the components are the same as in the preview of the editor, dark and light;
+  - in the editor: the theme chosen, changed, undone, kept after a reload, back to the default one. Checks finds nothing to say. No page wider than its window at 390px;
+  - the contrasts, on the pixels of the page, at 390, 1440 and 1920px;
+  - the scrolling, at 1920px on one computer: 8.3ms for a frame, 20.8ms at worst, against 4.2ms for a theme without an image;
+  - format, lint, types and tests: 72 in `tests/`, 3,303 in `ui-styles`, 1,135 in `ui-react`.
+- **Not checked:** Safari, Firefox, a real phone, a slower computer, a screen reader. The font of the theme, Bahnschrift, is only on Windows: macOS shows DIN Alternate, the others Barlow, not looked at.
+- **claude.ai:** updated, the rules on themes in its README. Read again there. Nothing else changed.
 
 ### The theme editor, as wide as the other pages
 

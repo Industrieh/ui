@@ -43,6 +43,7 @@ The packages go to npm, in public, the same way as starmap ([how a release happe
 | ---------------------------------------------- | ------------------------------------------- |
 | `packages/ui-styles/tokens.json`               | The only source of colors, sizes, shadows   |
 | `packages/ui-styles/accents.json`              | The accent of one app                       |
+| `packages/ui-styles/themes/`                   | The themes an app can import, one file each |
 | `packages/ui-styles/contrast.json`             | What has to be read on what, and how well   |
 | `packages/ui-styles/src/components/`           | The `ih-…` classes, one file per component  |
 | `packages/ui-styles/src/components.css`        | The list of these files, in their order     |

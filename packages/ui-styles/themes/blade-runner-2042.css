@@ -1,0 +1,779 @@
+/*
+ * Blade Runner 2042. Dark: a street of Los Angeles in the rain. Light: a farm under a gray sky, and
+ * its yellow tent.
+ *
+ *   @import "tailwindcss";
+ *   @import "@industrieh/ui-react/styles.css";
+ *   @import "@industrieh/ui-styles/tailwind.css";
+ *   @import "@industrieh/ui-styles/themes/blade-runner-2042.css";
+ *
+ * light-dark(light, dark): a layer that belongs to one of the two is transparent in the other.
+ */
+@theme {
+  /* Surfaces and lines */
+  --color-ground: light-dark(#c3c7ba, #040d0e);
+  --color-bar: light-dark(rgb(228 230 220 / 0.72), rgb(4 9 14 / 0.72));
+  --color-window: light-dark(rgb(214 217 206 / 0.68), rgb(3 7 11 / 0.8));
+  --color-block: light-dark(rgb(236 238 229 / 0.84), rgb(5 12 18 / 0.8));
+  --color-screen: rgb(5 10 15 / 0.9);
+  --color-head: light-dark(rgb(44 58 54 / 0.08), rgb(42 226 238 / 0.07));
+  --color-well: light-dark(rgb(247 248 241 / 0.88), rgb(1 10 13 / 0.86));
+  --color-hover: light-dark(rgb(44 58 54 / 0.09), rgb(42 226 238 / 0.08));
+  --color-above: light-dark(rgb(238 240 231 / 0.95), rgb(6 14 21 / 0.9));
+  --color-dialog: light-dark(#edefe6, #07111a);
+  --color-toast: light-dark(rgb(238 240 231 / 0.96), rgb(8 18 27 / 0.92));
+  --color-tooltip: light-dark(#e9ebe1, #0a1722);
+  --color-backdrop: light-dark(rgb(26 34 32 / 0.5), rgb(1 4 8 / 0.72));
+  --color-line: light-dark(rgb(38 52 48 / 0.28), rgb(60 226 240 / 0.26));
+  --color-counter: light-dark(rgb(240 196 60 / 0.95), rgb(74 14 44 / 0.9));
+
+  /* Text */
+  --color-ink: light-dark(#141c1a, #e9fbff);
+  --color-muted: light-dark(#25312d, #c2dee4);
+
+  /* Controls and actions */
+  --color-control: light-dark(#414e49, #4faebb);
+  --color-action: light-dark(#23312e, #ff7a2b);
+  --color-action-hover: light-dark(#131c1a, #ff9a5c);
+  --color-on-action: light-dark(#ffd24a, #180700);
+  --color-button: light-dark(rgb(246 247 240 / 0.86), rgb(8 34 42 / 0.86));
+  --color-button-hover: light-dark(#fffffa, rgb(14 56 66 / 0.92));
+  --color-button-line: light-dark(rgb(38 52 48 / 0.44), rgb(60 226 240 / 0.46));
+  --color-selected: light-dark(#f3cb45, #12454f);
+  --color-accent: light-dark(#23312e, #3be8f2);
+  --color-track: light-dark(rgb(200 204 192 / 1), rgb(14 40 48 / 1));
+  --color-switch-off: light-dark(#717d77, #17343c);
+  --color-switch-knob: light-dark(#fbfbf4, #8fc6cf);
+
+  /* States */
+  --color-ok: light-dark(#083a2d, #5cf2b0);
+  --color-ok-ground: light-dark(rgb(214 226 190 / 0.9), rgb(4 38 34 / 0.86));
+  --color-ok-line: light-dark(rgb(11 70 54 / 0.45), rgb(92 242 176 / 0.45));
+  --color-ok-bar: light-dark(#17654a, #2fd69a);
+  --color-warn: light-dark(#482a00, #ffc44d);
+  --color-warn-ground: light-dark(rgb(255 214 128 / 0.9), rgb(48 29 6 / 0.86));
+  --color-warn-line: light-dark(rgb(90 48 0 / 0.5), rgb(255 196 77 / 0.5));
+  --color-warn-bar: light-dark(#8a5200, #ffb52e);
+  --color-danger: light-dark(#640722, #ffafc8);
+  --color-danger-ground: light-dark(rgb(250 204 190 / 0.92), rgb(52 6 28 / 0.88));
+  --color-danger-line: light-dark(rgb(138 11 46 / 0.5), rgb(255 80 140 / 0.55));
+  --color-on-danger: light-dark(#fff4f0, #22000d);
+
+  /* Identity: who a mark belongs to */
+  --color-identity-1: light-dark(#094d6d, #29b6f6);
+  --color-identity-2: light-dark(#434f00, #c6e63a);
+  --color-identity-3: light-dark(#86186a, #ff66cb);
+  --color-identity-4: light-dark(#005351, #1fe0d0);
+  --color-identity-5: light-dark(#4b2f9c, #af93ff);
+
+  /* Code: the words of a block of code */
+  --color-code-keyword: light-dark(#7a1259, #ff86ce);
+  --color-code-string: light-dark(#7a3300, #ffb070);
+  --color-code-name: light-dark(#005257, #45e6ee);
+  --color-code-property: light-dark(#4a2e94, #bba4ff);
+
+  /* Logo */
+  --color-logo: light-dark(#141c1a, #ff7a2b);
+  --color-logo-eye: light-dark(#f0b90f, #3be8f2);
+
+  /* Drawings: Horizon, Timeline, Tree */
+  --color-land: rgb(255 98 24 / 0.12);
+  --color-land-line: #ff7a2b;
+  --color-ray: #3e97a3;
+  --color-ray-tip: #7fe9f2;
+
+  /* Radii */
+  --radius-block: 2px;
+  --radius-notice: 2px;
+  --radius-control: 2px;
+  --radius-inner: 1px;
+  --radius-tag: 1px;
+  --radius-round: 2px;
+
+  /* Shadows */
+  --shadow-block:
+    inset 0 1px 0 light-dark(rgb(255 252 240 / 0.8), rgb(120 240 250 / 0.35)),
+    inset 0 0 42px light-dark(rgb(255 255 250 / 0.3), rgb(30 200 220 / 0.05)),
+    0 0 26px light-dark(rgb(30 40 36 / 0.16), rgb(0 200 220 / 0.13));
+  --shadow-above:
+    inset 0 1px 0 light-dark(rgb(255 252 240 / 0.8), rgb(255 160 100 / 0.5)),
+    0 0 34px light-dark(rgb(30 40 36 / 0.3), rgb(255 100 30 / 0.3)),
+    0 18px 50px light-dark(rgb(30 40 36 / 0.3), rgb(0 0 0 / 0.7));
+  --shadow-drawer:
+    -1px 0 0 light-dark(#e0ac12, #ff7a2b),
+    -18px 0 60px light-dark(rgb(30 40 36 / 0.35), rgb(255 90 20 / 0.24));
+
+  /* Effects */
+  --background-image-page:
+    /* Light: the drizzle, the clouds, then the ground */
+    repeating-linear-gradient(
+      97deg,
+      transparent 0px 67px,
+      light-dark(rgb(255 255 248 / 0.12), transparent) 67px 68px,
+      transparent 68px 151px,
+      light-dark(rgb(255 255 248 / 0.08), transparent) 151px 152px,
+      transparent 152px 263px
+    ),
+    radial-gradient(
+      48% 9% at 30% 83%,
+      light-dark(rgb(212 214 202 / 0.6), transparent) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      40% 7% at 88% 82%,
+      light-dark(rgb(212 214 202 / 0.45), transparent) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      44% 20% at 18% 12%,
+      light-dark(rgb(158 164 154 / 0.55), transparent) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      50% 16% at 74% 5%,
+      light-dark(rgb(150 157 148 / 0.6), transparent) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      38% 13% at 52% 34%,
+      light-dark(rgb(234 235 222 / 0.7), transparent) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      34% 12% at 92% 42%,
+      light-dark(rgb(168 174 163 / 0.4), transparent) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 84%,
+      light-dark(#959c92, transparent) calc(84% + 1px),
+      light-dark(#9da499, transparent) 88%,
+      light-dark(#a8aea2, transparent) 100%
+    ),
+    /* The tent and its door, the things of the yard, a car, and someone who waits */
+    radial-gradient(
+      9px 20px at calc(5.5% + 60px) 84%,
+      light-dark(#3b3a22, transparent) calc(100% - 1px),
+      transparent 100%
+    ), radial-gradient(
+      44px 31px at calc(5.5% + 72px) 84%,
+      light-dark(#d9a514, transparent) calc(100% - 1px),
+      transparent 100%
+    ),
+    radial-gradient(
+      54px 29px at calc(5.5% + 64px) 84%,
+      light-dark(#f0c02a, transparent) calc(100% - 1px),
+      transparent 100%
+    ),
+    radial-gradient(
+      17px 13px at calc(5.5% + 226px) 84%,
+      light-dark(#8c5a48, transparent) calc(100% - 1px),
+      transparent 100%
+    ),
+    radial-gradient(
+      15px 10px at calc(5.5% + 340px) 84%,
+      light-dark(#c9a23a, transparent) calc(100% - 1px),
+      transparent 100%
+    ),
+    radial-gradient(
+      22px 7px at calc(5.5% + 362px) 84%,
+      light-dark(#6e756d, transparent) calc(100% - 1px),
+      transparent 100%
+    ),
+    radial-gradient(
+      46px 8px at calc(94% + 14px) 84%,
+      light-dark(#33403f, transparent) calc(100% - 1px),
+      transparent 100%
+    ),
+    radial-gradient(
+      20px 15px at calc(94% + 4px) 84%,
+      light-dark(#3f4e4d, transparent) calc(100% - 1px),
+      transparent 100%
+    ),
+    radial-gradient(
+      3px 21px at calc(87.5% + -64px) 84%,
+      light-dark(#2b3534, transparent) calc(100% - 1px),
+      transparent 100%
+    ),
+    /* The dead tree and the hills. Each branch is a wedge, and what goes past its fork is covered */
+    conic-gradient(
+      from 178.75deg at calc(87.5% + 4px) calc(84% - 270px),
+      transparent 0deg,
+      light-dark(#6f746b, transparent) 0.63deg 3.57deg,
+      transparent 4.2deg
+    ), radial-gradient(
+      30% 34px at 100% 84%,
+      light-dark(#a3a99f, transparent) calc(100% - 6px),
+      transparent 100%
+    ),
+    radial-gradient(
+      38% 20px at 70% 84%,
+      light-dark(#b1b6aa, transparent) calc(100% - 6px),
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      transparent calc(84% - 92px),
+      light-dark(#c6c9bc, transparent) calc(84% - 91px)
+    ),
+    conic-gradient(
+      from 136.74deg at calc(87.5% + -66px) calc(84% - 170px),
+      transparent 0deg,
+      light-dark(#6f746b, transparent) 0.78deg 4.42deg,
+      transparent 5.2deg
+    ),
+    linear-gradient(
+      180deg,
+      transparent calc(84% - 106px),
+      light-dark(#c6c9bc, transparent) calc(84% - 105px)
+    ),
+    conic-gradient(
+      from 224.47deg at calc(87.5% + 80px) calc(84% - 180px),
+      transparent 0deg,
+      light-dark(#6f746b, transparent) 0.72deg 4.08deg,
+      transparent 4.8deg
+    ),
+    linear-gradient(
+      180deg,
+      transparent calc(84% - 133px),
+      light-dark(#c6c9bc, transparent) calc(84% - 132px)
+    ),
+    conic-gradient(
+      from 108.75deg at calc(87.5% + -100px) calc(84% - 158px),
+      transparent 0deg,
+      light-dark(#6f746b, transparent) 0.6deg 3.4deg,
+      transparent 4deg
+    ),
+    linear-gradient(
+      180deg,
+      transparent calc(84% - 144px),
+      light-dark(#c6c9bc, transparent) calc(84% - 143px)
+    ),
+    conic-gradient(
+      from 220.19deg at calc(87.5% + 104px) calc(84% - 214px),
+      transparent 0deg,
+      light-dark(#6f746b, transparent) 0.54deg 3.06deg,
+      transparent 3.6deg
+    ),
+    linear-gradient(
+      180deg,
+      transparent calc(84% - 150px),
+      light-dark(#c6c9bc, transparent) calc(84% - 149px)
+    ),
+    conic-gradient(
+      from 146.53deg at calc(87.5% + -48px) calc(84% - 232px),
+      transparent 0deg,
+      light-dark(#6f746b, transparent) 0.63deg 3.57deg,
+      transparent 4.2deg
+    ),
+    linear-gradient(
+      180deg,
+      transparent calc(84% - 162px),
+      light-dark(#c6c9bc, transparent) calc(84% - 161px)
+    ),
+    conic-gradient(
+      from 210.57deg at calc(87.5% + 58px) calc(84% - 250px),
+      transparent 0deg,
+      light-dark(#6f746b, transparent) 0.57deg 3.23deg,
+      transparent 3.8deg
+    ),
+    linear-gradient(
+      180deg,
+      transparent calc(84% - 194px),
+      light-dark(#c6c9bc, transparent) calc(84% - 193px)
+    ),
+    conic-gradient(
+      from 137.8deg at calc(87.5% + -74px) calc(84% - 250px),
+      transparent 0deg,
+      light-dark(#6f746b, transparent) 0.48deg 2.72deg,
+      transparent 3.2deg
+    ),
+    linear-gradient(
+      180deg,
+      transparent calc(84% - 196px),
+      light-dark(#c6c9bc, transparent) calc(84% - 195px)
+    ),
+    conic-gradient(
+      from 162.76deg at calc(87.5% + -20px) calc(84% - 276px),
+      transparent 0deg,
+      light-dark(#6f746b, transparent) 0.36deg 2.04deg,
+      transparent 2.4deg
+    ),
+    linear-gradient(
+      180deg,
+      transparent calc(84% - 204px),
+      light-dark(#c6c9bc, transparent) calc(84% - 203px)
+    ),
+    conic-gradient(
+      from 195.96deg at calc(87.5% + 30px) calc(84% - 292px),
+      transparent 0deg,
+      light-dark(#6f746b, transparent) 0.33deg 1.87deg,
+      transparent 2.2deg
+    ),
+    linear-gradient(
+      180deg,
+      transparent calc(84% - 212px),
+      light-dark(#c6c9bc, transparent) calc(84% - 211px)
+    ),
+    conic-gradient(
+      from 224.52deg at calc(87.5% + 86px) calc(84% - 262px),
+      transparent 0deg,
+      light-dark(#6f746b, transparent) 0.48deg 2.72deg,
+      transparent 3.2deg
+    ),
+    /* The sky */
+    linear-gradient(
+      180deg,
+      light-dark(#a9afa4, transparent) 0%,
+      light-dark(#bdc1b4, transparent) 26%,
+      light-dark(#c6c9bc, transparent) 46%
+    ),
+    /* Dark: the rain, then the lit windows */
+    repeating-linear-gradient(
+      102deg,
+      transparent 0px 61px,
+      light-dark(transparent, rgb(190 255 238 / 0.055)) 61px 62px,
+      transparent 62px 104px,
+      light-dark(transparent, rgb(190 255 238 / 0.035)) 104px 105px,
+      transparent 105px 167px
+    ), radial-gradient(
+      5px 2.5px at 0.8% 38.2%,
+      light-dark(transparent, rgb(255 160 70 / 0.8)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      7px 2.5px at 1.9% 27.8%,
+      light-dark(transparent, rgb(255 160 70 / 0.8)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      5px 2.5px at 2.45% 20%,
+      light-dark(transparent, rgb(255 160 70 / 0.8)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      4px 2.5px at 3% 30.4%,
+      light-dark(transparent, rgb(255 205 110 / 0.9)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      4px 2.5px at 3% 38.2%,
+      light-dark(transparent, rgb(170 250 236 / 0.7)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      5px 2.5px at 3.55% 77.2%,
+      light-dark(transparent, rgb(170 250 236 / 0.7)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      7px 2.5px at 4.1% 46%,
+      light-dark(transparent, rgb(255 205 110 / 0.9)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      5px 2.5px at 4.1% 59%,
+      light-dark(transparent, rgb(255 205 110 / 0.9)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      7px 2.5px at 4.1% 77.2%,
+      light-dark(transparent, rgb(255 160 70 / 0.8)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      4px 2.5px at 6.45% 85%,
+      light-dark(transparent, rgb(170 250 236 / 0.7)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      5px 2.5px at 6.45% 87.6%,
+      light-dark(transparent, rgb(255 205 110 / 0.9)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      4px 2.5px at 7% 79.8%,
+      light-dark(transparent, rgb(170 250 236 / 0.7)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      5px 2.5px at 7% 82.4%,
+      light-dark(transparent, rgb(170 250 236 / 0.7)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      5px 2.5px at 8.1% 64.2%,
+      light-dark(transparent, rgb(170 250 236 / 0.7)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      7px 2.5px at 10.2% 87.4%,
+      light-dark(transparent, rgb(170 250 236 / 0.7)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      5px 2.5px at 10.75% 69.2%,
+      light-dark(transparent, rgb(255 205 110 / 0.9)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      4px 2.5px at 12.4% 90%,
+      light-dark(transparent, rgb(255 160 70 / 0.8)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      7px 2.5px at 95.6% 39.4%,
+      light-dark(transparent, rgb(255 205 110 / 0.9)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      7px 2.5px at 95.6% 81%,
+      light-dark(transparent, rgb(255 160 70 / 0.8)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      5px 2.5px at 96.15% 83.6%,
+      light-dark(transparent, rgb(255 160 70 / 0.8)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      4px 2.5px at 97.25% 49.8%,
+      light-dark(transparent, rgb(170 250 236 / 0.7)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      5px 2.5px at 97.8% 47.2%,
+      light-dark(transparent, rgb(170 250 236 / 0.7)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      7px 2.5px at 98.35% 78.4%,
+      light-dark(transparent, rgb(255 160 70 / 0.8)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      5px 2.5px at 98.9% 52.4%,
+      light-dark(transparent, rgb(255 205 110 / 0.9)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      4px 2.5px at 98.9% 62.8%,
+      light-dark(transparent, rgb(255 190 96 / 0.75)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      4px 2.5px at 98.9% 65.4%,
+      light-dark(transparent, rgb(255 205 110 / 0.9)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      7px 2.5px at 92.1% 77%,
+      light-dark(transparent, rgb(255 160 70 / 0.8)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      7px 2.5px at 92.65% 69.2%,
+      light-dark(transparent, rgb(255 160 70 / 0.8)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      7px 2.5px at 92.65% 84.8%,
+      light-dark(transparent, rgb(255 205 110 / 0.9)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      5px 2.5px at 93.2% 45.8%,
+      light-dark(transparent, rgb(255 205 110 / 0.9)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      4px 2.5px at 93.2% 61.4%,
+      light-dark(transparent, rgb(255 205 110 / 0.9)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      7px 2.5px at 93.75% 56.2%,
+      light-dark(transparent, rgb(255 205 110 / 0.9)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      7px 2.5px at 87.85% 65.2%,
+      light-dark(transparent, rgb(255 205 110 / 0.9)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      7px 2.5px at 88.4% 65.2%,
+      light-dark(transparent, rgb(255 205 110 / 0.9)) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      7px 2.5px at 88.95% 60%,
+      light-dark(transparent, rgb(170 250 236 / 0.7)) 55%,
+      transparent 100%
+    ),
+    /* The two signs, and their light in the fog */
+    radial-gradient(
+      3px 58px at 7.3% 56%,
+      light-dark(transparent, rgb(255 70 150 / 0.95)) 40%,
+      transparent 100%
+    ), radial-gradient(
+      130px 210px at 7.3% 56%,
+      light-dark(transparent, rgb(255 40 130 / 0.24)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      3px 44px at 92.4% 50%,
+      light-dark(transparent, rgb(80 245 255 / 0.95)) 40%,
+      transparent 100%
+    ),
+    radial-gradient(
+      130px 190px at 92.4% 50%,
+      light-dark(transparent, rgb(40 220 240 / 0.22)) 0%,
+      transparent 100%
+    ),
+    /* The street, its walls and the fog between them */
+    linear-gradient(
+      0deg,
+      light-dark(transparent, rgb(1 7 8 / 0.92)) 0%,
+      transparent 30%
+    ), conic-gradient(
+      from 179.65deg at 2.6% 1%,
+      transparent 0deg,
+      light-dark(transparent, rgb(3 10 11 / 0.97)) 0.1deg 0.6deg,
+      transparent 0.7deg
+    ),
+    conic-gradient(
+      from 179.7deg at 97.2% 2%,
+      transparent 0deg,
+      light-dark(transparent, rgb(3 10 11 / 0.97)) 0.1deg 0.5deg,
+      transparent 0.6deg
+    ),
+    conic-gradient(
+      from 179.5deg at 11.4% 40%,
+      transparent 0deg,
+      light-dark(transparent, rgb(3 10 11 / 0.97)) 0.12deg 0.88deg,
+      transparent 1deg
+    ),
+    conic-gradient(
+      from 180deg at 4.9% 13%,
+      light-dark(transparent, rgb(3 10 11 / 0.97)) 0deg 90deg,
+      transparent 90deg
+    ),
+    conic-gradient(
+      from 180deg at 6.6% 19%,
+      light-dark(transparent, rgb(3 10 11 / 0.97)) 0deg 90deg,
+      transparent 90deg
+    ),
+    conic-gradient(
+      from 180deg at 9.4% 42%,
+      light-dark(transparent, rgb(3 10 11 / 0.97)) 0deg 90deg,
+      transparent 90deg
+    ),
+    conic-gradient(
+      from 180deg at 10.3% 45%,
+      light-dark(transparent, rgb(3 10 11 / 0.97)) 0deg 90deg,
+      transparent 90deg
+    ),
+    conic-gradient(
+      from 180deg at 13.2% 60%,
+      light-dark(transparent, rgb(3 10 11 / 0.97)) 0deg 90deg,
+      transparent 90deg
+    ),
+    conic-gradient(
+      from 90deg at 94.9% 10%,
+      light-dark(transparent, rgb(3 10 11 / 0.97)) 0deg 90deg,
+      transparent 90deg
+    ),
+    conic-gradient(
+      from 90deg at 93.6% 17%,
+      light-dark(transparent, rgb(3 10 11 / 0.97)) 0deg 90deg,
+      transparent 90deg
+    ),
+    conic-gradient(
+      from 90deg at 90.3% 34%,
+      light-dark(transparent, rgb(3 10 11 / 0.97)) 0deg 90deg,
+      transparent 90deg
+    ),
+    conic-gradient(
+      from 90deg at 89.2% 38%,
+      light-dark(transparent, rgb(3 10 11 / 0.97)) 0deg 90deg,
+      transparent 90deg
+    ),
+    conic-gradient(
+      from 90deg at 86.5% 56%,
+      light-dark(transparent, rgb(3 10 11 / 0.97)) 0deg 90deg,
+      transparent 90deg
+    ),
+    linear-gradient(0deg, light-dark(transparent, rgb(20 84 78 / 0.42)) 6%, transparent 64%),
+    conic-gradient(
+      from 180deg at 15.4% 29%,
+      light-dark(transparent, rgb(9 37 38 / 0.95)) 0deg 90deg,
+      transparent 90deg
+    ),
+    conic-gradient(
+      from 180deg at 16.6% 33%,
+      light-dark(transparent, rgb(9 37 38 / 0.95)) 0deg 90deg,
+      transparent 90deg
+    ),
+    conic-gradient(
+      from 180deg at 20.4% 50%,
+      light-dark(transparent, rgb(9 37 38 / 0.95)) 0deg 90deg,
+      transparent 90deg
+    ),
+    conic-gradient(
+      from 90deg at 84.4% 24%,
+      light-dark(transparent, rgb(9 37 38 / 0.95)) 0deg 90deg,
+      transparent 90deg
+    ),
+    conic-gradient(
+      from 90deg at 82.8% 29%,
+      light-dark(transparent, rgb(9 37 38 / 0.95)) 0deg 90deg,
+      transparent 90deg
+    ),
+    conic-gradient(
+      from 90deg at 79% 46%,
+      light-dark(transparent, rgb(9 37 38 / 0.95)) 0deg 90deg,
+      transparent 90deg
+    ),
+    linear-gradient(0deg, light-dark(transparent, rgb(40 120 108 / 0.3)) 10%, transparent 70%),
+    /* The towers, far away */
+    conic-gradient(
+      from 177deg at 35% 20%,
+      transparent 0deg,
+      light-dark(transparent, rgb(13 58 56 / 0.8)) 0.25deg 25.75deg,
+      transparent 26deg
+    ), conic-gradient(
+      from 178.6deg at 57% 13%,
+      transparent 0deg,
+      light-dark(transparent, rgb(13 58 56 / 0.8)) 0.25deg 2.75deg,
+      transparent 3deg
+    ),
+    conic-gradient(
+      from 177.6deg at 60.4% 23%,
+      transparent 0deg,
+      light-dark(transparent, rgb(13 58 56 / 0.8)) 0.25deg 3.15deg,
+      transparent 3.4deg
+    ),
+    conic-gradient(
+      from 170deg at 68.4% 31%,
+      transparent 0deg,
+      light-dark(transparent, rgb(13 58 56 / 0.8)) 0.25deg 11.25deg,
+      transparent 11.5deg
+    ),
+    conic-gradient(
+      from 178.6deg at 7.6% 25%,
+      transparent 0deg,
+      light-dark(transparent, rgb(13 58 56 / 0.8)) 0.25deg 13.15deg,
+      transparent 13.4deg
+    ),
+    conic-gradient(
+      from 177.4deg at 9.6% 33%,
+      transparent 0deg,
+      light-dark(transparent, rgb(13 58 56 / 0.8)) 0.25deg 3.35deg,
+      transparent 3.6deg
+    ),
+    conic-gradient(
+      from 178.4deg at 94.6% 17%,
+      transparent 0deg,
+      light-dark(transparent, rgb(13 58 56 / 0.8)) 0.25deg 2.55deg,
+      transparent 2.8deg
+    ),
+    conic-gradient(
+      from 172deg at 92.8% 30%,
+      transparent 0deg,
+      light-dark(transparent, rgb(13 58 56 / 0.8)) 0.25deg 8.75deg,
+      transparent 9deg
+    ),
+    conic-gradient(
+      from 179deg at 98.6% 26%,
+      transparent 0deg,
+      light-dark(transparent, rgb(13 58 56 / 0.8)) 0.25deg 4.75deg,
+      transparent 5deg
+    ),
+    conic-gradient(
+      from 178.8deg at 12.6% 29%,
+      transparent 0deg,
+      light-dark(transparent, rgb(20 76 72 / 0.6)) 0.25deg 2.75deg,
+      transparent 3deg
+    ),
+    conic-gradient(
+      from 174deg at 14.8% 41%,
+      transparent 0deg,
+      light-dark(transparent, rgb(20 76 72 / 0.6)) 0.25deg 6.75deg,
+      transparent 7deg
+    ),
+    conic-gradient(
+      from 178.6deg at 2.2% 20%,
+      transparent 0deg,
+      light-dark(transparent, rgb(20 76 72 / 0.6)) 0.25deg 2.15deg,
+      transparent 2.4deg
+    ),
+    conic-gradient(
+      from 178.8deg at 86.6% 25%,
+      transparent 0deg,
+      light-dark(transparent, rgb(20 76 72 / 0.6)) 0.25deg 2.55deg,
+      transparent 2.8deg
+    ),
+    conic-gradient(
+      from 179deg at 89.4% 38%,
+      transparent 0deg,
+      light-dark(transparent, rgb(20 76 72 / 0.6)) 0.25deg 7.75deg,
+      transparent 8deg
+    ),
+    conic-gradient(
+      from 177deg at 46% 36%,
+      transparent 0deg,
+      light-dark(transparent, rgb(20 76 72 / 0.6)) 0.25deg 6.75deg,
+      transparent 7deg
+    ),
+    conic-gradient(
+      from 178.8deg at 63.8% 18%,
+      transparent 0deg,
+      light-dark(transparent, rgb(20 76 72 / 0.6)) 0.25deg 2.15deg,
+      transparent 2.4deg
+    ),
+    conic-gradient(
+      from 178.4deg at 74% 27%,
+      transparent 0deg,
+      light-dark(transparent, rgb(20 76 72 / 0.6)) 0.25deg 2.95deg,
+      transparent 3.2deg
+    ),
+    conic-gradient(
+      from 180deg at 4.4% 46%,
+      light-dark(transparent, rgb(14 60 58 / 0.5)) 0deg 90deg,
+      transparent 90deg
+    ),
+    conic-gradient(
+      from 180deg at 17.4% 56%,
+      light-dark(transparent, rgb(14 60 58 / 0.5)) 0deg 90deg,
+      transparent 90deg
+    ),
+    conic-gradient(
+      from 90deg at 96% 43%,
+      light-dark(transparent, rgb(14 60 58 / 0.5)) 0deg 90deg,
+      transparent 90deg
+    ),
+    conic-gradient(
+      from 90deg at 83.4% 52%,
+      light-dark(transparent, rgb(14 60 58 / 0.5)) 0deg 90deg,
+      transparent 90deg
+    ),
+    /* The light of the city */
+    radial-gradient(
+      52% 60% at 52% 20%,
+      light-dark(transparent, rgb(66 142 128 / 0.47)) 0%,
+      light-dark(transparent, rgb(44 120 109 / 0.44)) 45%,
+      transparent 100%
+    ), linear-gradient(
+      180deg,
+      light-dark(transparent, rgb(11 46 46 / 1)) 0%,
+      light-dark(transparent, rgb(10 46 45 / 1)) 46%,
+      light-dark(transparent, rgb(3 14 15 / 1)) 100%
+    );
+  --blur-above: 16px;
+
+  /* Fonts */
+  --font-sans: "Bahnschrift", "DIN Alternate", "Barlow", sans-serif;
+  --font-mono: "Cascadia Mono", "Share Tech Mono", ui-monospace, Consolas, monospace;
+}

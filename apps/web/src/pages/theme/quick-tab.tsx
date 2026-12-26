@@ -1,10 +1,11 @@
-import { Slider } from '@industrieh/ui-react'
+import { Select, Slider } from '@industrieh/ui-react'
 import { type ReactNode, useState } from 'react'
 
 import { readColor } from '../../theme/browser'
 import { Look } from '../../theme/checks'
 import { writeColor } from '../../theme/color'
 import { mainColor, roundness, roundnessOf, tint, type Tint, tintOf } from '../../theme/quick'
+import { SHIPPED, shippedAs } from '../../theme/shipped'
 import type { Theme, Values } from '../../theme/values'
 import { ColorField } from './inputs'
 import type { ThemeState } from './use-theme'
@@ -35,7 +36,20 @@ function useQuick<Choice>(
   return [mine ? mine.choice : read(values), choose]
 }
 
-export function QuickTab({ theme, mode }: { theme: ThemeState; mode: Theme }) {
+/** A theme that is none of the ones to import. */
+const YOURS = 'Yours'
+
+export function QuickTab({
+  theme,
+  mode,
+  onStart,
+}: {
+  theme: ThemeState
+  mode: Theme
+  /** One of the themes to import takes the place of this one. */
+  onStart: (values: Values, label: string) => void
+}) {
+  const start = shippedAs(theme.values)?.label ?? YOURS
   const [gray, setGray] = useQuick<Tint>(
     theme,
     'tint',
@@ -59,9 +73,23 @@ export function QuickTab({ theme, mode }: { theme: ThemeState; mode: Theme }) {
   return (
     <div className="flex flex-col gap-6 p-4">
       <p className="text-muted">
-        Three choices for a whole theme, both light and dark. Then refine each variable in the next
-        tabs.
+        A theme to start from, then three choices for all of it, both light and dark. Refine each
+        variable in the next tabs.
       </p>
+      <Choice note="A theme that an app can import as it is, or that you change here.">
+        <Select
+          label="Start from"
+          value={start}
+          onChange={(label) => {
+            const next = SHIPPED.find((one) => one.label === label)
+            if (next) onStart(next.values, next.label)
+          }}
+          options={[
+            ...SHIPPED.map(({ label }) => label),
+            ...(start === YOURS ? [{ value: YOURS, label: YOURS, disabled: true }] : []),
+          ]}
+        />
+      </Choice>
       <Choice note="The main button, what is on, the active tab. Made darker or lighter where it would be hard to see.">
         <ColorField
           name="the main color"

@@ -134,7 +134,17 @@ export function ThemeEditor({ shared }: { shared: string | undefined }) {
             value={tab}
             onChange={(id) => setTab(id as Tab)}
             items={[
-              { id: 'quick', label: 'Quick', content: <QuickTab theme={theme} mode={mode} /> },
+              {
+                id: 'quick',
+                label: 'Quick',
+                content: (
+                  <QuickTab
+                    theme={theme}
+                    mode={mode}
+                    onStart={(next, label) => replace(next, `Started from ${label}`)}
+                  />
+                ),
+              },
               {
                 id: 'colors',
                 label: 'Colors',

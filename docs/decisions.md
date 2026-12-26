@@ -2,6 +2,24 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-26: Blade Runner 2042, the first theme next to the default one
+
+The user tried several themes, chose this one, and asked to make it official. It replaces "only the default theme is shipped" and "no theme to pick" in the editor, both of the same day.
+
+**In `@industrieh/ui-styles`, as one file to import**, `themes/blade-runner-2042.css`. An app that does not import it gets nothing of it, and the default theme does not move. The file is the source, copied as it is: it is what an app would write. Ruled out: a prop or a class to switch theme, for what one line of CSS does; a package for each theme, one more to publish.
+
+**A theme we ship passes the contrasts of the default one**, and the tests measure it. The one that the user pasted did not: a gray text laid on the page was under 4.5 on 23% of it in light, and on 10% in dark, around the title. Corrected by as little as it takes: the light of the city behind the title is weaker, the ash is lighter, and thirteen values, of texts and of marks, moved a little.
+
+**A small drawing is not a background.** The measure took each lit window of 5px for the whole page, and said that nothing could be read. What is 64px or less from its center, and a wedge of 6 degrees or less, no longer count: a text crosses them. It replaces "never wrong the other way", said of the editor: a text can now be hard to read on a few of its letters. Measured on the pixels of a real page, it is 0.4% of its surface at most on a computer, 1.4% on a phone. Ruled out: a page without a drawing, which is what this theme is about.
+
+**A theme can color the eye of the logo.** The guidelines said that it stays red. This theme has it yellow in light and cyan in dark, as the user chose it: `logo-eye` was already in the closed list.
+
+**"Start from" in Quick** lists the themes to import. Changed, the theme becomes "Yours".
+
+**Turned down by the user**, on the way: a sun over the desert, and a city in orange dust, as light backgrounds. Tried and not kept: a hall of lamps, a spaceship, GitHub.
+
+**Left open:** the name is close to the one of a film, and npm is public. To be looked at before the next release: a file that was published cannot change its name without breaking the apps that import it.
+
 ## 2026-12-26: the theme editor is as wide as the other pages
 
 The user saw the menu move to the left on this page, and turned it down: the menu of the site stays at the same place on every page. The preview loses some width on a large screen, and keeps the two columns of its app. Ruled out: a `wide` page under a bar that stays in the middle, where the title no longer starts under the logo.

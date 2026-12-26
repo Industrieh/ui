@@ -32,6 +32,7 @@
     "./styles.css": "./dist/styles.css",
     "./tailwind.css": "./dist/tailwind.css",
     "./theme.css": "./dist/theme.css",
+    "./themes/*.css": "./dist/themes/*.css",
     "./heroui.css": "./dist/heroui.css",
     "./heroui.*.css": "./dist/heroui.*.css",
     "./heroui-native.css": "./dist/heroui-native.css",

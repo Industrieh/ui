@@ -46,14 +46,35 @@ function extremes(colors: Rgba[]): Rgba[] {
   return sorted.length > 1 ? ends : sorted
 }
 
+/** In pixels from its center, and in degrees: what is smaller is a drawing, not a background. */
+const SMALL = 64
+const NARROW = 6
+
+/**
+ * A star, a lit window, the branch of a tree: a text can cross one, never sit on it. `parts` is what
+ * is between the parentheses of the gradient. A size that is not in pixels grows with the page.
+ */
+function isDrawing(kind: string, parts: string[]): boolean {
+  const [shape = ''] = parts
+  if (kind === 'radial-gradient') {
+    const size = /^(?:(?:circle|ellipse) )?([\d.]+)px(?: ([\d.]+)px)?(?= at |$)/i.exec(shape)
+    return size !== null && Math.max(Number(size[1]), Number(size[2] ?? 0)) <= SMALL
+  }
+  // A wedge: nothing is left of it past its last angle.
+  const end = /^transparent ([\d.]+)deg$/i.exec(parts.at(-1) ?? '')
+  return kind === 'conic-gradient' && end !== null && Number(end[1]) <= NARROW
+}
+
 /** The colors of a gradient, or of several. */
 function colorsIn(image: string, read: ReadColor): Rgba[] {
   return cut(image, ',').flatMap((part) => {
-    const inside = /^[\w-]*gradient\(([^]*)\)$/i.exec(part.trim())?.[1]
-    if (inside === undefined) return []
-    return cut(inside, ',').flatMap((stop) => {
+    const [, kind, inside] = /^([\w-]*gradient)\(([^]*)\)$/i.exec(part.trim()) ?? []
+    if (kind === undefined || inside === undefined) return []
+    const parts = cut(inside, ',').map((one) => one.trim())
+    if (isDrawing(kind.toLowerCase(), parts)) return []
+    return parts.flatMap((stop) => {
       // A stop is a color, then where it is: `#fff 20%`.
-      const color = read(cut(stop.trim(), ' ')[0] ?? '')
+      const color = read(cut(stop, ' ')[0] ?? '')
       return color ? [color] : []
     })
   })
