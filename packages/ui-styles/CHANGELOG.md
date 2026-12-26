@@ -1,5 +1,148 @@
 # @industrieh/ui-styles
 
+## 0.1.0-beta.4
+
+### Minor Changes
+
+- d4ca004: What a page to read needs first: `Link`, `CodeBlock`, `Callout`, and six icons.
+
+  **Link.** `<Link href="/runs">` in a text goes through the `navigate` of `UiProvider`, as the links of the components do. Another site, a new tab, a file or a place in the page stay with the browser. It takes everything else that an `<a>` takes.
+
+  **A new entry, `@industrieh/ui-react/docs`**, for a site of docs or a guide in an app. An app that does not import it does not load what colors the code.
+
+  - `CodeBlock` shows a code with the color of each kind of word, under the name of its file, and copies it. It reads TypeScript, JavaScript, JSX, CSS, HTML, JSON and commands. Another language stays plain.
+  - `Callout` is a note or a trap next to the text: `info`, `warn` or `danger`. Screen readers read it in its place and never announce it, unlike a `Notice`.
+
+  **Icons.** `play`, `github`, `link`, `menu`, `book` and `arrow-left`.
+
+  **An `Icon` in a paragraph or in a link stays in its line.** It went to a line of its own. If you had a class to keep it there, you can take it out.
+
+  `@industrieh/ui-react` now depends on `sugar-high`, which colors the code and has no dependency itself.
+
+  Without React, the classes are `ih-code` and `ih-callout`.
+
+- 340e15d: `CommandPalette`: any page or action of the app, by typing a part of its name.
+
+  ```tsx
+  <AppBar name="atlas">
+    <CommandPalette
+      label="Search the docs"
+      items={[
+        { label: 'Install', href: '/install' },
+        {
+          label: 'With npm',
+          detail: 'Install',
+          href: '/install#npm',
+          searchOnly: true,
+        },
+      ]}
+    />
+  </AppBar>
+  ```
+
+  It is a button for the bar, only an icon on a phone, and it answers to Ctrl K, or Cmd K on a Mac: if your app gives this key to something else, change one of the two. The words are found in any order, without accents or capitals, and the best answer comes first. `searchOnly` keeps an item out of the list until something is typed. With `onSearch`, the app searches by itself, on a server for example.
+
+  Without React, the classes are `ih-palette-button` and `ih-palette`.
+
+- 580156c: What goes around the pages of a site: `SideNav` on a phone, `ThemeSwitch` and `Footer`.
+
+  - **`SideNav` folds where there is no room for a column.** From 281px wide, on a phone for example, it is a box that shows the current page. It opens on the list, and closes once a page is chosen. In a column, nothing changes. If your app showed a `Select` in its place on a phone, take it off, and show the `SideNav` everywhere.
+  - `ThemeSwitch` lets the reader choose between dark and light. It writes `data-theme` on `<html>`, and the browser keeps the choice for the next visit, under `ih-theme`. [Get started](https://industrieh.github.io/ui/#/start) has the script that puts it on before the page shows. With `value` and `onChange`, the app keeps it instead.
+  - `Footer` is the end of every page of a site: a word on the left, a few `links` on the right.
+
+  `TableOfContents` becomes a box from 281px too, where it was 261.
+
+  Without React, the classes are `ih-footer`, with `ih-footer__text`, `ih-footer__links` and `ih-footer__link`. A `SideNav` written by hand keeps working, and stays a list on a phone.
+
+- cc177bb: A theme to import, Blade Runner. When it is dark, a street of Los Angeles in the rain. When it is light, a farm under a gray sky, and its yellow tent. Square corners, orange and cyan at night, black and yellow by day.
+
+  ```css
+  @import 'tailwindcss';
+  @import '@industrieh/ui-react/styles.css';
+  @import '@industrieh/ui-styles/tailwind.css';
+  @import '@industrieh/ui-styles/themes/blade-runner.css';
+  ```
+
+  The default theme does not change, and an app that does not import this one gets nothing of it. Like any theme, it takes Tailwind 4. The background is drawn in CSS, without an image to load.
+
+- 896b990: A theme to import, Glass. Clear panels with a bright edge, black and white, on a soft light, in light and in dark. What opens above the page, a menu, a drawer or a toast, blurs what is behind it.
+
+  ```css
+  @import 'tailwindcss';
+  @import '@industrieh/ui-react/styles.css';
+  @import '@industrieh/ui-styles/tailwind.css';
+  @import '@industrieh/ui-styles/themes/glass.css';
+  ```
+
+  The default theme does not change, and an app that does not import this one gets nothing of it. Like any theme, it takes Tailwind 4.
+
+- 2e3533d: An app can have its own theme, in one file of plain Tailwind 4. The components look the same without one.
+
+  **One file.** `@industrieh/ui-styles/theme.css` is the default theme: every variable that a theme can change, with its value and what it is for. Copy it in your app, change what you want, and import it after the styles. To change theme, replace the file.
+
+  ```css
+  @import 'tailwindcss';
+  @import '@industrieh/ui-react/styles.css';
+  @import '@industrieh/ui-styles/tailwind.css';
+  @import './theme.css';
+  ```
+
+  ```css
+  @theme {
+    --color-block: light-dark(#fffdf8, #1f1b18);
+    --radius-block: 6px;
+    --shadow-block: 0 2px 8px rgb(0 0 0 / 0.12);
+  }
+  ```
+
+  `light-dark()` holds the color of the light theme, then the one of the dark theme. A line that is left out keeps its default value. The list is closed: colors, radii, shadows, fonts, the image behind the page, and the blur behind what opens. The spaces, the sizes and the motion are the same in every theme. An accent goes over a theme, and what the reader asks of their computer, more contrast or a high contrast theme, goes over both. It takes Tailwind 4, and it does not reach the themes of HeroUI.
+
+  **New tokens**, with the values that the components already had: `window`, `screen`, `above`, `dialog`, `toast`, `tooltip`, `backdrop` and `counter` for the colors, `radius-round`, `shadow-block`, `shadow-above` and `shadow-drawer`, `background-image-page` and `blur-above`. Each one that Tailwind knows is a class: `bg-above`, `rounded-round`, `shadow-above`, and `backdrop-blur-above` once a theme sets the blur.
+
+  To look at when you update:
+
+  - `--ih-shadow` is now `--ih-shadow-above`.
+  - The colors are written with `light-dark()`. Vite translates it for older browsers. An app that serves the CSS as it is needs Chrome 123, Safari 17.5 or Firefox 120.
+  - An app that sets `--ih-…` on `:root` still wins over the defaults. With Tailwind, write a theme instead.
+
+- ac964ea: A whole page of docs: `Prose`, `TableOfContents` and `PropsTable`, in `@industrieh/ui-react/docs`.
+
+  - `Prose` is a text to read. It gives a look to the bare tags it holds: titles, paragraphs, lists, quotes, small tables, blocks of code. What Markdown gives goes in as it is, a component keeps its own look there, and a class of the app wins. `aside` goes on the right of the text, and above it when there is no room.
+  - `Heading` is a title of that text which is also the link to its place, and `Code` a word of code in a sentence.
+  - `TableOfContents` lists the parts of the page and marks the one being read. In a column it stays in sight. In a wider place, above the text or on a phone, it is a box to open. A part that is chosen gets the focus, so that the keyboard goes on from there.
+  - `PropsTable` shows the props of a component, the options of a function or the fields of an object. In a narrow place, the cells of a row are stacked.
+
+  When the router of your app keeps its own addresses after the `#`, `hrefOf` of `Prose` gives the ones of the parts.
+
+  **A new size of text, `article-title`**, 40px, for the title of a page to read. A screen of an app keeps its `page-title` of 24px.
+
+  Without React, the classes are `ih-prose`, on the element that holds the text, `ih-inline-code` and `ih-props`.
+
+- 47b945d: Three more components for a page of docs: `Steps`, `Preview` and `Pager`, in `@industrieh/ui-react/docs`.
+
+  - `Steps` holds a `Step` for each thing to do in order: its number, which comes by itself, a title, then a text to read as in a `Prose`. With an `id`, the title is the link to its place, and can go in a `TableOfContents`.
+  - `Preview` shows something that runs and its code, in one frame. With `tabs`, a long code has a tab of its own. With `flush`, a picture goes to the edges. `caption` says what to look at.
+  - `Pager` leads to the page before and to the page after, by their titles. Screen readers hear which one it is.
+
+  Without React, the classes are `ih-steps`, with an `ih-step` for each one, `ih-preview` and `ih-pager`.
+
+### Patch Changes
+
+- c9f3774: The list of a `Combobox` stays open, what opens from a dark screen is dark, and `Stats` no longer cuts a word anywhere.
+
+  **Combobox.** Its list closed as soon as it opened when the page could scroll and the current choice was further down than what the list shows. It also closed on the way down with the arrows, and with Page Down. What is typed when the reader comes to the field, or opens the list with its button, now takes the place of the text of the last choice: "30" after "Choice 02" gave "Choice 0230", and no result. A second click still puts the cursor in the text, and nothing is selected when the focus comes back by itself, after a `Dialog` for example.
+
+  **Lists.** In `Select`, `Combobox` and `Menu`, the list itself scrolls, no longer the frame around it. A `Select` opens with its current choice in sight, when it could be just below the edge, and Page Up and Page Down go by what the list shows at once.
+
+  **Box screen.** In the light theme, what opens from a `Box screen` or from a `Launch` is dark, as they are: the list of a `Select` or of a `Combobox`, the calendar of a `DateField`, a `Menu`, a `Tooltip`. The same goes for any part of a page with its own `data-theme`.
+
+  **Stats.** On a phone, a word that does not fit next to its icon goes below it, whole: "Dependencies" was cut in "Dependenci" and "es". Only a word longer than its place is still cut in two.
+
+  To look at when you update:
+
+  - if you put a soft hyphen in a name of `Stats` to choose where it is cut, you can take it out;
+  - without React, the name of a number goes in a `<span>`, next to its icon, inside `ih-stats__name`. Without it, a name of several words goes below its icon.
+
 ## 0.1.0-beta.3
 
 ### Minor Changes
