@@ -2,6 +2,10 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-26: the theme editor is as wide as the other pages
+
+The user saw the menu move to the left on this page, and turned it down: the menu of the site stays at the same place on every page. The preview loses some width on a large screen, and keeps the two columns of its app. Ruled out: a `wide` page under a bar that stays in the middle, where the title no longer starts under the logo.
+
 ## 2026-12-26: the theme editor
 
 **On the site, without a server.** A theme is a short text: the link holds it whole, compressed, after the `#`, which a browser never sends. Nothing to host, nothing to moderate. Ruled out: a gallery of themes sent by visitors, which needs both.

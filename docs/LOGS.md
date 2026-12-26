@@ -33,11 +33,20 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Go through the site with a screen reader, VoiceOver and NVDA, then in Safari and in Firefox.
 - [ ] Decide whether the checks made in a browser (focus, contrast, size of the targets) join the CI: it means Playwright as a dependency.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
+- [ ] On a window wider than 1800px, line `AppBar` up with a `wide` `Page`: the bar goes to the edges, the page does not.
 - [ ] Decide whether to ship a theme next to the default one, "glass" for example. Each one in its own pull request.
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
 - [ ] Give starmap the same `.gitattributes`: it probably has the same CRLF on Windows.
 
 ## 2026-12-26
+
+### The theme editor, as wide as the other pages
+
+- **Request:** on a wide screen, the menu was stuck to the left on the page of the editor, unlike on every other page of the site.
+- **Cause:** the page was `wide`. The bar then goes to the edges of the window, while the content of the page stops at 1800px, and the menu moved from one page to the other.
+- **Done:** the editor has the width of the other pages. The preview is 812px wide there, enough for the two columns of its app.
+- **Checked:** in Chrome, at 1280, 1920 and 2560px, the logo, the menu and the title are at the same place on the five pages of the site.
+- **Not done:** in an app, `AppBar` and a `wide` `Page` still part from each other on a window wider than 1800px. In "To do".
 
 ### The theme editor
 

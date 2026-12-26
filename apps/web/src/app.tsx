@@ -80,8 +80,7 @@ function Site() {
           <SettingsMenu />
         </div>
       </AppBar>
-      {/* The editor shows an app next to its settings: it takes all the room there is. */}
-      <Page title="" wide={route.page === 'theme'}>
+      <Page title="">
         {route.page === 'home' && <Home />}
         {route.page === 'start' && <Start section={route.section} />}
         {route.page === 'foundations' && <Foundations section={route.section} />}
@@ -89,9 +88,7 @@ function Site() {
         {route.page === 'theme' && <ThemeEditor shared={route.shared} />}
       </Page>
       <footer className="border-t border-line">
-        <div
-          className={`mx-auto flex ${route.page === 'theme' ? 'max-w-[1800px]' : 'max-w-(--ih-page-width)'} flex-wrap items-center justify-between gap-x-6 gap-y-2 px-3 py-6 text-sm text-muted md:px-6`}
-        >
+        <div className="mx-auto flex max-w-(--ih-page-width) flex-wrap items-center justify-between gap-x-6 gap-y-2 px-3 py-6 text-sm text-muted md:px-6">
           <p>MIT license, except the logo: the visor skull belongs to Industrieh.</p>
           <nav aria-label="Elsewhere" className="flex flex-wrap gap-x-5">
             {Object.entries(ELSEWHERE).map(([label, address]) => (
