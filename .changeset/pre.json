@@ -6,12 +6,16 @@
     "@industrieh/ui-styles": "0.0.0"
   },
   "changesets": [
+    "accessible-components",
     "another-logo",
     "beta-readme",
     "centered-dialog",
+    "code-colors",
     "described-props",
     "first-version",
+    "kept-focus",
     "new-accents",
+    "solid-components",
     "tier-identity-progress",
     "touch-height"
   ]
