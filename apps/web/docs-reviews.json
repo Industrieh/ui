@@ -28,16 +28,16 @@
     "style": "b82bdad498e7"
   },
   "combobox": {
-    "code": "ef847a36127f",
-    "style": "a99f86068e10"
+    "code": "134770751ed2",
+    "style": "07f66678aed1"
   },
   "counter": {
     "code": "00de83ae5ddf",
     "style": "d1e61af75682"
   },
   "date-field": {
-    "code": "d02893935a94",
-    "style": "3647d77a4602"
+    "code": "0aa68967aea2",
+    "style": "3b8d0c17da4a"
   },
   "dial": {
     "code": "51cd5059e180",
@@ -100,8 +100,8 @@
     "style": "f046fabaa1ce"
   },
   "menu": {
-    "code": "b52d5ce16c3c",
-    "style": "336c4eb07d7b"
+    "code": "dfa7610d7410",
+    "style": "af0e454f8977"
   },
   "notice": {
     "code": "f53686169c35",
@@ -128,8 +128,8 @@
     "style": "1b214e2c5f7e"
   },
   "select": {
-    "code": "eaf18219bfe6",
-    "style": "a99f86068e10"
+    "code": "ed37abcb904e",
+    "style": "07f66678aed1"
   },
   "setting": {
     "code": "f328c1d26e2c",
@@ -144,8 +144,8 @@
     "style": "b67f9882a2c4"
   },
   "stats": {
-    "code": "b33e7e4a0d2d",
-    "style": "2f0eb60e09c2"
+    "code": "24932eab2c2f",
+    "style": "b01565bb44ce"
   },
   "status": {
     "code": "812918954c02",
@@ -180,7 +180,7 @@
     "style": "9f8d375e5494"
   },
   "tooltip": {
-    "code": "b17396cfef34",
+    "code": "89567ac7e899",
     "style": "e8e0293fc22a"
   },
   "tree": {

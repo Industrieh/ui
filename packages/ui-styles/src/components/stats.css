@@ -32,15 +32,23 @@
 .ih-stats > li > a:focus-visible {
   outline-offset: -3px;
 }
-/* A word that is a bit too long takes 8px of the margin on its right, before it is cut in two. */
+/*
+ * A word that is a bit too long takes 8px of the margin on its right. When this is not enough, it goes
+ * below its icon, whole. It is only cut in two when it is longer than that.
+ */
 .ih-stats__name {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 2px 8px;
   margin-right: -8px;
-  overflow-wrap: anywhere;
   font-size: 14px;
   font-weight: 500;
+}
+/* It asks for the width of its longest word. With more room, it takes it all. */
+.ih-stats__name > span {
+  flex: 1 1 min-content;
+  min-width: 0;
 }
 /* A number is never cut: it goes over the margin, however long it is. */
 .ih-stats__name + b {

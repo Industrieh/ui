@@ -56,6 +56,15 @@ test('an address leads to the page it was made for', () => {
   expect(parse('')).toEqual({ page: 'home' })
 })
 
+// Its styles come later: until then, the browser paints the page in its own light or dark.
+test('the page is dark or light before its styles are there', () => {
+  const page = readFileSync(join(web, '../index.html'), 'utf8')
+  const own = page.slice(page.indexOf('<style>'), page.indexOf('<script'))
+  expect(own.replaceAll(/\s+/g, ' ')).toContain(
+    "html { color-scheme: dark; } html[data-theme='light'] { color-scheme: light; }",
+  )
+})
+
 test('every example is shown', () => {
   const shown = Object.entries(docs).flatMap(([id, d]) => [
     `${id}.tsx`,

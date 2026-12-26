@@ -10,6 +10,18 @@
     <link rel="icon" href="../../brand/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png" />
     <title>Industrieh UI</title>
+    <style>
+      /*
+       * Before the styles are there, the browser paints the page in its own dark or light. In
+       * development they come last, with the scripts: each reload began with a white page.
+       */
+      html {
+        color-scheme: dark;
+      }
+      html[data-theme='light'] {
+        color-scheme: light;
+      }
+    </style>
     <script>
       // The theme of the last visit, before the first paint: without it, the light theme
       // shows dark for a moment. `site/settings.tsx` keeps it.

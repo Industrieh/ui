@@ -27,6 +27,7 @@ const PRESS: [string[], string] = [['Enter', 'Space'], 'Presses the button that 
 const LIST_KEYS: [string[], string][] = [
   [['↑', '↓'], 'Moves in the list.'],
   [['Home', 'End'], 'Goes to the first or the last choice.'],
+  [['Page Up', 'Page Down'], 'Goes up or down by what the list shows at once.'],
   [['A–Z'], 'Goes to the choice that starts with these letters.'],
   [['Enter', 'Space'], 'Chooses.'],
   [['Esc'], 'Closes without choosing.'],
@@ -251,9 +252,17 @@ export const docs: Record<PageId, Doc> = {
       ['Up to ten choices', 'select'],
       ['A free text', 'field'],
     ],
+    examples: [
+      {
+        file: 'chosen',
+        title: 'With a choice already',
+        note: 'The list opens with every choice, on the current one. What is typed next takes the place of its name.',
+      },
+    ],
     keys: [
       [['A–Z'], 'Keeps the choices that hold these letters.'],
-      [['↑', '↓'], 'Moves in the list.'],
+      [['↑', '↓'], 'Moves in the list, or opens it on its first or its last choice.'],
+      [['Page Up', 'Page Down'], 'In the list, goes up or down by what it shows at once.'],
       [['Enter'], 'Chooses.'],
       [['Esc'], 'Closes the list.'],
     ],
@@ -599,6 +608,11 @@ export const docs: Record<PageId, Doc> = {
         note: 'Sections in place of boxes in a box: a line is enough to separate them.',
       },
       {
+        file: 'screen',
+        title: 'A dashboard screen',
+        note: 'With `screen`, the Box stays dark in the light theme, and so does what opens from it: a list, a menu, a calendar.',
+      },
+      {
         file: 'table',
         title: 'A table',
         note: 'There is no component for tables: the class `ih-table` on a `<table>` does it. `ih-number`, on the title of a column and on its cells, lines numbers up on the right.',
@@ -633,6 +647,11 @@ export const docs: Record<PageId, Doc> = {
         file: 'links',
         title: 'Numbers that lead somewhere',
         note: 'With `href`, the whole number is a link to the list behind it.',
+      },
+      {
+        file: 'words',
+        title: 'Long names',
+        note: 'On a phone, a word that does not fit next to its icon goes below it, whole. One that is longer than its place is cut in two: past fifteen letters, choose a shorter one.',
       },
       {
         file: 'rows',

@@ -87,6 +87,7 @@ In this order. `bun run check` fails for each step marked with a star, through T
 | Whether the focus is on an element, or inside it | `holdsFocus`, in a frame and a shadow root too          |
 | A row that scrolls                               | `useCurrentInView`, `revealFocused`                     |
 | A dialog that opens, and what opens from it      | `showDialog`, `AboveContext`                            |
+| What opens at the end of the page                | `keepTheme`: dark, when it opens from a `Box screen`    |
 
 And in `components/`, not exported either: `Link`, which goes through the router of the app, in place of a bare `<a>`\*, `LinkOrButton`, `Popover`, for whatever opens from a button, and `useFieldNote`.
 

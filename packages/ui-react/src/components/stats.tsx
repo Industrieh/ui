@@ -36,7 +36,7 @@ export function Stats({ label, items }: StatsProps): React.JSX.Element {
           <>
             <span className={cx('ih-stats__name', `ih-${tone}`)}>
               <Icon name={icon} size={14} />
-              {item.label}
+              <span>{item.label}</span>
             </span>
             <b>{typeof item.value === 'number' ? number(item.value) : item.value}</b>
           </>

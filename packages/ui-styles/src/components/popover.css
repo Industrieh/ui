@@ -16,10 +16,17 @@
 .ih-pop:is([data-entering], [data-exiting]) {
   opacity: 0;
 }
-/* As wide as its longest row. In a narrow window, that row takes two lines: nothing sticks out. */
+/*
+ * As wide as its longest row. In a narrow window, that row takes two lines: nothing sticks out.
+ * Its list scrolls, never the frame: React Aria looks for the current row in what scrolls the list.
+ * It would move the page to show that row, and a page that moves closes the list of a Combobox.
+ */
 .ih-pop:has(.ih-options) {
+  display: flex;
+  flex-direction: column;
   width: max-content;
   max-width: calc(100% - 24px);
+  padding: 0;
 }
 /*
  * As wide as the field that opens it: React Aria gives the width, and keeps the list 12px away from
@@ -35,7 +42,11 @@
 }
 
 .ih-options {
+  overflow: auto;
+  padding: 6px;
   outline: 0;
+  /* The first row and the last one stop as far from the edge as they are when nothing scrolls. */
+  scroll-padding: 6px;
 }
 .ih-options__line {
   height: 1px;

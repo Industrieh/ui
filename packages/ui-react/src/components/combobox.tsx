@@ -60,6 +60,11 @@ export function Combobox({
       validationBehavior="aria"
       name={name}
       allowsEmptyCollection
+      onOpenChange={(isOpen, trigger) => {
+        // Every choice is there again, so what is typed next looks for another one: it takes the place
+        // of the text of the last choice.
+        if (isOpen && trigger === 'manual') frame.current?.querySelector('input')?.select()
+      }}
     >
       {!hideLabel && <Label className="ih-field__label">{label}</Label>}
       <div ref={frame} className="ih-input ih-input--combo" onFocus={hearBack}>
