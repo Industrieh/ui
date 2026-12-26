@@ -13,6 +13,7 @@ import {
   Button,
   Checkbox,
   Combobox,
+  Counter,
   DateField,
   Dial,
   Dialog,
@@ -460,6 +461,55 @@ describe('numbers', () => {
     }
     expect(['en-GB', 'fr-FR', 'de-DE'].map(written)).toEqual(['40%', '40\u00A0%', '40\u00A0%'])
   })
+
+  test.each([
+    ['en-GB', '1,240'],
+    ['de-DE', '1.240'],
+  ])('%s: a count is written as in this language, and a text as it is', (locale, written) => {
+    const { container } = show(
+      <>
+        <Counter>{1240}</Counter>
+        <Segmented
+          label="Filter"
+          options={[
+            { value: 'all', label: '', count: 1240 },
+            // From an app without TypeScript.
+            { value: 'late', label: '', count: '99+' as unknown as number },
+          ]}
+        />
+        <Stats label="Tickets" items={[{ label: '', value: 1240 }]} />
+        <Counter>1240</Counter>
+      </>,
+      locale,
+    )
+    expect(container.textContent?.trim()).toBe(`${written} ${written} 99+${written}1240`)
+  })
+
+  test.each([
+    ['0.0004', 0.0004],
+    ['99.9995', 99.9995],
+    ['-0.3', -0.3],
+    // Without the noise of binary arithmetic, nor a sign on zero.
+    ['0.3', 0.1 + 0.2],
+    ['0', Math.round(-0.3)],
+  ])('%s is written as it is', (written, value) => {
+    const { container } = show(
+      <>
+        <Counter>{value}</Counter>
+        <Figure value={value} label="" />
+      </>,
+    )
+    expect(container.textContent).toBe(written + written)
+  })
+
+  test('Stepper: a small step always shows another number', () => {
+    show(<Stepper label="Rate" step={0.0005} defaultValue={0} />)
+    const shown = [1, 2, 3].map(() => {
+      fireEvent.click(button('More, Rate'))
+      return screen.getByRole('status').textContent
+    })
+    expect(shown).toEqual(['0.0005', '0.001', '0.0015'])
+  })
 })
 
 describe('fields', () => {
@@ -528,6 +578,21 @@ describe('fields', () => {
   test('Select: held by the app, it can start empty', () => {
     show(<Select label="Team" value={null} placeholder="Choose a team" options={['Web']} />)
     expect(within(button(/Team/)).getByText('Choose a team')).toBeTruthy()
+  })
+
+  test('Checkbox: only the app takes the partial state off, not a click', async () => {
+    const user = userEvent.setup()
+    const onChange = vi.fn()
+    const sprint = (partial: boolean) => (
+      <Checkbox label="The whole sprint" checked={false} partial={partial} onChange={onChange} />
+    )
+    const { rerender } = show(sprint(true))
+    const box = screen.getByRole<HTMLInputElement>('checkbox')
+    await user.click(box)
+    expect(onChange).toHaveBeenCalledTimes(1)
+    expect(box.indeterminate).toBe(true)
+    rerender(sprint(false))
+    expect(box.indeterminate).toBe(false)
   })
 
   test('Checkbox: a ref of the app does not break the partial state', () => {
@@ -1071,8 +1136,10 @@ describe('structure', () => {
     expect(screen.getByRole('img').textContent).toBe('😀R')
   })
 
-  test('Avatar: nobody, when the data of the app says null', () => {
-    show(<Avatar name={JSON.parse('null')} />)
-    expect(screen.getByRole('img', { name: 'Nobody' }).textContent).toBe('')
+  test.each([null, ' '])('Avatar: nobody, when the data of the app says %j', (name) => {
+    show(<Avatar name={name!} />)
+    const nobody = screen.getByRole('img', { name: 'Nobody' })
+    expect(nobody.textContent).toBe('')
+    expect(nobody.className).toContain('ih-avatar--none')
   })
 })

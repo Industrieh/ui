@@ -28,3 +28,7 @@
 .ih-notice strong {
   font-weight: 600;
 }
+/* Only there to know when the focus comes to the button: the notice lays it out. */
+.ih-notice__action {
+  display: contents;
+}

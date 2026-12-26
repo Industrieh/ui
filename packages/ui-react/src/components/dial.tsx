@@ -60,10 +60,7 @@ export function Dial({
 
   const next = snap(current + step, min, max, step)
   const previous = snap(current - step, min, max, step)
-  const set = (wanted: number) => {
-    const allowed = snap(wanted, min, max, step)
-    if (allowed !== current) setCurrent(allowed)
-  }
+  const set = (wanted: number) => setCurrent(snap(wanted, min, max, step))
 
   const written = number(current)
   /** How far the dial is turned, from 0 to 1. */

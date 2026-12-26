@@ -51,15 +51,16 @@ export function PhoneApp() {
   const [tickets, setTickets] = useState(TICKETS)
   /** The id of the ticket whose details are open. */
   const [openId, setOpenId] = useState<string | null>(null)
-  /** The tickets as they were, for as long as the last change can be undone. */
-  const [before, setBefore] = useState<Ticket[] | null>(null)
+  const open = tickets.find(({ id }) => id === openId)
+  /** The ticket that was just done, as it was, for as long as it can be undone. */
+  const [before, setBefore] = useState<Ticket | null>(null)
 
-  const change = (next: Partial<Ticket>) =>
-    setTickets(tickets.map((ticket) => (ticket.id === openId ? { ...ticket, ...next } : ticket)))
+  const change = (id: string, next: Partial<Ticket>) =>
+    setTickets(tickets.map((ticket) => (ticket.id === id ? { ...ticket, ...next } : ticket)))
 
-  const finish = () => {
-    setBefore(tickets)
-    change({ state: 'done' })
+  const finish = (ticket: Ticket) => {
+    setBefore(ticket)
+    change(ticket.id, { state: 'done' })
     setOpenId(null)
   }
 
@@ -84,9 +85,9 @@ export function PhoneApp() {
       {page === 'Tickets' ? <Sprint tickets={tickets} onOpen={setOpenId} /> : <Settings />}
 
       <Details
-        ticket={tickets.find(({ id }) => id === openId)}
-        onChange={change}
-        onFinish={finish}
+        ticket={open}
+        onChange={(next) => open && change(open.id, next)}
+        onFinish={() => open && finish(open)}
         onClose={() => setOpenId(null)}
       />
 
@@ -97,7 +98,7 @@ export function PhoneApp() {
           action={{
             label: 'Undo',
             onSelect: () => {
-              setTickets(before)
+              change(before.id, { state: before.state })
               setBefore(null)
             },
           }}

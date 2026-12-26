@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { useReturnFocus } from '../lib/focus'
 import { hasContent } from '../lib/has-content'
 
 export interface EmptyStateProps {
@@ -13,8 +14,10 @@ export interface EmptyStateProps {
 
 /** Says there is nothing yet, then what to do first. */
 export function EmptyState({ title, action, children }: EmptyStateProps): React.JSX.Element {
+  // It leaves with its button, once there is something to show.
+  const returnFocus = useReturnFocus()
   return (
-    <div className="ih-empty">
+    <div className="ih-empty" {...returnFocus}>
       <strong>{title}</strong>
       {hasContent(children) && <span>{children}</span>}
       {action}

@@ -3,6 +3,8 @@ import * as React from 'react'
 import type { IconName } from '../icons'
 import { announce } from '../lib/announce'
 import { cx } from '../lib/cx'
+import { type FocusHandlers, isGiven, useKeptFocus } from '../lib/focus'
+import { useFormat } from '../lib/format'
 import { hasContent } from '../lib/has-content'
 import { revealFocused } from '../lib/in-view'
 import { isShortcut } from '../lib/keys'
@@ -69,15 +71,12 @@ export interface BoardProps {
   empty?: string
 }
 
-/**
- * Says each move that the reader asked for, once it is made. The app makes it, maybe after its server
- * answered, maybe never.
- */
-function useSaidMoves(cards: BoardCard[]): (card: BoardCard, to: BoardColumn) => void {
-  const { movedTo } = useLabels()
-  /** By the id of the card: the column it was in, and the one it should reach. */
-  const asked = React.useRef(new Map<string, { from: string; to: BoardColumn }>())
+/** The moves that the reader asked for: from which column to which one, by the id of the card. */
+type AskedMoves = Map<string, { from: string; to: BoardColumn }>
 
+/** Says each of them once it is made. The app makes it, maybe after its server answered, maybe never. */
+function useSaidMoves(asked: React.RefObject<AskedMoves>, cards: BoardCard[]): void {
+  const { movedTo } = useLabels()
   React.useEffect(() => {
     for (const [id, { from, to }] of asked.current) {
       const column = cards.find((card) => card.id === id)?.column
@@ -87,38 +86,6 @@ function useSaidMoves(cards: BoardCard[]): (card: BoardCard, to: BoardColumn) =>
       // Unless the card is gone, or someone else took it elsewhere.
       if (column === to.id) announce(`${movedTo} ${to.label}`)
     }
-  })
-
-  return (card, to) => asked.current.set(card.id, { from: card.column, to })
-}
-
-/** What goes on the place of a card, for `useKeptFocus`. */
-type FocusHandlers = Pick<React.ComponentProps<'li'>, 'onFocus' | 'onBlur'>
-
-/**
- * Keeps the focus on its card when it changes column, whoever moves it. There, the card is another
- * element: the focus was lost with the first one.
- */
-function useKeptFocus(board: React.RefObject<HTMLElement | null>): (id: string) => FocusHandlers {
-  /** The id of the card that has the focus, itself or its menu. */
-  const focused = React.useRef<string | null>(null)
-
-  React.useEffect(() => {
-    const id = focused.current
-    if (id === null || document.activeElement !== document.body) return
-    // Set again by the focus, if the card is still on the board.
-    focused.current = null
-    board.current?.querySelector<HTMLElement>(`[data-card="${CSS.escape(id)}"]`)?.focus()
-  })
-
-  return (id) => ({
-    onFocus: () => {
-      focused.current = id
-    },
-    onBlur: (e) => {
-      // When the reader goes to another window, the card keeps the focus of this one.
-      if (e.target !== document.activeElement) focused.current = null
-    },
   })
 }
 
@@ -133,11 +100,19 @@ export function Board({
   empty,
 }: BoardProps): React.JSX.Element {
   const labels = useLabels()
+  const { number } = useFormat()
   const { Heading } = useHeading()
   const baseId = React.useId()
   const board = React.useRef<HTMLDivElement>(null)
-  const say = useSaidMoves(cards)
-  const keepFocus = useKeptFocus(board)
+  const asked = React.useRef<AskedMoves>(new Map())
+  // In another column, a card is another element: it takes the focus, whoever moved it. The page only
+  // follows the reader. Before the moves are said: they are forgotten then.
+  const keepFocus = useKeptFocus(
+    cards.map((card) => card.id),
+    (id) => board.current?.querySelector(`[data-card="${CSS.escape(id)}"] button`),
+    (id) => asked.current.has(id),
+  )
+  useSaidMoves(asked, cards)
   /** The card being dragged, as it was when it was taken, and the index of the column it is over. */
   const [dragged, setDragged] = React.useState<BoardCard | null>(null)
   const [over, setOver] = React.useState<number | null>(null)
@@ -151,7 +126,7 @@ export function Board({
   if (dragged && cards.find(({ id }) => id === dragged.id)?.column !== dragged.column) endDrag()
   const move = (card: BoardCard, to: BoardColumn) => {
     if (to.id === card.column) return
-    say(card, to)
+    asked.current.set(card.id, { from: card.column, to })
     onMove?.(card.id, to.id)
   }
 
@@ -161,7 +136,10 @@ export function Board({
       className="ih-board"
       role="group"
       aria-label={label}
-      onFocus={revealFocused}
+      onFocus={(e) => {
+        // Not to a card that someone else moved.
+        if (!isGiven()) revealFocused(e)
+      }}
       onDragLeave={(e) => {
         // Out of the board, and not to something else inside it. Safari does not say where to: the
         // column stays lit there.
@@ -203,7 +181,7 @@ export function Board({
                 >
                   {column.label}
                 </span>
-                <i>{held.length}</i>
+                <i>{number(held.length)}</i>
                 {hasContent(column.aside) && <i className="ih-node__end">{column.aside}</i>}
               </Heading>
               {held.length > 0 ? (
@@ -267,10 +245,9 @@ function CardPlace({
 }: CardPlaceProps) {
   const labels = useLabels()
   return (
-    <li className="ih-card-place" {...focusHandlers}>
+    <li className="ih-card-place" data-card={card.id} {...focusHandlers}>
       <button
         type="button"
-        data-card={card.id}
         draggable={Boolean(onMove)}
         className={cx('ih-card', dragged && 'ih-card--held')}
         aria-pressed={pressed}

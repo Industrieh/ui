@@ -116,6 +116,25 @@ test('in a high contrast theme, the focus is seen on what is on', () => {
   expect(on.filter((name) => !seen.has(name))).toEqual([])
 })
 
+// Without a gray text or a pale background, its line says it.
+test('a control that is off looks so, with more contrast and in a high contrast theme too', () => {
+  const adapted = ['prefers-contrast: more', 'forced-colors: active'].map((query) =>
+    rules.filter((rule) => under(rule, query)),
+  )
+  for (const looks of [rules.filter((rule) => !isAdapted(rule)), ...adapted]) {
+    const off = looks.filter(({ selector }) => selector.includes('disabled')).flatMap(classesOf)
+    expect(off).toEqual(expect.arrayContaining(['.ih-btn', '.ih-check', '.ih-input', '.ih-option']))
+  }
+})
+
+// The window without its scrollbar, which `100vw` counts, and 12px on each side: React Aria keeps them.
+test('a list is never wider than the window', () => {
+  const lists = ['.ih-pop:has(.ih-options)', '.ih-pop--field', '.ih-pop--combo']
+  const [any, ...ofFields] = lists.map((selector) => rules[placeOf(selector)]!)
+  expect(valueOf(any!, 'max-width')).toBe('calc(100% - 24px)')
+  for (const list of ofFields) expect(valueOf(list, 'min-width')).toEndWith(', 100% - 24px)')
+})
+
 // Only the tokens know the themes: without data-theme, an app follows the one of the computer.
 test('no component asks which theme is on', () => {
   expect(css).not.toContain('data-theme')

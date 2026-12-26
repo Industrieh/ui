@@ -1,19 +1,19 @@
 {
   "accordion": {
-    "code": "e241ba23d0ec",
+    "code": "e7c6b86452a7",
     "style": "36fb1eec4661"
   },
   "app-bar": {
     "code": "dad10b6207b3",
-    "style": "ab8a824c3b6d"
+    "style": "7b3ddaa132e4"
   },
   "avatar": {
-    "code": "b6de2cce51aa",
+    "code": "7bec44c6af6b",
     "style": "9abe78f88cca"
   },
   "board": {
-    "code": "6d49a322fc58",
-    "style": "134234e10934"
+    "code": "db6e9c9274cf",
+    "style": "fd9507fa58a3"
   },
   "box": {
     "code": "4eb13e5141f5",
@@ -21,43 +21,43 @@
   },
   "button": {
     "code": "dfa41e19e096",
-    "style": "4be3881030b0"
+    "style": "ba5badb61981"
   },
   "checkbox": {
-    "code": "131d1dc9b7d1",
-    "style": "169f903890d2"
+    "code": "b5a7951d5a9f",
+    "style": "d34e7b7a8cee"
   },
   "combobox": {
-    "code": "dddd294a66d1",
-    "style": "ab6e13012590"
+    "code": "ef847a36127f",
+    "style": "5482dd008dfc"
   },
   "counter": {
-    "code": "ee1bd98bbacf",
+    "code": "00de83ae5ddf",
     "style": "1e22cbcbbed2"
   },
   "date-field": {
-    "code": "3667e5abd1ea",
-    "style": "e31d18ff31c1"
+    "code": "d02893935a94",
+    "style": "d676aba6d971"
   },
   "dial": {
-    "code": "3a094e8c303f",
+    "code": "51cd5059e180",
     "style": "8c6af741de16"
   },
   "dialog": {
-    "code": "627fd1ff0068",
-    "style": "318661f59112"
+    "code": "bb3fa681309f",
+    "style": "e709c4ee3ec0"
   },
   "drawer": {
-    "code": "8581c3a27bfa",
+    "code": "a0558d9497d7",
     "style": "cc56fdfea6fe"
   },
   "empty-state": {
-    "code": "15e887c42603",
+    "code": "f442d17cc7bd",
     "style": "2a8d59672b12"
   },
   "field": {
     "code": "aa6a67b6e1c6",
-    "style": "634103e5033f"
+    "style": "a7bc9aa621fe"
   },
   "figure": {
     "code": "72f96849a013",
@@ -88,7 +88,7 @@
     "style": "04783ccef752"
   },
   "launch": {
-    "code": "cf7c0154c410",
+    "code": "c7a91a01e341",
     "style": "125c973476aa"
   },
   "list": {
@@ -100,12 +100,12 @@
     "style": "f046fabaa1ce"
   },
   "menu": {
-    "code": "23afacd34b1c",
-    "style": "9a552517dc75"
+    "code": "b52d5ce16c3c",
+    "style": "bb35251e53fa"
   },
   "notice": {
-    "code": "347d2cd4775a",
-    "style": "5a3891860212"
+    "code": "f53686169c35",
+    "style": "e615aa16ed18"
   },
   "page": {
     "code": "928102f3a8e6",
@@ -116,7 +116,7 @@
     "style": "544b98d1792a"
   },
   "save-bar": {
-    "code": "6ab607479f6c",
+    "code": "52526cc48cb7",
     "style": "c88c5ca425d1"
   },
   "section": {
@@ -124,12 +124,12 @@
     "style": "c6135638bdf2"
   },
   "segmented": {
-    "code": "066b337c08b7",
+    "code": "7cf0f9704765",
     "style": "1b214e2c5f7e"
   },
   "select": {
-    "code": "58971272ba0c",
-    "style": "ab6e13012590"
+    "code": "eaf18219bfe6",
+    "style": "5482dd008dfc"
   },
   "setting": {
     "code": "f328c1d26e2c",
@@ -144,7 +144,7 @@
     "style": "b8956211ddb7"
   },
   "stats": {
-    "code": "a187d9ed73d8",
+    "code": "b33e7e4a0d2d",
     "style": "e699c910ef73"
   },
   "status": {
@@ -160,7 +160,7 @@
     "style": "d5e8e4def284"
   },
   "tabs": {
-    "code": "1667a1636b5d",
+    "code": "1a6a6c6f4d47",
     "style": "656338110c21"
   },
   "tag": {
@@ -176,23 +176,23 @@
     "style": "154dc5627fa6"
   },
   "toast": {
-    "code": "72ea8e21b1f4",
+    "code": "a89ec24017d0",
     "style": "31edcf2eb905"
   },
   "tooltip": {
-    "code": "ec47632a003e",
+    "code": "b17396cfef34",
     "style": "f191ac50cd07"
   },
   "tree": {
-    "code": "5d4bd864e75d",
-    "style": "a3ca69fcf87a"
+    "code": "755b255e8f99",
+    "style": "a272ad6ce6dc"
   },
   "ui-provider": {
     "code": "bf25d8480dc8",
     "style": "e3b0c44298fc"
   },
   "window-bar": {
-    "code": "64a8bc640847",
-    "style": "fd9f591a00af"
+    "code": "66e931fec3c0",
+    "style": "419f099c7b01"
   }
 }

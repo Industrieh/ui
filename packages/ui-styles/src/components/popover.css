@@ -14,13 +14,22 @@
 .ih-pop:is([data-entering], [data-exiting]) {
   opacity: 0;
 }
-/* As wide as the field that opens it. React Aria gives the width. */
+/* As wide as its longest row. In a narrow window, that row takes two lines: nothing sticks out. */
+.ih-pop:has(.ih-options) {
+  width: max-content;
+  max-width: calc(100% - 24px);
+}
+/*
+ * As wide as the field that opens it: React Aria gives the width, and keeps the list 12px away from
+ * the sides of the window. Under a field that goes from one side to the other, it would stick out.
+ * A share of what holds the list, not of `100vw`: that counts the scrollbar too.
+ */
 .ih-pop--field {
-  min-width: var(--trigger-width);
+  min-width: min(var(--trigger-width), 100% - 24px);
 }
 /* A Combobox is measured inside the outline of its field: 1px less on each side. */
 .ih-pop--combo {
-  min-width: calc(var(--trigger-width) + 2px);
+  min-width: min(var(--trigger-width) + 2px, 100% - 24px);
 }
 
 .ih-options {
@@ -43,7 +52,7 @@
   align-items: center;
   gap: 10px;
   min-height: var(--ih-control-height);
-  padding: 0 10px;
+  padding: 6px 10px;
   border-radius: var(--ih-radius-inner);
   outline: 0;
   cursor: pointer;
@@ -59,12 +68,12 @@
   color: var(--ih-muted);
   cursor: not-allowed;
 }
+/* On one line in the Select, which cuts it when it is too long. */
 .ih-option__text {
   flex: 1;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 /* It keeps its place when the row is not chosen: the texts stay aligned. */
 .ih-option__check {

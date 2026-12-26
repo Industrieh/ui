@@ -1,6 +1,7 @@
 import * as React from 'react'
 
 import { cx } from '../lib/cx'
+import { useFormat } from '../lib/format'
 import { hasContent } from '../lib/has-content'
 import { useValue } from '../lib/use-value'
 
@@ -35,6 +36,7 @@ export function Segmented({
   onChange,
   variant = 'framed',
 }: SegmentedProps): React.JSX.Element {
+  const { number } = useFormat()
   const [current, setCurrent] = useValue(value, defaultValue ?? options[0]?.value, onChange)
   return (
     <div className={cx('ih-seg', `ih-seg--${variant}`)} role="group" aria-label={label}>
@@ -46,7 +48,13 @@ export function Segmented({
           onClick={() => setCurrent(option.value)}
         >
           {option.label}
-          {hasContent(option.count) && <span className="ih-seg__n"> {option.count}</span>}
+          {hasContent(option.count) && (
+            // An app without TypeScript can give a text, like "99+".
+            <span className="ih-seg__n">
+              {' '}
+              {typeof option.count === 'number' ? number(option.count) : option.count}
+            </span>
+          )}
         </button>
       ))}
     </div>

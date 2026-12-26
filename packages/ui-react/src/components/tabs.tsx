@@ -2,6 +2,7 @@ import * as React from 'react'
 
 import type { IconName } from '../icons'
 import { cx } from '../lib/cx'
+import { useKeptFocus } from '../lib/focus'
 import { revealFocused, useCurrentInView } from '../lib/in-view'
 import { isShortcut } from '../lib/keys'
 import { useValue } from '../lib/use-value'
@@ -59,6 +60,11 @@ export function Tabs({
   )
   const current = items[at]
   useCurrentInView(row, at)
+  // When the tab leaves or changes from its own content, the one that is on takes the focus.
+  const keepFocus = useKeptFocus(
+    items.map((item) => item.id),
+    (id) => (id === current?.id ? null : row.current?.children[at]),
+  )
 
   // With nothing to reach inside, Tab goes to the content itself, to read it and to scroll it.
   const [bare, setBare] = React.useState(false)
@@ -100,6 +106,7 @@ export function Tabs({
         {items.map((item, i) => (
           <button
             key={item.id}
+            {...keepFocus(item.id)}
             id={tabId(i)}
             type="button"
             role="tab"
@@ -116,6 +123,7 @@ export function Tabs({
       </div>
       <div
         ref={panel}
+        {...keepFocus(current.id)}
         id={panelId}
         role="tabpanel"
         tabIndex={bare ? 0 : undefined}

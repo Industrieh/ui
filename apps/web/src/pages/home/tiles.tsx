@@ -52,13 +52,7 @@ export function Tiles() {
           <Figure value={12480} label="visits this week" trend="Up 8% on last week" />
           <Horizon unit="visits" data={VISITS} />
         </Tile>
-        <Tile title="Settings" id="checkbox-switch">
-          <div className="flex flex-col gap-4">
-            <Switch defaultChecked>Fetch every 5 minutes</Switch>
-            <Checkbox label="The whole sprint" partial />
-            <Slider label="Volume" defaultValue={40} unit="%" />
-          </div>
-        </Tile>
+        <SettingsTile />
         <NoticeTile />
         <StatesTile />
         <Tile title="Stats and Progress" id="stats-progress" columns={2} flush>
@@ -216,6 +210,25 @@ const VISITS = [
   { label: 'Sat', value: 1890 },
   { label: 'Sun', value: 1500 },
 ]
+
+function SettingsTile() {
+  // Neither: only some of its tickets are checked, until a click.
+  const [sprint, setSprint] = useState<boolean>()
+  return (
+    <Tile title="Settings" id="checkbox-switch">
+      <div className="flex flex-col gap-4">
+        <Switch defaultChecked>Fetch every 5 minutes</Switch>
+        <Checkbox
+          label="The whole sprint"
+          checked={sprint === true}
+          partial={sprint === undefined}
+          onChange={(e) => setSprint(e.target.checked)}
+        />
+        <Slider label="Volume" defaultValue={40} unit="%" />
+      </div>
+    </Tile>
+  )
+}
 
 /** A change to make, then to take back from the toast. */
 function NoticeTile() {

@@ -10,6 +10,8 @@ import {
   CalendarHeaderCell,
   DateInput,
   DatePicker,
+  type DatePickerState,
+  DatePickerStateContext,
   DateSegment,
   Dialog,
   Group,
@@ -19,6 +21,8 @@ import {
 } from 'react-aria-components'
 
 import { cx } from '../lib/cx'
+import { hearBack } from '../lib/focus'
+import { useFormat } from '../lib/format'
 import { useLabels } from '../lib/labels'
 import { useFieldNote } from './field-note'
 import { Icon } from './icon'
@@ -33,11 +37,11 @@ export interface DateFieldProps {
   value?: string | null
   /** The date at first, when the component keeps the state itself. */
   defaultValue?: string | null
-  /** The new date, or `null` when the field is cleared. */
+  /** The new date, or `null` once every part is erased. With a part missing, it is not called. */
   onChange?: (value: string | null) => void
-  /** First allowed day, as `2026-12-31`. */
+  /** First allowed day, as `2026-12-31`. The field says it when an earlier one is typed. */
   min?: string
-  /** Last allowed day. */
+  /** Last allowed day. The field says it when a later one is typed. */
   max?: string
   /** Help below the field, in gray. */
   hint?: string
@@ -55,6 +59,15 @@ export interface DateFieldProps {
 function toDate(value: string | null | undefined): CalendarDate | null | undefined {
   if (value === undefined) return undefined
   return value ? parseDate(value) : null
+}
+
+/** Which limit the date is out of, once the reader has left the field or sent its form. */
+function limitOf({ displayValidation, realtimeValidation }: DatePickerState) {
+  // The first one waits for them. The second one knows right away that the date is good again.
+  if (!displayValidation.isInvalid) return undefined
+  const { rangeUnderflow, rangeOverflow } = realtimeValidation.validationDetails
+  if (rangeUnderflow) return 'min'
+  return rangeOverflow ? 'max' : undefined
 }
 
 /** The look of a small Button: React Aria needs its own around the title of the calendar. */
@@ -76,10 +89,11 @@ export function DateField({
   className,
 }: DateFieldProps): React.JSX.Element {
   const labels = useLabels()
-  const note = useFieldNote(label, { hint, error })
   return (
     <DatePicker
-      className={cx('ih-field', error && 'ih-field--error', className)}
+      className={({ state }) =>
+        cx('ih-field', (error || limitOf(state)) && 'ih-field--error', className)
+      }
       aria-label={hideLabel ? label : undefined}
       value={toDate(value)}
       defaultValue={toDate(defaultValue)}
@@ -87,13 +101,15 @@ export function DateField({
       minValue={toDate(min)}
       maxValue={toDate(max)}
       isDisabled={disabled}
-      // Without an error of the app, React Aria checks `min` and `max` by itself.
+      // Without an error of the app, React Aria checks `min` and `max` by itself, and the browser does
+      // not send the form. With one, the app decides, as in a Field.
       isInvalid={error ? true : undefined}
+      validationBehavior={error ? 'aria' : 'native'}
       name={name}
       shouldForceLeadingZeros
     >
       {!hideLabel && <Label className="ih-field__label">{label}</Label>}
-      <Group className="ih-input ih-input--combo">
+      <Group className="ih-input ih-input--combo" onFocus={hearBack}>
         <DateInput className="ih-date">
           {(segment) => <DateSegment segment={segment} className="ih-date__part" />}
         </DateInput>
@@ -101,11 +117,7 @@ export function DateField({
           <Icon name="calendar" />
         </AriaButton>
       </Group>
-      {note && (
-        <Text slot="description" className="ih-field__note">
-          {note}
-        </Text>
-      )}
+      <DateNote label={label} hint={hint} error={error} min={min} max={max} />
       <Popover placement="bottom end">
         <Dialog className="ih-calendar">
           <Calendar>
@@ -130,5 +142,30 @@ export function DateField({
         </Dialog>
       </Popover>
     </DatePicker>
+  )
+}
+
+type DateNoteProps = Pick<DateFieldProps, 'label' | 'hint' | 'error' | 'min' | 'max'>
+
+/** What a date says below itself: the error of the app, the limit it is out of, or the hint. */
+function DateNote({ label, hint, error, min, max }: DateNoteProps) {
+  const { dayFrom, dayUpTo } = useLabels()
+  const { date } = useFormat()
+  const state = React.useContext(DatePickerStateContext)
+  // React Aria waits for the reader to leave the field, and never looks again once the app has given
+  // an `error`: the parts of the date would stay wrong for a screen reader.
+  const corrected = state?.displayValidation.isInvalid && !state.realtimeValidation.isInvalid
+  const correct = React.useEffectEvent(() => state?.commitValidation())
+  React.useEffect(() => {
+    if (corrected) correct()
+  }, [corrected])
+  const limit = state && limitOf(state)
+  const own = { min: min && `${dayFrom} ${date(min)}`, max: max && `${dayUpTo} ${date(max)}` }
+  const note = useFieldNote(label, { hint, error: error || (limit ? own[limit] : undefined) })
+  if (!note) return null
+  return (
+    <Text slot="description" className="ih-field__note">
+      {note}
+    </Text>
   )
 }

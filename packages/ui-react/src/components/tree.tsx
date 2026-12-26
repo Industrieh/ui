@@ -2,6 +2,7 @@ import * as React from 'react'
 
 import type { IconName } from '../icons'
 import { cx } from '../lib/cx'
+import { useFormat } from '../lib/format'
 import { hasContent } from '../lib/has-content'
 import { revealFocused } from '../lib/in-view'
 import { useLabels } from '../lib/labels'
@@ -60,6 +61,7 @@ export function Tree({
   dim,
   zoom = 100,
 }: TreeProps): React.JSX.Element {
+  const { number } = useFormat()
   const [hovered, setHovered] = React.useState<string | null>(null)
   const { nodes: placed, height } = React.useMemo(() => layOut(nodes), [nodes])
   const width = widthOf(columns.length)
@@ -81,7 +83,7 @@ export function Tree({
         >
           {columns.map((column, i) => (
             <div key={i} className="ih-tree__column" style={{ left: columnAt(i) }}>
-              {column} <b>{nodes.filter((node) => node.column === i).length}</b>
+              {column} <b>{number(nodes.filter((node) => node.column === i).length)}</b>
             </div>
           ))}
           <svg aria-hidden width={width} height={height}>

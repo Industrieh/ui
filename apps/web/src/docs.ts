@@ -118,7 +118,8 @@ export const docs: Record<PageId, Doc> = {
     keys: [[['Enter', 'Space', '↓'], 'Opens the menu.'], ...LIST_KEYS],
     accessibility: [
       'Without text, the button is named by `label`.',
-      'The focus goes into the list, then back to the button.',
+      'The focus goes into the list, then back to the button. A Dialog or a Drawer that an action opens gives it back there too.',
+      'An action can remove the button itself, like "Delete" in a row: the Drawer or the Dialog that it was in takes the focus. In the page, give it to the next row, in an effect.',
       'What deletes comes last, after a line, with `danger`.',
       '`shortcut` only shows the key. The app listens for it.',
     ],
@@ -212,7 +213,7 @@ export const docs: Record<PageId, Doc> = {
 
   select: {
     about: [
-      'A button that shows the current choice and opens the list of the others. The list is as wide as the field.',
+      'A button that shows the current choice and opens the list of the others. The list is as wide as the field, or as its longest choice, which takes two lines when the window is too narrow.',
       'A choice is a text, or an object with an icon and a tone: the shape tells the kind, the color tells the state.',
     ],
     use: ['Five to ten choices.', 'A status, with its icon.', 'A setting, in a Setting row.'],
@@ -242,7 +243,7 @@ export const docs: Record<PageId, Doc> = {
 
   combobox: {
     about: [
-      'A field that filters its list while typing. The list opens as soon as the field gets the focus, and says when nothing matches.',
+      'A field that filters its list while typing. The list opens as soon as the reader comes to the field, and says when nothing matches.',
       'Only a value of the list can be chosen: any other text goes away when leaving the field.',
     ],
     use: ['A branch, a person, a country: a long list where the name is known.'],
@@ -257,7 +258,8 @@ export const docs: Record<PageId, Doc> = {
       [['Esc'], 'Closes the list.'],
     ],
     accessibility: [
-      'The number of results is announced while typing.',
+      'The number of results is announced while typing, but not in a Dialog.',
+      'When a choice opens a Dialog or a Toast, the focus comes back to the field once it is closed, and the list stays closed.',
       'The hint or the error is read with the field, and an error that appears is read right away.',
       '`onChange` gives `null` when the field is cleared: plan for it.',
     ],
@@ -278,7 +280,7 @@ export const docs: Record<PageId, Doc> = {
       {
         file: 'range',
         title: 'From a day to another',
-        note: '`min` turns off the days before in the calendar. A day can still be typed: check it, and say it in `error`.',
+        note: '`min` turns off the days before in the calendar. One can still be typed, and `onChange` gives it: once the reader leaves the field, it says which day to start from, and its form is not sent. `error` replaces this message, and shows right away.',
       },
     ],
     keys: [
@@ -293,7 +295,7 @@ export const docs: Record<PageId, Doc> = {
       'Each part has its name and its value: "month, December".',
       'The calendar reads the full date of each day.',
       'The hint or the error is read with the field, and an error that appears is read right away.',
-      '`onChange` gives `null` when the field is cleared: plan for it.',
+      '`onChange` gives `null` once every part is erased: plan for it. While only some are missing, the app hears nothing and still holds the last whole date.',
     ],
     related: ['field', 'timeline', 'ui-provider'],
   },
@@ -325,7 +327,7 @@ export const docs: Record<PageId, Doc> = {
     accessibility: [
       'A click on the text checks the box, or turns the switch: there is more to aim at.',
       '`hideLabel` and `bare` hide the text on screen, not from screen readers.',
-      'The text says what it turns on, never "Enable" alone.',
+      'The text says what it turns on, never "Enable" alone. When a Checkbox is disabled, it also says why: "shop#45, already closed".',
     ],
     related: ['side-nav', 'save-bar', 'segmented'],
   },
@@ -464,10 +466,11 @@ export const docs: Record<PageId, Doc> = {
     ],
     accessibility: [
       '`danger` is an alert: screen readers read it right away. The other tones wait for their turn.',
-      'Only the message is read when it appears. The button is reached with Tab.',
+      'Only the message is read when it appears. The button is reached with Tab. When it leaves, alone or with the message, the focus goes back to where it was.',
+      'While the app works, keep the button, with `busy`: a text in its place would lose the focus.',
       'The icon says the tone too, "Failed" or "To check": color never comes alone.',
     ],
-    related: ['toast', 'status-tag', 'empty-state'],
+    related: ['toast', 'status-tag', 'empty-state', 'button'],
   },
 
   toast: {
@@ -496,7 +499,7 @@ export const docs: Record<PageId, Doc> = {
       'The focus does not move: the message is announced with its button, right away with `danger`.',
       'It lasts 5 seconds at least, and 20 with a button, whatever `duration` says: that is the time some people need to reach it.',
       'The countdown stops while the pointer or the focus is on it, and while the window is behind another one.',
-      'Closed from the inside, it gives the focus back to where it was.',
+      'Closed from the inside, it gives the focus back to where it was. So does its button, when it leaves alone.',
     ],
     related: ['notice', 'dialog'],
   },
@@ -517,7 +520,8 @@ export const docs: Record<PageId, Doc> = {
       [['Esc'], 'Closes it, like the close button. A list opened in it closes first.'],
     ],
     accessibility: [
-      'The title names the dialog, and its text is read with it. The focus goes back to the button that opened it.',
+      'The title names the dialog, and its text is read with it. The focus goes back to what opened it: a button, a card, or the button of a Menu.',
+      'When the answer removes that button, the Drawer or the Dialog that it was in takes the focus. In the page, give it to what comes next, in an effect.',
       'The safe button comes first and gets the focus: Enter pressed too fast deletes nothing.',
       'A click outside does not close it: the answer is a choice.',
       'A long text scrolls, and the buttons stay in sight.',
@@ -544,7 +548,7 @@ export const docs: Record<PageId, Doc> = {
     ],
     keys: [PRESS],
     accessibility: [
-      'It is announced when it appears and when its text changes, without taking the focus.',
+      'It is announced when it appears and when its text changes, without taking the focus. When it leaves, the focus goes back to the setting it came from.',
       'What gets the focus stops above the bar, never under it.',
       '`busy` keeps the button readable while saving.',
       '"Cancel" and "Save changes" follow the language of the app.',
@@ -568,6 +572,7 @@ export const docs: Record<PageId, Doc> = {
     accessibility: [
       'The title is a text, not a heading: the one of the Box is enough.',
       'It is not announced: when a filter empties a list, the filter has to say so.',
+      'Its button leaves with it, once the list has something to show: the focus goes back to where it was before.',
     ],
     related: ['box-list', 'notice', 'launch'],
   },
@@ -670,6 +675,7 @@ export const docs: Record<PageId, Doc> = {
     ],
     accessibility: [
       'Only the current tab is reached with Tab, the arrows do the rest.',
+      'When the tab that has the focus is removed, even from its own content, the one shown in its place takes it.',
       'The content is tied to its tab: it is read with its name. With nothing to press in it, it takes the focus itself, to be scrolled with the arrows.',
     ],
     related: ['segmented', 'app-bar', 'accordion'],
@@ -688,6 +694,7 @@ export const docs: Record<PageId, Doc> = {
     keys: [[['Tab'], 'Goes from one row to the next, and into the open one.'], PRESS],
     accessibility: [
       'Each row is a button that says whether it is open, and what it opens.',
+      'An action in the content can close its row, or remove it: the focus goes to the button of the row, or of the next one.',
       'Do not hide something important in it: a closed row is easy to miss.',
     ],
     related: ['box-list', 'drawer', 'tabs'],
@@ -712,9 +719,10 @@ export const docs: Record<PageId, Doc> = {
     ],
     keys: [[['Esc'], 'Closes it, wherever the focus is.']],
     accessibility: [
-      'The focus goes into the panel, then back to where it was.',
+      'The focus goes into the panel, unless the app gives it to one of its fields, then back to where it was.',
+      'When a Dialog or a Menu removes the button that opened it, the panel takes the focus: the reader does not leave it.',
       'Nothing behind it is blocked, unlike a Dialog: Tab can reach the page it covers, and Escape uncovers it.',
-      '`inline` keeps it in the page, and leaves the focus alone.',
+      'With `inline`, it is part of the page: the focus does not go into it by itself. A reader who is inside stays there if the app changes `inline`.',
     ],
     related: ['side-nav', 'dialog', 'board', 'tree'],
   },
@@ -901,6 +909,7 @@ export const docs: Record<PageId, Doc> = {
       'The first Tab shows "Skip to the content", as in AppBar.',
       'The state of a tab is read with its name.',
       'A middle click closes a tab, when `onClose` is given.',
+      'When the tab that has the focus closes, the next one takes it, or the plus button when none is left.',
       '`lights` leaves room for the three buttons of macOS.',
       'The package does not depend on Tauri: the bar only carries `data-tauri-drag-region`.',
     ],
@@ -927,7 +936,7 @@ export const docs: Record<PageId, Doc> = {
     accessibility: [
       'The orbit is a decoration, and only answers the pointer: list the recent projects below as well, with links.',
       '`title` is the `<h1>` of the screen.',
-      'The screen stays and its words change: they are read with `busy`, and right away with `tone="danger"`.',
+      'The screen stays and its words change: they are read with `busy`, and right away with `tone="danger"`. When its buttons leave meanwhile, with nothing in their place, the focus goes back to where it was.',
       'The moon stops moving with `prefers-reduced-motion`.',
     ],
     related: ['window-bar', 'empty-state', 'button'],
@@ -952,6 +961,7 @@ export const docs: Record<PageId, Doc> = {
       'Each column is a named part, with its number of cards.',
       'The Move menu is for a finger, and for whoever cannot drag. A mouse sees it on the card it is on.',
       'Once the app has moved the card, it is said out loud, "Moved to Done", and the focus follows. On a narrow screen, the board scrolls to it.',
+      'A card that someone else moves keeps the focus too, and the page stays where the reader is.',
       'Confirm a move with a Toast and its "Undo": it is easy to drop a card in the wrong place.',
       'The order inside a column is the one of `cards`: it does not change by dragging.',
     ],

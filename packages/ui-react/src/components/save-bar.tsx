@@ -1,6 +1,7 @@
 import * as React from 'react'
 
 import { useAnnounceContent } from '../lib/announce'
+import { useReturnFocus } from '../lib/focus'
 import { useLabels } from '../lib/labels'
 import { Button } from './button'
 
@@ -33,8 +34,10 @@ export function SaveBar({
   const message = React.useRef<HTMLSpanElement>(null)
   // It appears far from the setting that was changed.
   useAnnounceContent([message])
+  // It leaves with the button that was pressed.
+  const returnFocus = useReturnFocus()
   return (
-    <div className="ih-savebar" role="region" aria-labelledby={id}>
+    <div className="ih-savebar" role="region" aria-labelledby={id} {...returnFocus}>
       <span id={id} ref={message}>
         {children}
       </span>
