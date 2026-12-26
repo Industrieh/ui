@@ -153,6 +153,8 @@ The pages of the settings, more than three of them: a `SideNav` on the left. On 
 
 The reader chooses between dark and light with `ThemeSwitch`: in the bar of a site, in the settings of an app. Until they do, an app without `data-theme` follows the computer.
 
+An app with many screens or many actions has a `CommandPalette` in its bar: a few letters go anywhere. It is a shorter way, never the only one. In a site of docs, the list starts with the pages, and their parts come once something is typed.
+
 Numbers to compare in a table line up on the right: `ih-number`, on the title of the column and on its cells.
 
 ## Building a page to read
@@ -189,6 +191,7 @@ Each piece runs on its page of the site: [WindowBar](https://industrieh.github.i
 ### Keyboard
 
 - Every frequent action has a key, shown with `Kbd` near the button or in its hover text.
-- `/` searches, `?` shows the shortcuts, Escape closes, `z` undoes.
+- `/` searches in the page, `?` shows the shortcuts, Escape closes, `z` undoes.
+- Ctrl K, or Cmd K on a Mac, searches in the whole app: `CommandPalette` answers to it by itself. No app gives this key to something else.
 - A key pressed alone, like `/` or `z`, can be turned off in the settings of the app: someone who dictates types it without meaning to. An app without settings keeps to the keys with Ctrl or Cmd.
 - Everything that can be dragged can also be moved with the arrow keys.

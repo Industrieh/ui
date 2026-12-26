@@ -6,6 +6,7 @@ import { readApi } from '../apps/web/scripts/api'
 import { blocksIn, compare, describe, pending } from '../apps/web/scripts/reviews'
 import { CATALOG } from '../apps/web/src/catalog'
 import { docs } from '../apps/web/src/docs'
+import { FOUNDATIONS, START } from '../apps/web/src/site/pages'
 import { href, parse, type Route } from '../apps/web/src/site/route'
 import { highlight, languageOf } from '../packages/ui-react/src/lib/highlight'
 
@@ -71,6 +72,15 @@ test('the page and the lines to copy read the theme where `ThemeSwitch` keeps it
   const [, key] = /THEME_KEY = '([\w-]+)'/.exec(kept)!
   for (const file of ['../index.html', 'pages/start.tsx'])
     expect(readFileSync(join(web, file), 'utf8')).toContain(`localStorage.getItem('${key}')`)
+})
+
+test('every part that the search finds is on its page', () => {
+  const sources = { 'pages/start.tsx': START, 'pages/foundations.tsx': FOUNDATIONS }
+  const missing = Object.entries(sources).flatMap(([file, parts]) => {
+    const page = readFileSync(join(web, file), 'utf8')
+    return Object.keys(parts).filter((id) => !page.includes(`id="${id}"`))
+  })
+  expect(missing).toEqual([])
 })
 
 test('every example is shown', () => {

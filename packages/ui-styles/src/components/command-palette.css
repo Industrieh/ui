@@ -1,0 +1,77 @@
+/*
+ * CommandPalette: a button that looks like the field it opens, then a dialog with the field and what
+ * it finds. The dialog has a fixed top: the list changes at each letter, and the field stays there.
+ */
+
+.ih-palette-button {
+  min-width: 0;
+  max-width: 100%;
+  cursor: pointer;
+}
+.ih-palette-button__text {
+  flex: 1;
+  overflow: hidden;
+  color: var(--ih-muted);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .ih-palette-button:hover .ih-palette-button__text {
+    color: var(--ih-ink);
+  }
+}
+
+.ih-palette {
+  width: min(600px, calc(100vw - 24px));
+}
+.ih-palette:modal {
+  margin-top: 12dvh;
+}
+.ih-palette__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid var(--ih-line);
+}
+.ih-palette__field {
+  flex: 1;
+  min-width: 0;
+}
+.ih-palette__list {
+  max-height: 56dvh;
+  overscroll-behavior: contain;
+}
+.ih-palette__group:not(:first-child) {
+  margin-top: 8px;
+}
+.ih-palette__title {
+  padding: 6px 10px 4px;
+  color: var(--ih-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+/* The list that scrolls up to the first row of a group shows its title too. */
+.ih-palette__title + * {
+  scroll-margin-top: 40px;
+}
+.ih-palette__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ih-palette__detail {
+  color: var(--ih-muted);
+  font-size: 14px;
+}
+.ih-palette__more {
+  flex: none;
+  padding: 8px 16px;
+  border-top: 1px solid var(--ih-line);
+  color: var(--ih-muted);
+  font-size: 14px;
+}

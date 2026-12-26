@@ -52,6 +52,7 @@
 @import "./components/date-field.css";
 @import "./components/tooltip.css";
 @import "./components/dialog.css";
+@import "./components/command-palette.css";
 @import "./components/drawer.css";
 @import "./components/toast.css";
 

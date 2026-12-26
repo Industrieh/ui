@@ -9,18 +9,11 @@ import { ThemeEditor } from './pages/theme'
 import { AccentStyle } from './site/accent-style'
 import { npm, REPO } from './site/links'
 import { usePage, useRoute } from './site/navigation'
+import { PAGES } from './site/pages'
 import { href, type Route } from './site/route'
+import { Search } from './site/search'
 import { SettingsProvider, useSettings } from './site/settings'
 import { SettingsBar, SettingsPanel } from './site/settings-bar'
-
-/** The pages of the bar, in order. */
-const PAGES: Record<Route['page'], string> = {
-  home: 'Overview',
-  start: 'Get started',
-  foundations: 'Foundations',
-  components: 'Components',
-  theme: 'Theme editor',
-}
 
 const ELSEWHERE = [
   { label: 'GitHub', href: REPO },
@@ -63,6 +56,7 @@ function Site() {
             current: page === route.page,
           }))}
         >
+          <Search />
           <div className="hidden items-center gap-2 lg:flex">
             <SettingsBar />
             <Button href={REPO} icon="external">

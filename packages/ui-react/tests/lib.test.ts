@@ -7,6 +7,7 @@ import { angleOf, line, onCircle } from '../src/lib/geometry'
 import { type CodeLanguage, highlight, languageOf } from '../src/lib/highlight'
 import { revealFocused } from '../src/lib/in-view'
 import { clamp, shareOf, snap, tidy } from '../src/lib/number'
+import { inGroups, search, type Searchable } from '../src/lib/search'
 
 import treeCss from '../../ui-styles/src/components/tree.css?raw'
 
@@ -237,5 +238,77 @@ describe('the words of a code', () => {
     expect(languageOf('main.py')).toBe('text')
     // No file there.
     expect(['Import', '', undefined, null, 3].map(languageOf)).toEqual(Array(5).fill('typescript'))
+  })
+})
+
+/** The names it finds, in order. */
+const find = (items: (string | Searchable)[], text: string) =>
+  search(
+    items.map((item) => (typeof item === 'string' ? { label: item } : item)),
+    text,
+  ).map(({ item }) => item.label)
+
+describe('a search', () => {
+  test('without a text, gives what the app wants to start with', () => {
+    expect(find(['b', { label: 'Props', searchOnly: true }, 'a'], '  ')).toEqual(['b', 'a'])
+  })
+
+  test.each([
+    ['capitals', 'BUTTON', 'Button'],
+    ['accents', 'resume', 'R\u00E9sum\u00E9'],
+    ['a name in one word', 'date field', 'DateField'],
+    ['a dash', 'date-field', 'DateField'],
+    ['any order', 'field date', 'DateField'],
+    ['a part of a word', 'bobo', 'Combobox'],
+    ['signs', '.env', 'The .env file'],
+  ])('forgives %s', (_, text, label) => {
+    expect(find(['Other', label], text)).toEqual([label])
+  })
+
+  test('wants every word, wherever it is', () => {
+    const items = [
+      { label: 'Props', detail: 'Button' },
+      { label: 'Props', detail: 'Link' },
+      { label: 'Button', group: 'Actions' },
+    ]
+    expect(search(items, 'button props').map(({ id }) => id)).toEqual([0])
+    expect(search(items, 'actions button').map(({ id }) => id)).toEqual([2])
+  })
+
+  test('puts first what starts with it, then a word, a piece, a keyword, and what is around', () => {
+    const items = [
+      { label: 'Menu', detail: 'A list of actions' },
+      { label: 'Tree', keywords: ['list'] },
+      { label: 'Stylist' },
+      { label: 'CheckList' },
+      { label: 'List of tickets' },
+      { label: 'List' },
+      { label: 'Listing', searchOnly: true },
+    ]
+    expect(find(items, 'list')).toEqual([
+      'List',
+      'List of tickets',
+      'Listing',
+      'CheckList',
+      'Stylist',
+      'Tree',
+      'Menu',
+    ])
+  })
+
+  test('puts the group of the best answer first, and keeps each group in one piece', () => {
+    const items = [
+      { label: 'Tabs', group: 'Boxes' },
+      { label: 'Table', group: 'Docs' },
+      { label: 'Tab', group: 'Docs' },
+      { label: 'Stab' },
+    ]
+    const { groups, more } = inGroups(search(items, 'tab'))
+    expect(groups.map(({ title, items: found }) => [title, ...found.map(({ id }) => id)])).toEqual([
+      ['Docs', 2, 1],
+      ['Boxes', 0],
+      [undefined, 3],
+    ])
+    expect(more).toBe(0)
   })
 })

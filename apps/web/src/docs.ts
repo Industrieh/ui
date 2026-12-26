@@ -146,6 +146,7 @@ export const docs: Record<PageId, Doc> = {
     instead: [
       ['One or two actions', 'button'],
       ['A value to choose and to keep', 'select'],
+      ['Every action of the app', 'command-palette'],
     ],
     keys: [[['Enter', 'Space', '↓'], 'Opens the menu.'], ...LIST_KEYS],
     accessibility: [
@@ -227,6 +228,7 @@ export const docs: Record<PageId, Doc> = {
       ['A value in a known list', 'select'],
       ['A date', 'date-field'],
       ['A number adjusted by a few steps', 'slider-stepper'],
+      ['A search over the whole app', 'command-palette'],
     ],
     examples: [
       {
@@ -283,6 +285,7 @@ export const docs: Record<PageId, Doc> = {
     instead: [
       ['Up to ten choices', 'select'],
       ['A free text', 'field'],
+      ['A page to go to, or an action', 'command-palette'],
     ],
     examples: [
       {
@@ -783,7 +786,7 @@ export const docs: Record<PageId, Doc> = {
     about: [
       'The header of every app: the logo and the name, the pages as tabs, then the actions of the app on the right.',
       'With `compact` it is a single row without the logo, to go below a WindowBar in a desktop app.',
-      'On a phone, a Field in the bar goes below the name, over the whole width. When the pages do not fit, their row scrolls and the current one stays in sight.',
+      'On a phone, a Field in the bar goes below the name, over the whole width, and a CommandPalette is only its icon. When the pages do not fit, their row scrolls and the current one stays in sight.',
     ],
     use: ['Once, at the top of the app, above the Page.'],
     instead: [
@@ -808,7 +811,15 @@ export const docs: Record<PageId, Doc> = {
       'A page with an `href` is a link, which a middle click opens in a new tab. With a client router, give its `navigate` to UiProvider. A page without an `href` is a button: `onSelect` does the rest.',
       'With `name` next to it, the logo is decorative.',
     ],
-    related: ['page', 'footer', 'theme-switch', 'window-bar', 'another-logo', 'ui-provider'],
+    related: [
+      'page',
+      'footer',
+      'command-palette',
+      'theme-switch',
+      'window-bar',
+      'another-logo',
+      'ui-provider',
+    ],
   },
 
   page: {
@@ -861,7 +872,59 @@ export const docs: Record<PageId, Doc> = {
       'The title of a Setting does not name its control: give it the same `label`, hidden with `hideLabel` or `bare`.',
       'Once a page is chosen in the box, the box has the focus. An app that brings the reader to the title of the new page does it after that.',
     ],
-    related: ['save-bar', 'checkbox-switch', 'select', 'drawer', 'table-of-contents'],
+    related: [
+      'save-bar',
+      'checkbox-switch',
+      'select',
+      'drawer',
+      'table-of-contents',
+      'command-palette',
+    ],
+  },
+
+  'command-palette': {
+    about: [
+      'Everything the reader can reach, behind one field: the pages, the actions, the settings. It is a button that opens a list above the page. Ctrl K does the same from anywhere in the app, or Cmd K on a Mac.',
+      'The items are data, as in a Menu: an `href` for a page, an `onSelect` for an action. They are found by their `label` first, then by their `keywords`, then by their `detail` and the title of their `group`. The words can be typed in any order, without accents or capitals. The best answer comes first, and Enter chooses it.',
+      'The list stops at 50 items, and says how many are left. On a phone, the button is only its icon.',
+    ],
+    use: [
+      'In the AppBar of a site of docs, to go straight to a page.',
+      'In an app with many screens or many actions.',
+    ],
+    instead: [
+      ['A list of the page to filter', 'field'],
+      ['A value to choose in a form', 'combobox'],
+      ['The few actions of an item', 'menu'],
+    ],
+    examples: [
+      {
+        file: 'docs',
+        title: 'The pages of a site of docs',
+        note: 'It opens on the pages. Type "proxy" or "variables": a part of a page only shows then, with `searchOnly`, and its `detail` says which page it is in.',
+      },
+      {
+        file: 'remote',
+        title: 'When the app searches by itself',
+        note: 'With `onSearch`, `items` is what the app found, shown as it is. `busy` keeps the last answer until the next one, and never says "No result" too early.',
+      },
+    ],
+    keys: [
+      [['Ctrl K', '⌘ K'], 'Opens it, or closes it.'],
+      [['↑', '↓'], 'Moves in the list, while the focus stays in the field.'],
+      [['Home', 'End'], 'Goes to the first or the last item.'],
+      [['Page Up', 'Page Down'], 'Goes up or down by what the list shows at once.'],
+      [['Enter'], 'Chooses. With Ctrl or Cmd, a page opens in a new tab.'],
+      [['Esc'], 'Closes without choosing.'],
+    ],
+    accessibility: [
+      'The focus stays in the field, and screen readers are told which item Enter would choose. "No result" is announced.',
+      'Once closed, it gives the focus back to where it was. An app that brings the reader to the title of the new page does it after that.',
+      'It is a shorter way, never the only one: each page and each action is also somewhere on the screen.',
+      'One per app: two of them would answer to the same key. An editor of text that already uses this key keeps it.',
+      '`shortcut` only shows the key of an item. The app listens for it.',
+    ],
+    related: ['app-bar', 'side-nav', 'menu', 'combobox', 'ui-provider'],
   },
 
   'theme-switch': {

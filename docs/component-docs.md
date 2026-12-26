@@ -95,6 +95,7 @@ In this order. `bun run check` fails for each step marked with a star, through T
 | Dark or light, as the page has it                | `useTheme`                                              |
 | A click that is the browser's, for a new tab     | `opensElsewhere`                                        |
 | The words of a code, each with its kind          | `highlight`, `languageOf` for the name of a file        |
+| What answers a typed text, the best first        | `search`, then `inGroups` for its titles                |
 
 And in `components/`: `Link`, which goes through the router of the app, in place of a bare `<a>`\*. Then five that are not exported: `LinkOrButton`, `Popover`, for whatever opens from a button, `Fold`, for a navigation that is a list in a column and a box to open elsewhere, `Anchor`, for a title that is the link to its place, and `useFieldNote`.
 
