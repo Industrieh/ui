@@ -1,5 +1,5 @@
-import { Box, Button, Icon, type IconName, Kbd, Notice, Tag } from '@industrieh/ui-react'
-import { CodeBlock } from '@industrieh/ui-react/docs'
+import { Box, Icon, type IconName, Kbd, Notice, Tag } from '@industrieh/ui-react'
+import { CodeBlock, Pager } from '@industrieh/ui-react/docs'
 import type { ReactNode } from 'react'
 import api from 'virtual:api'
 
@@ -204,30 +204,11 @@ function PageLink({ id }: { id: PageId }) {
   )
 }
 
-/** The way to the page before and to the page after, in the order of the menu. */
+const to = (entry: Entry | undefined) =>
+  entry && { title: entry.name, href: href({ page: 'components', id: entry.id }) }
+
+/** The pages before and after, in the order of the menu. */
 function Neighbors({ entry }: { entry: Entry }) {
   const at = entries.indexOf(entry)
-  const previous = entries[at - 1]
-  const next = entries[at + 1]
-  return (
-    <nav
-      aria-label="Next components"
-      className="flex flex-wrap justify-between gap-3 border-t border-line pt-6"
-    >
-      {previous ? (
-        <Button href={href({ page: 'components', id: previous.id })} icon="chevron-left">
-          {previous.name}
-        </Button>
-      ) : (
-        // Keeps the other link on the right.
-        <span />
-      )}
-      {next && (
-        <Button href={href({ page: 'components', id: next.id })}>
-          {next.name}
-          <Icon name="chevron-right" />
-        </Button>
-      )}
-    </nav>
-  )
+  return <Pager label="Next components" previous={to(entries[at - 1])} next={to(entries[at + 1])} />
 }

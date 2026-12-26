@@ -1,0 +1,20 @@
+/* Pager: the page before on the left, the page after on the right, even alone or on a line of its own. */
+
+.ih-pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ih-line);
+}
+/* A long title goes to the next line, even in the middle of a word. */
+.ih-pager__link {
+  overflow-wrap: anywhere;
+}
+.ih-pager__link--next {
+  margin-left: auto;
+  padding-right: 12px;
+}
+:where(.ih-prose > * + .ih-pager) {
+  margin-top: 48px;
+}

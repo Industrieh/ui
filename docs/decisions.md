@@ -2,6 +2,24 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-26: Steps, Preview and Pager
+
+The details of line 7 of [the order](#2026-12-26-the-components-for-a-site-of-docs-and-their-order). This site uses the three: `Steps` to get started, `Preview` for every example, `Pager` at the end of each component.
+
+**`Steps` holds `Step` elements, not a list of items.** What a step holds is long, and is often written in Markdown, which MDX puts between two tags. The numbers come from the style: one more step in the middle moves the others along. Ruled out: an `items` prop, as in `Accordion`, where a text in Markdown cannot go.
+
+**What a `Step` holds is a `Prose`**, with the same class: one look for a text, wherever it is. Its title keeps its size at every `level`, since the number already says its place.
+
+**`Preview` shows what runs first, then its code, in one frame.** starmap had the code above, this site had tabs. The result is what a reader looks for, and a short code under it says how. `tabs` is for a long code, which would push the rest of the page away: the app says so, since only the app knows what is around. Ruled out: folding a code by itself past a number of lines, where two examples of the same page would not look alike.
+
+**`Preview` takes the code as a text.** Ruled out: reading it from the elements given as `children`, which are no longer the code that was written. The page says how to take it from the file that runs.
+
+**Two previews side by side, before and after, are for the app**: a grid of two. starmap has a component for it, for two pages. A height that never goes past a limit is for the app too, on what it shows.
+
+**`Pager` says "next page" after the title, for screen readers.** The words that are shown come first, for whoever dictates them. Ruled out: a small "Next" above the title, which the guidelines do not want; "Next" alone, which does not say where it leads.
+
+**In a `Prose`, a list with a class of ours is a component too**, numbered or not, and keeps its own look. Before, only `ul` and `table` were left alone.
+
 ## 2026-12-26: Prose, TableOfContents and PropsTable, a whole page of docs
 
 The details of lines 4 to 6 of [the order](#2026-12-26-the-components-for-a-site-of-docs-and-their-order). This site now shows its props with `PropsTable` and its words of code with `Code`.

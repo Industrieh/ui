@@ -1,0 +1,42 @@
+/* Preview: something that runs, in a frame, and its code. */
+
+/* It has no weight, and comes before `prose.css`, which gives it its space in a text. */
+:where(.ih-preview) {
+  margin: 0;
+}
+.ih-preview {
+  min-width: 0;
+}
+.ih-preview__frame {
+  overflow: hidden;
+  border: 1px solid var(--ih-line);
+  border-radius: var(--ih-radius-block);
+}
+/* What is placed on its own, like a Drawer with `inline`, stays in it. */
+.ih-preview__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 192px;
+  padding: clamp(16px, 4%, 32px);
+  overflow: hidden;
+}
+.ih-preview__stage--flush {
+  min-height: 0;
+  padding: 0;
+}
+.ih-preview__stage > div {
+  min-width: 0;
+}
+/* Its code. */
+.ih-preview__frame > * + * {
+  border-top: 1px solid var(--ih-line);
+}
+.ih-preview__caption {
+  max-width: 72ch;
+  margin-top: 8px;
+  color: var(--ih-muted);
+  font-size: 14px;
+  line-height: 20px;
+}

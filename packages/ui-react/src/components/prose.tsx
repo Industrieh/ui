@@ -1,8 +1,8 @@
 import * as React from 'react'
 
 import { hasContent } from '../lib/has-content'
-import { SectionContext, useSectionLink } from '../lib/sections'
-import { Link } from './link'
+import { SectionContext } from '../lib/sections'
+import { Anchor } from './anchor'
 
 export interface ProseProps {
   /**
@@ -44,16 +44,10 @@ export interface HeadingProps {
 /** A title of a Prose that is also the link to its place, for a reader to share. */
 export function Heading({ id, level = 2, children }: HeadingProps): React.JSX.Element {
   const Title = `h${level}` as const
-  const linkTo = useSectionLink()
   return (
     // No class of ours on the title: it has the look of any title of the text.
     <Title id={id}>
-      <Link className="ih-anchor" {...linkTo(id)}>
-        {children}
-        <span aria-hidden className="ih-anchor__mark">
-          #
-        </span>
-      </Link>
+      <Anchor id={id}>{children}</Anchor>
     </Title>
   )
 }

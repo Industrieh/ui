@@ -33,7 +33,7 @@
   },
   "code": {
     "code": "201d01894187",
-    "style": "f7d81f8fc778"
+    "style": "072bb7af3dce"
   },
   "code-block": {
     "code": "0cfe35d186f2",
@@ -127,17 +127,25 @@
     "code": "928102f3a8e6",
     "style": "f897bc4ae435"
   },
+  "pager": {
+    "code": "16c83db015b2",
+    "style": "88aa404cada7"
+  },
+  "preview": {
+    "code": "158b9e971380",
+    "style": "a51d281ae9f5"
+  },
   "progress": {
     "code": "eff184337353",
     "style": "cd1009c6734e"
   },
   "props-table": {
     "code": "0df3a9711800",
-    "style": "63fce33b04ef"
+    "style": "ddd1f732f3a6"
   },
   "prose": {
-    "code": "56922d25148d",
-    "style": "d558da0700c9"
+    "code": "e2b3280a5e84",
+    "style": "c0ea26f0ebb0"
   },
   "save-bar": {
     "code": "52526cc48cb7",
@@ -178,6 +186,10 @@
   "stepper": {
     "code": "9c07d9d3f2a8",
     "style": "b01d87d72d55"
+  },
+  "steps": {
+    "code": "ebc8de13ab4c",
+    "style": "d5a1611aa4a6"
   },
   "switch": {
     "code": "550d1d3d7ec1",

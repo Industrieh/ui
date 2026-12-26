@@ -5,7 +5,18 @@ import * as React from 'react'
 import { expect, test, vi } from 'vitest'
 
 import { Launch, WindowBar } from '../src/desktop'
-import { Callout, CodeBlock, Heading, PropsTable, Prose, TableOfContents } from '../src/docs'
+import {
+  Callout,
+  CodeBlock,
+  Heading,
+  Pager,
+  Preview,
+  PropsTable,
+  Prose,
+  Step,
+  Steps,
+  TableOfContents,
+} from '../src/docs'
 import {
   AppBar,
   Board,
@@ -23,6 +34,7 @@ import {
   Timeline,
   Tooltip,
   Tree,
+  UiProvider,
 } from '../src/index'
 import { show } from './show'
 
@@ -678,11 +690,12 @@ test('Prose: gives their addresses to its titles and to what is beside it', () =
   expect(links.map((link) => link.getAttribute('href'))).toEqual(['#/guide/a', '#/guide/a'])
 })
 
-test('TableOfContents and PropsTable: nothing to list, nothing on the page', () => {
+test('TableOfContents, PropsTable and Pager: nothing to list, nothing on the page', () => {
   const { container } = show(
     <>
       <TableOfContents items={[]} />
       <PropsTable label="Props of Button" rows={[]} />
+      <Pager />
     </>,
   )
   expect(container.innerHTML).toBe('')
@@ -707,4 +720,64 @@ test('PropsTable: is a table, with a column for the defaults only when there are
       .getAllByRole('rowheader')
       .map((it) => it.textContent),
   ).toEqual(['size', 'tone'])
+})
+
+test('Steps: are a list, and each title is a real one, at the level that the app gives', () => {
+  show(
+    <Steps>
+      <Step title="Install">
+        <Box title="Command">bun add atlas</Box>
+      </Step>
+      <Step title="Deploy" level={2} id="deploy" />
+    </Steps>,
+  )
+  expect(within(screen.getByRole('list')).getAllByRole('listitem')).toHaveLength(2)
+  const levels = screen.getAllByRole('heading').map((it) => `${it.localName} ${it.textContent}`)
+  // What is in a step goes on from its title.
+  expect(levels).toEqual(['h3 Install', 'h4 Command', 'h2 Deploy#'])
+  fireEvent.click(screen.getByRole('link', { name: 'Deploy' }))
+  expect(document.activeElement).toBe(document.getElementById('deploy'))
+})
+
+test('Pager: says which page is the next one, after its title', () => {
+  const navigate = vi.fn()
+  const pager = (
+    <UiProvider navigate={navigate}>
+      <Pager
+        previous={{ title: 'Install', href: '/install' }}
+        next={{ title: 'Deploy', href: '/deploy' }}
+      />
+    </UiProvider>
+  )
+  const { unmount } = show(pager)
+  screen.getByRole('navigation', { name: 'Previous and next pages' })
+  const next = screen.getByRole('link', { name: 'Deploy, next page' })
+  expect(screen.getByRole('link', { name: 'Install, previous page' })).toBeTruthy()
+  fireEvent.click(next)
+  expect(navigate.mock.calls).toEqual([['/deploy']])
+  unmount()
+  show(<Pager label="Guide" next={{ title: 'Deploy', href: '/deploy' }} />, 'fr-FR')
+  expect(screen.getAllByRole('link')).toHaveLength(1)
+  expect(screen.getByRole('link', { name: 'Deploy, page suivante' })).toBeTruthy()
+  expect(screen.getByRole('navigation', { name: 'Guide' })).toBeTruthy()
+})
+
+test('Preview: is a figure, whose code is under it or in a tab', () => {
+  const { rerender } = show(
+    <Preview label="A button" title="button.tsx" code="<Button>Save</Button>">
+      <Button>Save</Button>
+    </Preview>,
+  )
+  const figure = within(screen.getByRole('figure', { name: 'A button' }))
+  expect(figure.getByRole('button', { name: 'Save' })).toBeTruthy()
+  expect(figure.getByRole('button', { name: 'Copy button.tsx' })).toBeTruthy()
+  rerender(
+    <Preview label="A button" title="button.tsx" code="<Button>Save</Button>" tabs>
+      <Button>Save</Button>
+    </Preview>,
+  )
+  expect(screen.queryByRole('button', { name: 'Copy button.tsx' })).toBeNull()
+  fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
+  expect(screen.getByRole('button', { name: 'Copy button.tsx' })).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Save' })).toBeNull()
 })

@@ -66,6 +66,14 @@ const page = (locale) =>
           h('p', null, 'In ', h(docs.Code, null, 'atlas.config.ts')),
           h(docs.Callout, { title: 'One at a time' }, 'The second one waits.'),
           h(docs.CodeBlock, { title: 'deploy.ts', code: "import { deploy } from 'atlas'" }),
+          h(
+            docs.Steps,
+            null,
+            h(docs.Step, { title: 'Install' }, h('p', null, 'Once.')),
+            h(docs.Step, { title: 'Deploy' }),
+          ),
+          h(docs.Preview, { label: 'A button', code: '<Button />' }, h(ui.Button, null, 'Save')),
+          h(docs.Pager, { next: { title: 'Go back', href: '/undo' } }),
           h(docs.PropsTable, {
             label: 'Options',
             rows: [{ name: 'region', type: 'string', required: true, description: 'Where.' }],
@@ -118,11 +126,12 @@ const checks = {
     // From `/docs`: the words of the code have their colors, which come from a dependency.
     written.push('One at a time', 'Copy deploy.ts', 'ih-code__keyword', 'ih-code__string')
     written.push('On this page', 'href="#secrets"', 'ih-inline-code', 'ih-props')
+    written.push('ih-step__title', 'ih-preview__stage', 'Go back, next page')
     for (const text of written) {
       assert.ok(en.includes(text), `"${text}" is missing from the page`)
     }
     const fr = page('fr-FR')
-    for (const text of ['Fermer shop', 'Sur cette page', 'obligatoire']) {
+    for (const text of ['Fermer shop', 'Sur cette page', 'obligatoire', 'page suivante']) {
       assert.ok(fr.includes(text), `"${text}" is missing from the page in French`)
     }
   },

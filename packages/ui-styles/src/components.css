@@ -66,8 +66,11 @@
 @import "./components/code-block.css";
 @import "./components/code.css";
 @import "./components/props-table.css";
+@import "./components/preview.css";
 @import "./components/prose.css";
 @import "./components/table-of-contents.css";
+@import "./components/steps.css";
+@import "./components/pager.css";
 
 @import "./components/window-bar.css";
 @import "./components/launch.css";

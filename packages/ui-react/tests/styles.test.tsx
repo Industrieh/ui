@@ -3,7 +3,17 @@ import { expect, test } from 'vitest'
 
 import { componentsCss, readRules } from '../../ui-styles/scripts/components.ts'
 import { Launch, WindowBar } from '../src/desktop'
-import { Callout, CodeBlock, Heading, PropsTable, Prose, TableOfContents } from '../src/docs'
+import {
+  Callout,
+  CodeBlock,
+  Heading,
+  Preview,
+  PropsTable,
+  Prose,
+  Step,
+  Steps,
+  TableOfContents,
+} from '../src/docs'
 import {
   Accordion,
   AppBar,
@@ -87,6 +97,11 @@ const PLACES: Record<string, (it: React.ReactNode) => React.ReactNode> = {
       {it}
     </Page>
   ),
+  Preview: (it) => (
+    <Preview label="Preview" code="a" title={it} caption={it}>
+      {it}
+    </Preview>
+  ),
   PropsTable: (it) => (
     <PropsTable label="Props" rows={[{ name: 'a', type: it, default: 'b', description: it }]} />
   ),
@@ -103,6 +118,11 @@ const PLACES: Record<string, (it: React.ReactNode) => React.ReactNode> = {
     </Setting>
   ),
   Stats: (it) => <Stats label="Stats" items={[{ label: 'A', value: it }]} />,
+  Steps: (it) => (
+    <Steps>
+      <Step title={it}>{it}</Step>
+    </Steps>
+  ),
   Switch: (it) => <Switch>{it}</Switch>,
   TableOfContents: (it) => <TableOfContents items={[{ id: 'a', title: it }]} />,
   Tabs: (it) => <Tabs label="Tabs" items={[{ id: 'a', label: 'A', content: it }]} />,
@@ -215,6 +235,7 @@ test('Prose: gives a look to the bare tags it holds, never to what is in a compo
   expect(dressed(text)).toEqual(every)
   expect(dressed(<Box title="Plans">{text}</Box>)).toEqual([])
   expect(dressed(<Callout>{text}</Callout>)).toEqual([])
+  expect(dressed(<Preview label="Limits">{text}</Preview>)).toEqual([])
 })
 
 test('An icon is a word of the line in a text, and a block of its own elsewhere', () => {

@@ -76,6 +76,7 @@ import { CodeBlock, Heading, Prose, TableOfContents } from '@industrieh/ui-react
 
 - `Prose` gives a look to the bare tags it holds, so what Markdown gives goes in as it is. With MDX, give `Heading` for `h2` and `h3`, `Code` for `code` and `CodeBlock` for `pre`. For a text that comes as HTML, put the class `ih-prose` on the element that gets it.
 - `TableOfContents` marks the part being read. In a narrow place, it is a box to open above the text.
+- `Steps` numbers what to do in order, `Preview` shows something that runs with its code, and `Pager` leads to the page before and to the page after.
 - `Callout` is a note or a trap next to the text, and `PropsTable` the props of a component or the options of a function.
 
 ### Your own logo

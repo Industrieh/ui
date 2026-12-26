@@ -4,7 +4,19 @@ import { describe, expect, test } from 'vitest'
 
 import { componentsCss } from '../../ui-styles/scripts/components.ts'
 import { Launch, WindowBar } from '../src/desktop'
-import { Callout, Code, CodeBlock, Heading, PropsTable, Prose, TableOfContents } from '../src/docs'
+import {
+  Callout,
+  Code,
+  CodeBlock,
+  Heading,
+  Pager,
+  Preview,
+  PropsTable,
+  Prose,
+  Step,
+  Steps,
+  TableOfContents,
+} from '../src/docs'
 import {
   Accordion,
   AppBar,
@@ -321,6 +333,31 @@ const WRITTEN: Written[] = [
     written: 'title note action children',
   },
   {
+    name: 'Pager',
+    component: (
+      <Pager previous={{ title: 'before', href: '/a' }} next={{ title: 'after', href: '/b' }} />
+    ),
+    written: '* before after *',
+  },
+  {
+    name: 'Preview',
+    component: (
+      <Preview label="label" title="title" code="code" caption="caption">
+        children
+      </Preview>
+    ),
+    written: 'children title * Copy code caption',
+  },
+  {
+    name: 'Preview, with tabs',
+    component: (
+      <Preview label="label" title="title" code="not there" caption="caption" tabs>
+        children
+      </Preview>
+    ),
+    written: 'Preview Code children caption',
+  },
+  {
     name: 'PropsTable',
     component: (
       <PropsTable
@@ -428,6 +465,17 @@ const WRITTEN: Written[] = [
     name: 'Stepper, with a way back',
     component: <Stepper label="label" defaultValue={2} reset={1} />,
     written: '* 2 * *',
+  },
+  {
+    name: 'Steps',
+    component: (
+      <Steps>
+        <Step title="title">children</Step>
+        <Step title="next" id="a" />
+      </Steps>
+    ),
+    // The numbers come from the style.
+    written: 'title children next #',
   },
   { name: 'Switch', component: <Switch>children</Switch>, written: 'children' },
   {
@@ -654,6 +702,53 @@ const DRAWN: Drawn[] = [
         <Heading id="a">x</Heading>
       </Prose>
     ),
+  },
+  {
+    adds: '.ih-preview__stage--flush',
+    component: (
+      <Preview label="x" flush>
+        x
+      </Preview>
+    ),
+    without: <Preview label="x">x</Preview>,
+  },
+  {
+    // One frame around the two.
+    adds: '.ih-preview__frame > .ih-code--bare',
+    component: (
+      <Preview label="x" code="x">
+        x
+      </Preview>
+    ),
+    without: (
+      <Preview label="x" code="x" tabs>
+        x
+      </Preview>
+    ),
+  },
+  {
+    // Without a code, there is nothing to choose.
+    adds: '[role=tablist]',
+    component: (
+      <Preview label="x" code="x" tabs>
+        x
+      </Preview>
+    ),
+    without: (
+      <Preview label="x" tabs>
+        x
+      </Preview>
+    ),
+  },
+  {
+    adds: 'li > .ih-prose > h2.ih-step__title',
+    component: <Step title="x" level={2} />,
+    without: <Step title="x" />,
+  },
+  {
+    adds: '.ih-step__title[id] > .ih-anchor',
+    component: <Step title="x" id="a" />,
+    without: <Step title="x" />,
   },
   {
     adds: '.ih-props--four',
