@@ -37,7 +37,8 @@ test('every file is in the list, once, and the wishes of the reader come last', 
   const src = join(import.meta.dirname, '../src')
   const written = readdirSync(src, { recursive: true, encoding: 'utf8' })
     .filter((file) => file.endsWith('.css') && file !== 'components.css')
-    .map((file) => `./${file}`)
+    // Forward slashes, as in `components.css`: on Windows, the folder comes with a `\`.
+    .map((file) => `./${file.replaceAll('\\', '/')}`)
   expect(componentFiles().toSorted()).toEqual(written.toSorted())
   expect(componentFiles().slice(-4)).toEqual([
     './touch.css',
