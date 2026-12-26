@@ -2,6 +2,10 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-26: the theme is called Blade Runner
+
+The user settled the name left open when the theme came in: "Blade Runner", without the year, next to "Glass". The file is `themes/blade-runner.css`. It replaces `blade-runner-2042` in the entries below. Done before any release held it, so no app has to change its import. After a release, a name stays.
+
 ## 2026-12-26: the components for a site of docs, and their order
 
 starmap wrote most of them for its own docs, and this site has some of them too. The user approved the order and the three choices below. Nothing is written yet.

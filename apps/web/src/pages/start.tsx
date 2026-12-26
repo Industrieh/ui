@@ -149,8 +149,8 @@ export function Start({ section }: { section?: string }) {
           shows it on an app.
         </p>
         <p className="max-w-[70ch] text-muted">
-          Two themes are ready to import: Glass, clear panels on a soft light, and Blade Runner
-          2042, a city in the rain or a farm under a gray sky. The{' '}
+          Two themes are ready to import: Glass, clear panels on a soft light, and Blade Runner, a
+          city in the rain or a farm under a gray sky. The{' '}
           <a href={href({ page: 'theme' })}>theme editor</a> shows them, in “Start from”.
         </p>
         <Code title="app.css" code={SHIPPED_THEME} />

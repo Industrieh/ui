@@ -37,10 +37,19 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Decide whether the checks made in a browser (focus, contrast, size of the targets) join the CI: it means Playwright as a dependency.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
 - [ ] On a window wider than 1800px, line `AppBar` up with a `wide` `Page`: the bar goes to the edges, the page does not.
-- [ ] Before the next release, settle the name of the theme Blade Runner 2042: it is close to the one of a film, and a published name is hard to change.
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
 
 ## 2026-12-26
+
+### The theme is called Blade Runner
+
+- **Request:** keep "Blade Runner" for the name of the theme, without the year. The two themes to import are Glass and Blade Runner.
+- **Done:** `themes/blade-runner-2042.css` is now `themes/blade-runner.css`, and the editor, the page Start, the READMEs and the changeset say so. The entries below keep the name of that time.
+- **Checked:**
+  - on npm, the last version is `0.1.0-beta.3`, without a theme: nobody imports the former name;
+  - in Chrome, "Start from" lists Default, Glass and Blade Runner, and both change the preview;
+  - format, lint, types and tests: 76 in `tests/`, 3,303 in `ui-styles`, 1,161 in `ui-react` (1 skipped).
+- **claude.ai:** nothing to send, the command says it is up to date.
 
 ### What starmap found: lists that close, and three looks
 
