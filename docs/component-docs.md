@@ -55,7 +55,7 @@ The pages that name this component matter too: `grep -n "<Name>" apps/web/src/do
 In this order. `bun run check` fails for each step marked with a star, through TypeScript or a test.
 
 1. The component in `packages/ui-react/src/components/<file>.tsx`, with a comment on the component\* and on every prop\*. Its style in `packages/ui-styles/src/components/<file>.css`, added to the list of `components.css`\* next to its family: the order of the list is the one of the rules.
-2. Its export in `index.ts`, or in `desktop.ts` if it only makes sense in a desktop app.
+2. Its export in `index.ts`. In `desktop.ts` if it only makes sense in a desktop app, in `docs.ts` if it only does in a page to read, a site of docs or a guide.
 3. Its page in `catalog.ts`\*. Its own page if people look for it by name, or `files` of an existing page if it never goes without the other.
 4. Its main example, `examples/<page>.tsx`\*: the most common use, short enough to copy, with neutral names (`atlas`, `shop`, `blog`, `docs`).
 5. Its entry in `docs.ts`\*. More examples, one per question people would ask, each listed there\*.
@@ -88,8 +88,10 @@ In this order. `bun run check` fails for each step marked with a star, through T
 | A row that scrolls                               | `useCurrentInView`, `revealFocused`                     |
 | A dialog that opens, and what opens from it      | `showDialog`, `AboveContext`                            |
 | What opens at the end of the page                | `keepTheme`: dark, when it opens from a `Box screen`    |
+| A text to copy, and to say that it is            | `useCopy`                                               |
+| The words of a code, each with its kind          | `highlight`, `languageOf` for the name of a file        |
 
-And in `components/`, not exported either: `Link`, which goes through the router of the app, in place of a bare `<a>`\*, `LinkOrButton`, `Popover`, for whatever opens from a button, and `useFieldNote`.
+And in `components/`: `Link`, which goes through the router of the app, in place of a bare `<a>`\*. Then three that are not exported: `LinkOrButton`, `Popover`, for whatever opens from a button, and `useFieldNote`.
 
 ### What it owes the app
 

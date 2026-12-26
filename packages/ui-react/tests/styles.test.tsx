@@ -3,6 +3,7 @@ import { expect, test } from 'vitest'
 
 import { componentsCss, readRules } from '../../ui-styles/scripts/components.ts'
 import { Launch, WindowBar } from '../src/desktop'
+import { Callout, CodeBlock } from '../src/docs'
 import {
   Accordion,
   AppBar,
@@ -14,6 +15,7 @@ import {
   EmptyState,
   Field,
   Figure,
+  Icon,
   ListRow,
   Notice,
   Page,
@@ -50,6 +52,8 @@ const PLACES: Record<string, (it: React.ReactNode) => React.ReactNode> = {
     </Box>
   ),
   'Box screen': (it) => <Box screen>{it}</Box>,
+  Callout: (it) => <Callout title={it}>{it}</Callout>,
+  CodeBlock: (it) => <CodeBlock title={it} code="" />,
   Dialog: (it) => (
     <Dialog inline open onClose={no} title="Dialog" actions={it}>
       {it}
@@ -161,4 +165,28 @@ test.each(Object.entries(PLACES))('%s: its style stops at what it writes itself'
     const expected = new Set([...WANTED, ...reaching((it) => it, html)])
     expect(reaching(place, html).filter((selector) => !expected.has(selector))).toEqual([])
   }
+})
+
+test('An icon is a word of the line in a text, and a block of its own elsewhere', () => {
+  const { container } = show(
+    <>
+      <p>
+        <a href="#b">
+          The logs <Icon name="external" />
+        </a>
+        <Icon name="check" />
+      </p>
+      <div>
+        <Icon name="check" />
+      </div>
+    </>,
+  )
+  const drawn = readRules(componentsCss()).filter(({ selector }) => selector.includes('.ih-icon'))
+  const displays = [...container.querySelectorAll('.ih-icon')].map((icon) =>
+    drawn
+      .filter(({ selector }) => icon.matches(selector))
+      .flatMap(({ declarations }) => declarations)
+      .findLast(([property]) => property === 'display'),
+  )
+  expect(displays.map((found) => found?.[1])).toEqual(['inline-block', 'inline-block', 'block'])
 })

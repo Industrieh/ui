@@ -1,0 +1,87 @@
+/* CodeBlock: a code to read and to copy, under the name of its file. */
+
+.ih-code {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--ih-line);
+  border-radius: var(--ih-radius-notice);
+  background: var(--ih-block);
+  color: var(--ih-ink);
+}
+.ih-code--bare {
+  border: 0;
+  border-radius: 0;
+}
+.ih-code__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 4px 6px 4px 16px;
+  border-bottom: 1px solid var(--ih-line);
+  background: var(--ih-head);
+}
+.ih-code__title {
+  min-width: 0;
+  color: var(--ih-muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+/* Without a title: next to the first line, and the code stops before it. */
+.ih-code__corner {
+  position: absolute;
+  top: 28px;
+  right: 8px;
+  transform: translateY(-50%);
+}
+.ih-code__corner + .ih-code__text {
+  margin-right: 48px;
+}
+
+.ih-code__text {
+  margin: 0;
+  overflow-x: auto;
+  font: 400 14px/24px var(--ih-font-mono);
+  tab-size: 2;
+}
+/* The ring is inside: the block cuts what goes out of it. */
+.ih-code__text:focus-visible {
+  outline-offset: -2px;
+}
+/* As wide as its longest line: the space at its end is there once it was scrolled. */
+.ih-code__text > code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  padding: 16px;
+  font: inherit;
+}
+/* A command is copied, not read line by line: it goes to the next line instead of out of sight. */
+.ih-code__text--wrap {
+  white-space: pre-wrap;
+}
+.ih-code__text--wrap > code {
+  width: auto;
+  overflow-wrap: anywhere;
+}
+.ih-code__word {
+  display: inline-block;
+}
+
+.ih-code__keyword {
+  color: var(--ih-code-keyword);
+}
+.ih-code__string {
+  color: var(--ih-code-string);
+}
+.ih-code__name {
+  color: var(--ih-code-name);
+}
+.ih-code__property {
+  color: var(--ih-code-property);
+}
+.ih-code__comment {
+  color: var(--ih-muted);
+}

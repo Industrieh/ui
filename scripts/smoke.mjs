@@ -32,6 +32,7 @@ import { dirname, join } from 'node:path'
 
 import * as ui from '@industrieh/ui-react'
 import * as desktop from '@industrieh/ui-react/desktop'
+import * as docs from '@industrieh/ui-react/docs'
 import { createElement as h } from 'react'
 import { renderToString } from 'react-dom/server'
 
@@ -58,6 +59,8 @@ const page = (locale) =>
         h(ui.Combobox, { label: 'Branch', options: ['main'] }),
         h(ui.DateField, { label: 'End', defaultValue: '2026-12-27' }),
         h(ui.Button, { variant: 'primary' }, 'Create'),
+        h(docs.Callout, { title: 'One at a time' }, 'The second one waits.'),
+        h(docs.CodeBlock, { title: 'deploy.ts', code: "import { deploy } from 'atlas'" }),
       ),
     ),
   )
@@ -101,7 +104,10 @@ const checks = {
 
   'the components render on a server, in both languages': () => {
     const en = page('en-GB')
-    for (const text of ['ih-btn--primary', 'Create', '12,480', 'Close shop']) {
+    const written = ['ih-btn--primary', 'Create', '12,480', 'Close shop']
+    // From `/docs`: the words of the code have their colors, which come from a dependency.
+    written.push('One at a time', 'Copy deploy.ts', 'ih-code__keyword', 'ih-code__string')
+    for (const text of written) {
       assert.ok(en.includes(text), `"${text}" is missing from the page`)
     }
     assert.ok(page('fr-FR').includes('Fermer shop'), 'the French words are missing')

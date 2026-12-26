@@ -50,6 +50,7 @@ export const docs: Record<PageId, Doc> = {
       'A link that has to look like a button, with `href`.',
     ],
     instead: [
+      ['A few words in a text, that lead to another page', 'link'],
       ['More than three actions on the same item', 'menu'],
       ['A choice that stays on, like a view or a period', 'segmented'],
       ['A setting to turn on or off', 'checkbox-switch'],
@@ -77,7 +78,37 @@ export const docs: Record<PageId, Doc> = {
       '`busy` sets `aria-disabled`: the button is still reached with Tab. Give `aria-disabled` yourself to a button that turns off when it is pressed: `disabled` would lose the focus.',
       'Disabled: write the reason next to it. A disabled button cannot show a Tooltip.',
     ],
-    related: ['tooltip', 'menu', 'dialog'],
+    related: ['link', 'tooltip', 'menu', 'dialog'],
+  },
+
+  link: {
+    about: [
+      'A link in a text: underlined in a paragraph, and in the color of the words around it. Everything else of an `<a>` goes through: `target`, `download`, `aria-label`.',
+      'With `navigate` on UiProvider, a page of the app opens without loading everything again. Another site, a new tab, a file or a place in the page stay with the browser.',
+    ],
+    use: [
+      'A word or a few in a sentence, that lead to the page they name.',
+      'A link that the app draws itself, to have it go through its router.',
+    ],
+    instead: [
+      ['A link that has to look like a button: `href` on it', 'button'],
+      ['A whole row that leads somewhere', 'box-list'],
+      ['The pages of the app', 'app-bar'],
+    ],
+    examples: [
+      {
+        file: 'elsewhere',
+        title: 'In a new tab',
+        note: 'The icon says it, and its `label` says it to screen readers.',
+      },
+    ],
+    keys: [[['Enter'], 'Follows the link that has the focus.']],
+    accessibility: [
+      'Its words say where it leads, even out of their sentence: "the logs of the last run", not "here".',
+      'Out of a paragraph, nothing underlines it: a color alone would not tell it from the text. Give it a line, or a Button.',
+      'A new tab takes the reader away: keep it for what they need next to the page.',
+    ],
+    related: ['button', 'ui-provider', 'callout'],
   },
 
   tooltip: {
@@ -465,6 +496,7 @@ export const docs: Record<PageId, Doc> = {
       ['The result of an action', 'toast'],
       ['The error of a field', 'field'],
       ['A list with nothing in it', 'empty-state'],
+      ['An aside in a text to read', 'callout'],
     ],
     examples: [
       {
@@ -825,7 +857,7 @@ export const docs: Record<PageId, Doc> = {
     ],
     use: [
       'The app chooses its language.',
-      'The app has a client router, given to `navigate`: the links of the components then change the page without loading it again.',
+      'The app has a client router, given to `navigate`: the links of the components, and Link, then change the page without loading it again.',
     ],
     accessibility: [
       'Set `lang` on `<html>` too: that is what tells a screen reader how to pronounce the page.',
@@ -833,7 +865,7 @@ export const docs: Record<PageId, Doc> = {
       'With `navigate`, a link stays a link: a middle click still opens it in a new tab.',
       'The theme is not here: it is `data-theme` on `<html>`.',
     ],
-    related: ['date-field', 'menu', 'app-bar'],
+    related: ['date-field', 'link', 'menu', 'app-bar'],
   },
 
   'horizon-figure': {
@@ -1016,6 +1048,83 @@ export const docs: Record<PageId, Doc> = {
     related: ['drawer', 'filters', 'board', 'icon'],
   },
 
+  'code-block': {
+    about: [
+      'A code, in a type where every letter has the same width, with the color of each kind of word: `code-keyword`, `code-string`, `code-name`, `code-property`. Its button copies it as it was given, without the empty lines around it.',
+      'The colors come from the name of the file in `title`. With another title, or without one, `language` says it: `css`, `html`, `json`, `shell`, `typescript`, which reads JavaScript and JSX too, or `text` for no color at all. A file in another language stays plain.',
+      'It comes from `@industrieh/ui-react/docs`: an app that shows no code does not load what colors it.',
+    ],
+    use: [
+      'A piece of code in a guide, with the name of the file it goes in.',
+      'A command to run, with `language="shell"`.',
+      'A tree of files, or what a command prints, with `language="text"`.',
+    ],
+    instead: [
+      ['A key to press', 'status-tag'],
+      ['A text that the reader changes', 'field'],
+    ],
+    examples: [
+      {
+        file: 'command',
+        title: 'A command, with a choice',
+        note: '`title` takes a Segmented as well as a name. `label` then says what is copied: "Copy the install command".',
+      },
+      {
+        file: 'plain',
+        title: 'Without a title',
+        note: 'The button goes next to the first line. `copy={false}` takes it away, for what nobody would paste.',
+      },
+      {
+        file: 'box',
+        title: 'In a box',
+        note: '`bare` drops the outline and the round corners: the Box has them already.',
+      },
+    ],
+    keys: [
+      [['Tab'], 'Goes to the button, then to the code when a line is longer than the block.'],
+      [['←', '→'], 'Moves along a long line, once the code has the focus.'],
+      [['Enter', 'Space'], 'Copies, on the button.'],
+    ],
+    accessibility: [
+      'The button says what it copies, "Copy deploy.ts": there are often several blocks on a page.',
+      '"Copied" is read by screen readers, and shown for two seconds.',
+      'A long line scrolls in its block, and never makes the page wider. A command goes to the next line, between two words.',
+      'A browser only gives the clipboard to a page in HTTPS, or on your own computer. Elsewhere the button does nothing: the text can still be selected.',
+    ],
+    related: ['callout', 'segmented', 'box-list'],
+  },
+
+  callout: {
+    about: [
+      'What a paragraph should not carry: a detail, a shortcut, a trap. The eye finds it while going down the page, and can skip it.',
+      'Three tones. `info`, gray, for a note or a tip: a tip is not green, which says that something is done. `warn` for a trap, `danger` for what breaks or cannot be undone.',
+      'It comes from `@industrieh/ui-react/docs`.',
+    ],
+    use: [
+      'In a guide, the mistake that everyone makes at this step.',
+      'A way out for who is on the wrong page.',
+      'Two or three per page. When everything stands out, nothing does.',
+    ],
+    instead: [
+      ['Something that is happening in the app', 'notice'],
+      ['The result of an action', 'toast'],
+      ['Help to fill in a field: its `hint`', 'field'],
+    ],
+    examples: [
+      {
+        file: 'content',
+        title: 'A sentence, or more',
+        note: 'Without a `title`, the text says it all. With paragraphs or a CodeBlock in `children`, a space comes between them.',
+      },
+    ],
+    accessibility: [
+      'It is a note of the page, read in its place. Nothing announces it: it was there from the start.',
+      'The icon is read before the title: "Note", "Warning" or "Danger". The color never says it alone.',
+      'The `title` is not a title of the page: a screen reader does not list it. What deserves an anchor deserves a real one.',
+    ],
+    related: ['notice', 'code-block', 'link'],
+  },
+
   logo: {
     about: [
       'The visor skull and its red eye. Its ink follows the theme, its eye does not.',
@@ -1049,7 +1158,7 @@ export const docs: Record<PageId, Doc> = {
       'Five of them, `shape-…`, are not decorations: each one tells a kind of object, the same one everywhere in an app. Every icon is in the foundations.',
     ],
     use: [
-      'Next to a word, to find it faster.',
+      'Next to a word, to find it faster. In a paragraph or a link, it stays in the line.',
       'A shape in a tree or on a card, to tell the kind.',
     ],
     instead: [['A state', 'status-tag']],

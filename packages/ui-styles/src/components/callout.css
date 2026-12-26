@@ -1,0 +1,30 @@
+/* Callout: an aside in a text to read. Its colors are the `.ih-fill-…` of `fill.css`. */
+
+.ih-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: var(--ih-radius-notice);
+  color: var(--ih-ink);
+}
+.ih-callout__icon {
+  padding-top: 3px;
+}
+.ih-callout__body {
+  flex: 1;
+  min-width: 0;
+}
+.ih-callout__title {
+  font-weight: 600;
+}
+/* What the app writes there. These rules weigh nothing: its own style wins. */
+:where(.ih-callout__text) > :where(p, ul, ol, div):where(:not(:first-child)) {
+  margin-top: 8px;
+}
+:where(.ih-callout__text) > :where(a) {
+  font-weight: 500;
+  text-decoration: underline;
+}

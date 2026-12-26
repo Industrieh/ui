@@ -38,10 +38,10 @@ Sending the files takes the tools of claude.ai artifacts, which only Claude has.
 | `tokens.json`                           | `packages/ui-styles/tokens.json`, plus the accents as `<accent>-<token>`                |
 | `README.md`, `method.md`                | `docs/guidelines.md`, `docs/method.md`, links made absolute, then how to use it in code |
 | `fonts/`                                | `packages/ui-styles/fonts`                                                              |
-| `components/bundle.js`                  | `ui-react` and `ui-react/desktop`, as `window.Industrieh`                               |
+| `components/bundle.js`                  | `ui-react`, `ui-react/desktop` and `ui-react/docs`, as `window.Industrieh`              |
 | `components/lib/`                       | React and React DOM, the versions the site uses                                         |
 | `components/bundle.css`                 | The styles of `ui-react`, and the Tailwind classes the examples use                     |
-| `components/index.d.ts`                 | The types of `ui-react`                                                                 |
+| `components/index.d.ts`                 | The types of the three                                                                  |
 | `components/<Component>/README.md`      | The page of the site: about, when to use it, props, keys, accessibility                 |
 | `components/<Component>/preview.html`   | The examples of its page that show it, compiled                                         |
 | `components/Cover/preview.html`         | `apps/web/scripts/design-system/cover.html`                                             |

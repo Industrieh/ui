@@ -7,6 +7,10 @@ const fr = {
   calendar: 'Ouvrir le calendrier',
   cancel: 'Annuler',
   close: 'Fermer',
+  code: 'le code',
+  copied: 'Copié',
+  copy: 'Copier',
+  danger: 'Danger',
   dayFrom: 'Choisir un jour à partir du',
   dayUpTo: "Choisir un jour jusqu'au",
   failed: 'En erreur',
@@ -17,6 +21,7 @@ const fr = {
   movedTo: 'Déplacé vers',
   nobody: 'Personne',
   noResult: 'Aucun résultat',
+  note: 'Remarque',
   nothing: 'Rien ici',
   ok: 'En ordre',
   opened: 'Projets ouverts',
@@ -26,6 +31,7 @@ const fr = {
   showAll: 'Tout afficher',
   skip: 'Aller au contenu',
   toCheck: 'À vérifier',
+  warning: 'Attention',
 }
 
 const en: typeof fr = {
@@ -35,6 +41,10 @@ const en: typeof fr = {
   calendar: 'Open the calendar',
   cancel: 'Cancel',
   close: 'Close',
+  code: 'the code',
+  copied: 'Copied',
+  copy: 'Copy',
+  danger: 'Danger',
   dayFrom: 'Choose a day from',
   dayUpTo: 'Choose a day up to',
   failed: 'Failed',
@@ -45,6 +55,7 @@ const en: typeof fr = {
   movedTo: 'Moved to',
   nobody: 'Nobody',
   noResult: 'No result',
+  note: 'Note',
   nothing: 'Nothing here',
   ok: 'All good',
   opened: 'Open projects',
@@ -54,6 +65,7 @@ const en: typeof fr = {
   showAll: 'Show all',
   skip: 'Skip to the content',
   toCheck: 'To check',
+  warning: 'Warning',
 }
 
 /**

@@ -1,7 +1,7 @@
 import { defineConfig, type UserConfig } from 'tsdown'
 
 const config: UserConfig = defineConfig({
-  entry: ['src/index.ts', 'src/desktop.ts'],
+  entry: ['src/index.ts', 'src/desktop.ts', 'src/docs.ts'],
   format: ['esm'],
   platform: 'neutral',
   dts: true,

@@ -1,8 +1,8 @@
 import { Button } from '@industrieh/ui-react'
 import { Launch } from '@industrieh/ui-react/desktop'
+import { CodeBlock } from '@industrieh/ui-react/docs'
 import { useState } from 'react'
 
-import { Code } from '../../site/code'
 import { Heading } from './heading'
 
 const RECENT = ['shop', 'blog', 'docs']
@@ -47,7 +47,7 @@ export function Desktop() {
           A window bar with one tab per project, a launch screen with the recent ones on its orbit.
           Made for Tauri, without depending on it.
         </Heading>
-        <Code title="app.tsx" code={IMPORT} />
+        <CodeBlock title="app.tsx" code={IMPORT} />
       </div>
     </section>
   )

@@ -1,7 +1,7 @@
 import { Tabs } from '@industrieh/ui-react'
+import { CodeBlock } from '@industrieh/ui-react/docs'
 
 import type { Example } from '../../entries'
-import { Code } from '../../site/code'
 import { Phone, type PhoneProps } from '../../site/phone'
 import { phoneUrl } from '../../site/route'
 
@@ -36,7 +36,7 @@ export function Demo({ name, example, phone, size }: DemoProps) {
             </div>
           ),
         },
-        { id: 'code', label: 'Code', content: <Code title={file} code={code} /> },
+        { id: 'code', label: 'Code', content: <CodeBlock title={file} code={code} /> },
       ]}
     />
   )
