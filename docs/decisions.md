@@ -2,6 +2,26 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-26: a theme is one file of Tailwind 4
+
+The user wants radical themes, "glass" for example, that anyone can write and share. First the ground: a theme is a file that one pastes and loads, its list of variables is closed, and it follows Tailwind 4 strictly.
+
+**One file, one `@theme`.** `theme.css` holds the names of Tailwind, `--color-block`, `--radius-block`, `--shadow-above`, and nothing else. Who knows Tailwind 4 knows how to read it, and each name is also a class. `tailwind.css` gives the defaults in `@theme default`, that any other `@theme` replaces, whatever the order of the imports. Ruled out: names of our own, to learn; a JSON file or a prop of `UiProvider`, one more step and one more format; a block for each theme, dark then light, which says each name twice and lets one of the two be forgotten.
+
+**`light-dark(light, dark)` for the two themes.** One line, one role. It follows `color-scheme`, which `data-theme` sets. Without a bundler, it asks for Chrome 123, Safari 17.5 or Firefox 120; Vite translates it for the older ones. This translation is worked out where the variable is written: so the colors are declared again on every `[data-theme]`, or a `Box screen` in the light theme would keep the light colors.
+
+**The list is closed, the components are not reachable.** A theme changes what a role looks like, never one component: a look that is missing is a token to add here, for everyone. This is what keeps a theme working when a component changes. Not in the list: the spaces, the heights of controls, the sizes of text, the motion and the focus ring. They hold the rules on touch and on accessibility, and a theme that moved them would break pages that were drawn without it. Ruled out: letting a theme carry CSS rules, which would tie it to the inside of each component.
+
+**The components still read `--ih-…`.** `tailwind.css` makes the bridge, `--ih-block` takes `--color-block`. Without it, an app without Tailwind would have no colors, and the `--color-accent` of another library would change ours. The class reads the bridge back, so `bg-action` follows an accent. Ruled out: components that read `--color-…` themselves.
+
+**Theme, then accent, then reader.** An accent is a choice of the app, four colors, and goes over its theme. More contrast and the high contrast themes of Windows are a choice of the reader, and go over everything.
+
+**A blur only behind what opens above the page**, menus, drawers, toasts, tooltips. Tried on a prototype and ruled out for boxes: over a smooth gradient, it cannot be seen, and it keeps a `Drawer` opened from a box inside that box, 116px high instead of 900. Ruled out for a `Dialog` too: it would cut the list of a `Select` in it.
+
+**Only the default theme is shipped**, for now: the user wants the ground first, then an editor on the site. A theme like "glass" is decided on its own, in its own pull request.
+
+**Left open:** nobody checks the contrast of a theme written elsewhere, and a name with a typing error is ignored without a word, as Tailwind does. A check belongs with the creator of themes planned for the site.
+
 ## 2026-12-26: LF everywhere, on Windows too
 
 **`.gitattributes` asks for LF on disk for every text file** (`* text=auto eol=lf`), and marks the PNGs, the fonts and the `.ico` as binary. Git for Windows checks files out with CRLF by default (`core.autocrlf=true`): `oxfmt --check` then refused 344 files that did not change, a test of the site failed on the `\r`, the SVGs of `brand/` looked changed to the design system, and its fingerprint never matched the one recorded, so the hook asked for a sync at every stop. Git already held every file with LF: nothing in the repository changes, only how a Windows checkout writes it. Ruled out: asking each one to set `core.autocrlf=false`, which is forgotten on the next machine; making the format, the test and the fingerprint ignore `\r`, three places to keep in step instead of one.

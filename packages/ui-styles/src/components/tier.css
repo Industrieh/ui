@@ -19,7 +19,7 @@
 .ih-tier__marks span {
   width: 4px;
   height: 4px;
-  border-radius: 2px;
+  border-radius: min(2px, var(--ih-radius-inner));
   background: var(--ih-control);
 }
 .ih-tier__marks .ih-tier__on {

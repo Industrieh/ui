@@ -1,13 +1,10 @@
 /* What every component stands on: the text of an app, the resets, and the classes they share. */
 
-:root {
-  /* Under what opens above the page: a menu, a toast. */
-  --ih-shadow: 0 8px 24px 0 rgb(0 0 0 / 0.24);
-}
-
 .ih-root {
   margin: 0;
-  background: var(--ih-ground);
+  background-color: var(--ih-ground);
+  background-image: var(--ih-background-image-page);
+  background-attachment: fixed;
   scrollbar-color: var(--ih-control) transparent;
   /* A word longer than its line, an address or a hash, is cut in two rather than going out. */
   overflow-wrap: break-word;

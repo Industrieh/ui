@@ -19,7 +19,7 @@
   height: 26px;
   padding: 0;
   border: 1px solid var(--ih-control);
-  border-radius: 13px;
+  border-radius: var(--ih-radius-round);
   background: var(--ih-switch-off);
   transition:
     background-color var(--ih-fast),
@@ -37,7 +37,7 @@
   top: 2px;
   width: 20px;
   height: 20px;
-  border-radius: 10px;
+  border-radius: var(--ih-radius-round);
   background: var(--ih-switch-knob);
   transition:
     left var(--ih-move) cubic-bezier(0.2, 0.8, 0.2, 1),

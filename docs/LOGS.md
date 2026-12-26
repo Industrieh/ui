@@ -14,6 +14,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | `ui-native`             | Not started, only its theme exists       |
 | claude.ai               | Built from here, sent with each change   |
 | Accessibility           | WCAG 2.2 AA, but no screen reader yet    |
+| Themes                  | One file, `theme.css`. Only the default  |
 | Orbit                   | Mockups done, code not changed yet       |
 | Other apps              | Not started                              |
 
@@ -32,9 +33,33 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Go through the site with a screen reader, VoiceOver and NVDA, then in Safari and in Firefox.
 - [ ] Decide whether the checks made in a browser (focus, contrast, size of the targets) join the CI: it means Playwright as a dependency.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
+- [ ] Build a full editor of themes on the site. With it, a check of a theme: the contrast of its colors, and the names that do not exist.
+- [ ] Decide whether to ship a theme next to the default one, "glass" for example. Each one in its own pull request.
+- [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
 - [ ] Give starmap the same `.gitattributes`: it probably has the same CRLF on Windows.
 
 ## 2026-12-26
+
+### A theme in one file
+
+- **Request:** before a "glass" style, prepare what lets an app change the whole theme with variables, in a single file. The list is closed, a theme is pasted in a file and loaded, and it follows Tailwind 4 strictly. Then a page that explains it. Writing themes, and a creator of themes on the site, come after.
+- **Done:**
+  - `@industrieh/ui-styles/theme.css`, the default theme, generated from `tokens.json`, to copy: a single `@theme`, with `light-dark()`;
+  - `tailwind.css` gives the defaults and makes the bridge to the `--ih-…` that the components read;
+  - fourteen new tokens, for what was written in the styles of the components: the backgrounds of what opens, of a `Box screen`, of the window bar and of a counter, the shadows, the round radius, the image of the page, the blur. No color is written in a component any more, and the test now refuses all of them;
+  - the site: "A theme of your own" in Start, "Shadows and effects" and "The default theme" in Foundations. The READMEs and the guidelines;
+  - why it is made this way is in [the decisions](decisions.md#2026-12-26-a-theme-is-one-file-of-tailwind-4).
+- **Checked:**
+  - the design has not moved: every page of the site before and after, dark and light, bone, violet and teal, 390 and 1280px, and seven components open. The pages of the components only differ by the noise of the rendering, the same as between two pictures of the old site. Home shows a new count of colors, Start and Foundations have their new parts;
+  - three themes written for the occasion, translucent, with square corners and hard shadows, warm and very round, each built by Tailwind and Vite in a small app: dark and light, with a menu, a drawer, a dialog and a toast open, looked at in Chrome. A `Box screen` stays dark in the light theme. With the violet accent over the translucent one, with more contrast, and in forced colors: each goes over the theme as decided. They are not in the repository;
+  - the pages of the 24 components whose style changed were read again next to it: none says something that is no longer true;
+  - the new parts of the site, dark and light, bone and violet, 390 and 1280px;
+  - on Windows, format, lint, types and tests: 36 in `tests/`, 2,972 in `ui-styles`, 1,135 in `ui-react`. The CI, on Linux, runs on the pull request.
+- **Sent to claude.ai:** the five files that differ, out of 115: the tokens, the guidelines, the method, the styles and the index. Compared afterwards, they are the same as the ones built here. The 51 previews run without an error in both themes, and four were looked at. Its real page was not opened.
+- **The explanation:** a private page on claude.ai, in French, with an editor where a theme is pasted and the page follows. In both themes, its components have the same colors, radii, shadows and fonts as the small apps built by Tailwind.
+- **Met on the way:** the fixes for Windows had been made here too, then found in `main`, merged meanwhile. Those of `main` were kept.
+- **Decided by the user:** no other theme than the default one is shipped for now. "Glass", if it comes, has its own pull request. Next is a full editor of themes on the site.
+- **Not checked:** the contrast of the three themes, Safari, Firefox, a real phone, a real Tauri window, and an app without Vite.
 
 ### The design system builds on Windows, and the notes of `0.1.0-beta.3`
 

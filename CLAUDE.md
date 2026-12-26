@@ -41,11 +41,11 @@ The packages go to npm, in public, the same way as starmap ([how a release happe
 
 | Folder                                         | Holds                                       |
 | ---------------------------------------------- | ------------------------------------------- |
-| `packages/ui-styles/tokens.json`               | The only source of colors, sizes and radii  |
+| `packages/ui-styles/tokens.json`               | The only source of colors, sizes, shadows   |
 | `packages/ui-styles/accents.json`              | The accent of one app                       |
 | `packages/ui-styles/src/components/`           | The `ih-…` classes, one file per component  |
 | `packages/ui-styles/src/components.css`        | The list of these files, in their order     |
-| `packages/ui-styles/scripts/themes.ts`         | What is generated: CSS, Tailwind, HeroUI    |
+| `packages/ui-styles/scripts/themes.ts`         | What is generated: CSS, theme file, HeroUI  |
 | `packages/ui-react/src/components/`            | One file per component                      |
 | `packages/ui-react/src/index.ts`, `desktop.ts` | What is exported                            |
 | `apps/web/src/examples/`, `catalog.ts`         | One example per file, listed in the gallery |
@@ -78,6 +78,7 @@ A change is done when `bun run check` passes, the result was looked at in the ga
 
 - **Behavior comes from React Aria** as soon as there is a list, a calendar or something that opens. Do not rewrite the keyboard or the focus by hand.
 - **No hard-coded color**, in CSS or in TSX: `var(--ih-…)`. A test checks it.
+- **A theme is one file of Tailwind 4**, `@theme`, with a closed list of variables. A look that a theme has to change is a token, never a rule on a component.
 - **The `--ih-` prefix is required.** Without it, `--accent` or `--muted` would change the colors of an app on HeroUI or shadcn.
 - **CSS stays in `@layer components`**, so that the Tailwind classes of an app win: the build puts every rule of `packages/ui-styles/src/` there. What a finger, a phone, less motion or more contrast changes goes in the last files of the list.
 - **No word written in a component**: go through `useLabels()`, in English and French. Numbers go through `useFormat()`.

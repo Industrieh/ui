@@ -9,4 +9,4 @@
 | [decisions.md](decisions.md)           | What was chosen, what was ruled out, and why           |
 | [method.md](method.md)                 | How to work on a screen with Claude                    |
 
-The values (colors, sizes, radii) are not in these pages but in [`tokens.json`](../packages/ui-styles/tokens.json). The logo is in [`brand/`](../brand/README.md).
+The values (colors, sizes, radii, shadows) are not in these pages but in [`tokens.json`](../packages/ui-styles/tokens.json). The logo is in [`brand/`](../brand/README.md).

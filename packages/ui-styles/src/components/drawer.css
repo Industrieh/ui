@@ -11,10 +11,12 @@
   width: 400px;
   max-width: 100%;
   border-left: 1px solid var(--ih-button-line);
-  background: var(--ih-block);
+  background: var(--ih-above);
   color: var(--ih-ink);
   font: 400 15px/1.45 var(--ih-font-sans);
-  box-shadow: -8px 0 24px rgb(0 0 0 / 0.2);
+  box-shadow: var(--ih-shadow-drawer);
+  -webkit-backdrop-filter: var(--ih-blur-above);
+  backdrop-filter: var(--ih-blur-above);
   outline: 0;
 }
 .ih-window .ih-drawer {

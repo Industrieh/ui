@@ -1,4 +1,4 @@
-/** Turns the tokens into style sheets: the CSS variables, the Tailwind theme, the HeroUI themes. */
+/** Turns the tokens into style sheets: the CSS variables, the theme file, the HeroUI themes. */
 import accentsJson from '../accents.json'
 import tokens from '../tokens.json'
 
@@ -39,12 +39,25 @@ export function colorIn(colors: Palette, name: string): string {
   return color
 }
 
-/** What does not depend on the theme, by name: the spaces, the radii, the heights, the durations. */
-const SIZES: Record<string, string> = Object.fromEntries(
-  [tokens.spacing, tokens.radius, tokens.sizes, tokens.durations].flatMap((group) =>
-    group.tokens.map(({ name, value }) => [name, value]),
-  ),
+interface Token {
+  name: string
+  value: string
+  usage: string
+}
+
+const byName = (list: Token[]): Record<string, string> =>
+  Object.fromEntries(list.map(({ name, value }) => [name, value]))
+
+/** What a theme file cannot change: where things are, and how large the targets are. */
+const LAYOUT = byName(
+  [tokens.spacing, tokens.sizes, tokens.durations].flatMap((group) => group.tokens),
 )
+
+/** What does not depend on the theme, by name: the layout, then the radii, the shadows, the effects. */
+const SIZES = {
+  ...LAYOUT,
+  ...byName([tokens.radius, tokens.shadow, tokens.effect].flatMap((group) => group.tokens)),
+}
 
 function sizeOf(name: string): string {
   const size = SIZES[name]
@@ -61,22 +74,16 @@ const print = (declarations: Declaration[], indent = '  ') =>
 const variables = (values: Record<string, string>, prefix = '--ih-'): Declaration[] =>
   Object.entries(values).map(([name, value]) => [`${prefix}${name}`, value])
 
-/** One rule per theme: the one the app chose, or the one of the computer. */
-function themes(declarations: (theme: Theme) => Declaration[]): string {
-  return `:root,
-[data-theme="dark"] {
-${print(declarations('dark'))}
-}
-[data-theme="light"] {
-${print(declarations('light'))}
-}
-/* Without data-theme on <html>, the app follows the computer's setting. */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-${print(declarations('light'), '    ')}
-  }
-}`
-}
+/** The light value, then the dark one: `color-scheme` says which one the browser reads. */
+const lightDark = ({ light, dark }: { light: string; dark: string }) =>
+  light === dark ? dark : `light-dark(${light}, ${dark})`
+
+/**
+ * Every element that chooses a theme gets the colors again, not only the page. A bundler that writes
+ * `light-dark()` for older browsers picks the color where the variable is: from `:root` alone, a
+ * `Box` with `screen` would stay light in the light theme.
+ */
+const THEMED = ':root, [data-theme]'
 
 /**
  * What the reader asks of the computer wins over the theme and over the accent of the app: this is
@@ -114,12 +121,21 @@ const all = (names: string[], value: string): Palette =>
  * states and of identity stay what they are, for the few marks that keep them.
  */
 const FORCED_COLORS: Palette = {
+  ...all(['ground', 'bar', 'window', 'block', 'screen', 'head', 'well', 'hover', 'land'], 'Canvas'),
+  ...all(['above', 'dialog', 'toast', 'tooltip', 'button', 'button-hover'], 'Canvas'),
   ...all(
-    ['ground', 'bar', 'block', 'head', 'well', 'hover', 'button', 'button-hover', 'land'],
-    'Canvas',
-  ),
-  ...all(
-    ['ink', 'muted', 'line', 'control', 'button-line', 'land-line', 'ray', 'ray-tip', 'logo'],
+    [
+      'ink',
+      'muted',
+      'line',
+      'counter',
+      'control',
+      'button-line',
+      'land-line',
+      'ray',
+      'ray-tip',
+      'logo',
+    ],
     'CanvasText',
   ),
   ...all(['action', 'action-hover', 'accent', 'selected'], 'Highlight'),
@@ -129,18 +145,37 @@ const FORCED_COLORS: Palette = {
   'switch-knob': 'CanvasText',
 }
 
-/** `tokens.css`: the fonts, the colors of both themes, then what does not depend on them. */
+const { sans, mono } = tokens.type.families
+
+/** Both values of each color, by name. */
+const COLORS: Record<string, string> = Object.fromEntries(
+  tokens.color.tokens.map(({ name, value }) => [name, lightDark(value)]),
+)
+
+/**
+ * `tokens.css`: the fonts, which theme is on, then the variables. They weigh nothing, thanks to
+ * `:where()`, so the theme of `tailwind.css` wins whatever the order of the imports.
+ */
 export function tokensCss(): string {
   const fonts = tokens.type.fonts.map(
     ({ family, file, weight }) =>
       `@font-face { font-family: "${family}"; src: url("./${file}") format("woff2"); font-weight: ${weight}; font-display: swap; }`,
   )
-  const { sans, mono } = tokens.type.families
+  // No blur without a theme that asks for one. It is a filter here, and a length in a theme file.
+  const constants = { ...SIZES, 'blur-above': 'none', 'font-sans': sans, 'font-mono': mono }
   return `${GENERATED}
 ${fonts.join('\n')}
-${themes((theme) => [['color-scheme', theme], ...variables(palette(theme))])}
-:root {
-${print([...variables(SIZES), ['--ih-font-sans', sans], ['--ih-font-mono', mono]])}
+/* Without data-theme on <html>, the app follows the computer's setting. */
+:root { color-scheme: light dark; }
+[data-theme="dark"] { color-scheme: dark; }
+[data-theme="light"] { color-scheme: light; }
+@layer theme {
+:where(${THEMED}) {
+${print(variables(COLORS))}
+}
+:where(:root) {
+${print(variables(constants))}
+}
 }
 /* The reader asked the computer for more contrast. */
 ${wish('prefers-contrast: more', MORE_CONTRAST)}
@@ -150,24 +185,136 @@ ${wish('forced-colors: active', FORCED_COLORS)}`
 
 /** `accents/violet.css`: the four colors that change in an app with this accent. */
 export function accentCss(name: string): string {
-  const accent = accentOf(name)
+  const { usage, dark, light } = accentOf(name)
+  const colors = Object.keys(dark).map((color): Declaration => [
+    `--ih-${color}`,
+    lightDark({ light: colorIn(light, color), dark: colorIn(dark, color) }),
+  ])
   return `${GENERATED}
-/* ${accent.usage} Import it after styles.css. */
-${themes((theme) => variables(accent[theme]))}`
+/* ${usage} Import it after styles.css. */
+${THEMED} {
+${print(colors)}
+}`
 }
 
-/** `tailwind.css`: `bg-block`, `text-muted`, `border-line`, `rounded-control`… */
-export function tailwind(): string {
-  const colors = tokens.color.tokens.map(({ name }): Declaration => [
-    `--color-${name}`,
-    `var(--ih-${name})`,
-  ])
-  const others = [...tokens.radius.tokens.map(({ name }) => name), 'font-sans', 'font-mono'].map(
-    (name): Declaration => [`--${name}`, `var(--ih-${name})`],
+/** A part of a theme file. */
+interface ThemeGroup {
+  title: string
+  /** By name of Tailwind, `--color-ground`: what the class is called, `bg-ground`. */
+  variables: Token[]
+}
+
+const FONTS: Token[] = [
+  { name: 'font-sans', value: sans, usage: 'Every text.' },
+  { name: 'font-mono', value: mono, usage: 'Code and keys.' },
+]
+
+/** The colors of a theme file, in the order it shows them. */
+const COLOR_GROUPS: [title: string, names: RegExp][] = [
+  [
+    'Surfaces and lines',
+    /^(ground|bar|window|block|screen|head|well|hover|above|dialog|toast|tooltip|backdrop|line|counter)$/,
+  ],
+  ['Text', /^(ink|muted)$/],
+  [
+    'Controls and actions',
+    /^(control|action|action-hover|on-action|button|button-hover|button-line|selected|accent|track|switch-off|switch-knob)$/,
+  ],
+  ['States', /^(ok|warn|danger|on-danger)(-|$)/],
+  ['Identity: who a mark belongs to', /^identity-/],
+  ['Code: the words of a block of code', /^code-/],
+  ['Logo', /^logo/],
+  ['Drawings: Horizon, Timeline, Tree', /^(land|ray)(-|$)/],
+]
+
+const colorsNamed = (names: RegExp): Token[] =>
+  tokens.color.tokens
+    .filter(({ name }) => names.test(name))
+    .map(({ name, value, usage }) => ({ name: `color-${name}`, value: lightDark(value), usage }))
+
+/** Everything a theme file can change, and nothing else can: the list is closed. */
+export const THEME: ThemeGroup[] = [
+  ...COLOR_GROUPS.map(([title, names]) => ({ title, variables: colorsNamed(names) })),
+  { title: 'Radii', variables: tokens.radius.tokens },
+  { title: 'Shadows', variables: tokens.shadow.tokens },
+  { title: 'Effects', variables: tokens.effect.tokens },
+  { title: 'Fonts', variables: FONTS },
+].map(({ title, variables: list }) => ({
+  title,
+  variables: list.map((one) => ({ ...one, name: `--${one.name}` })),
+}))
+
+/** The variable of the components for one of a theme file: `--ih-ground` for `--color-ground`. */
+export const ownName = (name: string): string => name.replace(/^--(color-)?/, '--ih-')
+
+/**
+ * `theme.css`: the theme of the guidelines, whole, for an app to copy and change. It is plain
+ * Tailwind 4, and the only file of a theme.
+ */
+export function themeFile(): string {
+  const groups = THEME.map(
+    ({ title, variables: list }) =>
+      `  /* ${title} */\n${list.map(({ name, value, usage }) => `  ${name}: ${value}; /* ${usage} */`).join('\n')}`,
   )
+  return `/*
+ * A theme for the components of Industrieh, in plain Tailwind 4.
+ *
+ * Copy this file in your app, change the values, and import it after the styles:
+ *
+ *   @import "tailwindcss";
+ *   @import "@industrieh/ui-react/styles.css";
+ *   @import "@industrieh/ui-styles/tailwind.css";
+ *   @import "./theme.css";
+ *
+ * light-dark(light, dark): the color of the light theme, then the one of the dark theme. A single
+ * color is for both. A line that is taken out goes back to the value it has here.
+ */
+@theme {
+${groups.join('\n\n')}
+}`
+}
+
+/**
+ * The value that the theme of the app gives. Ours is there too: an app can clear the colors of
+ * Tailwind, `--color-*: initial`, and ours with them.
+ */
+const given = ({ name, value }: Token) => `--theme(${name} inline, ${value})`
+
+/**
+ * `tailwind.css`: the classes, `bg-block`, `text-muted`, `rounded-control`, and what gives the theme
+ * of the app to the components.
+ *
+ * The values are the ones of `theme.css`, as defaults: Tailwind gives way to any other `@theme`,
+ * before or after. The components read `--ih-` variables, which take the values of the theme when
+ * Tailwind builds the page. The classes then read the `--ih-` ones too: they follow the accent, and
+ * what the reader asks of the computer.
+ */
+export function tailwind(): string {
+  const list = THEME.flatMap((group) => group.variables)
+  const colors = list.filter(({ name }) => name.startsWith('--color-'))
+  const shadows = list.filter(({ name }) => name.startsWith('--shadow-'))
+  const others = list.filter((one) => !colors.includes(one) && !shadows.includes(one))
   return `${GENERATED}
-@theme inline {
-${print([...colors, ...others])}
+@theme default {
+${print(list.filter(({ value }) => value !== 'initial').map(({ name, value }) => [name, value]))}
+}
+@layer theme {
+/* Twice :root, to win over the variables that Tailwind writes there. */
+:root:root, [data-theme] {
+${print([...colors, ...shadows].map((one) => [ownName(one.name), given(one)]))}
+${print(colors.map(({ name }) => [name, `var(${ownName(name)})`]))}
+}
+:root:root {
+/* --ih-none is never written: a blur of nothing is no blur at all. */
+${print(
+  others.map((one) => [
+    ownName(one.name),
+    one.name.startsWith('--blur-')
+      ? `blur(${given({ ...one, value: 'var(--ih-none)' })})`
+      : given(one),
+  ]),
+)}
+}
 }
 /* As the colors: the theme that was chosen, or else the one of the computer. */
 @custom-variant dark {
@@ -227,8 +374,7 @@ export function herouiColors(theme: Theme, accent?: string): Palette {
     link: color('ink'),
     'surface-shadow': '0 0 0 0 transparent inset',
     'field-shadow': '0 0 0 0 transparent inset',
-    // The one of our own components, `--ih-shadow`: a test keeps them the same.
-    'overlay-shadow': '0 8px 24px 0 rgb(0 0 0 / 0.24)',
+    'overlay-shadow': sizeOf('shadow-above'),
   }
 }
 

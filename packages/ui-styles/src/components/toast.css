@@ -13,10 +13,12 @@
   padding: 5px 5px 5px 14px;
   border: 1px solid var(--ih-button-line);
   border-radius: var(--ih-radius-notice);
-  background: var(--ih-button);
+  background: var(--ih-toast);
   color: var(--ih-ink);
   font: 400 15px/1.45 var(--ih-font-sans);
-  box-shadow: var(--ih-shadow);
+  box-shadow: var(--ih-shadow-above);
+  -webkit-backdrop-filter: var(--ih-blur-above);
+  backdrop-filter: var(--ih-blur-above);
   transform: translateX(-50%);
 }
 .ih-toast--inline {

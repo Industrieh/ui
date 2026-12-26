@@ -3,7 +3,7 @@
 Industrieh brings together the apps of one person: calc40k, starmap, showtime, WargameApp and the next ones. The interface is as clean as a good work tool and as soft as the inside of a spaceship. Three principles decide everything:
 
 1. **Calm when all is well.** This is the dark cockpit rule from aviation: color only shows up to say something.
-2. **Thin lines, not effects.** Boxes are separated by a 1px line. No gradient, blur or glow. Only what sits above the page has a shadow: menu, drawer, toast, save bar.
+2. **Thin lines, not effects.** Boxes are separated by a 1px line. No gradient, blur or glow. Only what sits above the page has a shadow: menu, drawer, toast, save bar. This is the default theme: [another one](#a-theme-of-its-own) can choose otherwise.
 3. **One important thing per screen.** A number, a message or an action stands out, the rest stays in its place.
 
 When something is not covered here, pick the plainest option.
@@ -30,7 +30,7 @@ When something is not covered here, pick the plainest option.
 - `logo-eye` stays in the logo. It is not for errors or notifications.
 - A state with nothing to report, like waiting, paused or on the way, stays gray: `muted`, or `info` for what is moving, each with its own icon. Never amber: `warn` asks for a look.
 - Never hard-code a color in an app. To change a shade, edit `packages/ui-styles/tokens.json`.
-- An app does not redefine an `--ih-` variable, except by importing its accent. A need of its own gets its own variables, with its own prefix (`--orbit-…`), built on the `--ih-` ones, and is told here first: often it belongs in this repository.
+- An app does not write an `--ih-` variable: it imports an accent, or loads [a theme](#a-theme-of-its-own). A need of its own gets its own variables, with its own prefix (`--orbit-…`), built on the `--ih-` ones, and is told here first: often it belongs in this repository.
 - In code, every color is an `--ih-…` variable: `var(--ih-block)`. With Tailwind: `bg-block`.
 
 Two themes, dark by default. A `Box` with `screen` stays dark in both, like a dashboard screen in a bright cabin: only one per page.
@@ -56,6 +56,16 @@ A block of code is the one place where color tells the kind of a word: `code-key
 ### One accent per app
 
 An app can replace bone with its own color, for `action` and `accent` only: violet, blue, teal, orchid or rose. WargameApp has violet. States stay green, amber and red, so an accent is never one of these three colors. Teal is the closest it gets to green, and rose to red: each one far enough from the state next to it not to be mistaken for it.
+
+### A theme of its own
+
+An app can load a theme: one file, in plain Tailwind 4, that gives other values to the colors, the radii, the shadows, the background of the page, the blur of what opens above it and the fonts. [How to write one](../README.md#an-app-with-its-own-theme).
+
+- **The list of variables is closed.** A theme never styles a component on its own. When one is missing, it is added here, for every theme.
+- **What a color means does not change.** Green is done, amber needs a look, red is broken: a theme picks the shade. The eye of the logo stays red.
+- **What makes a screen usable is not in a theme**: the spaces, the height of the controls, the size of the texts, the focus ring, the shapes, the motion.
+- **It keeps the contrast** of the [accessibility rules](#accessibility), in both themes. A transparent color is measured on the darkest and the lightest point of what is behind it. A picture of any color behind a transparent box cannot be read for sure.
+- The other rules of this page say how to build a screen: they hold in every theme.
 
 ## Shapes tell the kind
 

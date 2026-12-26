@@ -11,9 +11,11 @@
   padding: 5px 10px;
   border: 1px solid var(--ih-button-line);
   border-radius: var(--ih-radius-inner);
-  background: var(--ih-head);
+  background: var(--ih-tooltip);
   font: 400 14px/20px var(--ih-font-sans);
-  box-shadow: var(--ih-shadow);
+  box-shadow: var(--ih-shadow-above);
+  -webkit-backdrop-filter: var(--ih-blur-above);
+  backdrop-filter: var(--ih-blur-above);
   transition: opacity var(--ih-fast);
 }
 .ih-tip:is([data-entering], [data-exiting]) {

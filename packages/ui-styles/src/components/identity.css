@@ -11,7 +11,7 @@
   flex: none;
   width: 10px;
   height: 10px;
-  border-radius: 3px;
+  border-radius: min(3px, var(--ih-radius-inner));
 }
 .ih-identity--1 .ih-identity__swatch {
   background: var(--ih-identity-1);

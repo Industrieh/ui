@@ -69,9 +69,39 @@ The guidelines allow one accent color per app. Grays, states and shapes do not c
 
 Five accents exist: `violet`, `blue`, `teal`, `orchid` and `rose`. They are in `packages/ui-styles/accents.json`. The tests refuse an accent that is not readable.
 
+### An app with its own theme
+
+A theme is **one file, in plain Tailwind 4**. Paste it in your app, and import it with the styles:
+
+```css
+@import 'tailwindcss';
+@import '@industrieh/ui-react/styles.css';
+@import '@industrieh/ui-styles/tailwind.css';
+@import './theme.css';
+```
+
+```css
+/* theme.css */
+@theme {
+  --color-ground: light-dark(#f4f1ea, #14110f);
+  --color-block: light-dark(#fffdf8, #1f1b18);
+  --radius-block: 6px;
+}
+```
+
+- **To start**, copy the default theme: `node_modules/@industrieh/ui-styles/dist/theme.css`, or [on the site](https://industrieh.github.io/ui/#/foundations/theme). It holds every variable, with what it is for.
+- **The list is closed**: colors, radii, shadows, the background of the page, the blur of what opens above it, fonts. A theme never reaches a component on its own. The spaces, the sizes and the motion stay the same in every theme. Another name does nothing to the components.
+- **`light-dark(light, dark)`** gives the color of the light theme, then the one of the dark theme. A single color is for both.
+- **A line left out** keeps its default value.
+- **Each name is a class**, as anywhere in Tailwind: `--color-block` is `bg-block`, `--radius-control` is `rounded-control`, `--shadow-above` is `shadow-above`.
+- **An accent** imported too wins over the four colors it changes. `forced-colors` and `prefers-contrast` win over both.
+- **A font** of the theme is loaded in the same file, with `@font-face`, above `@theme`.
+
+A theme needs Tailwind 4. It does not reach HeroUI, which has its own theme below. The contrast of a theme of yours is not checked: the rules are in [the guidelines](docs/guidelines.md#a-theme-of-its-own).
+
 ### An app with a need of its own
 
-The accent is the only part of the theme an app changes. It never redefines another `--ih-` variable: the components rely on them, and a new version can change them. For a color or a size of its own, an app writes its own variables, with its own prefix, from the `--ih-` ones:
+An app changes the look of the components with an accent or a theme file, and nothing else. It never writes an `--ih-` variable: the components rely on them, and a new version can change them. For a color or a size of its own, an app writes its own variables, with its own prefix, from the `--ih-` ones:
 
 ```css
 .ih-root {
@@ -104,7 +134,7 @@ The gallery follows what you change, in the components and in the styles.
 
 ## Changing the design
 
-1. A color or a size: `packages/ui-styles/tokens.json`. The size of a text is also written in the styles, and a test says where they differ. A rule: `docs/guidelines.md`. A component: `packages/ui-react`, and its style in `packages/ui-styles/src/components`.
+1. A color, a size, a radius or a shadow: `packages/ui-styles/tokens.json`. The theme file, the variables and the classes come from it. The size of a text is also written in the styles, and a test says where they differ. A rule: `docs/guidelines.md`. A component: `packages/ui-react`, and its style in `packages/ui-styles/src/components`.
 2. For a component, read its page of the gallery again: `bun run docs:review` ([how](docs/component-docs.md)).
 3. Look at the result in the gallery, then run `bun run check`.
 4. Run `bun run changeset` and say what changes, in one sentence.

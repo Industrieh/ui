@@ -5,7 +5,7 @@
   min-width: 20px;
   padding: 0 6px;
   border: 1px solid var(--ih-button-line);
-  border-radius: 6px;
+  border-radius: min(6px, var(--ih-radius-inner));
   color: var(--ih-muted);
   font: 500 13px/20px var(--ih-font-sans);
   text-align: center;
