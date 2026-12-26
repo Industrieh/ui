@@ -1,0 +1,67 @@
+{
+  "text": {
+    "least": 4.5,
+    "pairs": [
+      {
+        "fronts": ["ink", "muted", "ok", "warn", "danger"],
+        "grounds": [
+          "ground",
+          "bar",
+          "window",
+          "block",
+          "head",
+          "well",
+          "hover",
+          "button",
+          "button-hover",
+          "selected",
+          "above",
+          "dialog",
+          "toast",
+          "tooltip"
+        ]
+      },
+      { "fronts": ["ink", "ok"], "grounds": ["ok-ground"] },
+      { "fronts": ["ink", "warn"], "grounds": ["warn-ground"] },
+      { "fronts": ["ink", "danger"], "grounds": ["danger-ground"] },
+      { "fronts": ["ink"], "grounds": ["counter"] },
+      { "fronts": ["accent"], "grounds": ["bar", "block", "head"] },
+      { "fronts": ["on-action"], "grounds": ["action", "action-hover"] },
+      { "fronts": ["on-danger"], "grounds": ["danger"] },
+      {
+        "fronts": ["code-keyword", "code-string", "code-name", "code-property"],
+        "grounds": ["block", "head"]
+      }
+    ]
+  },
+  "marks": {
+    "least": 3,
+    "pairs": [
+      {
+        "fronts": ["control"],
+        "grounds": ["ground", "block", "head", "well", "button", "above", "dialog"]
+      },
+      { "fronts": ["action"], "grounds": ["ground", "block", "above", "dialog"] },
+      { "fronts": ["switch-knob"], "grounds": ["switch-off"] },
+      { "fronts": ["ok-bar", "warn-bar", "danger", "muted", "ink"], "grounds": ["track", "block"] },
+      {
+        "fronts": ["identity-1", "identity-2", "identity-3", "identity-4", "identity-5"],
+        "grounds": ["ground", "block"]
+      }
+    ]
+  },
+  "screenText": {
+    "least": 4.5,
+    "pairs": [{ "fronts": ["ink", "muted", "accent"], "grounds": ["screen", "land"] }]
+  },
+  "screenMarks": {
+    "least": 3,
+    "pairs": [
+      { "fronts": ["ray", "ray-tip"], "grounds": ["screen"] },
+      {
+        "fronts": ["identity-1", "identity-2", "identity-3", "identity-4", "identity-5"],
+        "grounds": ["screen", "land"]
+      }
+    ]
+  }
+}

@@ -14,7 +14,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | `ui-native`             | Not started, only its theme exists       |
 | claude.ai               | Built from here, sent with each change   |
 | Accessibility           | WCAG 2.2 AA, but no screen reader yet    |
-| Themes                  | One file, `theme.css`. Only the default  |
+| Themes                  | One file, and its editor on the site     |
 | Orbit                   | Mockups done, code not changed yet       |
 | Other apps              | Not started                              |
 
@@ -33,12 +33,30 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Go through the site with a screen reader, VoiceOver and NVDA, then in Safari and in Firefox.
 - [ ] Decide whether the checks made in a browser (focus, contrast, size of the targets) join the CI: it means Playwright as a dependency.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
-- [ ] Build a full editor of themes on the site. With it, a check of a theme: the contrast of its colors, and the names that do not exist.
 - [ ] Decide whether to ship a theme next to the default one, "glass" for example. Each one in its own pull request.
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
 - [ ] Give starmap the same `.gitattributes`: it probably has the same CRLF on Windows.
 
 ## 2026-12-26
+
+### The theme editor
+
+- **Request:** a full editor of themes on the site: every variable, light and dark, with a live preview on the components, on a computer and on a phone, the import and the export of a `theme.css`, a check of the contrasts and of the names, and a link to share a theme.
+- **Done:**
+  - a page, "Theme editor", at `#/theme`: Quick, Colors, Shapes, Checks and File on the left, an app that wears the theme on the right. Undo and redo, a draft kept for the next visit, copy, download, a link, start over;
+  - Quick changes many variables at once: the main color, the tint of the grays, the roundness. Whatever is chosen, the default contrasts hold;
+  - Checks measures every text and every mark on every background, transparent ones too, and can fix a color by making it darker or lighter;
+  - `packages/ui-styles/contrast.json`: what has to be read on what. The tests of the colors and the editor read the same list;
+  - links to it from Home, Start, Foundations and the README;
+  - why it is made this way is in [the decisions](decisions.md#2026-12-26-the-theme-editor).
+- **Corrected while trying it:** a tint chosen after the main color brought five contrasts just under what is asked. The main color now keeps a margin, and a test tries both together.
+- **Checked:**
+  - in Chrome, 1280, 1440 and 390px, the site dark and light, bone and violet: each tab, no page wider than its window; a file opened and pasted, the undo by the button and by the keys, a link opened in another browser session and one that holds nothing, the draft after a reload, the download and the copy, the same as the file shown; a wrong color, an unknown name, a rule outside `@theme`;
+  - the three themes written for the previous entry, opened in the editor. For each, the preview was compared with the same theme built by Tailwind and Vite, 207 computed values in each mode, the same but for one that no component reads, the image of the page asked from a part of the page in the other theme;
+  - `tests/theme.test.ts`: the reading and the writing of a file, the contrasts, the quick settings, the links.
+  - on Windows, format, lint, types and tests: 68 in `tests/`, 3,302 in `ui-styles`, 1,135 in `ui-react`.
+- **Not checked:** Safari, Firefox, a real phone, a screen reader.
+- **claude.ai:** nothing to send, the command says it is up to date.
 
 ### A theme in one file
 

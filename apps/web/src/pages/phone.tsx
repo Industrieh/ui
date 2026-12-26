@@ -29,7 +29,7 @@ function Screen({ screen }: { screen: string }) {
 }
 
 /** A link leads to the site, around the phone, and another site to a new tab. */
-function useLinksOutside(): void {
+export function useLinksOutside(): void {
   useEffect(() => {
     const follow = (e: MouseEvent) => {
       const link = (e.target as Element).closest<HTMLAnchorElement>('a[href]')

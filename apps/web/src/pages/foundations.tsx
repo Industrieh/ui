@@ -1,4 +1,4 @@
-import { Box, Icon, type IconName, icons } from '@industrieh/ui-react'
+import { Box, Button, Icon, type IconName, icons } from '@industrieh/ui-react'
 import tokens from '@industrieh/ui-styles/tokens.json'
 import type { ReactNode } from 'react'
 
@@ -7,6 +7,7 @@ import { source } from '../site/links'
 import { useSection } from '../site/navigation'
 import { Part } from '../site/part'
 import { rich } from '../site/rich'
+import { href } from '../site/route'
 
 import themeFile from '@industrieh/ui-styles/theme.css?raw'
 
@@ -141,6 +142,11 @@ export function Foundations({ section }: { section?: string }) {
         title="The default theme"
         intro="Everything a theme can change, with the values of this page. Copy it in the `theme.css` of your app, change what you want and import it after the styles. The spaces, the sizes and the motion are not in it: they are the same in every theme."
       >
+        <p>
+          <Button href={href({ page: 'theme' })} icon="edit">
+            Change it in the theme editor
+          </Button>
+        </p>
         <Code title="theme.css" code={themeFile} />
       </Part>
     </div>

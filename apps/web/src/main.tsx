@@ -3,7 +3,8 @@ import { createRoot } from 'react-dom/client'
 
 import { App } from './app'
 import { PhoneScreen } from './pages/phone'
-import { phoneScreen } from './site/route'
+import { ThemePreview } from './pages/theme/preview-app'
+import { phoneScreen, THEME_SCREEN } from './site/route'
 
 import './style.css'
 
@@ -11,6 +12,13 @@ const place = document.querySelector('#app')
 if (!place) throw new Error('index.html has no #app')
 const screen = phoneScreen(location.search)
 
+function Shown() {
+  if (screen === null) return <App />
+  return screen === THEME_SCREEN ? <ThemePreview /> : <PhoneScreen screen={screen} />
+}
+
 createRoot(place).render(
-  <StrictMode>{screen === null ? <App /> : <PhoneScreen screen={screen} />}</StrictMode>,
+  <StrictMode>
+    <Shown />
+  </StrictMode>,
 )

@@ -45,6 +45,8 @@ test('an address leads to the page it was made for', () => {
     { page: 'components' },
     { page: 'components', id: 'button' },
     { page: 'components', id: 'button', section: 'props' },
+    { page: 'theme' },
+    { page: 'theme', shared: 'q1Yq-_8' },
   ]
   for (const route of routes) expect(parse(href(route))).toEqual(route)
   expect(href({ page: 'components', id: 'button', section: 'props' })).toBe(

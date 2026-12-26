@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 import { phoneUrl } from './route'
 
 export interface PhoneProps {
@@ -15,6 +17,24 @@ export interface PhoneProps {
  */
 export function Phone({ screen, label, size = 'tall' }: PhoneProps) {
   return (
+    <PhoneFrame>
+      {/* Our own page: a sandbox would only cut it from the settings of the site. */}
+      {/* oxlint-disable-next-line react/iframe-missing-sandbox */}
+      <iframe
+        // A new address in the same frame would add a step to the Back button.
+        key={screen}
+        src={phoneUrl(screen)}
+        title={label}
+        loading="lazy"
+        className={`block w-full border-0 ${size === 'tall' ? 'h-[600px]' : 'h-[460px]'}`}
+      />
+    </PhoneFrame>
+  )
+}
+
+/** What is around the screen of a phone. */
+export function PhoneFrame({ children }: { children: ReactNode }) {
+  return (
     <div className="mx-auto w-full max-w-[410px] rounded-[52px] border border-control bg-bar p-2">
       <div className="overflow-hidden rounded-[43px] border border-line bg-ground">
         {/* What the system of the phone draws. */}
@@ -28,16 +48,7 @@ export function Phone({ screen, label, size = 'tall' }: PhoneProps) {
             <span className="w-3/4 rounded-[2px] bg-ink" />
           </span>
         </div>
-        {/* Our own page: a sandbox would only cut it from the settings of the site. */}
-        {/* oxlint-disable-next-line react/iframe-missing-sandbox */}
-        <iframe
-          // A new address in the same frame would add a step to the Back button.
-          key={screen}
-          src={phoneUrl(screen)}
-          title={label}
-          loading="lazy"
-          className={`block w-full border-0 ${size === 'tall' ? 'h-[600px]' : 'h-[460px]'}`}
-        />
+        {children}
         <div aria-hidden className="flex h-7 items-center justify-center bg-ground">
           <span className="h-1 w-32 rounded-full bg-control" />
         </div>

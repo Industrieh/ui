@@ -1,6 +1,7 @@
 import { Button } from '@industrieh/ui-react'
 import { Fragment, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 
+import { useCopy } from './copy'
 import { highlight, type Language, languageOf, type Word } from './highlight'
 
 const colored = (words: Word[]) =>
@@ -50,17 +51,11 @@ interface CodeProps {
 
 /** A block of code to read and copy. Its words take the color of their kind. */
 export function Code({ code, title, label, language }: CodeProps) {
-  const [copied, setCopied] = useState(false)
+  const [copied, copy] = useCopy()
   const [scrolls, setScrolls] = useState(false)
   const pre = useRef<HTMLPreElement>(null)
   const name = label ?? (typeof title === 'string' ? title : 'the code')
   const kind = language ?? languageOf(title)
-
-  useEffect(() => {
-    if (!copied) return
-    const timer = setTimeout(() => setCopied(false), 2000)
-    return () => clearTimeout(timer)
-  }, [copied])
 
   // A long line scrolls in its block. The keyboard has to reach it then, and only then.
   useEffect(() => {
@@ -70,14 +65,6 @@ export function Code({ code, title, label, language }: CodeProps) {
     watch.observe(block)
     return () => watch.disconnect()
   }, [])
-
-  // The clipboard can be refused, outside HTTPS or by the browser: the button then stays as is.
-  const copy = () => {
-    navigator.clipboard.writeText(code.trim()).then(
-      () => setCopied(true),
-      () => {},
-    )
-  }
 
   return (
     <div className="min-w-0 overflow-hidden rounded-notice border border-line bg-block">
@@ -89,7 +76,7 @@ export function Code({ code, title, label, language }: CodeProps) {
           icon={copied ? 'check' : 'copy'}
           // Several blocks on a page: "Copy" alone does not say which one.
           label={`${copied ? 'Copied' : 'Copy'} ${name}`}
-          onClick={copy}
+          onClick={() => copy(code.trim())}
         >
           {copied ? 'Copied' : 'Copy'}
         </Button>
