@@ -46,7 +46,7 @@ export function App() {
 }
 ```
 
-- **Theme**: `data-theme="dark"` or `"light"` on `<html>`. Without it, the app follows the computer, and so do the `dark:` classes of Tailwind.
+- **Theme**: `data-theme="dark"` or `"light"` on `<html>`. Without it, the app follows the computer, and so do the `dark:` classes of Tailwind. `ThemeSwitch` lets the reader choose, and keeps the choice: [Get started](https://industrieh.github.io/ui/#/start) has the script that puts it on before the page shows.
 - **Language**: `UiProvider` sets the words of the components and the format of dates and numbers.
 - **Links**: with a client router, give its navigation to `UiProvider` in `navigate`. The links of the components, and `Link` in your own texts, then change the page without loading it again.
 - **`onChange` gives the value**, not the event. `Field` and `Checkbox` are the exception: they follow `<input>`.

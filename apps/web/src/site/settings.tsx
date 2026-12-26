@@ -10,6 +10,8 @@ import {
   useSyncExternalStore,
 } from 'react'
 
+// Not exported by the package: there, `ThemeSwitch` is what uses it. The cards of the home page do too.
+import { useTheme } from '../../../../packages/ui-react/src/lib/theme'
 import { SHIPPED } from '../theme/shipped'
 import { ACCENT_CHOICES } from './accents'
 
@@ -57,8 +59,8 @@ function save(key: string, value: string): void {
 }
 
 /**
- * A choice of the visitor, kept for the next visit. `index.html` reads `theme` and `look` before
- * React.
+ * A choice of the visitor, kept for the next visit. `index.html` reads `look` before React, and what
+ * `useTheme` keeps.
  */
 function useSetting<Id extends string>(name: string, choices: Choices<Id>) {
   const key = `ih-site-${name}`
@@ -102,9 +104,9 @@ export interface Settings {
   ownAccent: boolean
   locale: (typeof LOCALES)[number]['id']
   screen: (typeof SCREENS)[number]['id']
+  setTheme: (theme: Settings['theme']) => void
   /** Takes an id of the list. Any other text changes nothing, here and below. */
   setLook: (id: string) => void
-  setTheme: (id: string) => void
   setAccent: (id: string) => void
   setLocale: (id: string) => void
   setScreen: (id: string) => void
@@ -117,14 +119,11 @@ const Context = createContext<Settings | null>(null)
 /** Theme, dark or light, accent, language and screen of the site, which any page can change. */
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [look, setLook] = useSetting('look', SHIPPED)
-  const [theme, setTheme] = useSetting('theme', THEMES)
+  const [theme = THEMES[0].id, setTheme] = useTheme()
   const [accent, setAccent] = useSetting('accent', ACCENT_CHOICES)
   const [locale, setLocale] = useSetting('locale', LOCALES)
   const [screen, setScreen] = useSetting('screen', SCREENS)
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-  }, [theme])
   useLayoutEffect(() => {
     const page = document.documentElement
     if (look === DEFAULT) delete page.dataset.look

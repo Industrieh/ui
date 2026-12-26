@@ -1,4 +1,4 @@
-import { Icon, type IconName, Logo } from '@industrieh/ui-react'
+import { Icon, type IconName, icons, Logo } from '@industrieh/ui-react'
 import type { ReactNode } from 'react'
 
 import type { PageId } from '../catalog'
@@ -462,6 +462,43 @@ export const PICTOS: Record<PageId, ReactNode> = {
       <Text x={76} y={62} w={22} tone="fill-ink" />
       <Text x={76} y={70} w={26} />
       <Well x={112} y={60} w={28} h={14} />
+    </Drawing>
+  ),
+
+  'theme-switch': (
+    <Drawing>
+      <Panel x={24} y={31} w={112} h={38} r={9} />
+      <Raised x={28} y={35} w={51} h={30} r={6} />
+      <path
+        d={icons.moon}
+        transform="translate(45.5 42)"
+        className="fill-none stroke-ink"
+        strokeWidth={1.5}
+        strokeLinejoin="round"
+      />
+      <path
+        d={icons.sun}
+        transform="translate(99.5 42)"
+        className="fill-none stroke-muted"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+      />
+    </Drawing>
+  ),
+
+  footer: (
+    <Drawing>
+      <Text x={16} y={16} w={56} tone="fill-line" />
+      <Text x={16} y={26} w={84} tone="fill-line" />
+      <Text x={16} y={36} w={48} tone="fill-line" />
+      <Rule x={0} y={58} w={160} />
+      <Text x={16} y={72} w={46} />
+      {[84, 106, 128].map((x) => (
+        <g key={x}>
+          <Text x={x} y={72} w={16} tone="fill-ink" />
+          <Rule x={x} y={79} w={16} />
+        </g>
+      ))}
     </Drawing>
   ),
 

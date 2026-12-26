@@ -1,4 +1,4 @@
-import { Segmented, Select, SideNav } from '@industrieh/ui-react'
+import { Segmented, SideNav } from '@industrieh/ui-react'
 import { useEffect, useRef } from 'react'
 
 import { entries, groups } from '../../entries'
@@ -16,19 +16,11 @@ export function Components({ id, section }: { id?: string; section?: string }) {
   if (!entry) return <Overview />
   return (
     <div className="grid gap-6 md:grid-cols-[208px_minmax(0,1fr)] md:gap-10">
-      <div className="md:hidden">
-        <Select
-          label="Component"
-          value={entry.id}
-          onChange={(value) => {
-            location.hash = href({ page: 'components', id: value === ALL.id ? undefined : value })
-          }}
-          options={asOptions([ALL, ...entries.map((e) => ({ id: e.id, label: e.name }))])}
-        />
-      </div>
-      <div className="hidden md:block">
-        <div className="sticky top-6 flex max-h-[calc(100vh-24px)] flex-col gap-3">
-          <ScreenChoice />
+      <div>
+        <div className="flex flex-col gap-3 md:sticky md:top-6 md:max-h-[calc(100vh-24px)]">
+          <div className="max-md:hidden">
+            <ScreenChoice />
+          </div>
           <PageList current={entry.id} />
         </div>
       </div>
@@ -51,7 +43,7 @@ function ScreenChoice() {
   )
 }
 
-/** The list of the pages. It scrolls on its own: it is longer than the screen. */
+/** The list of the pages. On a computer, it scrolls on its own: it is longer than the screen. */
 function PageList({ current }: { current: string }) {
   const list = useRef<HTMLDivElement>(null)
 
@@ -70,9 +62,9 @@ function PageList({ current }: { current: string }) {
     // The scrollbar goes in the space between the columns.
     <div
       ref={list}
-      className="-mr-3 min-h-0 overflow-y-auto pt-2 pb-6 [scrollbar-width:thin] look:mr-0 look:rounded-block look:border look:border-line look:bg-block look:px-1.5"
+      className="min-h-0 md:-mr-3 md:overflow-y-auto md:pt-2 md:pb-6 md:[scrollbar-width:thin] md:look:mr-0 md:look:rounded-block md:look:border md:look:border-line md:look:bg-block md:look:px-1.5"
     >
-      <div className="w-52 look:w-auto">
+      <div className="md:w-52 md:look:w-auto">
         <SideNav
           label="Components"
           value={current}

@@ -4,7 +4,7 @@ import { cx } from '../lib/cx'
 import { revealFocused, useCurrentInView } from '../lib/in-view'
 import { useLabels } from '../lib/labels'
 import { useCurrentSection, useSectionLink } from '../lib/sections'
-import { Icon } from './icon'
+import { Fold } from './fold'
 import { Link } from './link'
 
 export interface TableOfContentsProps {
@@ -26,7 +26,6 @@ export function TableOfContents({ items, label }: TableOfContentsProps): React.J
   const labels = useLabels()
   const linkTo = useSectionLink()
   const [current, follow] = useCurrentSection(items.map((item) => item.id))
-  // Only for the narrow one: in a column, the style shows the list whatever this says.
   const [open, setOpen] = React.useState(false)
   const list = React.useRef<HTMLUListElement>(null)
   useCurrentInView(
@@ -39,21 +38,15 @@ export function TableOfContents({ items, label }: TableOfContentsProps): React.J
   if (items.length === 0) return null
   return (
     <nav className="ih-toc" aria-label={name}>
-      <div className={cx('ih-toc__box', open && 'ih-toc__box--open')}>
+      <Fold id={baseId} name={name} open={open} onToggle={() => setOpen(!open)}>
         <p className="ih-toc__title">{name}</p>
-        <button
-          type="button"
-          className="ih-toc__button"
-          aria-expanded={open}
-          aria-controls={baseId}
-          onClick={() => setOpen(!open)}
+        <ul
+          ref={list}
+          id={baseId}
+          role="list"
+          className="ih-fold__list ih-toc__list"
+          onFocus={revealFocused}
         >
-          {name}
-          <span className="ih-toc__mark">
-            <Icon name="chevron-down" />
-          </span>
-        </button>
-        <ul ref={list} id={baseId} role="list" className="ih-toc__list" onFocus={revealFocused}>
           {items.map(({ id, title, level = 2 }) => (
             <li key={id}>
               <Link
@@ -70,7 +63,7 @@ export function TableOfContents({ items, label }: TableOfContentsProps): React.J
             </li>
           ))}
         </ul>
-      </div>
+      </Fold>
     </nav>
   )
 }

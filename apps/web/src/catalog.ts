@@ -201,8 +201,21 @@ const FAMILIES = [
       {
         id: 'side-nav',
         name: 'SideNav and Setting',
-        use: 'A settings page: its table of contents, then one row per setting.',
+        use: 'The pages of the settings or of a guide, then one row per setting.',
         files: ['side-nav', 'setting'],
+      },
+      {
+        id: 'theme-switch',
+        name: 'ThemeSwitch',
+        use: 'Dark or light, for the whole page, kept for the next visit.',
+        files: ['theme-switch'],
+      },
+      {
+        id: 'footer',
+        name: 'Footer',
+        use: 'The end of every page of a site: its license, a few links.',
+        files: ['footer'],
+        edges: true,
       },
       {
         id: 'ui-provider',

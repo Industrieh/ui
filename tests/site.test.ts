@@ -65,6 +65,14 @@ test('the page is dark or light before its styles are there', () => {
   )
 })
 
+// Two texts that nothing else ties to the package.
+test('the page and the lines to copy read the theme where `ThemeSwitch` keeps it', () => {
+  const kept = readFileSync(join(web, '../../../packages/ui-react/src/lib/theme.ts'), 'utf8')
+  const [, key] = /THEME_KEY = '([\w-]+)'/.exec(kept)!
+  for (const file of ['../index.html', 'pages/start.tsx'])
+    expect(readFileSync(join(web, file), 'utf8')).toContain(`localStorage.getItem('${key}')`)
+})
+
 test('every example is shown', () => {
   const shown = Object.entries(docs).flatMap(([id, d]) => [
     `${id}.tsx`,

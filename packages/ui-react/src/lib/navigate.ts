@@ -22,7 +22,7 @@ export const routeOf = (href: string): string | undefined => {
 }
 
 /** In a new tab, in a new window, or in a file. */
-export const opensElsewhere = (e: React.MouseEvent<HTMLAnchorElement>): boolean => {
+export const opensElsewhere = (e: React.MouseEvent): boolean => {
   const link = e.currentTarget
   // Not `link.target`: in a page shown inside another one, Firefox gives `_parent` to all of them.
   const target = link.getAttribute('target') || '_self'

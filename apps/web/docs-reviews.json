@@ -4,7 +4,7 @@
     "style": "36fb1eec4661"
   },
   "app-bar": {
-    "code": "d346c3893830",
+    "code": "9d3cfb65c59f",
     "style": "a034c10cb84c"
   },
   "avatar": {
@@ -79,6 +79,10 @@
     "code": "72ac4f3472ac",
     "style": "90d9266d9237"
   },
+  "footer": {
+    "code": "9517a39bf4dc",
+    "style": "a9955133e7ed"
+  },
   "health-bars": {
     "code": "c5398e101294",
     "style": "c65e3928d1f3"
@@ -125,7 +129,7 @@
   },
   "page": {
     "code": "928102f3a8e6",
-    "style": "f897bc4ae435"
+    "style": "4685529854c9"
   },
   "pager": {
     "code": "16c83db015b2",
@@ -168,8 +172,8 @@
     "style": "8a04f045f299"
   },
   "side-nav": {
-    "code": "66e56ac524c2",
-    "style": "0661e1060386"
+    "code": "19981b39284d",
+    "style": "42a3f624b54d"
   },
   "slider": {
     "code": "a7a479a4611c",
@@ -196,8 +200,8 @@
     "style": "d7cbcc02e362"
   },
   "table-of-contents": {
-    "code": "5f49dcf7562f",
-    "style": "ce36d6d4cd05"
+    "code": "5c7d221a5994",
+    "style": "72a2b0a963e7"
   },
   "tabs": {
     "code": "1a6a6c6f4d47",
@@ -206,6 +210,10 @@
   "tag": {
     "code": "fd0ef4067701",
     "style": "c077178462fc"
+  },
+  "theme-switch": {
+    "code": "e3fc62cdd552",
+    "style": "e3b0c44298fc"
   },
   "tier": {
     "code": "ab4ff76f453d",

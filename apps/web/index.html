@@ -24,9 +24,11 @@
     </style>
     <script>
       // What the last visit chose, before the first paint: without it, the light side shows
-      // dark for a moment, and a theme shows after the default one. `site/settings.tsx` keeps it.
+      // dark for a moment, and a theme shows after the default one. `ThemeSwitch` and
+      // `site/settings.tsx` keep it.
       try {
-        const theme = localStorage.getItem('ih-site-theme')
+        // The second name is the one of the first versions of the site.
+        const theme = localStorage.getItem('ih-theme') || localStorage.getItem('ih-site-theme')
         if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme
         // Not in the preview of the theme editor, which wears the theme being made.
         const look = localStorage.getItem('ih-site-look')

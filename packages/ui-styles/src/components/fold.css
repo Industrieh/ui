@@ -1,0 +1,58 @@
+/*
+ * The list of a SideNav or of a TableOfContents. In a column, it is simply there. In a wide place, above
+ * the text, it is a box to open: its own width tells which.
+ */
+
+.ih-fold {
+  container-type: inline-size;
+  min-width: 0;
+  /* A container says nothing of the width of its content: a column that asks for it gets this. */
+  contain-intrinsic-inline-size: 200px;
+}
+.ih-fold__button {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 15px;
+  border: 1px solid transparent;
+  border-radius: var(--ih-radius-block);
+  background: none;
+  color: var(--ih-ink);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  text-align: left;
+}
+/* It touches the edges of the box. */
+.ih-fold__button:focus-visible {
+  outline-offset: -2px;
+}
+.ih-fold__mark {
+  margin-left: auto;
+  color: var(--ih-muted);
+  transition: transform var(--ih-move);
+}
+.ih-fold__box--open .ih-fold__mark {
+  transform: rotate(180deg);
+}
+
+/* The narrowest page of a phone leaves 296px to what it holds. */
+@container (min-width: 281px) {
+  .ih-fold__box {
+    border: 1px solid var(--ih-line);
+    border-radius: var(--ih-radius-block);
+    background: var(--ih-block);
+  }
+  .ih-fold__box:not(.ih-fold__box--open) > .ih-fold__list {
+    display: none;
+  }
+  .ih-fold__button {
+    display: flex;
+  }
+  /* What scrolls goes behind the line, and stays in the corners. */
+  .ih-fold__list {
+    border-top: 1px solid var(--ih-line);
+    border-radius: 0 0 var(--ih-radius-block) var(--ih-radius-block);
+  }
+}

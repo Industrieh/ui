@@ -25,10 +25,12 @@ import {
   Combobox,
   DateField,
   Figure,
+  Footer,
   Identity,
   Menu,
   Progress,
   Select,
+  SideNav,
   Slider,
   Tier,
   Timeline,
@@ -658,6 +660,82 @@ test('TableOfContents: its box opens, and closes once a part is chosen', () => {
   expect(isOpen()).toBe('true')
   fireEvent.click(screen.getByRole('link', { name: 'Build' }))
   expect(isOpen()).toBe('false')
+})
+
+const GUIDE = [
+  {
+    title: 'Start',
+    items: ['Install', 'Deploy'].map((id) => ({ id, label: id, href: `#/${id}` })),
+  },
+  { items: [{ id: 'Roles', label: 'Roles' }] },
+]
+
+test('SideNav: its box shows the current page, and closes once another one is chosen', () => {
+  const { rerender } = show(<SideNav label="Guide" groups={GUIDE} value="Install" />)
+  const button = screen.getByRole('button', { name: 'Install, Guide' })
+  const isOpen = () => button.getAttribute('aria-expanded')
+  const list = document.getElementById(button.getAttribute('aria-controls')!)!
+  expect(within(list).getByRole('link', { current: 'page' }).textContent).toBe('Install')
+  expect(isOpen()).toBe('false')
+  fireEvent.click(button)
+  expect(isOpen()).toBe('true')
+  // In a new tab, the reader has not left this page.
+  fireEvent.click(within(list).getByRole('link', { name: 'Deploy' }), { ctrlKey: true })
+  expect(isOpen()).toBe('true')
+  // The one that is pressed goes away with the list.
+  for (const [role, name] of [
+    ['link', 'Deploy'],
+    ['button', 'Roles'],
+  ] as const) {
+    const page = within(list).getByRole(role, { name })
+    page.focus()
+    fireEvent.click(page)
+    expect(isOpen()).toBe('false')
+    expect(document.activeElement).toBe(button)
+    fireEvent.click(button)
+  }
+  rerender(<SideNav label="Guide" groups={GUIDE} value="gone" />)
+  expect(button.textContent).toBe('Guide')
+})
+
+test('SideNav: in a column, the page that is chosen keeps the focus', () => {
+  show(<SideNav label="Guide" groups={GUIDE} value="Install" />)
+  const page = screen.getByRole('button', { name: 'Roles' })
+  page.focus()
+  fireEvent.click(page)
+  expect(document.activeElement).toBe(page)
+})
+
+const at = (top: number, bottom: number) => () => ({ top, bottom, left: 0, right: 0 }) as DOMRect
+
+test('SideNav: its box opens on the current page, however long the list is', () => {
+  show(<SideNav label="Guide" groups={GUIDE} value="Roles" />)
+  const button = screen.getByRole('button', { name: 'Roles, Guide' })
+  const list = document.getElementById(button.getAttribute('aria-controls')!)!
+  list.getBoundingClientRect = at(0, 300)
+  within(list).getByRole('button').getBoundingClientRect = at(900, 936)
+  expect(list.scrollTop).toBe(0)
+  fireEvent.click(button)
+  expect(list.scrollTop).toBe(660)
+})
+
+test('Footer: is the one of the page, with its links in a list', () => {
+  const { rerender } = show(
+    <Footer
+      links={[
+        { label: 'GitHub', href: 'https://github.com' },
+        { label: 'Legal', href: '/legal' },
+      ]}
+    >
+      MIT license.
+    </Footer>,
+  )
+  const footer = within(screen.getByRole('contentinfo'))
+  expect(footer.getByText('MIT license.')).toBeTruthy()
+  const links = within(footer.getByRole('list')).getAllByRole('link')
+  expect(links.map((link) => link.getAttribute('href'))).toEqual(['https://github.com', '/legal'])
+  rerender(<Footer links={[]} />)
+  expect(screen.getByRole('contentinfo').innerHTML).toBe('')
 })
 
 test('Heading: is a title named by its words, and the link to its place', () => {

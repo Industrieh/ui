@@ -86,15 +86,17 @@ In this order. `bun run check` fails for each step marked with a star, through T
 | What takes the focus as it opens                 | `giveFocus`: the page stays where it is                 |
 | Whether the focus is on an element, or inside it | `holdsFocus`, in a frame and a shadow root too          |
 | A row that scrolls                               | `useCurrentInView`, `revealFocused`                     |
+| A list that has just opened                      | `revealCurrent`: its current page is in sight           |
 | A dialog that opens, and what opens from it      | `showDialog`, `AboveContext`                            |
 | What opens at the end of the page                | `keepTheme`: dark, when it opens from a `Box screen`    |
 | A text to copy, and to say that it is            | `useCopy`                                               |
 | A link to a part of the page                     | `useSectionLink`: the focus goes to the title too       |
 | The part of the page being read                  | `useCurrentSection`                                     |
+| Dark or light, as the page has it                | `useTheme`                                              |
 | A click that is the browser's, for a new tab     | `opensElsewhere`                                        |
 | The words of a code, each with its kind          | `highlight`, `languageOf` for the name of a file        |
 
-And in `components/`: `Link`, which goes through the router of the app, in place of a bare `<a>`\*. Then three that are not exported: `LinkOrButton`, `Popover`, for whatever opens from a button, and `useFieldNote`.
+And in `components/`: `Link`, which goes through the router of the app, in place of a bare `<a>`\*. Then five that are not exported: `LinkOrButton`, `Popover`, for whatever opens from a button, `Fold`, for a navigation that is a list in a column and a box to open elsewhere, `Anchor`, for a title that is the link to its place, and `useFieldNote`.
 
 ### What it owes the app
 

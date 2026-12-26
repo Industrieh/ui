@@ -149,12 +149,17 @@ No emoji and no exclamation marks. Each app chooses its own language. In French,
 4. A series of items: `List`. Values to compare: `<table className="ih-table">`.
 5. Plan the empty, loading and failed screens, and the phone.
 
+The pages of the settings, more than three of them: a `SideNav` on the left. On a phone it is a box that shows the current page, and opens on the others.
+
+The reader chooses between dark and light with `ThemeSwitch`: in the bar of a site, in the settings of an app. Until they do, an app without `data-theme` follows the computer.
+
 Numbers to compare in a table line up on the right: `ih-number`, on the title of the column and on its cells.
 
 ## Building a page to read
 
 A guide, a page of docs. Its own components come from `@industrieh/ui-react/docs`.
 
+- The pages of a guide are in a `SideNav`, on the left of the text and above it on a phone.
 - The text goes in a `Prose`: one title of 40px, a sentence or two that say what the page is about, then parts. Its lines stop at 72 characters.
 - A title that someone may want to share is a `Heading`, the link to its own place. Its `id` stays the same when its words change.
 - With more than three parts, a `TableOfContents` goes in the `aside` of the `Prose`, on the right. When there is no room, it is a box to open above the text.
@@ -163,6 +168,7 @@ A guide, a page of docs. Its own components come from `@industrieh/ui-react/docs
 - What to do in order: `Steps`, each one with a title that starts with a verb. One short sentence per step is a bare numbered list.
 - Something to see and its code: `Preview`, the two in one frame. A code of more than ten lines goes in a tab of its own.
 - At the end of the page: a `Pager`, the page before on the left, the page after on the right.
+- At the end of every page of a site: a `Footer`, its license on the left, three or four links on the right. An app where people work has none.
 - A code, a command or a tree of files: `CodeBlock`, under the name of its file. The reader copies it with the button.
 - A note or a trap next to the text: `Callout`, two or three per page. A tip is not green, which says that something is done.
 - `Notice` is not for that: it says what is happening now, and screen readers say it as soon as it appears.
