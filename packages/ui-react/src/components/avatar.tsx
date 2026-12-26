@@ -19,17 +19,19 @@ const initials = (name: string) =>
     .toUpperCase()
 
 /** A person, by their initials. Never a random color. */
-export function Avatar({ name = '' }: AvatarProps): React.JSX.Element {
+export function Avatar({ name }: AvatarProps): React.JSX.Element {
   const labels = useLabels()
-  const label = name || labels.nobody
+  // A first and a last name that are both missing leave the space between them.
+  const person = name?.trim()
+  const label = person || labels.nobody
   return (
     <span
       role="img"
       aria-label={label}
       title={label}
-      className={cx('ih-avatar', !name && 'ih-avatar--none')}
+      className={cx('ih-avatar', !person && 'ih-avatar--none')}
     >
-      {name && initials(name)}
+      {person && initials(person)}
     </span>
   )
 }

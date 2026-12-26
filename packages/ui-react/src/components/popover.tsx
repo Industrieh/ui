@@ -3,6 +3,7 @@ import { Popover as AriaPopover, type PopoverProps } from 'react-aria-components
 
 import { AboveContext } from '../lib/above'
 import { cx } from '../lib/cx'
+import { useListFocus } from '../lib/focus'
 
 interface OwnProps extends Omit<PopoverProps, 'className'> {
   className?: string
@@ -18,6 +19,7 @@ export function Popover({ className, ...props }: OwnProps): React.JSX.Element {
   const above = React.useContext(AboveContext)
   return (
     <AriaPopover
+      {...useListFocus()}
       offset={6}
       UNSTABLE_portalContainer={above ?? undefined}
       {...props}

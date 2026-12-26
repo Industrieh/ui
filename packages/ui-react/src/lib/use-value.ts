@@ -4,7 +4,8 @@ import { clamp } from './number'
 
 /**
  * A value held by the app when it provides one, otherwise by the component, which starts at `initial`.
- * `null` is a value: a component that has no use for it gives `value ?? undefined`.
+ * `null` is a value: a component that has no use for it gives `value ?? undefined`. Setting the value
+ * it already has does nothing, unless another one was just asked for: the app can take its time.
  */
 export function useValue<T>(
   value: T | undefined,
@@ -14,9 +15,18 @@ export function useValue<T>(
   const [own, setOwn] = React.useState(initial)
   // The first choice of a list that came later. From then on it stays, whatever is added before it.
   if (own === undefined && initial !== undefined) setOwn(initial)
+  const current = value === undefined ? own : value
+
+  /** What was asked for last. */
+  const told = React.useRef(current)
+  React.useEffect(() => {
+    told.current = current
+  }, [current])
   return [
-    value === undefined ? own : value,
+    current,
     (next) => {
+      if (Object.is(next, current) && Object.is(next, told.current)) return
+      told.current = next
       setOwn(next)
       onChange?.(next)
     },

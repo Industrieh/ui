@@ -21,6 +21,7 @@ import {
   List,
   ListRow,
   Logo,
+  Menu,
   Notice,
   Page,
   Progress,
@@ -99,6 +100,14 @@ const editing = (leaving: boolean) => (
     {question(leaving)}
     <Dialog open title="Edit shop" onClose={() => {}} actions={<Button>Save</Button>} />
     {leaving && <Toast onClose={() => {}}>Draft saved</Toast>}
+  </>
+)
+/** The same question, and another Dialog, each one open or not. */
+const twoDialogs = (leaving: boolean, sharing: boolean, words?: string) => (
+  <>
+    {question(leaving)}
+    <Dialog open={sharing} title="Share" onClose={() => {}} actions={<Button>Copy</Button>} />
+    {words && <Toast onClose={() => {}}>{words}</Toast>}
   </>
 )
 const changes = (words: string) => (
@@ -506,6 +515,7 @@ describe('keyboard', () => {
 
   test('Dialog: opens on the action that keeps everything, and Escape asks the app', async () => {
     const onClose = vi.fn()
+    const focus = vi.spyOn(HTMLElement.prototype, 'focus')
     show(
       <Dialog
         open
@@ -523,6 +533,9 @@ describe('keyboard', () => {
     )
     const dialog = screen.getByRole('alertdialog', { name: 'Delete shop?' })
     expect(document.activeElement).toBe(button('Cancel'))
+    // In a window with little height, it can be out of sight.
+    expect(focus).toHaveBeenLastCalledWith({ preventScroll: false })
+    focus.mockRestore()
     expect(document.getElementById(dialog.getAttribute('aria-describedby')!)?.textContent).toBe(
       'Its tickets go with it.',
     )
@@ -547,15 +560,40 @@ describe('keyboard', () => {
     await waitFor(() => expect(above.textContent).toContain('Draft saved'))
   })
 
+  test('Dialog: one that opens again is the last one to have opened', async () => {
+    const { rerender } = show(twoDialogs(true, false))
+    rerender(twoDialogs(true, true))
+    rerender(twoDialogs(false, true))
+    rerender(twoDialogs(true, true, 'Draft saved'))
+    const above = screen.getByRole('alertdialog', { name: 'Leave?' })
+    await waitFor(() => expect(above.textContent).toContain('Draft saved'))
+  })
+
   test('Dialog: a message goes into the one that the app made by itself, too', async () => {
-    show(
+    const dialog = React.createRef<HTMLDialogElement>()
+    const { rerender } = show(<dialog ref={dialog} />)
+    dialog.current!.showModal()
+    rerender(
       <>
-        <dialog open aria-label="Edit shop" />
+        <dialog ref={dialog} />
         <Toast onClose={() => {}}>Draft saved</Toast>
       </>,
     )
-    const dialog = screen.getByRole('dialog', { name: 'Edit shop' })
-    await waitFor(() => expect(dialog.textContent).toContain('Draft saved'))
+    await waitFor(() => expect(dialog.current!.textContent).toContain('Draft saved'))
+  })
+
+  test('a banner of the app that is a <dialog> in the page blocks nothing', async () => {
+    const onClose = vi.fn()
+    show(
+      <>
+        <dialog open aria-label="Cookies" />
+        {details(true, onClose)}
+        <Toast onClose={() => {}}>Draft saved</Toast>
+      </>,
+    )
+    await waitFor(() => expect(said()).toContain('Draft saved'))
+    fireEvent.keyDown(document.body, { key: 'Escape' })
+    expect(onClose).toHaveBeenCalledTimes(1)
   })
 
   test('Dialog: a choice of files that is given up does not close it', () => {
@@ -783,6 +821,26 @@ describe('what changes is said', () => {
       expect(said('assertive')).toContain('shop did not start. The port is taken.'),
     )
     expect(said()).not.toContain('Orbit')
+  })
+
+  // React Aria hides the rest of the page from screen readers then, in one way or in the other.
+  test.each([
+    { what: 'Menu', list: <Menu label="More" items={[{ label: 'Rename' }]} />, opener: 'button' },
+    { what: 'Combobox', list: <Combobox label="Branch" options={['main']} />, opener: 'combobox' },
+  ])('$what: while its list is open, the rest is still said', async ({ list, opener }) => {
+    const page = (saved: boolean) => (
+      <>
+        {list}
+        {saved || changes('One change')}
+      </>
+    )
+    const { rerender } = show(page(true))
+    await userEvent.click(screen.getAllByRole(opener)[0]!)
+    expect(document.querySelector('.ih-pop')).not.toBeNull()
+    rerender(page(false))
+    await waitFor(() => expect(said()).toContain('One change'))
+    const place = document.querySelector('body > [aria-live=polite]')!
+    expect(place.closest('[inert], [aria-hidden=true]')).toBeNull()
   })
 
   test('Notice: the message is read without its button', () => {

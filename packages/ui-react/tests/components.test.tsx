@@ -115,6 +115,13 @@ test('Combobox: filters as you type, and says when nothing matches', async () =>
   expect(screen.getByText('No result')).toBeTruthy()
 })
 
+test('Combobox: coming in shows every choice, whatever was chosen before', async () => {
+  const user = userEvent.setup()
+  show(<Combobox label="Branch" options={['main', 'feat/checkout']} defaultValue="main" />)
+  await user.click(screen.getByRole('combobox', { name: 'Branch' }))
+  expect(screen.getAllByRole('option')).toHaveLength(2)
+})
+
 test('DateField: gives a date without a time, in the order of the locale', async () => {
   const user = userEvent.setup()
   const onChange = vi.fn()
@@ -136,6 +143,20 @@ test('Tooltip: names a button on focus', async () => {
   const tooltip = await screen.findByRole('tooltip')
   expect(tooltip.textContent).toBe('Fetch everythingR')
   expect(tooltip.querySelector('kbd')?.textContent).toBe('R')
+})
+
+test('Tooltip: its button still answers to a click, to Enter and to Space', async () => {
+  const user = userEvent.setup()
+  const onClick = vi.fn()
+  show(
+    <Tooltip text="Fetch everything">
+      <Button icon="refresh" label="Fetch" onClick={onClick} />
+    </Tooltip>,
+  )
+  await user.click(screen.getByRole('button'))
+  await user.keyboard('{Enter}')
+  await user.keyboard(' ')
+  expect(onClick).toHaveBeenCalledTimes(3)
 })
 
 test('the words of the components follow the locale', () => {

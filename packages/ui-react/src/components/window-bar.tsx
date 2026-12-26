@@ -1,6 +1,7 @@
 import * as React from 'react'
 
 import { cx } from '../lib/cx'
+import { useKeptFocus } from '../lib/focus'
 import { revealFocused, useCurrentInView } from '../lib/in-view'
 import { useLabels } from '../lib/labels'
 import { Brand } from './brand'
@@ -60,6 +61,11 @@ export function WindowBar({
   const launching = value === null
   // The button that adds a project is the last item of the row, and the launch screen is its page.
   useCurrentInView(row, launching ? tabs.length : tabs.findIndex((tab) => tab.id === value))
+  // A tab leaves with its close button. The next one takes the focus or, without any, the plus button.
+  const keepFocus = useKeptFocus(
+    tabs.map((tab) => tab.id),
+    (_, place) => row.current?.children[Math.max(0, place)]?.querySelector('button'),
+  )
   return (
     <div
       className={cx('ih-window__bar', lights && 'ih-window__bar--lights')}
@@ -71,6 +77,7 @@ export function WindowBar({
         {tabs.map(({ id, label, title, state }) => (
           <span
             key={id}
+            {...keepFocus(id)}
             className={cx('ih-wtab', id === value && 'ih-wtab--on')}
             onAuxClick={(e) => {
               // The middle button of the mouse, as in a browser.

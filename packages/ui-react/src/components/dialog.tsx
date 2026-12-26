@@ -2,6 +2,7 @@ import * as React from 'react'
 
 import { AboveContext } from '../lib/above'
 import { showDialog } from '../lib/dialogs'
+import { giveFocus, noteOpener, useReturnFocus } from '../lib/focus'
 import { hasContent } from '../lib/has-content'
 import { useLabels } from '../lib/labels'
 import { LevelContext } from '../lib/level'
@@ -42,12 +43,16 @@ export function Dialog({
   React.useLayoutEffect(() => {
     const element = dialog.current
     if (!element || !open) return
+    noteOpener(element)
     const close = showDialog(element)
     // The first button, the one that keeps everything: Enter pressed too fast deletes nothing.
-    buttons.current?.querySelector<HTMLElement>('button, a[href]')?.focus()
-    // The browser gives the focus back to where it was, even when the app stops rendering it.
+    giveFocus(buttons.current?.querySelector('button, a[href]'), true)
+    // Even when the app stops rendering it: nothing behind it takes the focus until it is closed.
     return close
   }, [open])
+  // After the effect above, which closes it. The browser gives the focus back by itself, but not when
+  // it was on something that is gone since: the row of a menu, a card that moved.
+  const { onFocus } = useReturnFocus(open && !inline)
 
   const shared = {
     role: 'alertdialog',
@@ -77,6 +82,8 @@ export function Dialog({
     <dialog
       ref={dialog}
       {...shared}
+      // Without `onBlur`: a click on its text takes the focus from its buttons, and nobody left.
+      onFocus={onFocus}
       // Escape asks, and `open` decides.
       onCancel={(e) => {
         // A field for files has a `cancel` of its own, which comes through here.

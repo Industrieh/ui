@@ -1,7 +1,15 @@
 import * as React from 'react'
-import { Button as AriaButton, ComboBox, Input, Label, Text } from 'react-aria-components'
+import {
+  Button as AriaButton,
+  ComboBox,
+  ComboBoxStateContext,
+  Input,
+  Label,
+  Text,
+} from 'react-aria-components'
 
 import { cx } from '../lib/cx'
+import { hearBack, isGiven, keepPlace } from '../lib/focus'
 import { useLabels } from '../lib/labels'
 import { useFieldNote } from './field-note'
 import { Icon } from './icon'
@@ -47,13 +55,15 @@ export function Combobox({
       onChange={(key) => onChange?.(key === null ? null : String(key))}
       isDisabled={disabled}
       isInvalid={!!error}
+      // It shows the error, and the app decides whether the form is sent. By default, the browser
+      // refuses it as long as the error is there: an app that checks when it is sent never could.
+      validationBehavior="aria"
       name={name}
-      menuTrigger="focus"
       allowsEmptyCollection
     >
       {!hideLabel && <Label className="ih-field__label">{label}</Label>}
-      <div ref={frame} className="ih-input ih-input--combo">
-        <Input placeholder={placeholder} />
+      <div ref={frame} className="ih-input ih-input--combo" onFocus={hearBack}>
+        <TextBox placeholder={placeholder} />
         <AriaButton aria-label={labels.showAll} className="ih-input__open">
           <Icon name="chevron-down" />
         </AriaButton>
@@ -71,5 +81,21 @@ export function Combobox({
         />
       </Popover>
     </ComboBox>
+  )
+}
+
+/** Where the reader types. Coming in opens the list, with every choice. */
+function TextBox({ placeholder }: Pick<ComboboxProps, 'placeholder'>) {
+  const state = React.useContext(ComboBoxStateContext)
+  return (
+    <Input
+      ref={keepPlace}
+      placeholder={placeholder}
+      onFocus={() => {
+        // Not when the focus comes back by itself, from a Dialog or a Toast that closes. React Aria
+        // has `menuTrigger="focus"`, which makes no difference.
+        if (!state?.isFocused && !isGiven()) state?.open(null, 'manual')
+      }}
+    />
   )
 }

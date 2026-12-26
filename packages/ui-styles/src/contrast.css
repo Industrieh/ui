@@ -12,6 +12,7 @@
     .ih-input--button:disabled,
     .ih-input:has(input:disabled),
     .ih-input[data-disabled],
+    .ih-check input:disabled,
     .ih-node--dim
   ) {
     border-style: dashed;
@@ -133,7 +134,9 @@
   .ih-btn:is(:disabled, [aria-disabled="true"]:not(.ih-btn--busy)),
   .ih-input--button:disabled,
   .ih-input:has(input:disabled),
-  .ih-input[data-disabled] {
+  .ih-input[data-disabled],
+  .ih-check:has(input:disabled),
+  .ih-check input:disabled {
     border-color: GrayText;
     color: GrayText;
     opacity: 1;

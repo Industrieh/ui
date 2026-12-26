@@ -222,6 +222,28 @@ const board = (props: Partial<React.ComponentProps<typeof Board>>) => (
   />
 )
 
+/** One choice among several, twice, and a number: the app holds the first value of each. */
+const choices = (onChange: (value: string | number) => void) => (
+  <>
+    <Segmented
+      label="View"
+      value="Cards"
+      options={['Cards', 'Table'].map((label) => ({ value: label, label }))}
+      onChange={onChange}
+    />
+    <Tabs
+      label="Parts"
+      value="Branches"
+      items={['Branches', 'Logs'].map((label) => ({ id: label, label, content: '' }))}
+      onChange={onChange}
+    />
+    <Stepper label="Zoom" value={50} reset={50} onChange={onChange} />
+  </>
+)
+// By its role: a panel has the name of its tab.
+const pick = (name: string) =>
+  fireEvent.click(screen.queryByRole('tab', { name }) ?? screen.getByRole('button', { name }))
+
 describe('what the app is given', () => {
   test('Tree: the id of the object, then nothing when it was already selected', () => {
     const onSelect = vi.fn()
@@ -298,6 +320,39 @@ describe('what the app is given', () => {
     for (const part of screen.getAllByRole('spinbutton'))
       for (const _ of part.textContent) fireEvent.keyDown(part, { key: 'Backspace' })
     expect(onChange).toHaveBeenLastCalledWith(null)
+  })
+
+  test('nothing, for a click on what is already on', () => {
+    const onChange = vi.fn()
+    show(choices(onChange))
+    for (const name of ['Cards', 'Branches', 'Back to the start, Zoom']) pick(name)
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  test('nothing, for a click on what it has chosen by itself since', () => {
+    const onChange = vi.fn()
+    const view = (value: string) => (
+      <Segmented
+        label="View"
+        value={value}
+        options={['Cards', 'Table'].map((label) => ({ value: label, label }))}
+        onChange={onChange}
+      />
+    )
+    const { rerender } = show(view('Cards'))
+    pick('Table')
+    for (const value of ['Table', 'Cards']) rerender(view(value))
+    pick('Cards')
+    expect(onChange.mock.calls).toEqual([['Table']])
+  })
+
+  // It can change the value a moment later: in a transition, or once its server has answered.
+  test('the last choice, even when the first one does not show yet', () => {
+    const onChange = vi.fn()
+    show(choices(onChange))
+    const names = ['Table', 'Cards', 'Logs', 'Branches', 'More, Zoom', 'Back to the start, Zoom']
+    for (const name of names) pick(name)
+    expect(onChange.mock.calls.flat()).toEqual(['Table', 'Cards', 'Logs', 'Branches', 51, 50])
   })
 
   test('nothing, when it asked for nothing: each gesture still works', () => {

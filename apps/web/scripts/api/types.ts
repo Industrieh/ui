@@ -235,7 +235,7 @@ export function readTypes(sources: Source[]): TypeReader {
       }
       case 'TSIndexedAccessType': {
         // The child of a Tooltip is one element, typed by React Aria.
-        if (textOf(source, type) === "React.ComponentProps<typeof Pressable>['children']")
+        if (textOf(source, type) === "React.ComponentProps<typeof Focusable>['children']")
           return 'ReactElement'
         const prop = propAt(type, source)
         return show(prop.type, prop.source, path, shapes)

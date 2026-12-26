@@ -2,6 +2,7 @@ import * as React from 'react'
 
 import type { IconName } from '../icons'
 import { cx } from '../lib/cx'
+import { useFormat } from '../lib/format'
 import { lookOf, type Tone } from '../lib/tone'
 import { Icon } from './icon'
 import { Link } from './link'
@@ -13,7 +14,7 @@ export interface StatsProps {
   items: {
     /** What is counted. */
     label: string
-    /** The number, or a short text. */
+    /** A number is written in the language of the app. A short text is shown as is. */
     value: React.ReactNode
     /** Colors the label and its icon. */
     tone?: Tone
@@ -26,6 +27,7 @@ export interface StatsProps {
 
 /** Two to six numbers of the same kind, side by side in a single box. */
 export function Stats({ label, items }: StatsProps): React.JSX.Element {
+  const { number } = useFormat()
   return (
     <ul role="list" className="ih-box ih-stats" aria-label={label}>
       {items.map((item, i) => {
@@ -36,7 +38,7 @@ export function Stats({ label, items }: StatsProps): React.JSX.Element {
               <Icon name={icon} size={14} />
               {item.label}
             </span>
-            <b>{item.value}</b>
+            <b>{typeof item.value === 'number' ? number(item.value) : item.value}</b>
           </>
         )
         return (

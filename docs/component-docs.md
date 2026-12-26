@@ -79,11 +79,16 @@ In this order. `bun run check` fails for each step marked with a star, through T
 | A place in a range, a step                       | `shareOf`, `clamp`, `snap`                              |
 | A key that closes, a key that is not ours        | `closeOnEscape`, `isShortcut`                           |
 | What appears and has to be said                  | `useAnnounce`, `useAnnounceContent`                     |
-| What can leave with the focus inside             | `useReturnFocus`                                        |
+| What can leave with the focus inside, even alone | `useReturnFocus`                                        |
+| An item that leaves while its list stays         | `useKeptFocus`                                          |
+| A field of React Aria that gets the focus back   | `hearBack`: the field hears it, the app does not        |
+| A field whose list opens while it has the focus  | `keepPlace`: once it is gone, Tab goes on from there    |
+| What takes the focus as it opens                 | `giveFocus`: the page stays where it is                 |
+| Whether the focus is on an element, or inside it | `holdsFocus`, in a frame and a shadow root too          |
 | A row that scrolls                               | `useCurrentInView`, `revealFocused`                     |
 | A dialog that opens, and what opens from it      | `showDialog`, `AboveContext`                            |
 
-And in `components/`, not exported either: `Link`, which goes through the router of the app, in place of a bare `<a>`\*, `LinkOrButton`, `Popover` and `useFieldNote`.
+And in `components/`, not exported either: `Link`, which goes through the router of the app, in place of a bare `<a>`\*, `LinkOrButton`, `Popover`, for whatever opens from a button, and `useFieldNote`.
 
 ### What it owes the app
 

@@ -2,6 +2,7 @@ import * as React from 'react'
 
 import { useAnnounceContent } from '../lib/announce'
 import { cx } from '../lib/cx'
+import { useReturnFocus } from '../lib/focus'
 import { onCircle, short } from '../lib/geometry'
 import { hasContent } from '../lib/has-content'
 import { clamp } from '../lib/number'
@@ -62,10 +63,19 @@ export function Launch({
           <span className="ih-launch__title">{title}</span>
         </h1>
         {hasContent(text) && <p ref={detail}>{text}</p>}
-        {hasContent(children) && <div className="ih-launch__actions">{children}</div>}
+        {hasContent(children) && <Actions>{children}</Actions>}
       </div>
       <Sky points={points} selected={selected} onSelect={onSelect} busy={busy} drop={drop} />
     </section>
+  )
+}
+
+/** The buttons. Once one is pressed, they leave while the app starts. */
+function Actions({ children }: React.PropsWithChildren) {
+  return (
+    <div className="ih-launch__actions" {...useReturnFocus()}>
+      {children}
+    </div>
   )
 }
 

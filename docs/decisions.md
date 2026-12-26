@@ -2,6 +2,46 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-25: what leaves gives the focus back
+
+**The focus goes back the way it came** (`lib/focus.ts`). What opens above the page, or comes and goes in it, notes what had the focus before it, and what had it before that: they can leave together, like the row of a menu and its list, or the button of a `Drawer` and the drawer. The first one that is still there takes it. When the answer to a question, or a choice in a menu, removes the button that it came from, the `Drawer` or the `Dialog` that it was in, still open, comes before the page behind, which would take the reader out of it. An item that left its list says what stands in for it, even later, once a `Dialog` was answered: the next tab, or the same card in its new column, where it is another element. Ruled out: the browser alone. It gives the focus back when a `<dialog>` closes, but to the element that had it, and that one is often gone.
+
+**Two helpers, for two ways to leave.** `useReturnFocus` is for what leaves as a whole, a `Toast` or a `SaveBar`: the focus goes back to where it was before. `useKeptFocus` is for an item whose list stays, a tab or a card: the next one takes it, or the same one in its new place. A button that can leave while its message stays, in a `Notice`, a `Toast` or a `Launch`, has the first helper to itself. Ruled out: a single one that watches whatever leaves in a component. It would take the focus from a list that is closing.
+
+**It is given more than once.** While a list is open, React Aria makes the rest of the page `inert`, and takes that off after everything else. Until then, a browser gives the focus to nothing there: what left because of a choice in its menu could not give it back. So the focus is given at once, for what looks at it then, and once more when the list is gone. Ruled out: a timer, or the next frame. The reader may have gone elsewhere, and each test of an app would have to wait.
+
+**The app does not hear it come back.** The reader did not go there. A field that opens a `Dialog` when it gets the focus would open it again each time it closes, the list of a `Combobox` would cover the page right after a choice, and the text of a `Tooltip` too. Only what has to know is told: the `Drawer` or the `Board` around, and the fields of React Aria. A `DateField` that did not hear it did not show which part had the focus, and kept a 31 February. Ruled out: sending the event of the browser again, which every `onFocus` of the app hears; giving the app a way to ask where the focus comes from, which each app would have to think of.
+
+**The page stays where it is.** The reader may have scrolled it since, or be reading when a tab closes by itself. The page, and the board, only follow a card that they have just moved. Ruled out: letting the browser scroll to whatever takes the focus.
+
+**An item is forgotten once it is out of the page, not once it has lost the focus.** It can lose it and stay: React takes an element out and puts it back when a list changes order, and a button that is off while the app saves has it no more. Forgotten too early, the item could no longer give it to anything when it left for good.
+
+**In a window that the reader has left, the focus is told by hand.** The browser moves it there, and says nothing before they are back: of two tabs that closed meanwhile, the second one lost it. Ruled out: waiting for the reader. What closed meanwhile no longer knows where the focus was.
+
+**A `Dialog` that opens is above everything, open lists too.** React Aria makes what is around an open list `inert`, and hides it from screen readers. This can be a dialog that is about to open: it takes both off itself. Ruled out: the mark that React Aria has for what is above the page, `data-react-aria-top-layer`. A click elsewhere in the dialog would no longer close a list that was opened from it. What the components say to screen readers has its other mark, `data-live-announcer`, as what React Aria says.
+
+**Each page is asked what has the focus in it**, not `document`: an app can draw in a frame, or in a shadow root, as a widget does.
+
+**The tests refuse what a browser refuses.** jsdom gives the focus to what is `inert`, closed or hidden, and a test passed while a browser lost it. `tests/setup.ts` now refuses it too. It is still not a browser: whether to have one in the CI remains to be decided.
+
+**A `Tooltip` is around a `Focusable`**, as React Aria shows it for an element of ours. Ruled out: its `Pressable`, there since the first version. It takes Enter and Space for itself, and the `onClick` of the button was never called.
+
+**What the app removes from its own content is up to the app**: a row of a `List`, a card that leaves the board, a button in a `Drawer`, one that a text replaces in a `Notice`. The next row, the title, the button that adds: only the app knows which one makes sense. A button that works stays, with `busy`, and keeps the focus. Ruled out: giving the focus to what holds the content each time, which starts reading it again from the top, when the next Tab goes on from the right place by itself. The browser only forgets that place when the focus was above the page, in a question or in a menu: then, the `Drawer` or the `Dialog` takes it. In the page itself nothing can, and the app gives it to the next row. Chromium also goes on from what was scrolled to since, like a choice of a `Combobox`: the field tells it again as it leaves.
+
+**An `error` never stops a form.** The app has seen the mistake, and decides. `Combobox` and `DateField` told the browser that they were not valid, `Field` did not. `min` and `max` are checked by the `DateField` itself: as long as the app gives no `error`, the browser refuses the form, and the field now says why. Ruled out: the sentence of the browser, in its own language, on a field that is hidden; letting any day through, since the calendar does not offer it.
+
+**`partial` is held by the app, as `checked` is.** The browser clears this state at each click, whatever the app says.
+
+**`onChange` tells a change.** The value that is already there is not one, unless another one was just asked for: an app can take its time, in a transition or on its server, and the last click wins. `onSelect`, on `SideNav`, `WindowBar` or `Horizon`, tells a click: a second one on the current page can go back to its top.
+
+**A number is written in the language of the app, a text as it is.** It holds wherever a component writes a count. The `value` of a page of `SideNav` stays as it is given: a port or a year is a number too. Ruled out: a prop for the format, when `String(year)` does it.
+
+**Six decimals at most, everywhere.** That is what the settings already count with. Ruled out: the three of the browser, which show the same number twice in a row for a small step, and an error rate of 0.0004 as 0; all of them, which show the noise of a sum, 0.30000000000000004.
+
+**A choice that is too long takes two lines in its list.** The field that shows it still cuts it: there, one line is the point.
+
+**The `dark:` of Tailwind follows the same rule as the colors**: the theme that was chosen or, without `data-theme`, the one of the computer. It costs `not-dark:`, which Tailwind cannot make from a rule in two parts. The tokens are still the first choice: `dark:` is for what has none, like a picture.
+
 ## 2026-12-25: no class without a use, and Node 26
 
 **A class that no component writes is not published.** Fourteen of them laid out the pages of an app, a toolbar, two columns, a settings page. Nothing here used, showed or tested them, and a beta is the time to remove them. An app lays out its pages with Tailwind or its own styles. Ruled out: documenting them, which is one more thing to keep right for nobody known; an example for each, for the same reason. `ih-table` and `ih-number` stay: they have no component, but they have an example. So do the values of a prop, like `ih-btn--danger`, whose name is put together in the code.

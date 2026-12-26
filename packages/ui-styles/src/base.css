@@ -83,11 +83,15 @@
   user-select: text;
 }
 
-/* Read by screen readers only. */
+/*
+ * Read by screen readers only. The margin takes back its pixel: at the end of a page as tall as the
+ * window, it would make it scroll.
+ */
 .ih-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
+  margin: -1px;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;

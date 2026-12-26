@@ -1,6 +1,8 @@
 import * as React from 'react'
 
 import { cx } from '../lib/cx'
+import { useReturnFocus } from '../lib/focus'
+import { hasContent } from '../lib/has-content'
 import { toneIcon, type Tone, useToneLabel } from '../lib/tone'
 import { Icon } from './icon'
 
@@ -18,8 +20,9 @@ export interface NoticeProps {
 /** A message in the page: what is happening, then what to do. */
 export function Notice({ tone = 'info', title, action, children }: NoticeProps): React.JSX.Element {
   const toneLabel = useToneLabel()
+  const returnFocus = useReturnFocus()
   return (
-    <div className={cx('ih-notice', `ih-fill-${tone}`)}>
+    <div className={cx('ih-notice', `ih-fill-${tone}`)} {...returnFocus}>
       {/* The message alone: a button is not part of what is read when it appears. */}
       <div className="ih-notice__body" role={tone === 'danger' ? 'alert' : 'status'}>
         <span className={`ih-${tone}`}>
@@ -29,7 +32,16 @@ export function Notice({ tone = 'info', title, action, children }: NoticeProps):
           <strong className={`ih-${tone}`}>{title}</strong> {children}
         </p>
       </div>
-      {action}
+      {hasContent(action) && <Action>{action}</Action>}
+    </div>
+  )
+}
+
+/** The button. Once pressed, it often leaves: with the message, or alone when that says it is done. */
+function Action({ children }: React.PropsWithChildren) {
+  return (
+    <div className="ih-notice__action" {...useReturnFocus()}>
+      {children}
     </div>
   )
 }

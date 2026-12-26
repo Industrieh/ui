@@ -169,7 +169,20 @@ export function tailwind(): string {
 @theme inline {
 ${print([...colors, ...others])}
 }
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));`
+/* As the colors: the theme that was chosen, or else the one of the computer. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media not (prefers-color-scheme: light) {
+    &:where(
+      :root:not([data-theme]),
+      :root:not([data-theme]) :not([data-theme="light"], [data-theme="light"] *)
+    ) {
+      @slot;
+    }
+  }
+}`
 }
 
 /** The colors of HeroUI, by the name of its variable. The same on the web and on mobile. */

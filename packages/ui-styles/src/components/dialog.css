@@ -25,10 +25,11 @@
 }
 /*
  * Where a list, a calendar or a tooltip opens from a dialog. Fixed, it has the whole screen: the
- * dialog, which hides what goes past its edges, does not cut it.
+ * dialog, which hides what goes past its edges, does not cut it. As wide as the page, without height.
  */
 .ih-dialog__above {
   position: fixed;
   top: 0;
+  right: 0;
   left: 0;
 }

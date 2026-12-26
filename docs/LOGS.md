@@ -34,6 +34,59 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 
 ## 2026-12-25
 
+### The whole code, gone through again
+
+- **Request:** analyze the whole code again, correct what is found, and open a pull request.
+- **How:** everything was read again, then used in Chromium in the ways that the examples do not show: every key on every control of the 65 examples, what opens from what opens, what leaves with the button that was pressed, forms sent with an error. Each bug was seen on the untouched code before it was corrected.
+- **Found, and corrected:**
+  - a `Button` in a `Tooltip` answered neither to Enter nor to Space, since the first version. None of those of the site does something, so it did not show;
+  - the focus was lost each time it was on what left the page: a `SaveBar`, a `Notice`, an `EmptyState`, the buttons of a `Launch`, a tab of a `WindowBar` or of `Tabs`, a row of an `Accordion`, the button of a `Notice` or of a `Toast` that leaves alone. When a `Dialog` or a `Drawer` opened from a `Menu`, a `Select`, a `Combobox`, a calendar, or a card that moved meanwhile, was closed. And when a choice in a menu closed what held it, or removed its own row in a `Drawer`, when a `Dialog` asked before an item was removed, or when the reader was in another window meanwhile;
+  - a `Dialog` next to an open list kept what React Aria puts on all that is around the list, `inert`. Opened from a menu, nothing in it had the focus; opened by the app, none of its buttons answered. It takes a `Dialog` in `<body>` itself, as an app made with Next.js can have, or a menu in another dialog. And what the components say to screen readers was not heard while a list was open;
+  - a `Combobox` suggested nothing to a reader who typed in it after a `Dialog`, a `Drawer` or a `Toast` had closed. And when it left the page with the choice made in it, the next Tab started again from the top;
+  - a form could never be sent again once a `Combobox` or a `DateField` showed the `error` of the app. A day typed out of `min` or `max` stopped the form without a word;
+  - a click took `partial` off a `Checkbox` while the app still gave it. A `Checkbox` that is disabled looked like any other;
+  - `Counter`, `Segmented`, `Stats`, `Board` and `Tree` wrote their numbers without the separators of the language. The other components stopped at three decimals: a small step showed the same number twice;
+  - `onChange` was called with the value already there, by `Segmented`, `Tabs`, and the button that puts a `Stepper` back;
+  - a cookie banner made of a `<dialog open>` kept Escape from closing a `Drawer`, and took what is said to screen readers;
+  - the `dark:` classes of Tailwind never applied without `data-theme`;
+  - the list of a field as wide as the window, or a very long choice, went out of the window. What is only read by screen readers made a page scroll by one pixel, and an `Avatar` named " " was empty;
+  - on the home page, the "Undo" of the phone also took back what was changed after it.
+- **Then looked for what was missed, and for what the corrections had broken:** a reader with a fresh eye, another agent, had the change before it was sent. It found thirteen defects, eight of them made by the change:
+  - a card moved from its own "Move" menu lost the focus, the list of a `Combobox` and the text of a `Tooltip` opened by themselves when the focus came back, the last of two quick clicks was ignored, small numbers were rounded, a mark drawn in a chart did not get the focus back, a `Notice` took it from what had it since, a `DateField` stayed invalid for screen readers once the `error` was gone, and what `Suspense` or `Activity` hides kept it;
+  - the others were there before: the button in a `Tooltip` and the very long choice above, and three promises of the change that did not hold everywhere;
+  - the first tests had passed because jsdom gives the focus to what a browser refuses. `tests/setup.ts` now refuses it to what is `inert`, closed or hidden.
+- **Then again:** a second one had what came out of it, and tried 2,164 ways to open and to close. It found nine more defects, seven of them made by the change:
+  - a `Dialog` that the app opens when a field gets the focus could no longer be closed, the reader who typed in a `Drawer` lost the focus when the app changed `inline`, the page jumped to the row or the tab that took the focus, a card gave it to another board drawn by the server, nothing had it in a frame or in a shadow root, the text of a `Tooltip` no longer waited after a `Dialog`, and a count given as a text was gone;
+  - a click on a button in a `Tooltip` now reaches the row around it, which was not said. And a button that the app disables while it saves lost the focus, as before;
+  - correcting them showed one more, that both had missed: the page jumped to a `DateField` that got the focus back.
+- **Then a third time:** a third one found eight, one of them made by the change:
+  - a card that had changed place in its column lost the focus once it went to another one;
+  - four promises did not hold everywhere: a button that is off while the app saves, as soon as something else was drawn meanwhile; two tabs that close one after the other while the reader is in another window; the board, which scrolled to a card that someone else moved; the next tab, worked out from an old list;
+  - three were there before: a `Drawer` that opens while the reader is in another window, the focus in a frame inside a `Drawer`, and a button that a text replaces, in a `Notice` for example. This last one is left to the app, and its page says so.
+- **Then at random:** hundreds of chains of steps in Chromium, where what opens holds what opens, found five more. The answer to a question that removed the button it came from gave the focus to the page behind the `Drawer`, when it was lost before: made by the change. The four others are above, and were there before: "Delete" in the menu of a row, the `Combobox` that leaves with its own choice, the `Dialog` next to an open list, and what was not heard. The fields, held by the app or by themselves, and the lists whose items change while they are used, were tried the same way: nothing more.
+- **Tests:** `focus.test.tsx`, where the focus goes when what has it leaves; `forms.test.tsx`, whether a form leaves and what a field says; `tailwind.test.ts`, the theme compiled by Tailwind itself, which becomes a development dependency of `ui-styles`, at the version of the site; and new cases in the files that were there. 115 of them fail on the code of the day before. They were tried in their turn, by putting 523 small errors in what changed, one at a time, on a copy: they saw 471 of them. The others were looked at: four cases were added for those that count, the rest changes nothing, or a class that the pictures compare.
+- **Checked:** `bun run check`. In Chromium, on the untouched code then on the new one:
+  - the design has not moved: the 65 examples alone and the 42 pages of the site, 390 and 1000px, dark and light, bone and violet. The examples are the same to the pixel, but for the check box that is off, and for a page that no longer has one pixel too many. The pages differ by their corrected texts and example;
+  - each key on each control of the 65 examples: the focus is never lost;
+  - a `Dialog` and a `Drawer` opened from nine places, a button, a menu, a card, a list, and closed in two ways; a `Dialog` that asks before an item leaves, in 144 orders and ways to answer; the list of a field in 45 places of windows of 320, 390 and 820px; the check box that is off, in both themes, with more contrast and in a high contrast theme; `dark:` in the six cases of `data-theme` and of the computer;
+  - 2,646 ways to open and to close what opens, in strict mode or not, with React in an element of the page, then in `<body>` itself; then some 1,900 chains of steps at random. Where the focus went to nobody, the app had taken an item off by itself, or nothing had it before;
+  - the home page with the keyboard: its notice, its toast, the app of its phone;
+  - axe on the 42 pages, in two settings that share nothing: nothing against WCAG 2.2 AA. The advice on landmarks stays, on the same three pages as before.
+- **Checked elsewhere:** the tests of the components with React 19.2.0, the oldest one promised; a new install from the lockfile; the packages as npm would send them, in an empty project, with both ways TypeScript finds modules. An app that only imports `Button` gets the same 2.6 kB once compressed, the whole package weighs 139 kB in place of 136.7.
+- **Seen, and left as it was:**
+  - an item that the app takes off a `List`, a `Tree` or a `Board` takes the focus with it: only the app knows what comes next. So does one that leaves a `Drawer` without a question or a menu: there, the next Tab goes on from the right place;
+  - a `DateField` calls `onChange` again when the same day is picked in its calendar: React Aria does it;
+  - a `DateField` left with a part erased shows it missing, while the app still holds the last whole date: React Aria does it, a date field of the browser would give nothing. Its page now says so. To give `null` instead, or to show the date again, is a choice left to the user;
+  - a `Combobox` shows its first choice once its form is reset, even when the app refuses this change: React Aria does it too;
+  - on a phone, the focus that goes back to a text field opens its keyboard again;
+  - in Chromium, a text field that gets the focus back once a `<dialog>` was closed with the mouse has no caret until something is typed in it. A page without any of our code does the same;
+  - a `Drawer` hidden by `Suspense`, then shown again, does not take the focus back from where it went;
+  - `dark:` also applies in a light part of a dark page. Tailwind cannot tell which of the two is closer;
+  - a button turned off with `disabled` while the app saves loses the focus if a `Dialog` or a `Toast` then opens and closes: nobody knows any more that it had it. `busy` keeps it;
+  - in a `Dialog`, what React Aria says by itself is not heard, like the number of results of a `Combobox`: it says it in the page behind. The page of `Combobox` says so;
+  - a `Drawer` opened from a menu with `flushSync` does not take the focus: it stays on the button of the menu.
+- **Not checked:** Safari, Firefox, a real phone, a screen reader, a real Tauri window.
+
 ### Unused classes removed, Node 26 in the CI
 
 - **Request:** remove the classes that are not used, add Node 26, open the pull request, and merge it once everything is right.

@@ -24,6 +24,7 @@
   border: 1px solid var(--ih-control);
   border-radius: 5px;
   background: var(--ih-well);
+  color: var(--ih-on-action);
   cursor: pointer;
 }
 .ih-check input:is(:checked, :indeterminate) {
@@ -36,7 +37,7 @@
   width: 9px;
   height: 5px;
   margin-top: -3px;
-  border: solid var(--ih-on-action);
+  border: solid currentColor;
   border-width: 0 0 2px 2px;
   transform: rotate(-45deg);
 }
@@ -46,6 +47,18 @@
   height: 2px;
   margin: 0;
   border: 0;
-  background: var(--ih-on-action);
+  background: currentColor;
   transform: none;
+}
+
+/* Off, it keeps its mark, and looks like a field that is off. */
+.ih-check:has(input:disabled) {
+  color: var(--ih-muted);
+  cursor: not-allowed;
+}
+.ih-check input:disabled {
+  border-color: var(--ih-line);
+  background: none;
+  color: inherit;
+  cursor: not-allowed;
 }

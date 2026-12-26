@@ -2,10 +2,10 @@ import * as React from 'react'
 
 import { useAnnounceContent } from '../lib/announce'
 import { cx } from '../lib/cx'
+import { holdsFocus, useReturnFocus } from '../lib/focus'
 import { closeOnEscape } from '../lib/keys'
 import { useLabels } from '../lib/labels'
 import { clamp } from '../lib/number'
-import { useReturnFocus } from '../lib/return-focus'
 import { toneIcon, useToneLabel } from '../lib/tone'
 import { Button } from './button'
 import { Icon } from './icon'
@@ -73,16 +73,7 @@ export function Toast({
       <span ref={message} id={messageId} className="ih-toast__text">
         {children}
       </span>
-      {action && (
-        <Button
-          variant="ghost"
-          size="small"
-          className="ih-toast__action"
-          onClick={() => action.onSelect()}
-        >
-          {action.label}
-        </Button>
-      )}
+      {action && <Action {...action} />}
       <Button
         variant="ghost"
         size="small"
@@ -91,6 +82,21 @@ export function Toast({
         onClick={() => onClose()}
       />
     </div>
+  )
+}
+
+/** Its button. Once pressed, it leaves alone when the toast stays, to say what was put back. */
+function Action({ label, onSelect }: NonNullable<ToastProps['action']>) {
+  return (
+    <Button
+      variant="ghost"
+      size="small"
+      className="ih-toast__action"
+      onClick={() => onSelect()}
+      {...useReturnFocus()}
+    >
+      {label}
+    </Button>
   )
 }
 
@@ -114,7 +120,7 @@ function useTimer(
       timer = setTimeout(() => {
         // A toast often appears when a long task ends, and its reader went elsewhere meanwhile.
         const away = !document.hasFocus()
-        if (away || hovered.current || element.contains(document.activeElement)) start()
+        if (away || hovered.current || holdsFocus(element)) start()
         else onEnd()
       }, time)
     }

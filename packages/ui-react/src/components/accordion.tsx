@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { useKeptFocus } from '../lib/focus'
 import { hasContent } from '../lib/has-content'
 import { useValue } from '../lib/use-value'
 import { Icon } from './icon'
@@ -35,14 +36,23 @@ export function Accordion({
 }: AccordionProps): React.JSX.Element {
   const [openId, setOpenId] = useValue<string | null>(value, defaultValue, onChange)
   const baseId = React.useId()
+  const list = React.useRef<HTMLUListElement>(null)
+  // When a row closes from its own content, its button takes the focus. When it leaves, the next one.
+  const keepFocus = useKeptFocus(
+    items.map((item) => item.id),
+    (id, place) => {
+      const stays = id === openId && items[place]?.id === id
+      return stays ? null : list.current?.children[place]?.querySelector('button')
+    },
+  )
   return (
-    <ul role="list" className="ih-accordion">
+    <ul ref={list} role="list" className="ih-accordion">
       {items.map((item, i) => {
         const open = item.id === openId
         // From its place, not from its own id: a space in it would point to two elements.
         const bodyId = `${baseId}-${i}`
         return (
-          <li key={item.id}>
+          <li key={item.id} {...keepFocus(item.id)}>
             <button
               type="button"
               aria-expanded={open}

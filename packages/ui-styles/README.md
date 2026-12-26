@@ -45,7 +45,7 @@ The two HeroUI themes also exist with each accent: `heroui.violet.css`, `heroui-
 </html>
 ```
 
-`data-theme` is `dark` or `light`. Without it, the page follows the computer.
+`data-theme` is `dark` or `light`. Without it, the page follows the computer, and so do the `dark:` classes of Tailwind.
 
 Every variable starts with `--ih-`, so nothing collides with the ones of your app.
 

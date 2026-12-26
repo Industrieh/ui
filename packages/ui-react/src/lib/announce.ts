@@ -13,6 +13,8 @@ function placeOf(politeness: Politeness): HTMLElement {
   const place = document.createElement('div')
   place.className = 'ih-hidden'
   place.setAttribute('aria-live', politeness)
+  // While a list is open, React Aria hides the rest of the page from screen readers, but not this.
+  place.dataset['liveAnnouncer'] = 'true'
   places.set(politeness, place)
   return place
 }
