@@ -57,7 +57,7 @@ const THEME = `@import 'tailwindcss';
 const SHIPPED_THEME = `@import 'tailwindcss';
 @import '@industrieh/ui-react/styles.css';
 @import '@industrieh/ui-styles/tailwind.css';
-@import '@industrieh/ui-styles/themes/blade-runner-2042.css';`
+@import '@industrieh/ui-styles/themes/glass.css';`
 
 const THEME_FILE = `@theme {
   /* The light theme, then the dark one. */
@@ -149,9 +149,9 @@ export function Start({ section }: { section?: string }) {
           shows it on an app.
         </p>
         <p className="max-w-[70ch] text-muted">
-          One theme is ready to import, Blade Runner 2042: a city in the rain when it is dark, a
-          farm under a gray sky when it is light. The{' '}
-          <a href={href({ page: 'theme' })}>theme editor</a> shows it, in “Start from”.
+          Two themes are ready to import: Glass, clear panels on a soft light, and Blade Runner
+          2042, a city in the rain or a farm under a gray sky. The{' '}
+          <a href={href({ page: 'theme' })}>theme editor</a> shows them, in “Start from”.
         </p>
         <Code title="app.css" code={SHIPPED_THEME} />
       </Part>

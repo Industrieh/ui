@@ -14,7 +14,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | `ui-native`             | Not started, only its theme exists       |
 | claude.ai               | Built from here, sent with each change   |
 | Accessibility           | WCAG 2.2 AA, but no screen reader yet    |
-| Themes                  | One file, its editor, and one to import  |
+| Themes                  | One file, its editor, and two to import  |
 | Orbit                   | Mockups done, code not changed yet       |
 | Other apps              | Not started                              |
 
@@ -38,7 +38,6 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
 - [ ] On a window wider than 1800px, line `AppBar` up with a `wide` `Page`: the bar goes to the edges, the page does not.
 - [ ] Before the next release, settle the name of the theme Blade Runner 2042: it is close to the one of a film, and a published name is hard to change.
-- [ ] Decide whether to ship other themes, "glass" for example. Each one in its own pull request.
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
 
 ## 2026-12-26
@@ -67,6 +66,23 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - **What starmap wrote on its side**, and could take from here: `CodeBlock`, `Prose` with a title between 24 and 56px, `TableOfContents`, `PropsTable`, `Callout`, `Steps`, `Pager`, `Footer`, `ThemeSwitch`, `SideNav` on a phone, `Link`, which exists and is not exported, `Preview`, and `CommandPalette`, that nobody has yet. The icons `play`, `github`, `link`, `menu`, `book` and `arrow-left`. The user approved [an order and three choices](decisions.md#2026-12-26-the-components-for-a-site-of-docs-and-their-order). Nothing is written yet.
 - **claude.ai:** updated in two times. The first one, built before the theme Blade Runner 2042 was in this copy, put the former rules on themes back in its README for a minute and a half. Built again on top of `main` and sent: the 18 files that changed were read again there, the same as the ones built here. The previews of seven components were run in both themes, and four looked at. Its real page was not opened.
 - **Not checked:** Safari, Firefox, a real phone, a screen reader, and what opens in the theme Blade Runner 2042, merged after the pictures were taken.
+
+### Glass, a theme to import
+
+- **Request:** a very clean and elegant glass, three proposals to choose from. Then the panels of the first one, without its background, "much too visible", on a light like the one of the third, without its line, which got in the way of reading. Then a pull request, merged once the tests pass.
+- **Done:**
+  - `@industrieh/ui-styles/themes/glass.css`, one file to import. The default theme does not move;
+  - Glass in "Start from", in the Quick tab of the editor;
+  - the page Start, the READMEs and a changeset;
+  - why it is made this way is in [the decisions](decisions.md#2026-12-26-glass-a-second-theme-to-import).
+- **Checked:**
+  - in Chrome, a small app built by Vite with the packages and this theme: the 83 variables of the components are the same as in the preview of the editor, dark and light;
+  - in the editor: the theme chosen, changed, undone, kept after a reload, back to the default one. Checks finds nothing to say;
+  - a menu, a drawer and a dialog opened over it, dark and light;
+  - the background alone at 1920px: two pixels next to each other are never more than 4 apart, out of 255. The horizon that was turned down had 32;
+  - format, lint, types and tests: 75 in `tests/`, 3,303 in `ui-styles`, 1,135 in `ui-react`.
+- **Not checked:** Safari, Firefox, a real phone, a screen reader.
+- **claude.ai:** nothing to send, the command says it is up to date.
 
 ### Blade Runner 2042, a theme to import
 

@@ -2,6 +2,7 @@ import { readTheme, type Values } from './values'
 
 /** The themes that an app can import, next to the default one. */
 import bladeRunner from '../../../../packages/ui-styles/themes/blade-runner-2042.css?raw'
+import glass from '../../../../packages/ui-styles/themes/glass.css?raw'
 
 export interface ShippedTheme {
   label: string
@@ -11,6 +12,7 @@ export interface ShippedTheme {
 /** The default theme changes nothing. */
 export const SHIPPED: ShippedTheme[] = [
   { label: 'Default', values: {} },
+  { label: 'Glass', values: readTheme(glass).values },
   { label: 'Blade Runner 2042', values: readTheme(bladeRunner).values },
 ]
 

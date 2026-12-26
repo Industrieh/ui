@@ -40,6 +40,16 @@ From what starmap met with `0.1.0-beta.3`.
 
 **The page says dark or light before its styles are there**, with `color-scheme` in `index.html`. A color there would be one more copy of a token.
 
+## 2026-12-26: Glass, a second theme to import
+
+The user asked for a very clean glass, saw three proposals, and chose the panels of the first one on a light like the one of the third. `themes/glass.css`, shipped as [Blade Runner 2042](#2026-12-26-blade-runner-2042-the-first-theme-next-to-the-default-one) is.
+
+**Nothing sharp behind a panel.** A box lets the page through and does not blur it, since a blur there breaks a `Drawer` opened from a box. So any line of the background crosses the text. The background is only made of lights that go out slowly. The user turned down the two proposals that had one: the ray of a prism, "much too visible", and a line of horizon, which got in the way of reading.
+
+**What makes the glass is the edge, not the background**: a bright line at the top of each box, a thin rim inside, a shadow far below. No color of its own: the main button is black in light and white in dark, and the states keep theirs.
+
+**Turned down by the user**: the ray of light split by a prism, the horizon with a line. Not kept: panels of cobalt blue, and smoked panels darker than the page.
+
 ## 2026-12-26: Blade Runner 2042, the first theme next to the default one
 
 The user tried several themes, chose this one, and asked to make it official. It replaces "only the default theme is shipped" and "no theme to pick" in the editor, both of the same day.
