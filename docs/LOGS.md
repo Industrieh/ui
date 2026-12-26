@@ -32,6 +32,23 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Go through the site with a screen reader, VoiceOver and NVDA, then in Safari and in Firefox.
 - [ ] Decide whether the checks made in a browser (focus, contrast, size of the targets) join the CI: it means Playwright as a dependency.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
+- [ ] Give starmap the same `.gitattributes`: it probably has the same CRLF on Windows.
+
+## 2026-12-26
+
+### The design system builds on Windows, and the notes of `0.1.0-beta.3`
+
+- **Request:** write the text of the GitHub release `v0.1.0-beta.3`; then, `bun run design-system` failing on Windows, look at why; then send the design system to claude.ai; then settle the CRLF and open a pull request.
+- **The notes of the release:** written from the changelogs, in the form of the two betas before, with a "Before you update" section, since this one changes behaviors. Given to the user, not published: the release is theirs. npm still has `latest` on `0.1.0-beta.0`, so the `@beta` of the install line still holds.
+- **Found:** `build.ts` and `preview.ts` wrote the absolute path of a file in an `import '...'` given to `Bun.build`. On Windows, `C:\Users\...\ui` holds `\u`, read as an escape: "Syntax Error". The first error the user saw, "The packages do not build", was only `bun install` not run yet.
+- **Corrected:** `importOf()` in `apps/web/scripts/design-system/scripts.ts` quotes the path, with forward slashes, and both files use it. Not seen by the apps: no changeset.
+- **Checked:** `bun run design-system` now goes to its normal next step, the index of claude.ai to read. `bun run lint`, `bun run typecheck` and `bun test ./tests` run on Windows: lint and types pass, one test fails, `the colors of the code never change the code`, on the CRLF of the checkout. `fmt:check` refuses 344 unchanged files, for the same reason. Not run on Linux or macOS, where the CI runs.
+- **Also found:** `record.ts` wrote the paths of the fingerprint with the `\` of Windows, which gives another hash and another order than on Linux and macOS. They now have forward slashes.
+- **The design system on claude.ai:** built from a temporary worktree checked out with LF and these changes applied, so that what is sent is what git holds: from the CRLF checkout, the SVGs of `brand/` looked changed and the fingerprint would have been wrong for everyone else. The 14 pictures were not uploaded again: their LF sha256 is the `source_sha256` of the uploads already there, and `.design-system/uploads.json` was written again from `list_assets`. Then sent, the 115 files, `mode: "replace"`, and `--synced`: inputs `5db71c9e6bd959de`, from `5dd5f06`.
+- **What changed on claude.ai:** little. The components, their pages and the bundle of beta 3 were already there, sent from the branch of #16 (`b442a06`): `bundle.js` and every preview have the same sha256 as before. Only `README.md` and `method.md` (their links now point to `5dd5f06`), `tokens.json` (`meta.ref`, `meta.synced`) and the index (`lastChange`) changed. The recorded fingerprint had moved mostly with the version in `packages/ui-react/package.json`.
+- **Looked at:** the sha256 of the files on claude.ai against those built; the previews of `Button`, `Segmented`, `Stats` and `Tier` in headless Chrome, dark and light, with the bundle and React loaded as claude.ai does: they draw, with the outline of `Segmented` and the dots of `Tier`. Not looked at in the page of claude.ai itself.
+- **The CRLF:** a `.gitattributes` asks for LF on disk for every text file, whatever `core.autocrlf` says ([decision](decisions.md#2026-12-26-lf-everywhere-on-windows-too)). Git already held every file with LF: `git add --renormalize .` changed none. The checkout of the user was then written again with LF.
+- **Not done:** the same `.gitattributes` in starmap, in "To do".
 
 ## 2026-12-25
 

@@ -26,7 +26,7 @@ import { PROJECT, ROOT, WEB, WORK, write } from './paths'
 import { type PictureGroup, readPictures, UPLOADS } from './pictures'
 import { previewOf } from './preview'
 import { INPUTS, isBehind, recordSync } from './record'
-import { classicScript, NAMESPACE, REACT } from './scripts'
+import { classicScript, importOf, NAMESPACE, REACT } from './scripts'
 import { brandBook, componentReadme, PICTURE_NOTES, repositoryDoc } from './texts'
 
 /** The index as claude.ai has it: some of what it holds is only there. */
@@ -119,8 +119,8 @@ window.ReactDOM = { ...DOM, ...Client }
 async function writeBundle(components: ComponentDoc[]): Promise<void> {
   const src = join(ROOT, 'packages/ui-react/src')
   const code = await classicScript(
-    `import * as Web from '${src}/index.ts'
-import * as Desktop from '${src}/desktop.ts'
+    `import * as Web from ${importOf(join(src, 'index.ts'))}
+import * as Desktop from ${importOf(join(src, 'desktop.ts'))}
 window.${NAMESPACE} = { ...Web, ...Desktop }
 `,
     REACT,
