@@ -21,17 +21,13 @@ test('a color written in full is found, and a token is not', () => {
     expect(value).not.toMatch(COLOR)
 })
 
-test('the styles write no color in full, except shadows and what is behind a dialog', () => {
+test('the styles write no color in full', () => {
   const written = readRules(componentsCss()).flatMap((rule) =>
     rule.declarations
       .filter(([, value]) => COLOR.test(value))
       .map(([property]) => `${rule.selector} ${property}`),
   )
-  expect(written.toSorted()).toEqual([
-    '.ih-dialog::backdrop background',
-    '.ih-drawer box-shadow',
-    ':root --ih-shadow',
-  ])
+  expect(written).toEqual([])
 })
 
 test('the components write none', () => {

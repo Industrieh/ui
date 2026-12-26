@@ -6,6 +6,7 @@
   border: 1px solid var(--ih-line);
   border-radius: var(--ih-radius-block);
   background: var(--ih-block);
+  box-shadow: var(--ih-shadow-block);
 }
 .ih-box__head {
   display: flex;
@@ -79,8 +80,10 @@
   border-radius: calc(var(--ih-radius-block) - 1px);
 }
 
-/* `screen`: a figure at the top, a drawing at the bottom. */
+/* `screen`: a figure at the top, a drawing at the bottom. What it holds sits on its background. */
 .ih-screen {
+  --ih-block: var(--ih-screen);
+
   display: flex;
   flex-direction: column;
 }

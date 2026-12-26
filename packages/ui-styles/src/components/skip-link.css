@@ -5,7 +5,7 @@
   z-index: 40;
   top: 8px;
   left: 12px;
-  box-shadow: var(--ih-shadow);
+  box-shadow: var(--ih-shadow-above);
 }
 .ih-skip:not(:focus) {
   clip-path: inset(50%);

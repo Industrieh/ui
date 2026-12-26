@@ -22,6 +22,7 @@ Keep `@beta` while the versions are betas: without it, npm gives the first one a
 | ------------------------------------------ | ----------------------------------------------------------------------------- |
 | `@industrieh/ui-styles/styles.css`         | Everything: variables, font and the `ih-…` component classes                  |
 | `@industrieh/ui-styles/tailwind.css`       | The Tailwind 4 theme: `bg-block`, `text-muted`, `border-line`                 |
+| `@industrieh/ui-styles/theme.css`          | The default theme, in one file: the one to copy to make another               |
 | `@industrieh/ui-styles/accents/violet.css` | Another accent color, for one app: `violet`, `blue`, `teal`, `orchid`, `rose` |
 | `@industrieh/ui-styles/heroui.css`         | The colors, for an app on HeroUI web                                          |
 | `@industrieh/ui-styles/heroui-native.css`  | The colors, for a mobile app on HeroUI Native                                 |
@@ -47,7 +48,18 @@ The two HeroUI themes also exist with each accent: `heroui.violet.css`, `heroui-
 
 `data-theme` is `dark` or `light`. Without it, the page follows the computer, and so do the `dark:` classes of Tailwind.
 
-Every variable starts with `--ih-`, so nothing collides with the ones of your app.
+To change the look, paste a theme in your app and import it too. It is one file, in plain Tailwind 4, and `theme.css` is the default one, whole:
+
+```css
+@theme {
+  --color-ground: light-dark(#f4f1ea, #14110f); /* the light theme, then the dark one */
+  --radius-block: 6px;
+}
+```
+
+[How a theme works](https://github.com/Industrieh/ui#an-app-with-its-own-theme).
+
+Every variable of the components starts with `--ih-`, so nothing collides with the ones of your app.
 
 ## Going further
 

@@ -2,10 +2,13 @@ import { Box, Icon, type IconName, icons } from '@industrieh/ui-react'
 import tokens from '@industrieh/ui-styles/tokens.json'
 import type { ReactNode } from 'react'
 
+import { Code } from '../site/code'
 import { source } from '../site/links'
 import { useSection } from '../site/navigation'
 import { Part } from '../site/part'
 import { rich } from '../site/rich'
+
+import themeFile from '@industrieh/ui-styles/theme.css?raw'
 
 interface Token {
   name: string
@@ -72,7 +75,7 @@ export function Foundations({ section }: { section?: string }) {
           Every value below comes from{' '}
           <a href={source('packages/ui-styles/tokens.json')}>tokens.json</a>
           {rich(
-            ', the only source of colors, sizes and radii. In CSS, all but the texts are variables: `var(--ih-block)`. With Tailwind, the colors and the radii are classes: `bg-block`, `rounded-control`.',
+            ', the only source of colors, sizes, radii and shadows. In CSS, all but the texts are variables: `var(--ih-block)`. With Tailwind, what a theme can change is a class: `bg-block`, `rounded-control`, `shadow-above`.',
           )}
         </p>
       </div>
@@ -95,6 +98,14 @@ export function Foundations({ section }: { section?: string }) {
 
       <Part id="radius" title="Radius" intro="The smaller the item, the smaller the radius.">
         <Measures list={tokens.radius.tokens} kind="radius" />
+      </Part>
+
+      <Part
+        id="shadow"
+        title="Shadows and effects"
+        intro="Only what opens above the page has a shadow. The others are there for a theme: here, they do nothing."
+      >
+        <Measures list={[...tokens.shadow.tokens, ...tokens.effect.tokens]} />
       </Part>
 
       <Part id="space" title="Space" intro="16px between two boxes and inside a box.">
@@ -123,6 +134,14 @@ export function Foundations({ section }: { section?: string }) {
         intro="The components follow WCAG 2.2, level AA. What each one does for the keyboard and for screen readers is on its page."
       >
         <Accessibility />
+      </Part>
+
+      <Part
+        id="theme"
+        title="The default theme"
+        intro="Everything a theme can change, with the values of this page. Copy it in the `theme.css` of your app, change what you want and import it after the styles. The spaces, the sizes and the motion are not in it: they are the same in every theme."
+      >
+        <Code title="theme.css" code={themeFile} />
       </Part>
     </div>
   )

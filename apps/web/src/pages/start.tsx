@@ -3,6 +3,7 @@ import { Code } from '../site/code'
 import { Install } from '../site/install'
 import { source } from '../site/links'
 import { Part } from '../site/part'
+import { href } from '../site/route'
 
 const STYLES = `@import 'tailwindcss';
 @import '@industrieh/ui-react/styles.css';
@@ -46,6 +47,19 @@ export function App() {
 
 const ACCENT = `@import '@industrieh/ui-react/styles.css';
 @import '@industrieh/ui-styles/accents/violet.css';`
+
+const THEME = `@import 'tailwindcss';
+@import '@industrieh/ui-react/styles.css';
+@import '@industrieh/ui-styles/tailwind.css';
+@import './theme.css';`
+
+const THEME_FILE = `@theme {
+  /* The light theme, then the dark one. */
+  --color-ground: light-dark(#f4f1ea, #14110f);
+  --color-block: light-dark(#fffdf8, #1f1b18);
+  --radius-block: 6px;
+  --shadow-block: 0 2px 8px rgb(0 0 0 / 0.12);
+}`
 
 /** violet, blue, teal, orchid or rose */
 const ACCENT_NAMES = new Intl.ListFormat('en-GB', { type: 'disjunction' }).format(ACCENTS)
@@ -110,6 +124,21 @@ export function Start() {
         intro={`It replaces bone for the main button and what is chosen: ${ACCENT_NAMES}. Import one after the styles. The colors of the states never change.`}
       >
         <Code title="app.css" code={ACCENT} />
+      </Part>
+
+      <Part
+        title="A theme of your own"
+        intro="A theme is one file, in plain Tailwind 4: colors, radii, shadows, fonts. Paste it in `theme.css`, next to your styles, and import it. To change theme, replace the file."
+      >
+        <Code title="app.css" code={THEME} />
+        <Code title="theme.css" code={THEME_FILE} />
+        <p className="max-w-[70ch] text-muted">
+          Each name is also a class: <code className="font-mono text-sm">--color-block</code> is{' '}
+          <code className="font-mono text-sm">bg-block</code>. What a theme leaves out keeps its
+          default value, and the list is closed: it is in{' '}
+          <a href={href({ page: 'foundations', section: 'theme' })}>the default theme</a>, ready to
+          copy.
+        </p>
       </Part>
 
       <Part

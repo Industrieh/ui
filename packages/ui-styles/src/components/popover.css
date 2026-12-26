@@ -7,8 +7,10 @@
   border: 1px solid var(--ih-button-line);
   border-radius: var(--ih-radius-notice);
   outline: 0;
-  background: var(--ih-block);
-  box-shadow: var(--ih-shadow);
+  background: var(--ih-above);
+  box-shadow: var(--ih-shadow-above);
+  -webkit-backdrop-filter: var(--ih-blur-above);
+  backdrop-filter: var(--ih-blur-above);
   transition: opacity var(--ih-fast);
 }
 .ih-pop:is([data-entering], [data-exiting]) {

@@ -2,13 +2,21 @@
  * Builds `dist/` from `tokens.json`, `accents.json` and `src/`.
  *
  * Colors are written once, in `tokens.json`. Everything else comes from it: the
- * CSS variables, the Tailwind theme and the HeroUI themes.
+ * CSS variables, the theme file, the Tailwind classes and the HeroUI themes.
  */
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { componentsCss } from './components.ts'
-import { accentCss, accents, heroui, herouiNative, tailwind, tokensCss } from './themes.ts'
+import {
+  accentCss,
+  accents,
+  heroui,
+  herouiNative,
+  tailwind,
+  themeFile,
+  tokensCss,
+} from './themes.ts'
 
 const root = join(import.meta.dirname, '..')
 const dist = join(root, 'dist')
@@ -29,6 +37,7 @@ write(
   '@layer theme, base, components, utilities;\n@import "./tokens.css";\n@import "./components.css";',
 )
 write('tailwind.css', tailwind())
+write('theme.css', themeFile())
 write('heroui.css', heroui())
 write('heroui-native.css', herouiNative())
 for (const name of Object.keys(accents)) {

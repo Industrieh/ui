@@ -22,7 +22,7 @@
   height: 18px;
   margin: 0;
   border: 1px solid var(--ih-control);
-  border-radius: 5px;
+  border-radius: min(5px, var(--ih-radius-inner));
   background: var(--ih-well);
   color: var(--ih-on-action);
   cursor: pointer;

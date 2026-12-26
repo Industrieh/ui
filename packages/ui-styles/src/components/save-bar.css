@@ -11,8 +11,10 @@
   padding: 9px 9px 9px 16px;
   border: 1px solid var(--ih-button-line);
   border-radius: var(--ih-radius-notice);
-  background: var(--ih-button);
-  box-shadow: var(--ih-shadow);
+  background: var(--ih-toast);
+  box-shadow: var(--ih-shadow-above);
+  -webkit-backdrop-filter: var(--ih-blur-above);
+  backdrop-filter: var(--ih-blur-above);
 }
 .ih-savebar > span {
   flex: 1 1 160px;

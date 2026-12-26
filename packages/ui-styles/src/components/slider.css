@@ -30,7 +30,7 @@
 
 .ih-slider input::-webkit-slider-runnable-track {
   height: 6px;
-  border-radius: 3px;
+  border-radius: min(3px, var(--ih-radius-inner));
   background:
     linear-gradient(90deg, var(--ih-accent) var(--ih-filled), transparent var(--ih-filled)),
     linear-gradient(90deg, transparent var(--ih-filled), var(--ih-control) var(--ih-filled))
@@ -42,13 +42,13 @@
   height: 20px;
   margin-top: -7px;
   border: 1px solid var(--ih-control);
-  border-radius: 10px;
+  border-radius: var(--ih-radius-round);
   background: var(--ih-switch-knob);
 }
 
 .ih-slider input::-moz-range-track {
   height: 6px;
-  border-radius: 3px;
+  border-radius: min(3px, var(--ih-radius-inner));
   background: linear-gradient(
       90deg,
       transparent var(--ih-filled),
@@ -58,14 +58,14 @@
 }
 .ih-slider input::-moz-range-progress {
   height: 6px;
-  border-radius: 3px;
+  border-radius: min(3px, var(--ih-radius-inner));
   background: var(--ih-accent);
 }
 .ih-slider input::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border: 1px solid var(--ih-control);
-  border-radius: 10px;
+  border-radius: var(--ih-radius-round);
   background: var(--ih-switch-knob);
 }
 

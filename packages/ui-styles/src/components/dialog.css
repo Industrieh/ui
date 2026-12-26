@@ -1,9 +1,13 @@
-/* Dialog: a Box above the page. Never taller than the screen: its text scrolls, its buttons stay. */
+/*
+ * Dialog: a Box above the page. Never taller than the screen: its text scrolls, its buttons stay. No
+ * blur here: it would cut the list of a Select at the edge of the dialog.
+ */
 
 .ih-dialog {
   width: min(480px, calc(100vw - 24px));
   max-height: calc(100dvh - 24px);
   padding: 0;
+  background: var(--ih-dialog);
 }
 .ih-dialog[open] {
   display: flex;
@@ -21,7 +25,7 @@
   margin: auto;
 }
 .ih-dialog::backdrop {
-  background: rgb(6 8 10 / 0.6);
+  background: var(--ih-backdrop);
 }
 /*
  * Where a list, a calendar or a tooltip opens from a dialog. Fixed, it has the whole screen: the

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { componentsCss, readRules } from '../scripts/components.ts'
+import { readRules } from '../scripts/components.ts'
 import {
   accentCss,
   accents,
@@ -20,6 +20,12 @@ const ACCENTS = [undefined, ...Object.keys(accents)]
 /** The contrast between two colors of a palette, by name. */
 const between = (colors: Palette, a: string, b: string) =>
   contrast(colorIn(colors, a), colorIn(colors, b))
+
+/** The backgrounds that a text is written on. */
+const GROUNDS =
+  'ground bar window block head well hover button button-hover selected above dialog toast tooltip'.split(
+    ' ',
+  )
 
 const pairs = (fronts: string[], grounds: string[]) =>
   fronts.flatMap((front) => grounds.map((ground) => [front, ground] as const))
@@ -57,10 +63,7 @@ describe.each([
 
     // Text: every color of words, on every background it is written on.
     test.each([
-      ...pairs(
-        ['ink', 'muted', 'ok', 'warn', 'danger'],
-        ['ground', 'bar', 'block', 'head', 'well', 'hover', 'button', 'button-hover', 'selected'],
-      ),
+      ...pairs(['ink', 'muted', 'ok', 'warn', 'danger'], GROUNDS),
       ...['ok', 'warn', 'danger'].flatMap((state) => pairs(['ink', state], [`${state}-ground`])),
       ...pairs(['accent'], ['bar', 'block', 'head']),
       ...pairs(['on-action'], ['action', 'action-hover']),
@@ -73,9 +76,9 @@ describe.each([
     // The rest: what must be seen to use a control or to read a bar.
     test.each([
       // The outline of a field, a switch, a check box, a segment that is on.
-      ...pairs(['control'], ['ground', 'block', 'head', 'well', 'button']),
+      ...pairs(['control'], ['ground', 'block', 'head', 'well', 'button', 'above', 'dialog']),
       // What is on, and its mark.
-      ...pairs(['action'], ['ground', 'block']),
+      ...pairs(['action'], ['ground', 'block', 'above', 'dialog']),
       ...pairs(['on-action'], ['action']),
       ...pairs(['switch-knob'], ['switch-off']),
       // The parts of a Progress and its limit, the days of HealthBars.
@@ -104,14 +107,15 @@ describe.each([
 test.each(ACCENTS)('a screen is readable, accent %s', (accent) => {
   const colors = palette('dark', accent)
   for (const text of ['ink', 'muted', 'accent'])
-    expect(between(colors, text, 'land')).toBeGreaterThanOrEqual(4.5)
+    for (const ground of ['land', 'screen'])
+      expect(between(colors, text, ground)).toBeGreaterThanOrEqual(4.5)
   for (const mark of ['ray', 'ray-tip', 'accent'])
-    expect(between(colors, mark, 'block')).toBeGreaterThanOrEqual(3)
+    expect(between(colors, mark, 'screen')).toBeGreaterThanOrEqual(3)
 })
 
 // With more contrast, a counter and an avatar lose their background for an outline.
 test.each(THEMES)('a counter is readable, %s', (theme) => {
-  expect(between(palette(theme), 'ink', 'line')).toBeGreaterThanOrEqual(4.5)
+  expect(between(palette(theme), 'ink', 'counter')).toBeGreaterThanOrEqual(4.5)
 })
 
 test.each(THEMES)('more contrast, %s: every line is seen, and no text is gray', (theme) => {
@@ -125,7 +129,8 @@ test('a high contrast theme decides every color, except the ones that carry a me
   const forced = wish('forced-colors: active')
   const system = new Set(['Canvas', 'CanvasText', 'Highlight', 'HighlightText', 'GrayText'])
   expect([...forced.values()].filter((value) => !system.has(value))).toEqual([])
-  const meaning = /^((on-)?(ok|warn|danger)(-|$)|identity-|code-|logo-eye$)/
+  // The system keeps the transparency of what is behind a dialog, and picks its color.
+  const meaning = /^((on-)?(ok|warn|danger)(-|$)|identity-|code-|logo-eye$|backdrop$)/
   const left = Object.keys(palette('dark')).filter((name) => !forced.has(name))
   expect(left.filter((name) => !meaning.test(name))).toEqual([])
 })
@@ -142,8 +147,8 @@ test('the HeroUI theme of an app keeps its accent', () => {
 })
 
 test('HeroUI and our components cast the same shadow', () => {
-  const root = readRules(componentsCss()).find(({ selector }) => selector === ':root')
-  const shadow = new Map(root?.declarations).get('--ih-shadow')
+  const root = readRules(tokensCss()).find(({ selector }) => selector === ':where(:root)')
+  const shadow = new Map(root?.declarations).get('--ih-shadow-above')
   expect(shadow).toBeDefined()
   for (const theme of THEMES) expect(herouiColors(theme)['overlay-shadow']).toBe(shadow)
 })
@@ -170,7 +175,7 @@ describe.each(THEMES)('identity colors, %s theme', (theme) => {
 
   test.each(IDENTITY)('%s is seen on the page, in a box and on a screen', (name) => {
     // A screen is always dark.
-    const grounds = theme === 'dark' ? ['ground', 'block', 'land'] : ['ground', 'block']
+    const grounds = theme === 'dark' ? ['ground', 'block', 'screen', 'land'] : ['ground', 'block']
     for (const ground of grounds) expect(between(colors, name, ground)).toBeGreaterThanOrEqual(3)
   })
 

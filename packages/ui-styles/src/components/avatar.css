@@ -6,8 +6,8 @@
   flex: none;
   width: 26px;
   height: 26px;
-  border-radius: 13px;
-  background: var(--ih-line);
+  border-radius: var(--ih-radius-round);
+  background: var(--ih-counter);
   color: var(--ih-ink);
   font-size: 13px;
   line-height: 1;

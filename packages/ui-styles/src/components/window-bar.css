@@ -6,7 +6,9 @@
   flex-direction: column;
   height: 100vh;
   overflow: hidden;
-  background: var(--ih-ground);
+  background-color: var(--ih-ground);
+  background-image: var(--ih-background-image-page);
+  background-attachment: fixed;
 }
 .ih-window > .ih-page {
   flex: 1;
@@ -23,7 +25,7 @@
   height: var(--ih-window-bar);
   padding: 0 10px 0 16px;
   border-bottom: 1px solid var(--ih-line);
-  background: var(--ih-ground);
+  background: var(--ih-window);
   color: var(--ih-ink);
   font: 400 14px/1.45 var(--ih-font-sans);
   user-select: none;
@@ -129,7 +131,7 @@
   min-height: 24px;
   margin-right: 3px;
   padding: 0;
-  border-radius: 6px;
+  border-radius: min(6px, var(--ih-radius-inner));
   opacity: 0;
   pointer-events: none;
 }
