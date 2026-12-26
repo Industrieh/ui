@@ -115,13 +115,18 @@ window.ReactDOM = { ...DOM, ...Client }
   ]
 }
 
+/** The types of an entry of `ui-react`, as an app gets them. */
+const typesOf = (entry: string): string =>
+  readFileSync(join(ROOT, 'packages/ui-react/dist', `${entry}.d.ts`), 'utf8')
+
 /** Every component in one script, with its style and its types. */
 async function writeBundle(components: ComponentDoc[]): Promise<void> {
   const src = join(ROOT, 'packages/ui-react/src')
   const code = await classicScript(
     `import * as Web from ${importOf(join(src, 'index.ts'))}
 import * as Desktop from ${importOf(join(src, 'desktop.ts'))}
-window.${NAMESPACE} = { ...Web, ...Desktop }
+import * as Docs from ${importOf(join(src, 'docs.ts'))}
+window.${NAMESPACE} = { ...Web, ...Desktop, ...Docs }
 `,
     REACT,
   )
@@ -134,15 +139,11 @@ window.${NAMESPACE} = { ...Web, ...Desktop }
   write('components/bundle.js', `/* @ds-bundle: ${JSON.stringify(header)} */\n${code}`)
   write('components/bundle.css', await bundleCss())
 
-  const [types, desktopTypes] = ['index', 'desktop'].map((entry) =>
-    readFileSync(join(ROOT, 'packages/ui-react/dist', `${entry}.d.ts`), 'utf8'),
+  const others = ['desktop', 'docs'].map(
+    (entry) =>
+      `// From @industrieh/ui-react/${entry}\n${typesOf(entry).replace(/^import .*\n/gm, '')}`,
   )
-  write(
-    'components/index.d.ts',
-    `${types}
-// From @industrieh/ui-react/desktop
-${desktopTypes?.replace(/^import .*\n/gm, '')}`,
-  )
+  write('components/index.d.ts', [typesOf('index'), ...others].join('\n'))
 }
 
 /** One stylesheet, with the fonts inside: it works wherever it is loaded from. */

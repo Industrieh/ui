@@ -1,4 +1,7 @@
-/** Web components. The desktop-only ones are in `@industrieh/ui-react/desktop`. */
+/**
+ * Web components. The ones of a desktop window are in `@industrieh/ui-react/desktop`, the ones of a page
+ * to read in `@industrieh/ui-react/docs`.
+ */
 export * from './components/accordion'
 export * from './components/app-bar'
 export * from './components/avatar'
@@ -21,6 +24,7 @@ export * from './components/horizon'
 export * from './components/icon'
 export * from './components/identity'
 export * from './components/kbd'
+export * from './components/link'
 export * from './components/list'
 export * from './components/logo'
 export * from './components/menu'

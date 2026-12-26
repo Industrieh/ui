@@ -39,6 +39,10 @@
       "types": "./dist/desktop.d.ts",
       "default": "./dist/desktop.js"
     },
+    "./docs": {
+      "types": "./dist/docs.d.ts",
+      "default": "./dist/docs.js"
+    },
     "./styles.css": "./styles.css"
   },
   "publishConfig": {
@@ -52,7 +56,8 @@
   "dependencies": {
     "@industrieh/ui-styles": "workspace:^",
     "@internationalized/date": "^3.12.4",
-    "react-aria-components": "^1.23.0"
+    "react-aria-components": "^1.23.0",
+    "sugar-high": "^2.7.1"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.3",

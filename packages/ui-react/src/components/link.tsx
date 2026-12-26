@@ -1,22 +1,14 @@
 import * as React from 'react'
 
-type Navigate = (path: string) => void
+import { NavigateContext, routeOf } from '../lib/navigate'
 
-/** How the app changes pages by itself, when it has a client router. Given by `UiProvider`. */
-export const NavigateContext: React.Context<Navigate | undefined> = React.createContext<
-  Navigate | undefined
->(undefined)
+export interface LinkProps extends Omit<React.ComponentProps<'a'>, 'href'> {
+  /** Where it leads: a page of the app, another site, or a place in the page. */
+  href: string
+}
 
-/**
- * Internal: every link of the components. With a client router, the page changes without being loaded
- * again.
- */
-export function Link({
-  href,
-  onClick,
-  children,
-  ...rest
-}: React.ComponentProps<'a'>): React.JSX.Element {
+/** A link in a text. With a client router, the page changes without being loaded again. */
+export function Link({ href, onClick, children, ...rest }: LinkProps): React.JSX.Element {
   const navigate = React.useContext(NavigateContext)
   const follow = (e: React.MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e)
@@ -46,18 +38,4 @@ const opensElsewhere = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.shiftKey ||
     e.altKey
   )
-}
-
-/**
- * The page that an address leads to, as the router of the app knows it: without its site. Nothing for
- * another site, or for a place in the page that is shown: the browser goes there.
- */
-export const routeOf = (href: string): string | undefined => {
-  const link = document.createElement('a')
-  link.href = href
-  // Not `origin`: the standard gives none to `tauri://localhost`, the site of a desktop app.
-  const site = `${location.protocol}//${location.host}`
-  const [page] = location.href.split('#')
-  if (!link.href.startsWith(`${site}/`) || link.href.startsWith(`${page}#`)) return undefined
-  return href.includes('//') ? link.href.slice(site.length) : href
 }

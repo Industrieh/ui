@@ -1,8 +1,8 @@
 import { Segmented } from '@industrieh/ui-react'
+import { CodeBlock } from '@industrieh/ui-react/docs'
 import { useState } from 'react'
 
 import { version } from '../../../../packages/ui-react/package.json'
-import { Code } from './code'
 
 // `0.1.0-beta.1` is published under `beta`: without the tag, npm gives an older version.
 const channel = version.split('-')[1]?.split('.')[0]
@@ -17,7 +17,7 @@ type Tool = keyof typeof TOOLS
 export function Install() {
   const [tool, setTool] = useState<Tool>('bun')
   return (
-    <Code
+    <CodeBlock
       language="shell"
       label="the install command"
       title={

@@ -6,8 +6,8 @@ import { readApi } from '../apps/web/scripts/api'
 import { blocksIn, compare, describe, pending } from '../apps/web/scripts/reviews'
 import { CATALOG } from '../apps/web/src/catalog'
 import { docs } from '../apps/web/src/docs'
-import { highlight, languageOf } from '../apps/web/src/site/highlight'
 import { href, parse, type Route } from '../apps/web/src/site/route'
+import { highlight, languageOf } from '../packages/ui-react/src/lib/highlight'
 
 const web = join(import.meta.dirname, '../apps/web/src')
 const api = readApi()
@@ -90,7 +90,9 @@ function texts(value: unknown): string[] {
 }
 
 /** Words of HTML and of the platform: they are not props, and do not change with the components. */
-const HTML = new Set('type form required autoComplete ref null true false lang alt fill'.split(' '))
+const HTML = new Set(
+  'type form required autoComplete ref null true false lang alt fill target download'.split(' '),
+)
 
 test('the texts only name props and values that exist', () => {
   const byPage = new Map<string, typeof api>(
@@ -159,12 +161,6 @@ const back = (code: string, file: string) =>
     .map((line) => line.map((word) => word.text).join(''))
     .join('\n')
 
-/** The color of a word in a code. */
-const color = (code: string, language: Parameters<typeof highlight>[1], text: string) =>
-  highlight(code, language)
-    .flat()
-    .find((word) => word.text === text)?.color
-
 test('the colors of the code never change the code', () => {
   const dir = join(web, 'examples')
   const files = readdirSync(dir)
@@ -178,16 +174,4 @@ test('the colors of the code never change the code', () => {
     ['<html data-theme="dark">\n  <body></body>\n</html>', 'index.html'],
   ] as const)
     expect(back(code, file)).toBe(code)
-})
-
-test('each language has its colors', () => {
-  const tsx = "import { Box } from 'ui'\nconst a = <Box title={b} />"
-  expect(color(tsx, 'typescript', 'import')).toBe('text-code-keyword')
-  expect(color(tsx, 'typescript', 'ui')).toBe('text-code-string')
-  expect(color(tsx, 'typescript', 'Box')).toBe('text-code-name')
-  expect(color(tsx, 'typescript', 'title')).toBe('text-code-property')
-  expect(color("@import 'a';", 'css', 'import')).toBe('text-code-keyword')
-  expect(color('<body class="a">', 'html', 'body')).toBe('text-code-name')
-  expect(color('bun add ui', 'shell', 'bun')).toBe('text-code-keyword')
-  expect(color('bun add ui', 'shell', 'add')).toBeUndefined()
 })

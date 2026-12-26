@@ -1,7 +1,7 @@
 import { Button, Menu, Segmented, Tabs, Toast } from '@industrieh/ui-react'
 import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 
-import { useCopy } from '../../site/copy'
+import { useCopy } from '../../../../../packages/ui-react/src/lib/copy'
 import { href } from '../../site/route'
 import { asOptions, SCREENS, THEMES, useSettings } from '../../site/settings'
 import { readColor, wrongWith } from '../../theme/browser'

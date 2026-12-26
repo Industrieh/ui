@@ -48,7 +48,7 @@ export function App() {
 
 - **Theme**: `data-theme="dark"` or `"light"` on `<html>`. Without it, the app follows the computer, and so do the `dark:` classes of Tailwind.
 - **Language**: `UiProvider` sets the words of the components and the format of dates and numbers.
-- **Links**: with a client router, give its navigation to `UiProvider` in `navigate`. The links of the components then change the page without loading it again.
+- **Links**: with a client router, give its navigation to `UiProvider` in `navigate`. The links of the components, and `Link` in your own texts, then change the page without loading it again.
 - **`onChange` gives the value**, not the event. `Field` and `Checkbox` are the exception: they follow `<input>`.
 
 ### Desktop apps
@@ -57,6 +57,14 @@ export function App() {
 
 ```tsx
 import { Launch, WindowBar } from '@industrieh/ui-react/desktop'
+```
+
+### A page to read
+
+`@industrieh/ui-react/docs` adds what a site of docs or a guide needs: `CodeBlock`, a code in color with its button to copy it, and `Callout`, a note or a trap next to the text. An app that does not import it does not load what colors the code.
+
+```tsx
+import { Callout, CodeBlock } from '@industrieh/ui-react/docs'
 ```
 
 ### Your own logo

@@ -1,11 +1,11 @@
 import { Box, Button, Icon, type IconName, Kbd, Notice, Tag } from '@industrieh/ui-react'
+import { CodeBlock } from '@industrieh/ui-react/docs'
 import type { ReactNode } from 'react'
 import api from 'virtual:api'
 
 import type { PageId } from '../../catalog'
 import type { Doc } from '../../docs'
 import { entries, type Entry } from '../../entries'
-import { Code } from '../../site/code'
 import { goTo, useSection } from '../../site/navigation'
 import { Part } from '../../site/part'
 import { Props } from '../../site/props'
@@ -21,6 +21,8 @@ export function Reference({ entry, section }: { entry: Entry; section?: string }
   const inPhone = useInPhone()
   const phone = inPhone && !entry.desktop
   const documented = api.filter((component) => entry.files.includes(component.file))
+  // `ui-react/desktop`, `ui-react/docs`: not where the others are.
+  const from = documented[0]?.from.replace('@industrieh/', '')
 
   // Each part has its link at the top of the page. One that has nothing to say is left out.
   const parts: { id: string; title: string; content: ReactNode }[] = [
@@ -55,7 +57,7 @@ export function Reference({ entry, section }: { entry: Entry; section?: string }
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <h1>{name}</h1>
-            {entry.desktop && <Tag>ui-react/desktop</Tag>}
+            {from && from !== 'ui-react' && <Tag>{from}</Tag>}
           </div>
           <p className="max-w-[70ch] text-base">{entry.use}</p>
           {doc.about.map((text) => (
@@ -88,7 +90,7 @@ export function Reference({ entry, section }: { entry: Entry; section?: string }
         <Demo name={name} example={entry.main} phone={phone} />
 
         {documented[0] && (
-          <Code
+          <CodeBlock
             title="Import"
             code={`import { ${documented.map((component) => component.name).join(', ')} } from '${documented[0].from}'`}
           />

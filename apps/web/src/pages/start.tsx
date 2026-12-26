@@ -1,5 +1,6 @@
+import { CodeBlock } from '@industrieh/ui-react/docs'
+
 import { ACCENTS } from '../site/accents'
-import { Code } from '../site/code'
 import { Install } from '../site/install'
 import { source } from '../site/links'
 import { useSection } from '../site/navigation'
@@ -72,6 +73,8 @@ const ACCENT_NAMES = new Intl.ListFormat('en-GB', { type: 'disjunction' }).forma
 
 const DESKTOP = `import { Launch, WindowBar } from '@industrieh/ui-react/desktop'`
 
+const DOCS = `import { Callout, CodeBlock } from '@industrieh/ui-react/docs'`
+
 const LOGO = `<AppBar name="acme" logo={<img src="/acme.svg" alt="" />} />`
 
 const PLAIN = `<html lang="en" data-theme="dark">
@@ -102,35 +105,35 @@ export function Start({ section }: { section?: string }) {
         title="2. Import the styles"
         intro="With Tailwind 4, the third line adds its classes: `bg-block`, `text-muted`, `border-line`. Without Tailwind, the second line is enough."
       >
-        <Code title="app.css" code={STYLES} />
+        <CodeBlock title="app.css" code={STYLES} />
       </Part>
 
       <Part
         title="3. Mark the page"
         intro="`data-theme` is `dark` or `light`. Without it, the page follows the computer. `lang` is the language of the page, for screen readers."
       >
-        <Code title="index.html" code={ROOT} />
+        <CodeBlock title="index.html" code={ROOT} />
       </Part>
 
       <Part
         title="4. Build a screen"
         intro="`UiProvider` sets the language of the words written by the components, and the format of dates and numbers."
       >
-        <Code title="app.tsx" code={APP} />
+        <CodeBlock title="app.tsx" code={APP} />
       </Part>
 
       <Part
         title="With a client router"
         intro="Give its navigation to `UiProvider`: the links of the components then change the page without loading it again. In Next.js, it is the `push` of `useRouter`."
       >
-        <Code title="app.tsx" code={ROUTER} />
+        <CodeBlock title="app.tsx" code={ROUTER} />
       </Part>
 
       <Part
         title="An accent for your app"
         intro={`It replaces bone for the main button and what is chosen: ${ACCENT_NAMES}. Import one after the styles. The colors of the states never change.`}
       >
-        <Code title="app.css" code={ACCENT} />
+        <CodeBlock title="app.css" code={ACCENT} />
       </Part>
 
       <Part
@@ -138,8 +141,8 @@ export function Start({ section }: { section?: string }) {
         title="A theme of your own"
         intro="A theme is one file, in plain Tailwind 4: colors, radii, shadows, fonts. Paste it in `theme.css`, next to your styles, and import it. To change theme, replace the file."
       >
-        <Code title="app.css" code={THEME} />
-        <Code title="theme.css" code={THEME_FILE} />
+        <CodeBlock title="app.css" code={THEME} />
+        <CodeBlock title="theme.css" code={THEME_FILE} />
         <p className="max-w-[70ch] text-muted">
           Each name is also a class: <code className="font-mono text-sm">--color-block</code> is{' '}
           <code className="font-mono text-sm">bg-block</code>. What a theme leaves out keeps its
@@ -154,35 +157,42 @@ export function Start({ section }: { section?: string }) {
           settings at the top. To change one, “Start from” it in the{' '}
           <a href={href({ page: 'theme' })}>theme editor</a>.
         </p>
-        <Code title="app.css" code={SHIPPED_THEME} />
+        <CodeBlock title="app.css" code={SHIPPED_THEME} />
       </Part>
 
       <Part
         title="Desktop apps"
         intro="The window bar and the launch screen of a Tauri app. The package does not depend on Tauri."
       >
-        <Code title="app.tsx" code={DESKTOP} />
+        <CodeBlock title="app.tsx" code={DESKTOP} />
+      </Part>
+
+      <Part
+        title="A page to read"
+        intro="Blocks of code and asides, for a site of docs or a guide in an app. The other apps do not load them."
+      >
+        <CodeBlock title="app.tsx" code={DOCS} />
       </Part>
 
       <Part
         title="Your own logo"
         intro="The visor skull belongs to Industrieh. `AppBar` and `WindowBar` take yours, and give it the height of the skull. `logo={null}` shows none."
       >
-        <Code title="app.tsx" code={LOGO} />
+        <CodeBlock title="app.tsx" code={LOGO} />
       </Part>
 
       <Part
         title="Without React"
         intro="`@industrieh/ui-styles` holds the CSS on its own. Import `@industrieh/ui-styles/styles.css`, then every component is an `ih-` class."
       >
-        <Code title="index.html" code={PLAIN} />
+        <CodeBlock title="index.html" code={PLAIN} />
       </Part>
 
       <Part
         title="On HeroUI"
         intro="The same colors, as a HeroUI theme, for the web or for HeroUI Native. Both also exist with each accent: `heroui.violet.css`, `heroui.teal.css` and so on."
       >
-        <Code title="app.css" code={HEROUI} />
+        <CodeBlock title="app.css" code={HEROUI} />
       </Part>
 
       <p className="text-muted">

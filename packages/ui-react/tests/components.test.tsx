@@ -1,10 +1,11 @@
 import tokens from '@industrieh/ui-styles/tokens.json'
-import { screen, within } from '@testing-library/react'
+import { act, fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import * as React from 'react'
 import { expect, test, vi } from 'vitest'
 
 import { Launch, WindowBar } from '../src/desktop'
+import { Callout, CodeBlock } from '../src/docs'
 import {
   AppBar,
   Board,
@@ -449,4 +450,96 @@ test('Identity: the name is read, the swatch is not', () => {
   const name = screen.getByText('Harbor')
   expect(name.className).toContain('ih-identity--2')
   expect(name.querySelector('.ih-identity__swatch')?.getAttribute('aria-hidden')).toBe('true')
+})
+
+/** What the page of a reader has of the clipboard: a browser can refuse it, or not have it at all. */
+const giveClipboard = (clipboard: { writeText: (text: string) => Promise<void> } | undefined) =>
+  Object.defineProperty(navigator, 'clipboard', { value: clipboard, configurable: true })
+
+test('CodeBlock: copies the code as it was given, and says so for two seconds', async () => {
+  vi.useFakeTimers()
+  const writeText = vi.fn(() => Promise.resolve())
+  giveClipboard({ writeText })
+  show(<CodeBlock title="deploy.ts" code={'\n  if (a) {\n    b()\n  }\n\n'} />)
+  const button = screen.getByRole('button', { name: 'Copy deploy.ts' })
+  await act(async () => fireEvent.click(button))
+  // The first line keeps its place: only what is empty around the code is gone.
+  expect(writeText.mock.calls).toEqual([['  if (a) {\n    b()\n  }']])
+  expect(button.getAttribute('aria-label')).toBe('Copied deploy.ts')
+  act(() => vi.advanceTimersByTime(200))
+  expect(document.querySelector('.ih-hidden[aria-live="polite"]')?.textContent).toContain('Copied')
+  act(() => vi.advanceTimersByTime(2000))
+  expect(button.getAttribute('aria-label')).toBe('Copy deploy.ts')
+  vi.useRealTimers()
+})
+
+test.each([
+  ['refused', { writeText: () => Promise.reject(new Error('NotAllowedError')) }],
+  ['not there, outside HTTPS', undefined],
+])('CodeBlock: with a clipboard that is %s, nothing says "Copied"', async (_, clipboard) => {
+  giveClipboard(clipboard)
+  show(<CodeBlock title="deploy.ts" code="b()" />)
+  const button = screen.getByRole('button')
+  await act(async () => fireEvent.click(button))
+  expect(button.textContent).toBe('Copy')
+})
+
+/** The name of the button of a block, drawn alone. */
+const nameWith = (props: Partial<React.ComponentProps<typeof CodeBlock>>, locale?: string) => {
+  const { unmount } = show(<CodeBlock code="b()" {...props} />, locale)
+  const name = screen.getByRole('button').getAttribute('aria-label')
+  unmount()
+  return name
+}
+
+test('CodeBlock: its button says which code, whatever is above it', () => {
+  expect(nameWith({ title: 'app.tsx' })).toBe('Copy app.tsx')
+  expect(nameWith({ title: 'app.tsx', label: 'the whole app' })).toBe('Copy the whole app')
+  expect(nameWith({ title: <b>app.tsx</b> })).toBe('Copy the code')
+  expect(nameWith({})).toBe('Copy the code')
+  expect(nameWith({}, 'fr-FR')).toBe('Copier le code')
+})
+
+test('CodeBlock: the keyboard reaches the code when a line is longer than it, and only then', () => {
+  let look: (() => void) | undefined
+  const watched = new Set<Element>()
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      constructor(tell: () => void) {
+        look = tell
+      }
+      observe = (element: Element) => watched.add(element)
+      disconnect = () => watched.clear()
+    },
+  )
+  const { unmount } = show(<CodeBlock title="deploy.ts" code="b()" />)
+  const code = document.querySelector('pre')!
+  const isWide = (width: number) => {
+    Object.defineProperty(code, 'scrollWidth', { value: width, configurable: true })
+    act(() => look?.())
+  }
+  expect(code.tabIndex).toBe(-1)
+  isWide(900)
+  expect(screen.getByRole('group', { name: 'deploy.ts' })).toBe(code)
+  expect(code.tabIndex).toBe(0)
+  isWide(0)
+  expect(code.tabIndex).toBe(-1)
+  // The code too: another one, just as high, does not change the size of the block.
+  expect([...watched].map((element) => element.localName)).toEqual(['pre', 'code'])
+  unmount()
+  expect(watched.size).toBe(0)
+  vi.unstubAllGlobals()
+})
+
+test('Callout: is a note, whose icon says the tone, and announces nothing', () => {
+  const tones = { info: 'Note', warn: 'Warning', danger: 'Danger' } as const
+  for (const [tone, word] of Object.entries(tones)) {
+    const { unmount } = show(<Callout tone={tone as keyof typeof tones}>Set the region.</Callout>)
+    const note = screen.getByRole('note')
+    expect(within(note).getByRole('img', { name: word })).toBeTruthy()
+    expect(screen.queryByRole('status')).toBeNull()
+    expect(screen.queryByRole('alert')).toBeNull()
+    unmount()
+  }
 })

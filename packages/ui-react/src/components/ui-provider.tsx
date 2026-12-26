@@ -1,14 +1,14 @@
 import * as React from 'react'
 import { I18nProvider, RouterProvider, useLocale } from 'react-aria-components'
 
-import { NavigateContext, routeOf } from './link'
+import { NavigateContext, routeOf } from '../lib/navigate'
 
 export interface UiProviderProps {
   /** Language of the components and format of dates and numbers: `en-GB`, `fr-FR`. Defaults to the browser's. */
   locale?: string
   /**
    * The navigation of the app, when it has a client router (React Router, Next.js): the links of the
-   * components then change the page without loading it again.
+   * components, and `Link`, then change the page without loading it again.
    */
   navigate?: (path: string) => void
   /** The whole app. */

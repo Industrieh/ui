@@ -52,6 +52,7 @@ A block of code is the one place where color tells the kind of a word: `code-key
 - Only inside a block of code, on `block` or `head`. Code in the middle of a sentence stays plain.
 - None is green, amber or red: a word of code is never a state. A test checks it.
 - A command to type has only its first word in color.
+- A language that `CodeBlock` does not know stays plain: no color is better than a wrong one.
 
 ### One accent per app
 
@@ -148,6 +149,15 @@ No emoji and no exclamation marks. Each app chooses its own language. In French,
 5. Plan the empty, loading and failed screens, and the phone.
 
 Numbers to compare in a table line up on the right: `ih-number`, on the title of the column and on its cells.
+
+## Building a page to read
+
+A guide, a page of docs. Its own components come from `@industrieh/ui-react/docs`.
+
+- A code, a command or a tree of files: `CodeBlock`, under the name of its file. The reader copies it with the button.
+- A note or a trap next to the text: `Callout`, two or three per page. A tip is not green, which says that something is done.
+- `Notice` is not for that: it says what is happening now, and screen readers say it as soon as it appears.
+- A link has words that say where it leads, even out of their sentence. In a text, it is underlined, in the color of the words around it.
 
 ## Building a desktop app
 

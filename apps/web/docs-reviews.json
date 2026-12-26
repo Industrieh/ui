@@ -4,7 +4,7 @@
     "style": "36fb1eec4661"
   },
   "app-bar": {
-    "code": "dad10b6207b3",
+    "code": "d346c3893830",
     "style": "a034c10cb84c"
   },
   "avatar": {
@@ -20,12 +20,20 @@
     "style": "daac6c6bee3a"
   },
   "button": {
-    "code": "dfa41e19e096",
+    "code": "5c239bb36a50",
     "style": "ba5badb61981"
+  },
+  "callout": {
+    "code": "c30d200c5760",
+    "style": "d7dc1c08b252"
   },
   "checkbox": {
     "code": "b5a7951d5a9f",
     "style": "b82bdad498e7"
+  },
+  "code-block": {
+    "code": "0cfe35d186f2",
+    "style": "4976a1e08e44"
   },
   "combobox": {
     "code": "134770751ed2",
@@ -77,7 +85,7 @@
   },
   "icon": {
     "code": "677f831dd186",
-    "style": "4e13edc2ea30"
+    "style": "a2e6df0f5cd7"
   },
   "identity": {
     "code": "f3281630cde6",
@@ -91,8 +99,12 @@
     "code": "c7a91a01e341",
     "style": "44ddbedffa00"
   },
+  "link": {
+    "code": "2304dd65f80d",
+    "style": "e3b0c44298fc"
+  },
   "list": {
-    "code": "d419fd6b65a7",
+    "code": "22be56fa6c9c",
     "style": "d5b06bb25ca4"
   },
   "logo": {
@@ -136,7 +148,7 @@
     "style": "8a04f045f299"
   },
   "side-nav": {
-    "code": "0ed040efccba",
+    "code": "66e56ac524c2",
     "style": "0661e1060386"
   },
   "slider": {
@@ -144,7 +156,7 @@
     "style": "b67f9882a2c4"
   },
   "stats": {
-    "code": "24932eab2c2f",
+    "code": "e5e50c7ac10f",
     "style": "b01565bb44ce"
   },
   "status": {
@@ -188,7 +200,7 @@
     "style": "a272ad6ce6dc"
   },
   "ui-provider": {
-    "code": "bf25d8480dc8",
+    "code": "065b765d69b3",
     "style": "e3b0c44298fc"
   },
   "window-bar": {

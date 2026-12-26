@@ -19,6 +19,7 @@ export default defineConfig({
     alias: [
       { find: /^@industrieh\/ui-react$/, replacement: source('ui-react/src/index.ts') },
       { find: /^@industrieh\/ui-react\/desktop$/, replacement: source('ui-react/src/desktop.ts') },
+      { find: /^@industrieh\/ui-react\/docs$/, replacement: source('ui-react/src/docs.ts') },
     ],
   },
 })
