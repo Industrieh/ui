@@ -1,0 +1,136 @@
+/*
+ * Glass. Clear panels, a bright edge where the light meets them, and a soft light without an edge
+ * behind the page.
+ *
+ *   @import "tailwindcss";
+ *   @import "@industrieh/ui-react/styles.css";
+ *   @import "@industrieh/ui-styles/tailwind.css";
+ *   @import "@industrieh/ui-styles/themes/glass.css";
+ *
+ * light-dark(light, dark): the color of the light theme, then the one of the dark theme.
+ */
+@theme {
+  /* Surfaces and lines */
+  --color-ground: light-dark(#e6eaef, #0f1115);
+  --color-bar: light-dark(rgb(255 255 255 / 0.5), rgb(20 24 29 / 0.55));
+  --color-window: light-dark(rgb(255 255 255 / 0.4), rgb(16 19 23 / 0.6));
+  --color-block: light-dark(rgb(255 255 255 / 0.56), rgb(208 224 246 / 0.065));
+  --color-screen: rgb(16 20 26 / 0.9);
+  --color-head: light-dark(rgb(255 255 255 / 0.38), rgb(255 255 255 / 0.035));
+  --color-well: light-dark(rgb(255 255 255 / 0.72), rgb(0 0 0 / 0.26));
+  --color-hover: light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.055));
+  --color-above: light-dark(rgb(250 252 254 / 0.76), rgb(30 35 42 / 0.74));
+  --color-dialog: light-dark(rgb(250 252 254 / 0.93), rgb(28 33 39 / 0.94));
+  --color-toast: light-dark(rgb(255 255 255 / 0.8), rgb(40 46 54 / 0.78));
+  --color-tooltip: light-dark(rgb(255 255 255 / 0.84), rgb(44 50 58 / 0.84));
+  --color-backdrop: light-dark(rgb(70 82 96 / 0.4), rgb(3 4 6 / 0.62));
+  --color-line: light-dark(rgb(40 56 74 / 0.13), rgb(214 228 250 / 0.13));
+  --color-counter: light-dark(rgb(40 56 74 / 0.12), rgb(214 228 250 / 0.15));
+
+  /* Text */
+  --color-ink: light-dark(#0f151b, #f2f5f9);
+  --color-muted: light-dark(#414d58, #c0c8d2);
+
+  /* Controls and actions */
+  --color-control: light-dark(#5c6a78, #a3afbc);
+  --color-action: light-dark(#0f151b, #f4f7fb);
+  --color-action-hover: light-dark(#2b3742, #ffffff);
+  --color-on-action: light-dark(#ffffff, #0b0e12);
+  --color-button: light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.06));
+  --color-button-hover: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.105));
+  --color-button-line: light-dark(rgb(40 56 74 / 0.22), rgb(214 228 250 / 0.22));
+  --color-selected: light-dark(rgb(255 255 255 / 0.96), rgb(255 255 255 / 0.105));
+  --color-accent: light-dark(#0f151b, #f4f7fb);
+  --color-track: light-dark(rgb(40 56 74 / 0.12), rgb(214 228 250 / 0.13));
+  --color-switch-off: light-dark(rgb(84 100 116 / 0.85), rgb(214 228 250 / 0.2));
+  --color-switch-knob: light-dark(#ffffff, #d5dde6);
+
+  /* States */
+  --color-ok: light-dark(#0b4f27, #a9e9c0);
+  --color-ok-ground: light-dark(rgb(196 240 212 / 0.78), rgb(80 210 136 / 0.09));
+  --color-ok-line: light-dark(rgb(14 90 46 / 0.28), rgb(150 223 177 / 0.28));
+  --color-ok-bar: light-dark(#1a6a3f, #84dba8);
+  --color-warn: light-dark(#553500, #ffda94);
+  --color-warn-ground: light-dark(rgb(255 232 176 / 0.8), rgb(255 190 70 / 0.09));
+  --color-warn-line: light-dark(rgb(110 72 0 / 0.28), rgb(255 209 122 / 0.3));
+  --color-warn-bar: light-dark(#7f5000, #ffd27a);
+  --color-danger: light-dark(#8a150e, #ffc0b8);
+  --color-danger-ground: light-dark(rgb(255 212 206 / 0.78), rgb(255 96 80 / 0.1));
+  --color-danger-line: light-dark(rgb(149 26 18 / 0.28), rgb(255 165 155 / 0.3));
+  --color-on-danger: light-dark(#ffffff, #2a0c09);
+
+  /* Identity: who a mark belongs to */
+  --color-identity-1: light-dark(#005a92, #5cb6ea);
+  --color-identity-2: light-dark(#4e5e00, #b0c458);
+  --color-identity-3: light-dark(#8a2a68, #e08cc0);
+  --color-identity-4: light-dark(#006361, #3acbc3);
+  --color-identity-5: light-dark(#5440a6, #afa2f2);
+
+  /* Code: the words of a block of code */
+  --color-code-keyword: light-dark(#5b389a, #d3bdff);
+  --color-code-string: light-dark(#00568a, #8ad4ff);
+  --color-code-name: light-dark(#00615d, #78e2da);
+  --color-code-property: light-dark(#7b2b6c, #f2b6e3);
+
+  /* Logo */
+  --color-logo: light-dark(#0f151b, #f4f7fb);
+
+  /* Drawings: Horizon, Timeline, Tree */
+  --color-land: rgb(208 224 246 / 0.08);
+  --color-land-line: #6e7b89;
+  --color-ray: #7a8795;
+  --color-ray-tip: #c3ccd6;
+
+  /* Radii */
+  --radius-block: 22px;
+  --radius-notice: 16px;
+  --radius-control: 12px;
+  --radius-inner: 9px;
+  --radius-tag: 11px;
+  --radius-round: 13px;
+
+  /* Shadows: a bright upper edge, a thin inner rim, then the shadow far below */
+  --shadow-block:
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.26)),
+    inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.03)),
+    inset 0 28px 36px -28px light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.07)),
+    0 1px 2px light-dark(rgb(38 54 72 / 0.06), rgb(0 0 0 / 0.3)),
+    0 26px 48px -22px light-dark(rgb(38 54 72 / 0.3), rgb(0 0 0 / 0.5));
+  --shadow-above:
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.34)),
+    inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.07)),
+    0 2px 6px light-dark(rgb(38 54 72 / 0.1), rgb(0 0 0 / 0.3)),
+    0 28px 64px -12px light-dark(rgb(38 54 72 / 0.36), rgb(0 0 0 / 0.66));
+  --shadow-drawer:
+    inset 1px 0 0 light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.26)),
+    -30px 0 80px -10px light-dark(rgb(38 54 72 / 0.3), rgb(0 0 0 / 0.6));
+
+  /* Effects: a warm light low on the right, a cold one at the top left, then the sky */
+  --background-image-page:
+    radial-gradient(
+      78% 46% at 74% 72%,
+      light-dark(rgb(255 194 160 / 0.34), rgb(226 128 84 / 0.15)) 0%,
+      light-dark(rgb(255 194 160 / 0.292), rgb(226 128 84 / 0.129)) 18%,
+      light-dark(rgb(255 194 160 / 0.204), rgb(226 128 84 / 0.09)) 38%,
+      light-dark(rgb(255 194 160 / 0.109), rgb(226 128 84 / 0.048)) 58%,
+      light-dark(rgb(255 194 160 / 0.037), rgb(226 128 84 / 0.017)) 78%,
+      transparent 100%
+    ),
+    radial-gradient(
+      90% 70% at 16% -6%,
+      light-dark(rgb(255 255 255 / 0.95), rgb(150 164 196 / 0.15)) 0%,
+      light-dark(rgb(255 255 255 / 0.817), rgb(150 164 196 / 0.129)) 18%,
+      light-dark(rgb(255 255 255 / 0.57), rgb(150 164 196 / 0.09)) 38%,
+      light-dark(rgb(255 255 255 / 0.304), rgb(150 164 196 / 0.048)) 58%,
+      light-dark(rgb(255 255 255 / 0.104), rgb(150 164 196 / 0.017)) 78%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      light-dark(#e0e6ee, #101317) 0%,
+      light-dark(#e9ecf1, #121419) 45%,
+      light-dark(#edebec, #141316) 72%,
+      light-dark(#dfe4eb, #0a0b0e) 100%
+    );
+  --blur-above: 28px;
+}
