@@ -90,6 +90,7 @@ A theme is **one file, in plain Tailwind 4**. Paste it in your app, and import i
 ```
 
 - **The [theme editor](https://industrieh.github.io/ui/#/theme)** of the site writes the file for you. It shows an app that wears it, in both themes and on a phone, says what is hard to read, and makes a link to share it.
+- **One theme is ready to import**, Blade Runner 2042: a city in the rain when it is dark, a farm under a gray sky when it is light. `@import '@industrieh/ui-styles/themes/blade-runner-2042.css';` takes the place of `./theme.css`. The editor shows it, in "Start from".
 - **To start by hand**, copy the default theme: `node_modules/@industrieh/ui-styles/dist/theme.css`, or [on the site](https://industrieh.github.io/ui/#/foundations/theme). It holds every variable, with what it is for.
 - **The list is closed**: colors, radii, shadows, the background of the page, the blur of what opens above it, fonts. A theme never reaches a component on its own. The spaces, the sizes and the motion stay the same in every theme. Another name does nothing to the components.
 - **`light-dark(light, dark)`** gives the color of the light theme, then the one of the dark theme. A single color is for both.
@@ -98,7 +99,7 @@ A theme is **one file, in plain Tailwind 4**. Paste it in your app, and import i
 - **An accent** imported too wins over the four colors it changes. `forced-colors` and `prefers-contrast` win over both.
 - **A font** of the theme is loaded in the same file, with `@font-face`, above `@theme`.
 
-A theme needs Tailwind 4. It does not reach HeroUI, which has its own theme below. The contrast of a theme of yours is not checked: the rules are in [the guidelines](docs/guidelines.md#a-theme-of-its-own).
+A theme needs Tailwind 4. It does not reach HeroUI, which has its own theme below. The tests check the contrast of the ones we ship, not of yours: the editor measures it, and the rules are in [the guidelines](docs/guidelines.md#a-theme-of-its-own).
 
 ### An app with a need of its own
 

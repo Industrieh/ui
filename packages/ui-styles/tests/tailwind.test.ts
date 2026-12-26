@@ -1,4 +1,6 @@
 import { expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 
 import { compile } from 'tailwindcss'
 
@@ -81,6 +83,15 @@ test('one file changes everything a theme can change, wherever it is imported', 
     for (const [name, value] of lines)
       expect(page.get(ownName(name))).toBe(name === '--blur-above' ? `blur(${value})` : value)
   }
+})
+
+test('a theme of the package reaches the components', async () => {
+  const file = join(import.meta.dirname, '../themes/blade-runner-2042.css')
+  const page = await themeOf(`${tailwind()} ${readFileSync(file, 'utf8')}`)
+  expect(page.get('--ih-ground')).toBe('light-dark(#c3c7ba, #040d0e)')
+  expect(page.get('--ih-radius-block')).toBe('2px')
+  expect(page.get('--ih-blur-above')).toBe('blur(16px)')
+  expect(page.get('--ih-background-image-page')).toContain('conic-gradient(')
 })
 
 test('a line that a theme leaves out keeps its value', async () => {

@@ -18,15 +18,16 @@ Keep `@beta` while the versions are betas: without it, npm gives the first one a
 
 ## What it holds
 
-| Import                                     | Holds                                                                         |
-| ------------------------------------------ | ----------------------------------------------------------------------------- |
-| `@industrieh/ui-styles/styles.css`         | Everything: variables, font and the `ih-…` component classes                  |
-| `@industrieh/ui-styles/tailwind.css`       | The Tailwind 4 theme: `bg-block`, `text-muted`, `border-line`                 |
-| `@industrieh/ui-styles/theme.css`          | The default theme, in one file: the one to copy to make another               |
-| `@industrieh/ui-styles/accents/violet.css` | Another accent color, for one app: `violet`, `blue`, `teal`, `orchid`, `rose` |
-| `@industrieh/ui-styles/heroui.css`         | The colors, for an app on HeroUI web                                          |
-| `@industrieh/ui-styles/heroui-native.css`  | The colors, for a mobile app on HeroUI Native                                 |
-| `@industrieh/ui-styles/tokens.json`        | The values, for a tool or a script                                            |
+| Import                                               | Holds                                                                         |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `@industrieh/ui-styles/styles.css`                   | Everything: variables, font and the `ih-…` component classes                  |
+| `@industrieh/ui-styles/tailwind.css`                 | The Tailwind 4 theme: `bg-block`, `text-muted`, `border-line`                 |
+| `@industrieh/ui-styles/theme.css`                    | The default theme, in one file: the one to copy to make another               |
+| `@industrieh/ui-styles/themes/blade-runner-2042.css` | Another theme, ready to import, for an app with Tailwind 4                    |
+| `@industrieh/ui-styles/accents/violet.css`           | Another accent color, for one app: `violet`, `blue`, `teal`, `orchid`, `rose` |
+| `@industrieh/ui-styles/heroui.css`                   | The colors, for an app on HeroUI web                                          |
+| `@industrieh/ui-styles/heroui-native.css`            | The colors, for a mobile app on HeroUI Native                                 |
+| `@industrieh/ui-styles/tokens.json`                  | The values, for a tool or a script                                            |
 
 The two HeroUI themes also exist with each accent: `heroui.violet.css`, `heroui-native.blue.css`, `heroui.teal.css` and so on.
 
@@ -56,6 +57,8 @@ To change the look, paste a theme in your app and import it too. It is one file,
   --radius-block: 6px;
 }
 ```
+
+One is ready to import, `@industrieh/ui-styles/themes/blade-runner-2042.css`: a city in the rain when it is dark, a farm under a gray sky when it is light.
 
 [How a theme works](https://github.com/Industrieh/ui#an-app-with-its-own-theme).
 

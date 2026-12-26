@@ -1,5 +1,5 @@
 /**
- * Builds `dist/` from `tokens.json`, `accents.json` and `src/`.
+ * Builds `dist/` from `tokens.json`, `accents.json`, `themes/` and `src/`.
  *
  * Colors are written once, in `tokens.json`. Everything else comes from it: the
  * CSS variables, the theme file, the Tailwind classes and the HeroUI themes.
@@ -25,6 +25,7 @@ const write = (file: string, text: string) => writeFileSync(join(dist, file), `$
 rmSync(dist, { recursive: true, force: true })
 mkdirSync(join(dist, 'accents'), { recursive: true })
 cpSync(join(root, 'fonts'), join(dist, 'fonts'), { recursive: true })
+cpSync(join(root, 'themes'), join(dist, 'themes'), { recursive: true })
 cpSync(join(root, 'tokens.json'), join(dist, 'tokens.json'))
 
 write('tokens.css', tokensCss())

@@ -1,4 +1,6 @@
 import { describe, expect, test } from 'bun:test'
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 
 import { isLow, measure, shown } from '../apps/web/src/theme/checks'
 import {
@@ -99,6 +101,27 @@ describe('a theme file', () => {
   })
 })
 
+const THEMES = join(import.meta.dirname, '../packages/ui-styles/themes')
+
+describe.each(readdirSync(THEMES))('the theme %s', (file) => {
+  const css = readFileSync(join(THEMES, file), 'utf8')
+  const { values, unknown, extra } = readTheme(css)
+
+  test('only holds variables of the list, and says how to import it', () => {
+    expect({ unknown, extra }).toEqual({ unknown: [], extra: false })
+    expect(css).toContain(`@import "@industrieh/ui-styles/themes/${file}";`)
+  })
+
+  test('passes the contrasts of the default one', () => {
+    expect(low(values)).toEqual([])
+  })
+
+  test('can be shown by the editor, and sent in a link', async () => {
+    expect(Object.entries(values).filter(([, value]) => !isSafe(value))).toEqual([])
+    expect(await decodeTheme(await encodeTheme(values))).toEqual(values)
+  })
+})
+
 describe('a value', () => {
   test('has two sides, or one for both', () => {
     expect(readSides('light-dark(rgb(1, 2, 3), #000)')).toEqual({
@@ -177,6 +200,8 @@ describe('a color', () => {
   })
 })
 
+const withImage = (image: string) => low({ '--background-image-page': image })
+
 describe('the contrasts', () => {
   test('the default theme passes them all', () => {
     expect(low({})).toEqual([])
@@ -197,7 +222,25 @@ describe('the contrasts', () => {
 
   test('the lights of the page count, wherever they are', () => {
     const image = 'radial-gradient(circle at 10% 10%, #FFFFFF, transparent 70%)'
-    expect(low({ '--background-image-page': image })).toContain('ink on ground, dark: 1.1')
+    expect(withImage(image)).toContain('ink on ground, dark: 1.1')
+  })
+
+  test('a small drawing of the page is not a background, a large one is', () => {
+    for (const image of [
+      'radial-gradient(5px 3px at 10% 10%, #FFFFFF 55%, transparent 100%)',
+      'radial-gradient(circle 40px at 10% 10%, #FFFFFF, transparent)',
+      'conic-gradient(from 178deg at 50% 10%, transparent 0deg, #FFFFFF 1deg 3deg, transparent 4deg)',
+    ])
+      expect(withImage(image)).toEqual([])
+    for (const image of [
+      'radial-gradient(5px 300px at 10% 10%, #FFFFFF 55%, transparent 100%)',
+      'radial-gradient(30% 40px at 10% 10%, #FFFFFF, transparent)',
+      'radial-gradient(#FFFFFF, transparent)',
+      'repeating-radial-gradient(5px 3px at 10% 10%, #FFFFFF, transparent)',
+      'conic-gradient(from 90deg at 50% 10%, transparent 0deg, #FFFFFF 1deg 80deg, transparent 90deg)',
+      'conic-gradient(transparent 0deg, #FFFFFF 1deg 3deg, transparent 4deg, #FFFFFF 90deg)',
+    ])
+      expect(withImage(image)).toContain('ink on ground, dark: 1.1')
   })
 
   test('a number is never rounded up to what it had to reach', () => {

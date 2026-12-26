@@ -62,9 +62,10 @@ An app can replace bone with its own color, for `action` and `accent` only: viol
 An app can load a theme: one file, in plain Tailwind 4, that gives other values to the colors, the radii, the shadows, the background of the page, the blur of what opens above it and the fonts. [How to write one](../README.md#an-app-with-its-own-theme).
 
 - **The list of variables is closed.** A theme never styles a component on its own. When one is missing, it is added here, for every theme.
-- **What a color means does not change.** Green is done, amber needs a look, red is broken: a theme picks the shade. The eye of the logo stays red.
+- **What a color means does not change.** Green is done, amber needs a look, red is broken: a theme picks the shade. The logo and its eye are not a state: a theme can color them.
 - **What makes a screen usable is not in a theme**: the spaces, the height of the controls, the size of the texts, the focus ring, the shapes, the motion.
-- **It keeps the contrast** of the [accessibility rules](#accessibility), in both themes. A transparent color is measured on the darkest and the lightest point of what is behind it. A picture of any color behind a transparent box cannot be read for sure.
+- **It keeps the contrast** of the [accessibility rules](#accessibility), in both themes. A transparent color is measured on the darkest and the lightest point of what is behind it. A picture of any color behind a transparent box cannot be read for sure. A drawing of a few pixels, a lit window or a branch, is not a background: a text crosses it, and never sits on it.
+- **Another theme is a choice of the app**, never the default one. The ones we ship, in `packages/ui-styles/themes`, pass the same tests.
 - The other rules of this page say how to build a screen: they hold in every theme.
 
 ## Shapes tell the kind
