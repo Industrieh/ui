@@ -27,8 +27,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Node 20, the oldest one promised, gets no more fixes since April 2026: decide whether the packages still promise it when they leave the beta. It changes the ruleset of `main`, and concerns starmap.
 - [ ] Before leaving the beta, rename `ih-setting`, the line of a `Switch`, or `ih-set`, the component `Setting`: the two names mislead.
 - [ ] Decide what a `DateField` left with a part erased gives: the last whole date, as React Aria does now, or `null`, as a date field of the browser.
-- [ ] Write the other components that starmap has on its side, in the order of [the decision](decisions.md#2026-12-26-the-components-for-a-site-of-docs-and-their-order): only `CommandPalette` is left, in a pull request of its own.
-- [ ] Once the corrections of 2026-12-26 are on npm, tell the user: starmap puts a `Combobox` back on its home page, and drops its copies as the components come. Its `index.html` then reads `ih-theme`, like this site: until then, dark or light is chosen on each of the two.
+- [ ] Once the corrections of 2026-12-26 are on npm, tell the user: starmap puts a `Combobox` back on its home page, and drops its copies: every component it asked for is here, with a search for its docs, `CommandPalette`, that it does not have yet. Its `index.html` then reads `ih-theme`, like this site: until then, dark or light is chosen on each of the two.
 - [ ] `Combobox`: Tab to one that is out of the window opens its list, and the browser, which scrolls to the field, closes it at once. The arrows or a letter open it again.
 - [ ] Move Orbit to `@industrieh/ui-react`.
 - [ ] Draw the Releases page of Orbit.
@@ -40,6 +39,25 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
 
 ## 2026-12-26
+
+### CommandPalette
+
+- **Request:** the last one of [the components for a site of docs](decisions.md#2026-12-26-the-components-for-a-site-of-docs-and-their-order), once the fourth set was merged. starmap has no search in its docs yet.
+- **Done:**
+  - in `@industrieh/ui-react`: `CommandPalette`, its button, its key and its list. One page on the site, three examples, a drawing, a changeset, `minor`;
+  - the search itself in `lib/search.ts`, not exported, and the key in `lib/keys.ts`;
+  - the site uses it, in its bar: the pages first, then their parts, the examples and the props once something is typed. The titles of these parts are now in `site/pages.ts`, for the pages and the search, and a test checks that each one is on its page;
+  - the guidelines, the pages of five other components and the test of the installed packages follow. The choices are in [the decisions](decisions.md#2026-12-26-commandpalette).
+- **Corrected on the way**, seen in a browser: no row was chosen when a letter did not change the list, nor after a text that was pasted or erased, where Enter did nothing; Enter opened the palette again through its button; after a page opened in a new tab, the arrows no longer moved in the list; the first title of the list stayed hidden when going back up; the text of the button was cut in Blade Runner.
+- **Checked, in Chrome:**
+  - the page of the component, four others of the site and the open palette: dark and light, bone and violet, 1280px, 390px and the "Phone" switch, then Glass and Blade Runner. No error, nothing wider than the page;
+  - every key of its page, a click outside, a selection dragged out of the field, the mouse on a row, a page in a new tab, Enter right after a letter, over an open `Menu`, over an open `Drawer`, which stays open, and a link to the part already shown;
+  - with a finger at 390px, where the rows, the button and the cross are 44px high, and at 320px;
+  - with the words in French, and with an app that answers late: the last answer stays until the next one;
+  - most of it on the site once built, not only while developing. There, 32ms at most from a letter to the new list, with every page and part of the site to search.
+- **Checked elsewhere:** the page read again next to the code, and signed. The two packages, packed then installed by npm in an empty project, draw it on a server. Format, lint, types, both builds and tests, on Windows: 80 in `tests/`, 3,303 in `ui-styles`, 1,448 in `ui-react` (1 skipped).
+- **Not checked:** Safari, Firefox, a real phone, whose keyboard covers a part of the list, a Mac and its Cmd K, a screen reader, a real app drawn on a server.
+- **claude.ai:** updated, ten files changed and two new ones, `preview.html` and `README.md` for `CommandPalette`. The version online was the last one sent from here. Read back, its 145 files are the ones built here. The previews of six components ran in both themes without an error, and the ones of `CommandPalette`, closed and open, and `AppBar` were looked at. The page itself was not opened on claude.ai.
 
 ### SideNav on a phone, ThemeSwitch and Footer
 

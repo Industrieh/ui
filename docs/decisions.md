@@ -2,6 +2,28 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-26: CommandPalette
+
+The last line of [the order](#2026-12-26-the-components-for-a-site-of-docs-and-their-order). This site uses it, in its bar. It is in the main entry, not in `docs`: an app with many screens needs it as much as a site to read.
+
+**It comes with its button and its key.** Everywhere else, `shortcut` only shows a key and the app listens for it. Here the app would have to know about the Mac, a key held down, an editor that uses the same one, an open `Dialog`: each would forget one. `open` and `onOpenChange` are there to open it from another place too. Ruled out: a palette without a button, which nobody finds, and nobody opens on a phone.
+
+**Ctrl K, or Cmd K on a Mac, and no prop to change it.** Many sites and apps already answer to it, and one key for every app is the point. Ruled out: `/`, a key pressed alone, which the guidelines only allow with a setting to turn it off. It stays the one of a search in the page.
+
+**React Aria drives the list from the field**, as in `Combobox`: the focus stays where the reader types. Two things are ours. Its first row is chosen at each letter, even one that changes nothing, and Enter chooses it too after a text that was pasted or erased: React Aria chooses none there, and Enter did nothing.
+
+**A list of choices, not a menu.** Most items are pages, and a list is what screen readers expect under a field.
+
+**The search is ours, one short file**: every word has to be somewhere, in any order, without accents or capitals. The start of the name counts most, then a word of it, a piece of it, the `keywords`, then what is around. Ruled out: a library that forgives mistakes, one more dependency for answers that nobody can explain; the filter of React Aria, which keeps the order of the list, when the best answer has to be the first.
+
+**The items are one flat list, with the `group` of each.** Groups inside groups would have to be taken apart to be searched. The group of the best answer comes first.
+
+**`searchOnly` keeps the parts of a page out of the list until something is typed.** It opens on a short list of pages, not on hundreds of titles. The list stops at 50 and says how many are left: past that, one more letter goes faster than reading.
+
+**`onSearch` when the app searches by itself**, on a server or in an index too large to load: `items` is then its answer, in its order. How long to wait between two letters is for the app, which knows what a search costs.
+
+**It opens at a fixed place, near the top.** The list changes at each letter, and the field stays there. A click outside closes it, unlike a `Dialog`: nothing is lost.
+
 ## 2026-12-26: SideNav on a phone, ThemeSwitch and Footer
 
 The details of line 8 of [the order](#2026-12-26-the-components-for-a-site-of-docs-and-their-order). This site uses the three. They are in the main entry, not in `docs`: an app has settings, a theme and sometimes a public site, with no page to read.

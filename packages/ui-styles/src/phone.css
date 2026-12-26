@@ -5,6 +5,24 @@
     display: none;
   }
 
+  /* Its name goes away, and its label still says it. */
+  .ih-palette-button {
+    flex: none;
+    justify-content: center;
+    width: var(--ih-control-height);
+    padding: 0;
+  }
+  :is(.ih-palette-button__text, .ih-palette-button__key) {
+    display: none;
+  }
+  /* At the top, and never as tall as the screen: the keyboard of the phone covers the rest. */
+  .ih-palette:modal {
+    margin-top: 12px;
+  }
+  .ih-palette__list {
+    max-height: 45dvh;
+  }
+
   .ih-page {
     padding: 16px 12px 28px;
   }

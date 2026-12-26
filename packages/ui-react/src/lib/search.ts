@@ -1,0 +1,88 @@
+/** What a search looks at. */
+export interface Searchable {
+  label: string
+  detail?: string
+  group?: string
+  keywords?: string[]
+  searchOnly?: boolean
+}
+
+/** An item, with its place in the list of the app. */
+export interface Found<T> {
+  id: number
+  item: T
+}
+
+export interface Results<T> {
+  /** The groups, in the order of their best item. */
+  groups: { title: string | undefined; items: Found<T>[] }[]
+  /** How many are left out. */
+  more: number
+}
+
+/** What a reader can go through. Past that, one more letter goes faster. */
+const MOST = 50
+
+/** Without its capitals and its accents, which few people type. */
+const plain = (text: string): string => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+
+/** The words that are typed. A dash or a slash parts them too: `date-field` finds `DateField`. */
+const wordsOf = (text: string): string[] =>
+  plain(text)
+    .split(/[\s/_-]+/)
+    .filter(Boolean)
+
+/** Where each word of a name starts: twice in `DateField`. */
+const startsOf = (name: string): string[] =>
+  plain(name.replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2')).split(/[^\p{L}\p{N}]+/u)
+
+/** How well an item answers. Every word has to be somewhere, in any order: 0 when one is not. */
+function scoreOf({ label, detail, group, keywords = [] }: Searchable, words: string[]): number {
+  const name = plain(label)
+  const starts = startsOf(label)
+  const others = keywords.map(plain)
+  const around = plain(`${group ?? ''} ${detail ?? ''}`)
+  const scoreOfWord = (word: string): number => {
+    if (name.startsWith(word)) return 5
+    if (starts.some((start) => start.startsWith(word))) return 4
+    if (name.includes(word)) return 3
+    if (others.some((other) => other.includes(word))) return 2
+    return around.includes(word) ? 1 : 0
+  }
+  const scores = words.map(scoreOfWord)
+  return scores.includes(0) ? 0 : scores.reduce((sum, score) => sum + score, 0)
+}
+
+/** The items that answer a text, the best first. Without a text, the ones to start from. */
+export function search<T extends Searchable>(items: T[], text: string): Found<T>[] {
+  const all = items.map((item, id) => ({ id, item }))
+  const words = wordsOf(text)
+  if (words.length === 0) return all.filter(({ item }) => !item.searchOnly)
+  const asked = plain(text.trim())
+  return all
+    .map((found) => ({ ...found, score: scoreOf(found.item, words) }))
+    .filter(({ score }) => score > 0)
+    .toSorted(
+      (a, b) =>
+        b.score - a.score ||
+        // A page comes before a part of a page of the same name.
+        Number(a.item.searchOnly ?? false) - Number(b.item.searchOnly ?? false) ||
+        Number(plain(b.item.label) === asked) - Number(plain(a.item.label) === asked),
+    )
+    .map(({ id, item }) => ({ id, item }))
+}
+
+/** The first ones, under the title of their group. */
+export function inGroups<T extends Searchable>(found: Found<T>[]): Results<T> {
+  const groups = new Map<string | undefined, Found<T>[]>()
+  for (const one of found.slice(0, MOST)) {
+    const title = one.item.group || undefined
+    const group = groups.get(title)
+    if (group) group.push(one)
+    else groups.set(title, [one])
+  }
+  return {
+    groups: [...groups].map(([title, items]) => ({ title, items })),
+    more: Math.max(0, found.length - MOST),
+  }
+}

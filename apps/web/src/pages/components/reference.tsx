@@ -7,6 +7,7 @@ import type { PageId } from '../../catalog'
 import type { Doc } from '../../docs'
 import { entries, type Entry } from '../../entries'
 import { goTo, useSection } from '../../site/navigation'
+import { REFERENCE } from '../../site/pages'
 import { Part } from '../../site/part'
 import { Props } from '../../site/props'
 import { rich } from '../../site/rich'
@@ -26,15 +27,15 @@ export function Reference({ entry, section }: { entry: Entry; section?: string }
 
   // Each part has its link at the top of the page. One that has nothing to say is left out.
   const parts: { id: string; title: string; content: ReactNode }[] = [
-    { id: 'usage', title: 'When to use it', content: <Usage doc={doc} /> },
+    { id: 'usage', title: REFERENCE.usage, content: <Usage doc={doc} /> },
     {
       id: 'examples',
-      title: 'Examples',
+      title: REFERENCE.examples,
       content: entry.more.length > 0 && <Examples entry={entry} phone={phone} />,
     },
     {
       id: 'props',
-      title: 'Props',
+      title: REFERENCE.props,
       content: documented.length > 0 && (
         <div className="flex flex-col gap-10">
           {documented.map((component) => (
@@ -43,10 +44,10 @@ export function Reference({ entry, section }: { entry: Entry; section?: string }
         </div>
       ),
     },
-    { id: 'keyboard', title: 'Keyboard', content: doc.keys && <Keys keys={doc.keys} /> },
+    { id: 'keyboard', title: REFERENCE.keyboard, content: doc.keys && <Keys keys={doc.keys} /> },
     {
       id: 'accessibility',
-      title: 'Accessibility and tips',
+      title: REFERENCE.accessibility,
       content: <Points icon="check" items={doc.accessibility.map(rich)} />,
     },
   ].filter((part) => part.content)

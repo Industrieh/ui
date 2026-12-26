@@ -50,7 +50,12 @@ const page = (locale) =>
         addLabel: 'Open',
         onClose: () => {},
       }),
-      h(ui.AppBar, { name: 'smoke' }, h(ui.ThemeSwitch)),
+      h(
+        ui.AppBar,
+        { name: 'smoke' },
+        h(ui.CommandPalette, { label: 'Search the docs', items: [{ label: 'Go back' }] }),
+        h(ui.ThemeSwitch),
+      ),
       h(
         ui.Page,
         { title: 'Smoke' },
@@ -129,7 +134,7 @@ const checks = {
   'the components render on a server, in both languages': () => {
     const en = page('en-GB')
     const written = ['ih-btn--primary', 'Create', '12,480', 'Close shop']
-    written.push('Dark or light', 'ih-fold__button', 'MIT license')
+    written.push('Search the docs', 'Ctrl K', 'Dark or light', 'ih-fold__button', 'MIT license')
     // From `/docs`: the words of the code have their colors, which come from a dependency.
     written.push('One at a time', 'Copy deploy.ts', 'ih-code__keyword', 'ih-code__string')
     written.push('On this page', 'href="#secrets"', 'ih-inline-code', 'ih-props')

@@ -205,6 +205,12 @@ const FAMILIES = [
         files: ['side-nav', 'setting'],
       },
       {
+        id: 'command-palette',
+        name: 'CommandPalette',
+        use: 'Any page or action, by typing a part of its name. Ctrl K opens it.',
+        files: ['command-palette'],
+      },
+      {
         id: 'theme-switch',
         name: 'ThemeSwitch',
         use: 'Dark or light, for the whole page, kept for the next visit.',

@@ -465,6 +465,24 @@ export const PICTOS: Record<PageId, ReactNode> = {
     </Drawing>
   ),
 
+  'command-palette': (
+    <Drawing>
+      <Raised x={22} y={12} w={116} h={76} r={8} />
+      <circle cx={34} cy={23.5} r={3} className="fill-none stroke-muted" {...THIN} />
+      <line x1={36.2} y1={25.7} x2={39} y2={28.5} className="stroke-muted" {...THIN} />
+      <Text x={45} y={22} w={24} tone="fill-ink" />
+      <line x1={71} y1={20} x2={71} y2={28} className="stroke-ink" {...THIN} />
+      <Rule x={22} y={35} w={116} />
+      <Hovered x={27} y={40} w={106} h={14} />
+      {[38, 28, 44].map((w, i) => (
+        <g key={w}>
+          <circle cx={35} cy={47 + i * 15} r={2} className="fill-muted" />
+          <Text x={42} y={45 + i * 15} w={w} tone="fill-ink" />
+        </g>
+      ))}
+    </Drawing>
+  ),
+
   'theme-switch': (
     <Drawing>
       <Panel x={24} y={31} w={112} h={38} r={9} />

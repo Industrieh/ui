@@ -27,6 +27,7 @@ import {
   Button,
   Checkbox,
   Combobox,
+  CommandPalette,
   Counter,
   DateField,
   Dial,
@@ -201,6 +202,22 @@ const WRITTEN: Written[] = [
     name: 'Combobox',
     component: <Combobox label="label" hint="hint" options={['a']} />,
     written: 'label * hint',
+  },
+  {
+    name: 'CommandPalette',
+    component: <CommandPalette label="label" items={[{ label: 'closed' }]} />,
+    written: '* label Ctrl K',
+  },
+  {
+    name: 'CommandPalette, open',
+    component: (
+      <CommandPalette
+        label="label"
+        open
+        items={[{ label: 'item', detail: 'detail', group: 'group', icon: 'file', shortcut: 'n' }]}
+      />
+    ),
+    written: '* label Ctrl K * * group * item detail n',
   },
   { name: 'Counter', component: <Counter>children</Counter>, written: 'children' },
   {
@@ -616,6 +633,11 @@ interface Drawn {
 
 /** What a prop changes without a word. */
 const DRAWN: Drawn[] = [
+  {
+    adds: '.ih-palette .ih-spin',
+    component: <CommandPalette label="x" open busy items={[]} />,
+    without: <CommandPalette label="x" open items={[]} />,
+  },
   { adds: '.ih-nav', component: <AppBar nav={[{ label: 'x' }]} />, without: <AppBar nav={[]} /> },
   { adds: '.ih-avatar--none', component: <Avatar />, without: <Avatar name="Ada" /> },
   {

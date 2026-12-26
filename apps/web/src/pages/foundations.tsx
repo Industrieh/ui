@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 
 import { source } from '../site/links'
 import { useSection } from '../site/navigation'
+import { FOUNDATIONS } from '../site/pages'
 import { Part } from '../site/part'
 import { rich } from '../site/rich'
 import { href } from '../site/route'
@@ -83,7 +84,7 @@ export function Foundations({ section }: { section?: string }) {
 
       <Part
         id="color"
-        title="Color"
+        title={FOUNDATIONS.color}
         intro="Color signals, it does not decorate: green says it is done, amber that it needs a look, red that it is broken. The swatches follow the theme and the accent chosen at the top; the values are those of the default theme, in bone."
       >
         <Colors />
@@ -91,31 +92,35 @@ export function Foundations({ section }: { section?: string }) {
 
       <Part
         id="text"
-        title="Text"
+        title={FOUNDATIONS.text}
         intro="Barlow everywhere, in three weights: 400 for reading, 500 for buttons and labels, 600 for titles. Sentence case, no spaced-out capitals."
       >
         <TextStyles />
       </Part>
 
-      <Part id="radius" title="Radius" intro="The smaller the item, the smaller the radius.">
+      <Part
+        id="radius"
+        title={FOUNDATIONS.radius}
+        intro="The smaller the item, the smaller the radius."
+      >
         <Measures list={tokens.radius.tokens} kind="radius" />
       </Part>
 
       <Part
         id="shadow"
-        title="Shadows and effects"
+        title={FOUNDATIONS.shadow}
         intro="Only what opens above the page has a shadow. The others are there for a theme: here, they do nothing."
       >
         <Measures list={[...tokens.shadow.tokens, ...tokens.effect.tokens]} />
       </Part>
 
-      <Part id="space" title="Space" intro="16px between two boxes and inside a box.">
+      <Part id="space" title={FOUNDATIONS.space} intro="16px between two boxes and inside a box.">
         <Measures list={tokens.spacing.tokens} kind="space" />
       </Part>
 
       <Part
         id="sizes"
-        title="Sizes and motion"
+        title={FOUNDATIONS.sizes}
         intro="Controls are 36px high on a computer and 44px on a phone. Motion is short, and only answers an action."
       >
         <Measures list={[...tokens.sizes.tokens, ...tokens.durations.tokens]} />
@@ -123,7 +128,7 @@ export function Foundations({ section }: { section?: string }) {
 
       <Part
         id="icons"
-        title="Icons"
+        title={FOUNDATIONS.icons}
         intro="A 16px grid, with a 1.5 stroke. The solid shapes tell the kind of an object, never its state."
       >
         <Icons />
@@ -131,7 +136,7 @@ export function Foundations({ section }: { section?: string }) {
 
       <Part
         id="accessibility"
-        title="Accessibility"
+        title={FOUNDATIONS.accessibility}
         intro="The components follow WCAG 2.2, level AA. What each one does for the keyboard and for screen readers is on its page."
       >
         <Accessibility />
@@ -139,7 +144,7 @@ export function Foundations({ section }: { section?: string }) {
 
       <Part
         id="theme"
-        title="The default theme"
+        title={FOUNDATIONS.theme}
         intro="Everything a theme can change, with the values of this page. Copy it in the `theme.css` of your app, change what you want and import it after the styles. The spaces, the sizes and the motion are not in it: they are the same in every theme."
       >
         <p>

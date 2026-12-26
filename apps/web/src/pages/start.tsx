@@ -4,6 +4,7 @@ import { ACCENTS } from '../site/accents'
 import { Install } from '../site/install'
 import { source } from '../site/links'
 import { useSection } from '../site/navigation'
+import { START } from '../site/pages'
 import { Part } from '../site/part'
 import { rich } from '../site/rich'
 import { href } from '../site/route'
@@ -152,14 +153,16 @@ export function Start({ section }: { section?: string }) {
       </Steps>
 
       <Part
-        title="With a client router"
+        id="router"
+        title={START.router}
         intro="Give its navigation to `UiProvider`: the links of the components then change the page without loading it again. In Next.js, it is the `push` of `useRouter`."
       >
         <CodeBlock title="app.tsx" code={ROUTER} />
       </Part>
 
       <Part
-        title="Dark or light"
+        id="dark-or-light"
+        title={START['dark-or-light']}
         intro="`ThemeSwitch` lets the reader choose, and the browser keeps the choice. The script goes in the `<head>` of the page: without it, the other theme shows for a moment on each visit."
       >
         <CodeBlock title="app.tsx" code={SWITCH} />
@@ -167,7 +170,8 @@ export function Start({ section }: { section?: string }) {
       </Part>
 
       <Part
-        title="An accent for your app"
+        id="accent"
+        title={START.accent}
         intro={`It replaces bone for the main button and what is chosen: ${ACCENT_NAMES}. Import one after the styles. The colors of the states never change.`}
       >
         <CodeBlock title="app.css" code={ACCENT} />
@@ -175,7 +179,7 @@ export function Start({ section }: { section?: string }) {
 
       <Part
         id="theme"
-        title="A theme of your own"
+        title={START.theme}
         intro="A theme is one file, in plain Tailwind 4: colors, radii, shadows, fonts. Paste it in `theme.css`, next to your styles, and import it. To change theme, replace the file."
       >
         <CodeBlock title="app.css" code={THEME} />
@@ -198,35 +202,40 @@ export function Start({ section }: { section?: string }) {
       </Part>
 
       <Part
-        title="Desktop apps"
+        id="desktop"
+        title={START.desktop}
         intro="The window bar and the launch screen of a Tauri app. The package does not depend on Tauri."
       >
         <CodeBlock title="app.tsx" code={DESKTOP} />
       </Part>
 
       <Part
-        title="A page to read"
+        id="docs"
+        title={START.docs}
         intro="Texts, blocks of code, tables of props, for a site of docs or a guide in an app. The other apps do not load them."
       >
         <CodeBlock title="guide.tsx" code={DOCS} />
       </Part>
 
       <Part
-        title="Your own logo"
+        id="logo"
+        title={START.logo}
         intro="The visor skull belongs to Industrieh. `AppBar` and `WindowBar` take yours, and give it the height of the skull. `logo={null}` shows none."
       >
         <CodeBlock title="app.tsx" code={LOGO} />
       </Part>
 
       <Part
-        title="Without React"
+        id="without-react"
+        title={START['without-react']}
         intro="`@industrieh/ui-styles` holds the CSS on its own. Import `@industrieh/ui-styles/styles.css`, then every component is an `ih-` class."
       >
         <CodeBlock title="index.html" code={PLAIN} />
       </Part>
 
       <Part
-        title="On HeroUI"
+        id="heroui"
+        title={START.heroui}
         intro="The same colors, as a HeroUI theme, for the web or for HeroUI Native. Both also exist with each accent: `heroui.violet.css`, `heroui.teal.css` and so on."
       >
         <CodeBlock title="app.css" code={HEROUI} />
