@@ -4,16 +4,19 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useState,
   useSyncExternalStore,
 } from 'react'
 
+import { SHIPPED } from '../theme/shipped'
 import { ACCENT_CHOICES } from './accents'
 
 /** What a visitor can choose. The first choice of a list is the default. */
 type Choices<Id extends string> = readonly [{ id: Id }, ...{ id: Id }[]]
 
+/** The two sides of every theme. */
 export const THEMES = [
   { id: 'dark', label: 'Dark', icon: 'moon' },
   { id: 'light', label: 'Light', icon: 'sun' },
@@ -53,7 +56,10 @@ function save(key: string, value: string): void {
   }
 }
 
-/** A choice of the visitor, kept for the next visit. `index.html` reads the theme before React. */
+/**
+ * A choice of the visitor, kept for the next visit. `index.html` reads `theme` and `look` before
+ * React.
+ */
 function useSetting<Id extends string>(name: string, choices: Choices<Id>) {
   const key = `ih-site-${name}`
   const find = useCallback(
@@ -86,22 +92,31 @@ function useSetting<Id extends string>(name: string, choices: Choices<Id>) {
 }
 
 export interface Settings {
+  /** The theme that the site wears: `default`, or one of those to import. */
+  look: string
+  /** Its dark or its light side, as in `data-theme`. */
   theme: (typeof THEMES)[number]['id']
-  /** bone, or one of `accents.json`. */
+  /** bone, or one of `accents.json`. Only for the default theme: see `ownAccent`. */
   accent: string
+  /** The theme has its own accent, which wins: the others are only sure to be read on the default. */
+  ownAccent: boolean
   locale: (typeof LOCALES)[number]['id']
   screen: (typeof SCREENS)[number]['id']
   /** Takes an id of the list. Any other text changes nothing, here and below. */
+  setLook: (id: string) => void
   setTheme: (id: string) => void
   setAccent: (id: string) => void
   setLocale: (id: string) => void
   setScreen: (id: string) => void
 }
 
+const DEFAULT = SHIPPED[0].id
+
 const Context = createContext<Settings | null>(null)
 
-/** Theme, accent, language and screen of the site, which any page can change. */
+/** Theme, dark or light, accent, language and screen of the site, which any page can change. */
 export function SettingsProvider({ children }: { children: ReactNode }) {
+  const [look, setLook] = useSetting('look', SHIPPED)
   const [theme, setTheme] = useSetting('theme', THEMES)
   const [accent, setAccent] = useSetting('accent', ACCENT_CHOICES)
   const [locale, setLocale] = useSetting('locale', LOCALES)
@@ -110,10 +125,27 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme
   }, [theme])
+  useLayoutEffect(() => {
+    const page = document.documentElement
+    if (look === DEFAULT) delete page.dataset.look
+    else page.dataset.look = look
+  }, [look])
 
   const settings = useMemo(
-    () => ({ theme, accent, locale, screen, setTheme, setAccent, setLocale, setScreen }),
-    [theme, accent, locale, screen, setTheme, setAccent, setLocale, setScreen],
+    () => ({
+      look,
+      theme,
+      accent,
+      ownAccent: look !== DEFAULT,
+      locale,
+      screen,
+      setLook,
+      setTheme,
+      setAccent,
+      setLocale,
+      setScreen,
+    }),
+    [look, theme, accent, locale, screen, setLook, setTheme, setAccent, setLocale, setScreen],
   )
   return <Context value={settings}>{children}</Context>
 }

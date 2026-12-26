@@ -68,8 +68,11 @@ function PageList({ current }: { current: string }) {
 
   return (
     // The scrollbar goes in the space between the columns.
-    <div ref={list} className="-mr-3 min-h-0 overflow-y-auto pt-2 pb-6 [scrollbar-width:thin]">
-      <div className="w-52">
+    <div
+      ref={list}
+      className="-mr-3 min-h-0 overflow-y-auto pt-2 pb-6 [scrollbar-width:thin] look:mr-0 look:rounded-block look:border look:border-line look:bg-block look:px-1.5"
+    >
+      <div className="w-52 look:w-auto">
         <SideNav
           label="Components"
           value={current}

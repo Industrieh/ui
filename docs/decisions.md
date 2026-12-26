@@ -2,6 +2,20 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-26: the site wears the themes to import
+
+The user asked to switch the whole site from one theme to another, next to the accent and to dark or light.
+
+**All of them are in the style sheet of the site**, and `data-look` on `<html>` says which one is on. `index.html` sets it before the first paint. Ruled out: a `<style>` written by React, as for the accent, which comes after the first paint. This is for the site only: an app imports one theme.
+
+**A theme keeps its own accent.** The accents are made for the default theme. Measured on the others, most of them go too low: violet on Glass is 2.5 where 3 is needed, blue on the light side of Blade Runner 1.6. The choice says "Own accent" and cannot be opened, and the accent comes back with the default theme. Ruled out: only the few pairs that pass, a list that changes with each theme.
+
+**The editor can wear them too.** What was ruled out is the site wearing the theme being made, which has no way back once it cannot be read. The ones to import pass the contrasts, and the preview stays apart.
+
+**A panel on a phone, not a menu.** A menu lists actions: it cannot show what is chosen.
+
+**"Theme" is Default, Glass or Blade Runner; the other choice is "Dark or light".** In the code of the site, `look` and `theme`: `data-theme` already meant dark or light in every app.
+
 ## 2026-12-26: Link, CodeBlock and Callout, the first of the components for docs
 
 The details of the [first three lines of the order](#2026-12-26-the-components-for-a-site-of-docs-and-their-order). This site now uses them for its own pages, and its own `Code` is gone.

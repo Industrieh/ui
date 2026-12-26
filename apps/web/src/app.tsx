@@ -1,13 +1,4 @@
-import {
-  AppBar,
-  Button,
-  Menu,
-  type MenuItem,
-  Page,
-  Segmented,
-  Select,
-  UiProvider,
-} from '@industrieh/ui-react'
+import { AppBar, Button, Page, UiProvider } from '@industrieh/ui-react'
 
 import { entries } from './entries'
 import { Components } from './pages/components'
@@ -16,11 +7,11 @@ import { Home } from './pages/home'
 import { Start } from './pages/start'
 import { ThemeEditor } from './pages/theme'
 import { AccentStyle } from './site/accent-style'
-import { ACCENT_CHOICES } from './site/accents'
 import { npm, REPO } from './site/links'
 import { usePage, useRoute } from './site/navigation'
 import { href, type Route } from './site/route'
-import { asOptions, LOCALES, SettingsProvider, THEMES, useSettings } from './site/settings'
+import { SettingsProvider, useSettings } from './site/settings'
+import { SettingsBar, SettingsPanel } from './site/settings-bar'
 
 /** The pages of the bar, in order. */
 const PAGES: Record<Route['page'], string> = {
@@ -77,7 +68,7 @@ function Site() {
           </Button>
         </div>
         <div className="lg:hidden">
-          <SettingsMenu />
+          <SettingsPanel />
         </div>
       </AppBar>
       <Page title="">
@@ -101,54 +92,4 @@ function Site() {
       </footer>
     </UiProvider>
   )
-}
-
-/** The settings of the site, side by side in the bar. */
-function SettingsBar() {
-  const { theme, accent, locale, setTheme, setAccent, setLocale } = useSettings()
-  return (
-    <>
-      {/* More than four accents: a list, not a Segmented. */}
-      <Select
-        label="Accent"
-        hideLabel
-        className="w-32"
-        value={accent}
-        onChange={setAccent}
-        options={asOptions(ACCENT_CHOICES)}
-      />
-      <Segmented label="Theme" value={theme} onChange={setTheme} options={asOptions(THEMES)} />
-      <Segmented
-        label="Language of the components"
-        value={locale}
-        onChange={setLocale}
-        options={LOCALES.map(({ id, short }) => ({ value: id, label: short }))}
-      />
-    </>
-  )
-}
-
-/** The same settings where the bar has no room for them: the choices that are not the current ones. */
-function SettingsMenu() {
-  const { theme, accent, locale, setTheme, setAccent, setLocale } = useSettings()
-  const items: (MenuItem | 'separator')[] = [
-    ...THEMES.filter(({ id }) => id !== theme).map(({ id, label, icon }) => ({
-      label: `${label} theme`,
-      icon,
-      onSelect: () => setTheme(id),
-    })),
-    ...ACCENT_CHOICES.filter(({ id }) => id !== accent).map(({ id, label }) => ({
-      label: `${label} accent`,
-      icon: 'circle' as const,
-      onSelect: () => setAccent(id),
-    })),
-    ...LOCALES.filter(({ id }) => id !== locale).map(({ id, label }) => ({
-      label: `Components in ${label}`,
-      icon: 'keyboard' as const,
-      onSelect: () => setLocale(id),
-    })),
-    'separator',
-    { label: 'GitHub', icon: 'external', href: REPO },
-  ]
-  return <Menu label="Display" icon="settings" items={items} />
 }

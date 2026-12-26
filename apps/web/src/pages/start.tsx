@@ -153,8 +153,9 @@ export function Start({ section }: { section?: string }) {
         </p>
         <p className="max-w-[70ch] text-muted">
           Two themes are ready to import: Glass, clear panels on a soft light, and Blade Runner, a
-          city in the rain or a farm under a gray sky. The{' '}
-          <a href={href({ page: 'theme' })}>theme editor</a> shows them, in “Start from”.
+          city in the rain or a farm under a gray sky. This site can wear them: “Theme”, in its
+          settings at the top. To change one, “Start from” it in the{' '}
+          <a href={href({ page: 'theme' })}>theme editor</a>.
         </p>
         <CodeBlock title="app.css" code={SHIPPED_THEME} />
       </Part>

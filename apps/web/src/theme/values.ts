@@ -131,16 +131,30 @@ export function writeTheme(values: Values): string {
 export const isSafe = (value: string): boolean =>
   !/[{}<>;\\@]|\/\*|\b(url|src|image|image-set|-webkit-image-set)\(/i.test(value)
 
-/** The theme as the preview wears it: what Tailwind gives to the components when it builds an app. */
-export function previewCss(values: Values): string {
-  const lines = Object.entries(values)
+/** What Tailwind gives to the components when it builds an app with this theme. */
+function linesOf(values: Values): string {
+  return Object.entries(values)
     .filter(([, value]) => isSafe(value))
     .map(([name, value]) => {
       const given = name.startsWith('--blur-') ? `blur(${value})` : value
-      return `${ownName(name)}: ${given};`
+      const own = `${ownName(name)}: ${given};`
+      // The colors of Tailwind point to these. The rest has to be told to its classes too.
+      return name.startsWith('--color-') ? own : `${own} ${name}: ${value};`
     })
-  return `@layer theme { :root:root, [data-theme] { ${lines.join(' ')} } }`
+    .join(' ')
 }
+
+/** The theme as the preview wears it. */
+export const previewCss = (values: Values): string =>
+  `@layer theme { :root:root, [data-theme] { ${linesOf(values)} } }`
+
+/**
+ * A theme that the site wears when `data-look` says so, on `<html>` or on a sample. The attributes
+ * are written several times to weigh more than `tailwind.css`, and a `data-look` more than the
+ * `data-theme` of a sample, in a page that wears another theme.
+ */
+export const lookCss = (id: string, values: Values): string =>
+  `@layer theme { [data-look='${id}'][data-look][data-look], :where([data-look='${id}']) [data-theme][data-theme] { ${linesOf(values)} } }`
 
 /** The color of each theme. `single`: one color, written once, for both. */
 export function readSides(value: string): Record<Theme, string> & { single: boolean } {
