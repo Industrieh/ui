@@ -1,11 +1,11 @@
 /*
- * Blade Runner 2042. Dark: a street of Los Angeles in the rain. Light: a farm under a gray sky, and
+ * Blade Runner. Dark: a street of Los Angeles in the rain. Light: a farm under a gray sky, and
  * its yellow tent.
  *
  *   @import "tailwindcss";
  *   @import "@industrieh/ui-react/styles.css";
  *   @import "@industrieh/ui-styles/tailwind.css";
- *   @import "@industrieh/ui-styles/themes/blade-runner-2042.css";
+ *   @import "@industrieh/ui-styles/themes/blade-runner.css";
  *
  * light-dark(light, dark): a layer that belongs to one of the two is transparent in the other.
  */

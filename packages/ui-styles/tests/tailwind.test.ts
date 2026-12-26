@@ -86,7 +86,7 @@ test('one file changes everything a theme can change, wherever it is imported', 
 })
 
 test('a theme of the package reaches the components', async () => {
-  const file = join(import.meta.dirname, '../themes/blade-runner-2042.css')
+  const file = join(import.meta.dirname, '../themes/blade-runner.css')
   const page = await themeOf(`${tailwind()} ${readFileSync(file, 'utf8')}`)
   expect(page.get('--ih-ground')).toBe('light-dark(#c3c7ba, #040d0e)')
   expect(page.get('--ih-radius-block')).toBe('2px')

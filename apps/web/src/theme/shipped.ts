@@ -1,7 +1,7 @@
 import { readTheme, type Values } from './values'
 
 /** The themes that an app can import, next to the default one. */
-import bladeRunner from '../../../../packages/ui-styles/themes/blade-runner-2042.css?raw'
+import bladeRunner from '../../../../packages/ui-styles/themes/blade-runner.css?raw'
 import glass from '../../../../packages/ui-styles/themes/glass.css?raw'
 
 export interface ShippedTheme {
@@ -13,7 +13,7 @@ export interface ShippedTheme {
 export const SHIPPED: ShippedTheme[] = [
   { label: 'Default', values: {} },
   { label: 'Glass', values: readTheme(glass).values },
-  { label: 'Blade Runner 2042', values: readTheme(bladeRunner).values },
+  { label: 'Blade Runner', values: readTheme(bladeRunner).values },
 ]
 
 /** The one that these values are, when nothing in it was changed. */
