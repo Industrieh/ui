@@ -89,7 +89,8 @@ A theme is **one file, in plain Tailwind 4**. Paste it in your app, and import i
 }
 ```
 
-- **To start**, copy the default theme: `node_modules/@industrieh/ui-styles/dist/theme.css`, or [on the site](https://industrieh.github.io/ui/#/foundations/theme). It holds every variable, with what it is for.
+- **The [theme editor](https://industrieh.github.io/ui/#/theme)** of the site writes the file for you. It shows an app that wears it, in both themes and on a phone, says what is hard to read, and makes a link to share it.
+- **To start by hand**, copy the default theme: `node_modules/@industrieh/ui-styles/dist/theme.css`, or [on the site](https://industrieh.github.io/ui/#/foundations/theme). It holds every variable, with what it is for.
 - **The list is closed**: colors, radii, shadows, the background of the page, the blur of what opens above it, fonts. A theme never reaches a component on its own. The spaces, the sizes and the motion stay the same in every theme. Another name does nothing to the components.
 - **`light-dark(light, dark)`** gives the color of the light theme, then the one of the dark theme. A single color is for both.
 - **A line left out** keeps its default value.

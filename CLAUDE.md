@@ -43,6 +43,7 @@ The packages go to npm, in public, the same way as starmap ([how a release happe
 | ---------------------------------------------- | ------------------------------------------- |
 | `packages/ui-styles/tokens.json`               | The only source of colors, sizes, shadows   |
 | `packages/ui-styles/accents.json`              | The accent of one app                       |
+| `packages/ui-styles/contrast.json`             | What has to be read on what, and how well   |
 | `packages/ui-styles/src/components/`           | The `ih-…` classes, one file per component  |
 | `packages/ui-styles/src/components.css`        | The list of these files, in their order     |
 | `packages/ui-styles/scripts/themes.ts`         | What is generated: CSS, theme file, HeroUI  |
@@ -50,6 +51,7 @@ The packages go to npm, in public, the same way as starmap ([how a release happe
 | `packages/ui-react/src/index.ts`, `desktop.ts` | What is exported                            |
 | `apps/web/src/examples/`, `catalog.ts`         | One example per file, listed in the gallery |
 | `apps/web/src/docs.ts`                         | What each page says around its props        |
+| `apps/web/src/theme/`, `pages/theme/`          | The theme editor: its logic, then its page  |
 | `brand/`                                       | The logo and the icons                      |
 | `apps/web/docs-reviews.json`                   | Which pages were read again, by a command   |
 | `apps/web/scripts/design-system/`              | The design system of claude.ai, built       |

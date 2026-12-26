@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
+import rules from '../contrast.json'
 import { readRules } from '../scripts/components.ts'
 import {
   accentCss,
@@ -21,14 +22,11 @@ const ACCENTS = [undefined, ...Object.keys(accents)]
 const between = (colors: Palette, a: string, b: string) =>
   contrast(colorIn(colors, a), colorIn(colors, b))
 
-/** The backgrounds that a text is written on. */
-const GROUNDS =
-  'ground bar window block head well hover button button-hover selected above dialog toast tooltip'.split(
-    ' ',
+/** The pairs that the theme editor of the site measures too. */
+const pairs = ({ pairs: list }: (typeof rules)['text']) =>
+  list.flatMap(({ fronts, grounds }) =>
+    fronts.flatMap((front) => grounds.map((ground) => [front, ground] as const)),
   )
-
-const pairs = (fronts: string[], grounds: string[]) =>
-  fronts.flatMap((front) => grounds.map((ground) => [front, ground] as const))
 
 /** What tokens.css changes for one wish of the reader, by name of token. */
 function wish(query: string): Map<string, string> {
@@ -62,29 +60,13 @@ describe.each([
     const colors = ask === 'more contrast' ? stronger(usual) : usual
 
     // Text: every color of words, on every background it is written on.
-    test.each([
-      ...pairs(['ink', 'muted', 'ok', 'warn', 'danger'], GROUNDS),
-      ...['ok', 'warn', 'danger'].flatMap((state) => pairs(['ink', state], [`${state}-ground`])),
-      ...pairs(['accent'], ['bar', 'block', 'head']),
-      ...pairs(['on-action'], ['action', 'action-hover']),
-      ...pairs(['on-danger'], ['danger']),
-      ...pairs(['code-keyword', 'code-string', 'code-name', 'code-property'], ['block', 'head']),
-    ])('%s is readable on %s', (text, ground) => {
-      expect(between(colors, text, ground)).toBeGreaterThanOrEqual(4.5)
+    test.each(pairs(rules.text))('%s is readable on %s', (text, ground) => {
+      expect(between(colors, text, ground)).toBeGreaterThanOrEqual(rules.text.least)
     })
 
     // The rest: what must be seen to use a control or to read a bar.
-    test.each([
-      // The outline of a field, a switch, a check box, a segment that is on.
-      ...pairs(['control'], ['ground', 'block', 'head', 'well', 'button', 'above', 'dialog']),
-      // What is on, and its mark.
-      ...pairs(['action'], ['ground', 'block', 'above', 'dialog']),
-      ...pairs(['on-action'], ['action']),
-      ...pairs(['switch-knob'], ['switch-off']),
-      // The parts of a Progress and its limit, the days of HealthBars.
-      ...pairs(['ok-bar', 'warn-bar', 'danger', 'muted', 'ink'], ['track', 'block']),
-    ])('%s is seen on %s', (mark, ground) => {
-      expect(between(colors, mark, ground)).toBeGreaterThanOrEqual(3)
+    test.each(pairs(rules.marks))('%s is seen on %s', (mark, ground) => {
+      expect(between(colors, mark, ground)).toBeGreaterThanOrEqual(rules.marks.least)
     })
 
     test.each([
@@ -104,18 +86,14 @@ describe.each([
 })
 
 // A screen stays dark in both themes, so its marks only have to be seen there.
-test.each(ACCENTS)('a screen is readable, accent %s', (accent) => {
+describe.each(ACCENTS)('a screen, accent %s', (accent) => {
   const colors = palette('dark', accent)
-  for (const text of ['ink', 'muted', 'accent'])
-    for (const ground of ['land', 'screen'])
-      expect(between(colors, text, ground)).toBeGreaterThanOrEqual(4.5)
-  for (const mark of ['ray', 'ray-tip', 'accent'])
-    expect(between(colors, mark, 'screen')).toBeGreaterThanOrEqual(3)
-})
-
-// With more contrast, a counter and an avatar lose their background for an outline.
-test.each(THEMES)('a counter is readable, %s', (theme) => {
-  expect(between(palette(theme), 'ink', 'counter')).toBeGreaterThanOrEqual(4.5)
+  test.each(pairs(rules.screenText))('%s is readable on %s', (text, ground) => {
+    expect(between(colors, text, ground)).toBeGreaterThanOrEqual(rules.screenText.least)
+  })
+  test.each(pairs(rules.screenMarks))('%s is seen on %s', (mark, ground) => {
+    expect(between(colors, mark, ground)).toBeGreaterThanOrEqual(rules.screenMarks.least)
+  })
 })
 
 test.each(THEMES)('more contrast, %s: every line is seen, and no text is gray', (theme) => {
@@ -171,12 +149,6 @@ describe.each(THEMES)('identity colors, %s theme', (theme) => {
 
   test('there are five', () => {
     expect(namesOf(colors, 'identity-')).toEqual(IDENTITY)
-  })
-
-  test.each(IDENTITY)('%s is seen on the page, in a box and on a screen', (name) => {
-    // A screen is always dark.
-    const grounds = theme === 'dark' ? ['ground', 'block', 'screen', 'land'] : ['ground', 'block']
-    for (const ground of grounds) expect(between(colors, name, ground)).toBeGreaterThanOrEqual(3)
   })
 
   test.each(MEANING)('none is close to %s', (meaning) => {

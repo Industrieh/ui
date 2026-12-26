@@ -13,6 +13,7 @@ import {
 import type { ReactNode } from 'react'
 
 import { ACCENT_CHOICES, type AccentChoice } from '../../site/accents'
+import { href } from '../../site/route'
 import { asOptions, LOCALES, THEMES, useSettings } from '../../site/settings'
 import { Heading } from './heading'
 import { ReleasePoints } from './release-points'
@@ -24,7 +25,8 @@ export function Studio() {
     <section className="flex flex-col gap-8">
       <Heading title="Make it yours">
         Two themes, one accent per app, and the language of the reader. Pick here: the whole site
-        follows, and so does this small app.
+        follows, and so does this small app. For everything else, colors, radii, shadows and fonts,
+        there is the <a href={href({ page: 'theme' })}>theme editor</a>.
       </Heading>
       <div className="grid gap-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
         <div className="flex flex-col gap-6">

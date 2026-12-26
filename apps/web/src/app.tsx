@@ -14,6 +14,7 @@ import { Components } from './pages/components'
 import { Foundations } from './pages/foundations'
 import { Home } from './pages/home'
 import { Start } from './pages/start'
+import { ThemeEditor } from './pages/theme'
 import { AccentStyle } from './site/accent-style'
 import { ACCENT_CHOICES } from './site/accents'
 import { npm, REPO } from './site/links'
@@ -27,6 +28,7 @@ const PAGES: Record<Route['page'], string> = {
   start: 'Get started',
   foundations: 'Foundations',
   components: 'Components',
+  theme: 'Theme editor',
 }
 
 const ELSEWHERE = {
@@ -78,14 +80,18 @@ function Site() {
           <SettingsMenu />
         </div>
       </AppBar>
-      <Page title="">
+      {/* The editor shows an app next to its settings: it takes all the room there is. */}
+      <Page title="" wide={route.page === 'theme'}>
         {route.page === 'home' && <Home />}
-        {route.page === 'start' && <Start />}
+        {route.page === 'start' && <Start section={route.section} />}
         {route.page === 'foundations' && <Foundations section={route.section} />}
         {route.page === 'components' && <Components id={route.id} section={route.section} />}
+        {route.page === 'theme' && <ThemeEditor shared={route.shared} />}
       </Page>
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-(--ih-page-width) flex-wrap items-center justify-between gap-x-6 gap-y-2 px-3 py-6 text-sm text-muted md:px-6">
+        <div
+          className={`mx-auto flex ${route.page === 'theme' ? 'max-w-[1800px]' : 'max-w-(--ih-page-width)'} flex-wrap items-center justify-between gap-x-6 gap-y-2 px-3 py-6 text-sm text-muted md:px-6`}
+        >
           <p>MIT license, except the logo: the visor skull belongs to Industrieh.</p>
           <nav aria-label="Elsewhere" className="flex flex-wrap gap-x-5">
             {Object.entries(ELSEWHERE).map(([label, address]) => (

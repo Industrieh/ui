@@ -4,20 +4,23 @@
  */
 export type Route =
   | { page: 'home' }
-  | { page: 'start' }
+  | { page: 'start'; section?: string }
   | { page: 'foundations'; section?: string }
   | { page: 'components'; id?: string; section?: string }
+  /** `shared`: a theme that someone sent, whole in its link. */
+  | { page: 'theme'; shared?: string }
 
 /** The page at an address: `#/components/button/props`. An unknown one leads to the home page. */
 export function parse(hash: string): Route {
   const [page, ...rest] = hash.replace(/^#\/?/, '').split('/')
   switch (page) {
     case 'start':
-      return { page }
     case 'foundations':
       return { page, section: rest[0] }
     case 'components':
       return { page, id: rest[0], section: rest[1] }
+    case 'theme':
+      return { page, shared: rest[0] }
     default:
       return { page: 'home' }
   }
@@ -26,8 +29,12 @@ export function parse(hash: string): Route {
 /** The address of a page, for a link. */
 export function href(route: Route): string {
   if (route.page === 'home') return '#/'
-  const id = route.page === 'components' ? route.id : undefined
-  return `#/${[route.page, id, sectionOf(route)].filter(Boolean).join('/')}`
+  return `#/${[route.page, detailOf(route), sectionOf(route)].filter(Boolean).join('/')}`
+}
+
+function detailOf(route: Route): string | undefined {
+  if (route.page === 'components') return route.id
+  return route.page === 'theme' ? route.shared : undefined
 }
 
 /** The part of the page that the address points to. */
@@ -44,3 +51,6 @@ export const phoneUrl = (screen: string): string => `?phone=${encodeURIComponent
 /** What a page shows in a phone, from the end of its address, or null: it is the site. */
 export const phoneScreen = (search: string): string | null =>
   new URLSearchParams(search).get('phone')
+
+/** The screen of the theme editor: it wears the theme being made, not the settings of the site. */
+export const THEME_SCREEN = 'theme'

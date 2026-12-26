@@ -2,6 +2,22 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-26: the theme editor
+
+**On the site, without a server.** A theme is a short text: the link holds it whole, compressed, after the `#`, which a browser never sends. Nothing to host, nothing to moderate. Ruled out: a gallery of themes sent by visitors, which needs both.
+
+**A link is not trusted.** Only the variables of the list are read, a value that could load an image or leave its rule is dropped, and what unfolds into a long text is refused. Opening a link replaces the draft, and a toast brings it back.
+
+**The preview is a page of its own**, in a frame. The rules for phones apply at 390px, a dialog stays in it, and the editor keeps the look of the site: a theme that cannot be read never takes away the buttons that repair it. Ruled out: the whole site wearing the theme, which has no way back once the text is the color of the page.
+
+**Each quick setting keeps the contrasts.** A tint keeps the luminance of each gray, a main color is made darker or lighter until it is seen. Any choice there gives a theme that can be read. By hand, everything is allowed, and Checks says what is too low: an editor that refuses a value in the middle of a change cannot be used.
+
+**The same list of pairs for the tests and for the editor**, `contrast.json`. A theme is asked what the default one is asked, no more and no less. What is transparent is measured on the darkest and on the lightest of what is behind it: stricter than what the eye sees on most pages, but never wrong the other way.
+
+**The file only holds what changes.** What is left out follows the default theme, also in the next versions. The whole file, with what each variable is for, is still in Foundations.
+
+**No theme to pick in it**, as decided for the package: the editor starts from the default one.
+
 ## 2026-12-26: a theme is one file of Tailwind 4
 
 The user wants radical themes, "glass" for example, that anyone can write and share. First the ground: a theme is a file that one pastes and loads, its list of variables is closed, and it follows Tailwind 4 strictly.

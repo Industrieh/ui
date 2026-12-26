@@ -2,6 +2,7 @@ import { ACCENTS } from '../site/accents'
 import { Code } from '../site/code'
 import { Install } from '../site/install'
 import { source } from '../site/links'
+import { useSection } from '../site/navigation'
 import { Part } from '../site/part'
 import { href } from '../site/route'
 
@@ -77,7 +78,8 @@ const PLAIN = `<html lang="en" data-theme="dark">
 const HEROUI = `@import '@industrieh/ui-styles/heroui.css';`
 
 /** From an empty app to a first screen. */
-export function Start() {
+export function Start({ section }: { section?: string }) {
+  useSection(section)
   return (
     <div className="flex max-w-[760px] flex-col gap-10">
       <div className="flex flex-col gap-2">
@@ -127,6 +129,7 @@ export function Start() {
       </Part>
 
       <Part
+        id="theme"
         title="A theme of your own"
         intro="A theme is one file, in plain Tailwind 4: colors, radii, shadows, fonts. Paste it in `theme.css`, next to your styles, and import it. To change theme, replace the file."
       >
@@ -137,7 +140,8 @@ export function Start() {
           <code className="font-mono text-sm">bg-block</code>. What a theme leaves out keeps its
           default value, and the list is closed: it is in{' '}
           <a href={href({ page: 'foundations', section: 'theme' })}>the default theme</a>, ready to
-          copy.
+          copy. The <a href={href({ page: 'theme' })}>theme editor</a> writes the file for you, and
+          shows it on an app.
         </p>
       </Part>
 
