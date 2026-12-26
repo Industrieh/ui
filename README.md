@@ -151,7 +151,7 @@ Same setup as [starmap](https://github.com/Industrieh/starmap).
 
 1. Changesets land on `main`.
 2. The [Version workflow](.github/workflows/version.yml) opens a `chore: version packages` pull request: it bumps the versions, writes the `CHANGELOG.md` files and deletes the changesets. A bot opens it, so its checks wait for a click: **Approve workflows to run**, on the pull request, again each time `main` moves and the bot updates it. **Merging it publishes nothing.**
-3. Publishing a GitHub release from the resulting commit, with a tag that starts with `v` (`v0.1.0-beta.1`), runs the full check suite and, if green, publishes to npm: `ui-styles` first, then `ui-react`. The site is updated last.
+3. Publishing a GitHub release from the resulting commit, with a tag that starts with `v` (`v0.1.0-beta.1`), runs the full check suite and, if green, publishes to npm: `ui-styles` first, then `ui-react` once `ui-styles` can be installed, which takes npm a minute or two. No npm token is involved: each package trusts the `release.yml` of this repository ([trusted publishing](https://docs.npmjs.com/trusted-publishers)). The site is updated last.
 
 To correct the site without a release: Actions, Pages, "Run workflow". From `main`, it also shows what is not on npm yet.
 
@@ -169,7 +169,7 @@ The repository is in pre-release mode ([`.changeset/pre.json`](.changeset/pre.js
 
 1. Make the repository public.
 2. Settings, Actions, General: tick "Allow GitHub Actions to create and approve pull requests", in the organization first, then in the repository. Leave the permissions of the workflows on "Read repository contents": each one asks for what it needs.
-3. Settings, Environments: create `npm`, with an `NPM_TOKEN` secret allowed to publish in the `@industrieh` scope, and limit it to the tags `v*` ("Deployment branches and tags"). Not a secret of the repository: every workflow could read it. Requiring an approval there is optional.
+3. Settings, Environments: create `npm`, without any secret, and limit it to the tags `v*` ("Deployment branches and tags"). Requiring an approval there is optional. Then, on npm, make this repository the trusted publisher of each package, less than two days before the first release that publishes it: the command is at the top of [`release.yml`](.github/workflows/release.yml).
 4. Settings, Pages, Source: choose "GitHub Actions". Then Settings, Environments, `github-pages`: allow the tags `v*` next to the branch `main`, since a release runs on its tag. The next release puts the site online.
 5. Settings, Rules, Rulesets: create `main`, active, on the default branch, with nobody in the bypass list. Tick:
    - Restrict deletions, Block force pushes, Require linear history;
