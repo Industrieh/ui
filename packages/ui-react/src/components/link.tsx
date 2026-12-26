@@ -1,6 +1,6 @@
 import * as React from 'react'
 
-import { NavigateContext, routeOf } from '../lib/navigate'
+import { NavigateContext, opensElsewhere, routeOf } from '../lib/navigate'
 
 export interface LinkProps extends Omit<React.ComponentProps<'a'>, 'href'> {
   /** Where it leads: a page of the app, another site, or a place in the page. */
@@ -22,20 +22,5 @@ export function Link({ href, onClick, children, ...rest }: LinkProps): React.JSX
     <a {...rest} href={href} onClick={follow}>
       {children}
     </a>
-  )
-}
-
-/** In a new tab, in a new window, or in a file. */
-const opensElsewhere = (e: React.MouseEvent<HTMLAnchorElement>) => {
-  const link = e.currentTarget
-  // Not `link.target`: in a page shown inside another one, Firefox gives `_parent` to all of them.
-  const target = link.getAttribute('target') || '_self'
-  return (
-    target !== '_self' ||
-    link.hasAttribute('download') ||
-    e.ctrlKey ||
-    e.metaKey ||
-    e.shiftKey ||
-    e.altKey
   )
 }

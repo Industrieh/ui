@@ -2,6 +2,30 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-26: Prose, TableOfContents and PropsTable, a whole page of docs
+
+The details of lines 4 to 6 of [the order](#2026-12-26-the-components-for-a-site-of-docs-and-their-order). This site now shows its props with `PropsTable` and its words of code with `Code`.
+
+**Six sizes of text, not five.** `article-title`, 40px, comes with `Prose`, as approved. It is for the title of a page to read, never for a screen. This replaces "five sizes are enough".
+
+**`Prose` gives a look to the bare tags it holds, and to nothing else.** What Markdown gives goes in as it is, and a component in the text keeps its own look, a list in a `Box` for example. Its rules weigh nothing, so a class of the app wins, but for the title: a `Page` around it already gives one to its `<h1>`. Ruled out: a component for each tag, `P`, `List`, `Quote`, which Markdown does not write; rules that go down into everything, which every component would then have to undo.
+
+**`Heading` and `Code` are for what a bare tag cannot do.** `Heading` is the link to its own place, and asks for its `id`: made from the words, it would change with them, and break the links that others kept. `Code` keeps a short word in one piece. Both look like the bare tag.
+
+**The app gives its parts to `TableOfContents`.** Ruled out: reading the titles in the page once it is drawn. They would be missing from the page that a server sends, and what writes the Markdown already has the list.
+
+**A table of contents is a list in a column, and a box to open above the text.** Its own width decides, 260px, not the one of the window: the same component is right in a phone, in a panel and beside a text. Ruled out: a prop to say it, which the app would have to change with the window.
+
+**`Prose` puts what is beside it above the text without a query**, by going to the next line. Ruled out: a container query on `Prose`. Something fixed to the window that opens from the text, a `Drawer` for example, would be fixed to the text instead.
+
+**The part being read is the last one whose title went past a line near the top.** At the end of the page the line goes down, or the last parts would never get their turn. A part that is chosen stays the current one until the reader scrolls, and its title gets the focus: Tab goes on from there. Ruled out: `IntersectionObserver`, which says what comes in and goes out, not which part is read when a long one fills the window.
+
+**`hrefOf` for a router that keeps its addresses after the `#`**, like the one of this site: `#part` would leave the page. It is on `Prose`, once, for its titles and for what is beside it.
+
+**`PropsTable` is a table by its roles, not by its tags.** Stacked on a phone, a `<table>` is no longer one for screen readers. It has one free word next to a name, `tag`, for `deprecated` or `derived`, and no column that can be added: something else to compare is a table. Without a default in any row, it has no column for them.
+
+**The size of a word of code is a share of its line, 0.9em**, the only size written that way: it is in a title as well as in a detail. The test on the sizes of text leaves it out.
+
 ## 2026-12-26: the site wears the themes to import
 
 The user asked to switch the whole site from one theme to another, next to the accent and to dark or light.

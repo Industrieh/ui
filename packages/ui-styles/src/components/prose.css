@@ -1,0 +1,180 @@
+/*
+ * Prose: a text to read, and what stands beside it.
+ *
+ * It gives their look to the bare tags that an app writes, or that Markdown gives. Only to the ones
+ * that it holds itself: what is in a component stays as it is. And but for the title of the page, these
+ * rules weigh nothing, thanks to :where(): a component wins over them, and so does a class of the app.
+ */
+
+/*
+ * The aside comes first, for whoever listens to the page, and goes above the text. When both fit side
+ * by side, the row starts on the right.
+ */
+.ih-prose-page {
+  display: flex;
+  flex-flow: row-reverse wrap;
+  gap: 24px 40px;
+}
+.ih-prose-page__aside {
+  flex: 1 0 200px;
+  min-width: 0;
+}
+.ih-prose-page > .ih-prose {
+  flex: 999 1 600px;
+}
+
+.ih-prose {
+  min-width: 0;
+}
+:where(.ih-prose > *) {
+  margin: 0;
+}
+:where(.ih-prose > * + *) {
+  margin-top: 16px;
+}
+
+/* A longer line is hard to follow back to its start. */
+:where(.ih-prose > :is(p, blockquote, ul:not([class*="ih-"]), ol)) {
+  max-width: 72ch;
+  line-height: 1.6;
+}
+
+/* Stronger than the title of a Page, which is the one of a screen. */
+.ih-prose > h1 {
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+/* What the page is about, in a sentence or two. */
+:where(.ih-prose > h1 + p) {
+  color: var(--ih-muted);
+  font-size: 16px;
+}
+:where(.ih-prose > :is(h2, h3, h4)) {
+  scroll-margin-top: 24px;
+  font-weight: 600;
+}
+:where(.ih-prose > h2) {
+  font-size: 24px;
+  line-height: 1.25;
+}
+:where(.ih-prose > * + h2) {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--ih-line);
+}
+:where(.ih-prose > :is(h3, h4)) {
+  line-height: 1.3;
+}
+:where(.ih-prose > h3) {
+  font-size: 16px;
+}
+:where(.ih-prose > h4) {
+  font-size: 15px;
+}
+:where(.ih-prose > * + :is(h3, h4)) {
+  margin-top: 32px;
+}
+:where(.ih-prose > :is(h2, h3) + :is(h3, h4)) {
+  margin-top: 20px;
+}
+/* A link brings the focus here: nothing to press, so no ring. */
+:where(.ih-prose > :is(h1, h2, h3, h4)):focus {
+  outline: 0;
+}
+
+:where(.ih-prose > :is(ul:not([class*="ih-"]), ol)),
+:where(.ih-prose > :is(ul:not([class*="ih-"]), ol) li > :is(ul:not([class*="ih-"]), ol)) {
+  padding-left: 22px;
+}
+:where(.ih-prose > ul:not([class*="ih-"])),
+:where(.ih-prose > :is(ul:not([class*="ih-"]), ol) li > ul:not([class*="ih-"])) {
+  list-style: disc;
+}
+:where(.ih-prose > ol),
+:where(.ih-prose > :is(ul:not([class*="ih-"]), ol) li > ol) {
+  list-style: decimal;
+}
+:where(.ih-prose > :is(ul:not([class*="ih-"]), ol)) :where(li + li, li > * + *, li > :is(ul, ol)) {
+  margin-top: 8px;
+}
+:where(.ih-prose > :is(ul:not([class*="ih-"]), ol)) :where(li)::marker {
+  color: var(--ih-muted);
+}
+
+/* The one sentence to remember. */
+:where(.ih-prose > blockquote) {
+  padding-left: 16px;
+  border-left: 2px solid var(--ih-accent);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+:where(.ih-prose > :is(ul:not([class*="ih-"]), ol, blockquote, table:not([class*="ih-"])))
+  :where(a) {
+  font-weight: 500;
+  text-decoration: underline;
+}
+:where(.ih-prose) :where(strong, b) {
+  font-weight: 600;
+}
+
+:where(.ih-prose > hr) {
+  margin: 32px 0;
+  border: 0;
+  border-top: 1px solid var(--ih-line);
+}
+/* Many write a line before each title: one is enough. */
+:where(.ih-prose > hr + h2) {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+:where(.ih-prose > img, .ih-prose > p > img) {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--ih-radius-block);
+}
+
+/* What Markdown makes of a code. A CodeBlock does more. */
+:where(.ih-prose > pre) {
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid var(--ih-line);
+  border-radius: var(--ih-radius-notice);
+  background: var(--ih-block);
+  color: var(--ih-ink);
+  font: 400 14px/24px var(--ih-font-mono);
+  tab-size: 2;
+}
+
+/* And of a table: a few short words. Its lines wrap, so that it never goes out of the text. */
+:where(.ih-prose > table:not([class*="ih-"])) {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+:where(.ih-prose > table:not([class*="ih-"])) :where(th, td) {
+  padding: 10px 16px 10px 0;
+  border-bottom: 1px solid var(--ih-line);
+  vertical-align: baseline;
+  overflow-wrap: anywhere;
+}
+:where(.ih-prose > table:not([class*="ih-"])) :where(thead th) {
+  color: var(--ih-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Heading: the whole title is the link, and the sign only says so under a mouse or the keyboard. */
+.ih-anchor__mark {
+  margin-left: 8px;
+  color: var(--ih-muted);
+  font-weight: 400;
+  opacity: 0;
+  user-select: none;
+}
+.ih-anchor:is(:hover, :focus-visible) > .ih-anchor__mark {
+  opacity: 1;
+}

@@ -45,6 +45,9 @@
   .ih-slider input {
     height: 44px;
   }
+  .ih-toc__item {
+    padding-block: 12px;
+  }
   .ih-card-place > .ih-card__move {
     right: 0;
     bottom: 4px;

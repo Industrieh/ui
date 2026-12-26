@@ -4,7 +4,7 @@ import { describe, expect, test } from 'vitest'
 
 import { componentsCss } from '../../ui-styles/scripts/components.ts'
 import { Launch, WindowBar } from '../src/desktop'
-import { Callout, CodeBlock } from '../src/docs'
+import { Callout, Code, CodeBlock, Heading, PropsTable, Prose, TableOfContents } from '../src/docs'
 import {
   Accordion,
   AppBar,
@@ -178,6 +178,7 @@ const WRITTEN: Written[] = [
     component: <Callout title="title">children</Callout>,
     written: '* title children',
   },
+  { name: 'Code', component: <Code>children</Code>, written: 'children' },
   {
     name: 'CodeBlock',
     component: <CodeBlock title="title" code={'\n\n  code\nend\n'} />,
@@ -320,6 +321,38 @@ const WRITTEN: Written[] = [
     written: 'title note action children',
   },
   {
+    name: 'PropsTable',
+    component: (
+      <PropsTable
+        label="label"
+        rows={[
+          {
+            name: 'name',
+            type: 'type',
+            required: true,
+            tag: 'tag',
+            default: 'default',
+            description: 'description',
+          },
+          { name: 'other', type: "'a' | 'b'", description: 'description' },
+        ]}
+      />
+    ),
+    // "Default" is written again in the row, for a narrow place.
+    written:
+      "Name Type Default Description name required tag type Default : default description other 'a' | 'b' description",
+  },
+  {
+    name: 'Prose',
+    component: (
+      <Prose aside="aside">
+        <Heading id="a">title</Heading>
+        children
+      </Prose>
+    ),
+    written: 'aside title # children',
+  },
+  {
     name: 'SaveBar',
     component: (
       <SaveBar onDiscard={no} onSave={no} discardLabel="discard" saveLabel="save">
@@ -409,6 +442,20 @@ const WRITTEN: Written[] = [
       />
     ),
     written: '* tab 3 other content',
+  },
+  {
+    name: 'TableOfContents',
+    component: (
+      <TableOfContents
+        label="label"
+        items={[
+          { id: 'a', title: 'title' },
+          { id: 'b', title: 'part', level: 3 },
+        ]}
+      />
+    ),
+    // Its name twice: above the list in a column, on the button of the box elsewhere.
+    written: 'label label * title part',
   },
   { name: 'Tag', component: <Tag>children</Tag>, written: 'children' },
   {
@@ -582,6 +629,43 @@ const DRAWN: Drawn[] = [
     adds: '.ih-code__text--wrap .ih-code__keyword.ih-code__word',
     component: <CodeBlock code="x" language="shell" />,
     without: <CodeBlock code="x" />,
+  },
+  {
+    adds: '.ih-inline-code--whole',
+    component: <Code>theme.css</Code>,
+    without: <Code>import '@industrieh/ui-styles/themes/glass.css'</Code>,
+  },
+  {
+    adds: '.ih-prose-page__aside',
+    component: <Prose aside="x">x</Prose>,
+    without: <Prose>x</Prose>,
+  },
+  {
+    adds: '.ih-prose > h3[id]',
+    component: (
+      <Prose>
+        <Heading id="a" level={3}>
+          x
+        </Heading>
+      </Prose>
+    ),
+    without: (
+      <Prose>
+        <Heading id="a">x</Heading>
+      </Prose>
+    ),
+  },
+  {
+    adds: '.ih-props--four',
+    component: (
+      <PropsTable label="x" rows={[{ name: 'x', type: 'x', default: 'x', description: 'x' }]} />
+    ),
+    without: <PropsTable label="x" rows={[{ name: 'x', type: 'x', description: 'x' }]} />,
+  },
+  {
+    adds: '.ih-toc__item--part',
+    component: <TableOfContents items={[{ id: 'a', title: 'x', level: 3 }]} />,
+    without: <TableOfContents items={[{ id: 'a', title: 'x', level: 2 }]} />,
   },
   { adds: '.ih-btn--busy', component: <Button busy>x</Button>, without: <Button>x</Button> },
   {

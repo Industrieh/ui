@@ -271,6 +271,24 @@ const FAMILIES = [
         use: 'Next to a text to read: a note, or a trap. Two or three per page.',
         files: ['callout'],
       },
+      {
+        id: 'prose',
+        name: 'Prose',
+        use: 'A text to read, written in bare tags or in Markdown.',
+        files: ['prose', 'code'],
+      },
+      {
+        id: 'table-of-contents',
+        name: 'TableOfContents',
+        use: 'The parts of a page to read, and the one being read.',
+        files: ['table-of-contents'],
+      },
+      {
+        id: 'props-table',
+        name: 'PropsTable',
+        use: 'The props of a component, the options of a function, the fields of an object.',
+        files: ['props-table'],
+      },
     ],
   },
   {

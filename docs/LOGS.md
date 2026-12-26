@@ -27,7 +27,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Node 20, the oldest one promised, gets no more fixes since April 2026: decide whether the packages still promise it when they leave the beta. It changes the ruleset of `main`, and concerns starmap.
 - [ ] Before leaving the beta, rename `ih-setting`, the line of a `Switch`, or `ih-set`, the component `Setting`: the two names mislead.
 - [ ] Decide what a `DateField` left with a part erased gives: the last whole date, as React Aria does now, or `null`, as a date field of the browser.
-- [ ] Write the other components that starmap has on its side, in the order of [the decision](decisions.md#2026-12-26-the-components-for-a-site-of-docs-and-their-order): `Prose` with its title of 40px, `TableOfContents` and `PropsTable` next, in one pull request.
+- [ ] Write the other components that starmap has on its side, in the order of [the decision](decisions.md#2026-12-26-the-components-for-a-site-of-docs-and-their-order): `Steps`, `Pager` and `Preview` next, in one pull request.
 - [ ] Once the corrections of 2026-12-26 are on npm, tell the user: starmap puts a `Combobox` back on its home page, and drops its copies as the components come.
 - [ ] `Combobox`: Tab to one that is out of the window opens its list, and the browser, which scrolls to the field, closes it at once. The arrows or a letter open it again.
 - [ ] Move Orbit to `@industrieh/ui-react`.
@@ -40,6 +40,25 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
 
 ## 2026-12-26
+
+### Prose, TableOfContents and PropsTable
+
+- **Request:** the second set of [the components for a site of docs](decisions.md#2026-12-26-the-components-for-a-site-of-docs-and-their-order), once the first one was merged.
+- **Done:**
+  - in `@industrieh/ui-react/docs`: `Prose`, with `Heading` and `Code`, `TableOfContents` and `PropsTable`. Three pages on the site, six examples, three drawings, a changeset, `minor`;
+  - a sixth size of text, `article-title`, 40px. The guidelines say when, and how a page to read is made;
+  - the site shows its props with `PropsTable`. The columns are now called Name, Type, Default and Description, in French too;
+  - `useSectionLink` and `useCurrentSection` in `lib/sections.ts`. `opensElsewhere` went from `Link` to `lib/navigate.ts`, for both;
+  - the choices are in [the decisions](decisions.md#2026-12-26-prose-tableofcontents-and-propstable-a-whole-page-of-docs).
+- **Corrected on the way**, all seen in a browser: the table of contents started lower than the title beside it; on a very tall window, the current part was one too far; a `---` before a title, common in Markdown, gave two lines.
+- **Checked, in Chrome:**
+  - the three pages, the overview, `Button` and the sizes of text: dark and light, bone and violet, 1280px, 390px and the "Phone" switch. No error, nothing wider than the page. The three pages in Glass and Blade Runner too;
+  - a page of twelve parts, in the page and in a box that scrolls: each part gets its turn on the way down, a click on any of them makes it current, the wheel then changes it, Enter then Tab goes on from its title. At 390px the box opens, its lines are 44px high, and it closes once a part is chosen;
+  - the two packages, packed then installed by npm in an empty project, without Tailwind: they draw on a server, on Node 24. There, the same text through MDX and as HTML, in both themes: lists in lists, a table, a quote, a code.
+- **Checked elsewhere:** five pages read again next to the code, and signed. Format, lint, types, both builds and tests, on Windows, on top of `main` with the themes of the site: 78 in `tests/`, 3,303 in `ui-styles`, 1,272 in `ui-react` (1 skipped).
+- **To know:** on Blade Runner, the drawing of the background passes behind the table of contents, as it does behind any text laid on the page. A site of docs with this theme puts it in a `Box`.
+- **Not checked:** Safari, Firefox, a real phone, a screen reader, a page with a bar that stays at the top: the titles leave 24px above them, the app has to give more with `scroll-margin-top`.
+- **claude.ai:** updated, nine files changed and ten new ones, `Prose`, `Heading`, `Code`, `TableOfContents` and `PropsTable`. The live version was the last one sent. The previews of seven components were run in both themes, and four looked at. Its real page was not opened.
 
 ### The site wears the themes to import
 

@@ -157,6 +157,8 @@ test('the texts have the sizes of the tokens, and no other', () => {
   const wanted = design.type.groups.flatMap((group) => group.styles.map((style) => style.fontSize))
   const written = rules.flatMap((rule) => {
     const size = valueOf(rule, 'font-size')
+    // A code in a sentence, or in a title, follows the size of the words around it.
+    if (size?.endsWith('em')) return []
     return pixelsIn(size) ?? size ?? pixelsIn(valueOf(rule, 'font')) ?? []
   })
   expect([...new Set(written)].toSorted()).toEqual(wanted.toSorted())
