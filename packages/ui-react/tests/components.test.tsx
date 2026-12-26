@@ -8,6 +8,7 @@ import { Launch, WindowBar } from '../src/desktop'
 import {
   AppBar,
   Board,
+  Box,
   Button,
   Combobox,
   DateField,
@@ -25,6 +26,7 @@ import {
 import { show } from './show'
 
 import launchCss from '../../ui-styles/src/components/launch.css?raw'
+import popoverCss from '../../ui-styles/src/components/popover.css?raw'
 
 test('colors used in the components exist in ui-styles', () => {
   const files = import.meta.glob<string>('../src/**/*.tsx', {
@@ -121,6 +123,122 @@ test('Combobox: coming in shows every choice, whatever was chosen before', async
   await user.click(screen.getByRole('combobox', { name: 'Branch' }))
   expect(screen.getAllByRole('option')).toHaveLength(2)
 })
+
+test('Combobox: what is typed takes the place of the last choice', async () => {
+  const user = userEvent.setup()
+  show(<Combobox label="Branch" options={['main', 'feat/checkout']} defaultValue="main" />)
+  const input = screen.getByRole<HTMLInputElement>('combobox', { name: 'Branch' })
+  await user.click(screen.getByRole('button', { name: /Show all/ }))
+  await user.keyboard('check')
+  expect(input.value).toBe('check')
+  expect(screen.getAllByRole('option')).toHaveLength(1)
+  // The same once a choice was made, when the reader is still in the field.
+  await user.keyboard('{ArrowDown}{Enter}')
+  expect(input.value).toBe('feat/checkout')
+  await user.click(screen.getByRole('button', { name: /Show all/ }))
+  await user.keyboard('ma')
+  expect(input.value).toBe('ma')
+})
+
+/** What scrolls around a row, the closest first. */
+function scrollers(row: Element): Element[] {
+  const found: Element[] = []
+  for (let box = row.parentElement; box; box = box.parentElement)
+    if (getComputedStyle(box).overflow === 'auto') found.push(box)
+  return found
+}
+
+const ROW = '[role=option]'
+/** Where the last row is in the window, once what is around it has scrolled. */
+const topOf = (row: Element) => scrollers(row).reduce((top, box) => top - box.scrollTop, 1000)
+
+/*
+ * React Aria looks for the current row in the list, then asks the browser to show it. When the list
+ * is not what scrolls, it also brings the whole list to the middle of the window: the page moves, and
+ * a page that moves closes the list. jsdom lays nothing out: here, the list is 300px high, and its
+ * last row is at 1000px. The strict mode of React plays the start of the list twice, and React Aria
+ * forgets to scroll then: only an app online shows it.
+ */
+test.skipIf(import.meta.env.STRICT === 'yes')(
+  'Combobox: opens on a choice far down without moving the page',
+  async () => {
+    const style = document.createElement('style')
+    style.textContent = popoverCss
+    document.head.append(style)
+    const place = vi.spyOn(Element.prototype, 'getBoundingClientRect')
+    place.mockImplementation(function (this: Element) {
+      return this.matches(ROW) ? new DOMRect(0, topOf(this), 200, 36) : new DOMRect(0, 0, 200, 300)
+    })
+    const asked: unknown[] = []
+    Element.prototype.scrollIntoView = function (this: Element, options) {
+      asked.push(options)
+      const box = scrollers(this)[0]
+      if (box && this.matches(ROW)) box.scrollTop += Math.max(0, topOf(this) + 36 - 300)
+    }
+    try {
+      show(<Combobox label="Sprint" options={['Sprint 1', 'Sprint 2']} defaultValue="Sprint 2" />)
+      await userEvent.click(screen.getByRole('combobox'))
+      await vi.waitFor(() => expect(asked).not.toEqual([]))
+      expect(topOf(screen.getByRole('option', { name: 'Sprint 2' }))).toBeLessThan(300)
+      expect(asked).not.toContainEqual(expect.objectContaining({ block: 'center' }))
+    } finally {
+      place.mockRestore()
+      Reflect.deleteProperty(Element.prototype, 'scrollIntoView')
+      style.remove()
+    }
+  },
+)
+
+const press = (name: RegExp) => userEvent.click(screen.getByRole('button', { name }))
+const OPENERS = [
+  { what: 'Select', it: <Select label="Team" options={['Web']} />, open: () => press(/Team/) },
+  {
+    what: 'Combobox',
+    it: <Combobox label="Branch" options={['main']} />,
+    open: () => userEvent.click(screen.getByRole('combobox')),
+  },
+  { what: 'DateField', it: <DateField label="End" />, open: () => press(/calendar/) },
+  {
+    what: 'Menu',
+    it: <Menu label="More" items={[{ label: 'Rename' }]} />,
+    open: () => press(/More/),
+  },
+  {
+    what: 'Menu, open at first',
+    it: <Menu label="More" items={[{ label: 'Rename' }]} defaultOpen />,
+  },
+  {
+    what: 'Tooltip',
+    it: (
+      <Tooltip text="Fetch everything">
+        <Button icon="refresh" label="Fetch" />
+      </Tooltip>
+    ),
+    open: () => userEvent.tab(),
+  },
+]
+
+test.each(OPENERS)(
+  '$what: what opens keeps the theme of where it opens from',
+  async ({ it, open }) => {
+    const themeOf = async (node: React.ReactNode) => {
+      const { unmount } = show(node)
+      await open?.()
+      const above = await vi.waitFor(() => {
+        const found = document.querySelector('.ih-pop, .ih-tip')
+        expect(found).not.toBeNull()
+        return found!
+      })
+      const theme = above.closest('[data-theme]')?.getAttribute('data-theme')
+      unmount()
+      return theme
+    }
+    expect(await themeOf(<Box screen>{it}</Box>)).toBe('dark')
+    expect(await themeOf(<Launch title="Orbit">{it}</Launch>)).toBe('dark')
+    // Elsewhere, it follows the page, even when it changes theme.
+    expect(await themeOf(<Box>{it}</Box>)).toBeUndefined()
+  },
+)
 
 test('DateField: gives a date without a time, in the order of the locale', async () => {
   const user = userEvent.setup()

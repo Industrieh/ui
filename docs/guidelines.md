@@ -33,7 +33,7 @@ When something is not covered here, pick the plainest option.
 - An app does not write an `--ih-` variable: it imports an accent, or loads [a theme](#a-theme-of-its-own). A need of its own gets its own variables, with its own prefix (`--orbit-…`), built on the `--ih-` ones, and is told here first: often it belongs in this repository.
 - In code, every color is an `--ih-…` variable: `var(--ih-block)`. With Tailwind: `bg-block`.
 
-Two themes, dark by default. A `Box` with `screen` stays dark in both, like a dashboard screen in a bright cabin: only one per page.
+Two themes, dark by default. A `Box` with `screen` stays dark in both, like a dashboard screen in a bright cabin: only one per page. What opens from it, a list or a menu, is dark too.
 
 ### Identity: who it belongs to
 

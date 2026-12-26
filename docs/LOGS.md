@@ -21,13 +21,15 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 ### To do
 
 - [ ] When leaving the beta (`bunx changeset pre exit`), take `@beta` off the READMEs. A test asks for it.
-- [ ] Make this repository the trusted publisher of `ui-styles` on npm, less than two days before the release of `0.1.0-beta.4`. The command is at the top of `release.yml`.
-- [ ] The same for `ui-react`, right before the first release that publishes it: `0.1.0-beta.4` only holds `ui-styles`.
+- [ ] Make this repository the trusted publisher of `ui-styles` **and of `ui-react`** on npm, less than two days before the release of `0.1.0-beta.4`: it holds both since the corrections asked by starmap. The command is at the top of `release.yml`.
 - [ ] Once a release went through without it, delete the `NPM_TOKEN` secret of the `npm` environment, and revoke the token on npm.
 - [ ] Bring to starmap the correction of `scripts/publish.ts` made on 2026-12-24: when npm does not answer, nothing is published. With it, the one of 2026-12-26: a failed look while waiting for a package only means "not yet". In both, `distTag`, which keeps a beta away from `latest`, has no test. Two comments of its workflows, corrected here the same day, may be wrong there too.
 - [ ] Node 20, the oldest one promised, gets no more fixes since April 2026: decide whether the packages still promise it when they leave the beta. It changes the ruleset of `main`, and concerns starmap.
 - [ ] Before leaving the beta, rename `ih-setting`, the line of a `Switch`, or `ih-set`, the component `Setting`: the two names mislead.
 - [ ] Decide what a `DateField` left with a part erased gives: the last whole date, as React Aria does now, or `null`, as a date field of the browser.
+- [ ] Write the components that starmap has on its side, in the order of [the decision](decisions.md#2026-12-26-the-components-for-a-site-of-docs-and-their-order): `Link` and the six icons, `CodeBlock` and `Callout` first.
+- [ ] Once the corrections of 2026-12-26 are on npm, tell the user: starmap puts a `Combobox` back on its home page, and drops its copies as the components come.
+- [ ] `Combobox`: Tab to one that is out of the window opens its list, and the browser, which scrolls to the field, closes it at once. The arrows or a letter open it again.
 - [ ] Move Orbit to `@industrieh/ui-react`.
 - [ ] Draw the Releases page of Orbit.
 - [ ] Try the components in a real Tauri window.
@@ -39,6 +41,31 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
 
 ## 2026-12-26
+
+### What starmap found: lists that close, and three looks
+
+- **Request:** correct five defects met while the site of starmap was made again with `0.1.0-beta.3`, with a test or an example for each. Then propose an order for the components that starmap had to write itself, before writing any.
+- **Corrected:**
+  - the list of a `Combobox` closed as soon as it opened, when the page can scroll and the current choice is further down than what the list shows. Seen on the untouched code, it was wider than reported: it also closed on the way down with the arrows, with Page Down, and with a finger. In a `Select`, the current choice was just below the edge;
+  - what was typed in a `Combobox` went after the text of the last choice, "Choice 0230". That text is now selected when the reader opens the list, by coming to the field or with the button;
+  - in the light theme, what opens from a `Box screen` or from a `Launch` was light. It has the theme of the place it opens from: `Select`, `Combobox`, `DateField`, `Menu`, `Tooltip`, and any part of an app with its own `data-theme`;
+  - on a phone, `Stats` cut "Dependencies" in two. A word that does not fit next to its icon now goes below it;
+  - on the development server, the site was white for a moment before its styles came. `index.html` says dark or light by itself.
+- **Also changed on the way:** Page Up and Page Down go by what a list shows at once, in `Select`, `Combobox` and `Menu`. They went to its end, or closed it. The pages of the lists say it.
+- **Tests and examples:** three tests in `components.test.tsx`, one of them for six ways to open something, and one in `site.test.ts`. The tests of the first three fail on the code of the day before. jsdom has no layout, so `Stats` has an example and no test. Three examples: a `Combobox` with a choice already, a dashboard screen with a `Select`, long names in `Stats`. The pages of the six components were read again, and signed.
+- **Checked:**
+  - in Chrome, on a small app built with the packages, before then after: opening by a click, the button, Tab, the arrows and a finger, in a page, in a `Dialog`, at 390px, and in `StrictMode`; what is typed after each way to open;
+  - the first color of the site on the development server, dark and light;
+  - in the gallery, seven pages in five looks, dark and light, bone and violet, 1280px, 390px and the "Phone" switch: no error, nothing wider than the page, no name cut;
+  - `bun run check` on Windows, on top of `main` with the theme Blade Runner 2042: 73 tests in `tests/`, 3,303 in `ui-styles`, 1,161 in `ui-react`.
+- **Seen, and left:**
+  - Tab to a `Combobox` that is out of the window, in "To do". Its cause is another one: the browser scrolls to the field, and a list closes when the page scrolls;
+  - what is typed right after a choice, the field still having the focus, goes where the cursor is, as in any field;
+  - in `Stats`, a word longer than its whole cell is still cut: the French word for "Downloads", 15 letters, at 375px.
+- **To know:** `0.1.0-beta.4` now holds `ui-react` too, unlike what the entry on npm below says.
+- **What starmap wrote on its side**, and could take from here: `CodeBlock`, `Prose` with a title between 24 and 56px, `TableOfContents`, `PropsTable`, `Callout`, `Steps`, `Pager`, `Footer`, `ThemeSwitch`, `SideNav` on a phone, `Link`, which exists and is not exported, `Preview`, and `CommandPalette`, that nobody has yet. The icons `play`, `github`, `link`, `menu`, `book` and `arrow-left`. The user approved [an order and three choices](decisions.md#2026-12-26-the-components-for-a-site-of-docs-and-their-order). Nothing is written yet.
+- **claude.ai:** updated in two times. The first one, built before the theme Blade Runner 2042 was in this copy, put the former rules on themes back in its README for a minute and a half. Built again on top of `main` and sent: the 18 files that changed were read again there, the same as the ones built here. The previews of seven components were run in both themes, and four looked at. Its real page was not opened.
+- **Not checked:** Safari, Firefox, a real phone, a screen reader, and what opens in the theme Blade Runner 2042, merged after the pictures were taken.
 
 ### Glass, a theme to import
 

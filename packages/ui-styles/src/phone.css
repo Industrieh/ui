@@ -70,7 +70,8 @@
     padding: 12px;
   }
   .ih-stats__name {
-    gap: 6px;
+    column-gap: 6px;
+    margin-right: -10px;
   }
 
   /* The bar has two rows there. */

@@ -2,6 +2,44 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-26: the components for a site of docs, and their order
+
+starmap wrote most of them for its own docs, and this site has some of them too. The user approved the order and the three choices below. Nothing is written yet.
+
+**The order goes from what the others need to what nobody has yet:**
+
+1. `Link`, and the icons `play`, `github`, `link`, `menu`, `book` and `arrow-left`;
+2. `CodeBlock`, the most used in starmap;
+3. `Callout`, silent: starmap made it from `Notice`, which speaks to screen readers each time;
+4. `Prose`;
+5. `TableOfContents`, which reads the anchors of `Prose`;
+6. `PropsTable`;
+7. `Steps`, `Pager`, and `Preview`, which shows a `CodeBlock`;
+8. `SideNav` on a phone, `Footer`, `ThemeSwitch`;
+9. `CommandPalette`.
+
+One pull request for 1 to 3, one for 4 to 6, then one for each line.
+
+**An entry of their own, `@industrieh/ui-react/docs`**, like `desktop`: an app that has no docs does not load them. `Link` and the icons are for every app, and stay in the main one. Ruled out: everything in the main entry.
+
+**`sugar-high` colors the code**, as a dependency: it is light, and has none itself. Ruled out: letting each app bring its own colors, which is how two copies came to differ.
+
+**A sixth size of text, 40px, for the title of a page to read.** It will replace "five sizes are enough" in the guidelines when `Prose` comes. An app keeps its `page-title` of 24.
+
+## 2026-12-26: a list scrolls by itself, and what opens keeps the theme of its place
+
+From what starmap met with `0.1.0-beta.3`.
+
+**The list scrolls, not the frame around it.** React Aria brings the current choice in sight by scrolling the list it knows, the one with the rows. When the frame scrolled instead, it scrolled the page, and a list closes when the page scrolls. The frame now only cuts, and Page Up and Page Down go by what is seen. Ruled out: keeping a list open while the page scrolls. The reader who scrolls has left it, and it would float away from its field.
+
+**The text of a `Combobox` is selected when the reader opens its list**, by coming to the field or with its button: what is typed takes its place, and a second click puts the cursor in it. Ruled out: selecting it each time the field gets the focus, which would also happen when a `Dialog` gives it back.
+
+**What opens has the theme of the place it opens from.** It is drawn at the end of the page, away from its button, and took the theme of the page. It now reads `data-theme` around its button, in the page itself. Ruled out: a context of React, which only knows our own components, when an app can put `data-theme` on any part of its page; drawing it inside the box, which would cut it at the edges.
+
+**In `Stats`, a word that does not fit next to its icon goes below it.** One pixel was missing, and the word was cut in two. The names and the numbers stay on the same lines from one cell to the next. Ruled out: `hyphens: auto`, since Chrome does not cut an English word that starts with a capital; a row of its own for each cell, where the names and the numbers no longer line up; wider cells, which hold fewer of them on a phone.
+
+**The page says dark or light before its styles are there**, with `color-scheme` in `index.html`. A color there would be one more copy of a token.
+
 ## 2026-12-26: Glass, a second theme to import
 
 The user asked for a very clean glass, saw three proposals, and chose the panels of the first one on a light like the one of the third. `themes/glass.css`, shipped as [Blade Runner 2042](#2026-12-26-blade-runner-2042-the-first-theme-next-to-the-default-one) is.
