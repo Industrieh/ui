@@ -25,6 +25,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Require `Node 26 · packed packages` in the ruleset of `main`: Settings, Rules, `main`. The job runs on every pull request, but does not block one yet. Add Node 26 to starmap too.
 - [ ] Node 20, the oldest one promised, gets no more fixes since April 2026: decide whether the packages still promise it when they leave the beta. It changes the ruleset of `main`, and concerns starmap.
 - [ ] Before leaving the beta, rename `ih-setting`, the line of a `Switch`, or `ih-set`, the component `Setting`: the two names mislead.
+- [ ] Decide what a `DateField` left with a part erased gives: the last whole date, as React Aria does now, or `null`, as a date field of the browser.
 - [ ] Move Orbit to `@industrieh/ui-react`.
 - [ ] Draw the Releases page of Orbit.
 - [ ] Try the components in a real Tauri window.
@@ -85,6 +86,8 @@ What was done, day by day, the most recent at the top. Choices and their reasons
   - a button turned off with `disabled` while the app saves loses the focus if a `Dialog` or a `Toast` then opens and closes: nobody knows any more that it had it. `busy` keeps it;
   - in a `Dialog`, what React Aria says by itself is not heard, like the number of results of a `Combobox`: it says it in the page behind. The page of `Combobox` says so;
   - a `Drawer` opened from a menu with `flushSync` does not take the focus: it stays on the button of the menu.
+- **Sent to claude.ai:** the 28 files that differ: the components and their styles, the pages of the components concerned, and what names the commit they come from. The guidelines, the colors, the sizes and the logo are the same. Compared afterwards, the 115 files are the same as the ones built here. Its previews run without an error, and were looked at, in both themes. Its real page was not opened again.
+- **Shown:** the built site, as a private page on claude.ai, for the user to decide on the merge.
 - **Not checked:** Safari, Firefox, a real phone, a screen reader, a real Tauri window.
 
 ### Unused classes removed, Node 26 in the CI
