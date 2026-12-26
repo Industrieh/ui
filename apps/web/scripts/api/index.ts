@@ -17,6 +17,7 @@ const SRC = join(import.meta.dirname, '../../../../packages/ui-react/src')
 const ENTRIES = [
   { from: '@industrieh/ui-react', file: 'index.ts' },
   { from: '@industrieh/ui-react/desktop', file: 'desktop.ts' },
+  { from: '@industrieh/ui-react/docs', file: 'docs.ts' },
 ]
 
 /** Every component that the packages export, in the order of their files. */
@@ -27,7 +28,11 @@ export function readApi(): ComponentDoc[] {
       .map((name) => readSource(join(folder, name)))
       .map((source) => [source.name, source]),
   )
-  const types = readTypes([...files.values(), readSource(join(SRC, 'lib/tone.ts'))])
+  const types = readTypes([
+    ...files.values(),
+    readSource(join(SRC, 'lib/highlight.ts')),
+    readSource(join(SRC, 'lib/tone.ts')),
+  ])
 
   return ENTRIES.flatMap(({ from, file: entry }) =>
     exportedFiles(readSource(join(SRC, entry))).flatMap((file) => {

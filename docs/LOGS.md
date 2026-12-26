@@ -27,7 +27,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Node 20, the oldest one promised, gets no more fixes since April 2026: decide whether the packages still promise it when they leave the beta. It changes the ruleset of `main`, and concerns starmap.
 - [ ] Before leaving the beta, rename `ih-setting`, the line of a `Switch`, or `ih-set`, the component `Setting`: the two names mislead.
 - [ ] Decide what a `DateField` left with a part erased gives: the last whole date, as React Aria does now, or `null`, as a date field of the browser.
-- [ ] Write the components that starmap has on its side, in the order of [the decision](decisions.md#2026-12-26-the-components-for-a-site-of-docs-and-their-order): `Link` and the six icons, `CodeBlock` and `Callout` first.
+- [ ] Write the other components that starmap has on its side, in the order of [the decision](decisions.md#2026-12-26-the-components-for-a-site-of-docs-and-their-order): `Prose` with its title of 40px, `TableOfContents` and `PropsTable` next, in one pull request.
 - [ ] Once the corrections of 2026-12-26 are on npm, tell the user: starmap puts a `Combobox` back on its home page, and drops its copies as the components come.
 - [ ] `Combobox`: Tab to one that is out of the window opens its list, and the browser, which scrolls to the field, closes it at once. The arrows or a letter open it again.
 - [ ] Move Orbit to `@industrieh/ui-react`.
@@ -40,6 +40,27 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
 
 ## 2026-12-26
+
+### Link, CodeBlock and Callout
+
+- **Request:** the first of [the components for a site of docs](decisions.md#2026-12-26-the-components-for-a-site-of-docs-and-their-order), after the corrections asked by starmap were merged.
+- **Done:**
+  - `Link`, which the components already used, is exported. The icons `play`, `github`, `link`, `menu`, `book` and `arrow-left` are drawn;
+  - a new entry, `@industrieh/ui-react/docs`, with `CodeBlock` and `Callout`, and `sugar-high` as a dependency. It is in the types, the site, the test of the installed packages and the copy on claude.ai;
+  - the site uses `CodeBlock` everywhere, and lost its own `Code`, its colors and its button to copy;
+  - the guidelines have a part for a page to read, and the READMEs, `CLAUDE.md` and `component-docs.md` say where a component of docs goes. A changeset, `minor`;
+  - the choices are in [the decisions](decisions.md#2026-12-26-link-codeblock-and-callout-the-first-of-the-components-for-docs).
+- **Corrected on the way:** an `Icon` in a paragraph or in a link went to a line of its own. Seen on the picture of the new page of `Link`, and now a test. The icons of 41 pages were looked at first: about twenty places count on the block, so only these two change.
+- **Checked:**
+  - in Chrome, fourteen pages, dark and light, bone and violet, 1280px, 390px and the "Phone" switch, then the home page and the theme editor: no error, nothing wider than the page;
+  - copying, for real, from a `CodeBlock` and from the theme editor: the clipboard holds the text, and the button says "Copied". A refused or missing clipboard is a test;
+  - the keyboard at 390px: Tab goes from the button to a code that scrolls, and the arrows move it. At 1280px, nothing scrolls, and Tab does not stop on the code;
+  - the two packages, packed then installed by npm in an empty project: `/docs` loads and draws on a server, on Node 24;
+  - ten pages read again next to the code, and signed;
+  - format, lint, types, both builds and tests, on Windows: 75 in `tests/`, 3,303 in `ui-styles`, 1,223 in `ui-react` (1 skipped).
+- **To know:** bringing `main` in with `git merge --autostash` put back three files that this change deletes. The types failed on it, and they were deleted again.
+- **Not checked:** Safari, Firefox, a real phone, a screen reader, `CodeBlock` with a code of several thousand lines.
+- **claude.ai:** updated, ten files changed and six new ones, `Link`, `CodeBlock` and `Callout`. The live version was compared with the last one sent before building. The previews of seven components were run in both themes, and five looked at. Its real page was not opened.
 
 ### The theme is called Blade Runner
 

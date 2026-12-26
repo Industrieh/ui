@@ -4,10 +4,10 @@ The design system of all the Industrieh apps: colors, rules, logo and components
 
 > The packages are in beta: a prop can still change from one version to the next.
 
-| Package                 | Holds                                                                                              |
-| ----------------------- | -------------------------------------------------------------------------------------------------- |
-| `@industrieh/ui-react`  | The web components, for React. `/desktop` adds the window bar and the launch screen of Tauri apps. |
-| `@industrieh/ui-styles` | The colors, the font, the CSS, the Tailwind theme and the HeroUI themes. Without React.            |
+| Package                 | Holds                                                                                                                                                           |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@industrieh/ui-react`  | The web components, for React. `/desktop` adds the window bar and the launch screen of Tauri apps, `/docs` the blocks of code and the asides of a page to read. |
+| `@industrieh/ui-styles` | The colors, the font, the CSS, the Tailwind theme and the HeroUI themes. Without React.                                                                         |
 
 `apps/web` is the gallery, which is also the site of the design system: how to start, the foundations, and every component with its code, in light and dark. It goes online at https://industrieh.github.io/ui/ with each release, so it shows the version that is on npm (`.github/workflows/pages.yml`). `brand` holds the logo and the icons.
 
@@ -44,6 +44,7 @@ Keep `@beta` while the versions are betas: without it, npm gives the first one, 
 ```tsx
 import { Box, Button, Page, UiProvider } from '@industrieh/ui-react'
 import { WindowBar } from '@industrieh/ui-react/desktop' // Tauri apps only
+import { CodeBlock } from '@industrieh/ui-react/docs' // A site of docs, a guide
 
 ;<UiProvider locale="en-GB">
   <Page title="Tickets" action={<Button variant="primary">Create a ticket</Button>}>
@@ -54,7 +55,7 @@ import { WindowBar } from '@industrieh/ui-react/desktop' // Tauri apps only
 
 - **Theme**: `data-theme="dark"` or `"light"` on `<html>`. Without it, the app follows the computer, and so do the `dark:` classes of Tailwind.
 - **Language**: `UiProvider` sets the words of the components and the format of dates and numbers. English and French.
-- **Links**: with a client router, give its navigation to `UiProvider` in `navigate`. The links of the components then change the page without loading it again.
+- **Links**: with a client router, give its navigation to `UiProvider` in `navigate`. The links of the components, and `Link` in your own texts, then change the page without loading it again.
 - **Tailwind**: `bg-block`, `text-muted`, `border-line`, `rounded-control`… follow the guidelines.
 - **Without Tailwind**: `@industrieh/ui-react/styles.css` is enough.
 

@@ -17,6 +17,7 @@
 @import "./components/status.css";
 @import "./components/tag.css";
 @import "./components/notice.css";
+@import "./components/callout.css";
 @import "./components/fill.css";
 @import "./components/kbd.css";
 
@@ -62,6 +63,7 @@
 @import "./components/avatar.css";
 @import "./components/board.css";
 @import "./components/tree.css";
+@import "./components/code-block.css";
 
 @import "./components/window-bar.css";
 @import "./components/launch.css";

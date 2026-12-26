@@ -25,6 +25,7 @@ export const REACT: Globals = {
 export const COMPONENTS: Globals = {
   '@industrieh/ui-react': NAMESPACE,
   '@industrieh/ui-react/desktop': NAMESPACE,
+  '@industrieh/ui-react/docs': NAMESPACE,
 }
 
 /** Reads these imports in `window`, instead of putting a copy of them in the script. */

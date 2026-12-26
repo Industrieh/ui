@@ -46,6 +46,17 @@ export const PICTOS: Record<PageId, ReactNode> = {
     </Drawing>
   ),
 
+  link: (
+    <Drawing>
+      <Text x={20} y={32} w={120} tone="fill-line" />
+      <Text x={20} y={48} w={34} tone="fill-line" />
+      <Text x={60} y={48} w={46} tone="fill-ink" />
+      <line x1={60} y1={56} x2={106} y2={56} className="stroke-ink" {...THIN} />
+      <Text x={112} y={48} w={28} tone="fill-line" />
+      <Text x={20} y={64} w={76} tone="fill-line" />
+    </Drawing>
+  ),
+
   tooltip: (
     <Drawing>
       <Raised x={46} y={22} w={68} h={20} />
@@ -586,6 +597,34 @@ export const PICTOS: Record<PageId, ReactNode> = {
           <Text x={x + 13} y={y + 6} w={18} tone="fill-ink" />
         </g>
       ))}
+    </Drawing>
+  ),
+
+  'code-block': (
+    <Drawing>
+      <Titled x={14} y={14} w={132} h={72} r={7} band={16} />
+      <Text x={24} y={20} w={34} />
+      <Raised x={128} y={17} w={12} h={10} r={3} />
+      <Text x={24} y={40} w={18} tone="fill-code-keyword" />
+      <Text x={46} y={40} w={26} tone="fill-ink" />
+      <Text x={76} y={40} w={34} tone="fill-code-string" />
+      <Text x={32} y={54} w={24} tone="fill-code-property" />
+      <Text x={60} y={54} w={40} tone="fill-code-string" />
+      <Text x={24} y={68} w={30} tone="fill-code-name" />
+      <Text x={58} y={68} w={16} tone="fill-ink" />
+    </Drawing>
+  ),
+
+  callout: (
+    <Drawing>
+      <Text x={20} y={12} w={120} tone="fill-line" />
+      <Text x={20} y={22} w={88} tone="fill-line" />
+      <Panel x={14} y={34} w={132} h={34} r={7} fill="fill-head" stroke="stroke-button-line" />
+      <Ring x={27} y={46} tone="stroke-ink" />
+      <Text x={38} y={44} w={42} tone="fill-ink" />
+      <Text x={38} y={55} w={92} />
+      <Text x={20} y={78} w={106} tone="fill-line" />
+      <Text x={20} y={88} w={64} tone="fill-line" />
     </Drawing>
   ),
 

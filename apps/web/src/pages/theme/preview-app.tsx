@@ -32,9 +32,9 @@ import {
   UiProvider,
 } from '@industrieh/ui-react'
 import { WindowBar } from '@industrieh/ui-react/desktop'
+import { CodeBlock } from '@industrieh/ui-react/docs'
 import { useEffect, useState } from 'react'
 
-import { Code } from '../../site/code'
 import { useLinksOutside } from '../phone'
 import { isWear, READY, type Wear } from './channel'
 
@@ -163,7 +163,7 @@ function SampleApp() {
             </div>
           </div>
           <Branches />
-          <Code title="save.tsx" code={CODE} />
+          <CodeBlock title="save.tsx" code={CODE} />
           <div className="overflow-hidden rounded-block border border-line">
             <WindowBar
               lights

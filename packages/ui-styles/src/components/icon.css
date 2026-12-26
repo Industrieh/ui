@@ -4,6 +4,12 @@
   display: block;
   flex: none;
 }
+/* In a text, it is one more word of the line. */
+p > .ih-icon,
+a > .ih-icon {
+  display: inline-block;
+  vertical-align: -0.125em;
+}
 /* Around an icon that turns: something is running. */
 .ih-spin {
   display: flex;

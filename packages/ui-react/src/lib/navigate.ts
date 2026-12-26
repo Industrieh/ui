@@ -1,0 +1,22 @@
+import * as React from 'react'
+
+type Navigate = (path: string) => void
+
+/** How the app changes pages by itself, when it has a client router. Given by `UiProvider`. */
+export const NavigateContext: React.Context<Navigate | undefined> = React.createContext<
+  Navigate | undefined
+>(undefined)
+
+/**
+ * The page that an address leads to, as the router of the app knows it: without its site. Nothing for
+ * another site, or for a place in the page that is shown: the browser goes there.
+ */
+export const routeOf = (href: string): string | undefined => {
+  const link = document.createElement('a')
+  link.href = href
+  // Not `origin`: the standard gives none to `tauri://localhost`, the site of a desktop app.
+  const site = `${location.protocol}//${location.host}`
+  const [page] = location.href.split('#')
+  if (!link.href.startsWith(`${site}/`) || link.href.startsWith(`${page}#`)) return undefined
+  return href.includes('//') ? link.href.slice(site.length) : href
+}

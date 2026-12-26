@@ -1,8 +1,8 @@
 import { Box, Button, Icon, type IconName, icons } from '@industrieh/ui-react'
+import { CodeBlock } from '@industrieh/ui-react/docs'
 import tokens from '@industrieh/ui-styles/tokens.json'
 import type { ReactNode } from 'react'
 
-import { Code } from '../site/code'
 import { source } from '../site/links'
 import { useSection } from '../site/navigation'
 import { Part } from '../site/part'
@@ -147,7 +147,7 @@ export function Foundations({ section }: { section?: string }) {
             Change it in the theme editor
           </Button>
         </p>
-        <Code title="theme.css" code={themeFile} />
+        <CodeBlock title="theme.css" code={themeFile} />
       </Part>
     </div>
   )

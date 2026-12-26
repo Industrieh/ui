@@ -4,6 +4,7 @@ import { describe, expect, test } from 'vitest'
 
 import { componentsCss } from '../../ui-styles/scripts/components.ts'
 import { Launch, WindowBar } from '../src/desktop'
+import { Callout, CodeBlock } from '../src/docs'
 import {
   Accordion,
   AppBar,
@@ -29,6 +30,7 @@ import {
   type IconName,
   Identity,
   Kbd,
+  Link,
   ListRow,
   Logo,
   Menu,
@@ -172,6 +174,16 @@ const WRITTEN: Written[] = [
     written: '',
   },
   {
+    name: 'Callout',
+    component: <Callout title="title">children</Callout>,
+    written: '* title children',
+  },
+  {
+    name: 'CodeBlock',
+    component: <CodeBlock title="title" code={'\n\n  code\nend\n'} />,
+    written: 'title * Copy code end',
+  },
+  {
     name: 'Combobox',
     component: <Combobox label="label" hint="hint" options={['a']} />,
     written: 'label * hint',
@@ -269,6 +281,7 @@ const WRITTEN: Written[] = [
     ),
     written: '* title text children * point',
   },
+  { name: 'Link', component: <Link href="/">children</Link>, written: 'children' },
   {
     name: 'ListRow',
     component: <ListRow icon="branch" title="title" tags="tags" detail="detail" aside="aside" />,
@@ -535,6 +548,41 @@ const DRAWN: Drawn[] = [
   { adds: '.ih-box__head', component: <Box aside="x">x</Box>, without: <Box>x</Box> },
   { adds: '.ih-box__body--flush', component: <Box flush>x</Box>, without: <Box>x</Box> },
   { adds: '.ih-screen', component: <Box screen>x</Box>, without: <Box>x</Box> },
+  {
+    adds: '.ih-callout__title',
+    component: <Callout title="x">x</Callout>,
+    without: <Callout>x</Callout>,
+  },
+  {
+    adds: '.ih-callout.ih-fill-warn > .ih-warn',
+    component: <Callout tone="warn">x</Callout>,
+    without: <Callout>x</Callout>,
+  },
+  {
+    adds: '.ih-code--bare',
+    component: <CodeBlock code="x" bare />,
+    without: <CodeBlock code="x" />,
+  },
+  {
+    adds: '.ih-code__head',
+    component: <CodeBlock code="x" title="x" />,
+    without: <CodeBlock code="x" />,
+  },
+  {
+    adds: '.ih-code__corner button',
+    component: <CodeBlock code="x" />,
+    without: <CodeBlock code="x" copy={false} />,
+  },
+  {
+    adds: '.ih-code__head button',
+    component: <CodeBlock code="x" title="x" />,
+    without: <CodeBlock code="x" title="x" copy={false} />,
+  },
+  {
+    adds: '.ih-code__text--wrap .ih-code__keyword.ih-code__word',
+    component: <CodeBlock code="x" language="shell" />,
+    without: <CodeBlock code="x" />,
+  },
   { adds: '.ih-btn--busy', component: <Button busy>x</Button>, without: <Button>x</Button> },
   {
     adds: '.ih-btn--icon',

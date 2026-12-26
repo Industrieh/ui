@@ -4,6 +4,7 @@ import { type HorizonShape, place } from '../src/components/horizon-parts'
 import type { TreeNode } from '../src/components/tree'
 import { layOut, lineageOf, linkOf, type TreeLayout, widthOf } from '../src/components/tree-layout'
 import { angleOf, line, onCircle } from '../src/lib/geometry'
+import { type CodeLanguage, highlight, languageOf } from '../src/lib/highlight'
 import { revealFocused } from '../src/lib/in-view'
 import { clamp, shareOf, snap, tidy } from '../src/lib/number'
 
@@ -178,5 +179,63 @@ describe('the plan of a tree', () => {
 
   test('no node at all takes no more room than the names of the columns', () => {
     expect(plan()).toEqual({ nodes: [], height: 28 })
+  })
+})
+
+/** The kind of a word, the first time it is there. */
+const kindOf = (code: string, language: CodeLanguage, text: string) =>
+  highlight(code, language)
+    .flat()
+    .find((word) => word.text === text)?.kind
+
+describe('the words of a code', () => {
+  test('each language has its colors', () => {
+    const tsx = "import { Box } from 'ui'\nconst a = <Box title={b} /> // c"
+    expect(kindOf(tsx, 'typescript', 'import')).toBe('keyword')
+    expect(kindOf(tsx, 'typescript', 'ui')).toBe('string')
+    expect(kindOf(tsx, 'typescript', 'Box')).toBe('name')
+    expect(kindOf(tsx, 'typescript', 'title')).toBe('property')
+    expect(kindOf(tsx, 'typescript', '// c')).toBe('comment')
+    expect(kindOf('{ "name": true }', 'json', '"name"')).toBe('property')
+    expect(kindOf('{ "name": true }', 'json', 'true')).toBe('keyword')
+    expect(kindOf("@import 'a';", 'css', 'import')).toBe('keyword')
+    expect(kindOf('<body class="a">', 'html', 'body')).toBe('name')
+    expect(highlight('const a', 'text')).toEqual([[{ text: 'const a' }]])
+  })
+
+  test('of a command, only the program stands out', () => {
+    const colored = highlight('# First\n  bun add \\\n  atlas\n\ncd shop', 'shell').map((words) =>
+      words.flatMap(({ text, kind }) => (kind ? [`${kind} ${text}`] : [])),
+    )
+    // The third line is still the command of the second one.
+    expect(colored).toEqual([['comment # First'], ['keyword bun'], [], [], ['keyword cd']])
+  })
+
+  test.each([
+    ['typescript', 'const a = `x\n  ${b}`\n\n\t// end'],
+    ['json', '{\n  "a": [1, null]\n}'],
+    ['css', "@import 'a.css';\n\n.a > b {\n  --x: 1px;\n}"],
+    ['html', '<html lang="en">\n  <!-- a -->\n</html>'],
+    ['shell', '# a  b\n  bun   add \\\n\tatlas "a  b"'],
+    ['text', 'a\n\n  b'],
+    ['typescript', ''],
+    ['shell', ''],
+  ] as const)('put back together, they are the code: %s', (language, code) => {
+    const lines = highlight(code, language).map((words) => words.map(({ text }) => text).join(''))
+    expect(lines.join('\n')).toBe(code)
+  })
+
+  test('the name of a file says its language', () => {
+    expect(['a.tsx', 'vite.config.mts', 'a.JSON', 'a.svg', 'setup.sh'].map(languageOf)).toEqual([
+      'typescript',
+      'typescript',
+      'json',
+      'html',
+      'shell',
+    ])
+    // Colored as TypeScript, it would be wrong.
+    expect(languageOf('main.py')).toBe('text')
+    // No file there.
+    expect(['Import', '', undefined, null, 3].map(languageOf)).toEqual(Array(5).fill('typescript'))
   })
 })

@@ -2,6 +2,26 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-26: Link, CodeBlock and Callout, the first of the components for docs
+
+The details of the [first three lines of the order](#2026-12-26-the-components-for-a-site-of-docs-and-their-order). This site now uses them for its own pages, and its own `Code` is gone.
+
+**`Link` has no look of its own.** It has the color of the words around it, and the line that every link of a paragraph has. Its `href` is required: without one, it is a button. Ruled out: an `external` prop that opens a tab and draws the icon. `target` and an `Icon` do it, and the app chooses the words that say it.
+
+**`CodeBlock` finds the language in the name of the file.** `language` says it when there is no such name. A language it does not know stays plain, where the reader of TypeScript would put colors at random. Ruled out: more languages by default, since each one weighs on every page of docs.
+
+**A command is read by us, not by `sugar-high`**: only the program has a color, as the guidelines ask, a comment is gray, and what follows a `\` is the same command. It goes to the next line between two words, where any other code scrolls.
+
+**When the browser refuses the clipboard, nothing is said.** Outside HTTPS there is none. The button does not say "Copied", and the text can be selected. Ruled out: `document.execCommand`, which is on its way out; an error, for something that the reader can do by hand.
+
+**The keyboard stops on a code only when it scrolls.** Otherwise a page of docs has as many stops as it has blocks, with nothing to do there.
+
+**`Callout` has three tones, and none is green.** `info` for a note or a tip, `warn` for a trap, `danger` for what breaks. Green says that something is done. It has no button and no way to close it: what can be closed is a `Notice`. Ruled out: a `Notice` with a prop that keeps it quiet, because the two do not go in the same place and one per screen is the rule of `Notice`.
+
+**An `Icon` is a word of its line in a paragraph or in a link, and a block everywhere else.** Seen while writing the page of `Link`: it went to a line of its own. Ruled out: changing it everywhere, since about twenty places in the components count on the block.
+
+**The icon `github` is drawn on our grid, with our stroke**, like the others. It is not the official logo: it goes next to the word, on a link to a repository.
+
 ## 2026-12-26: the theme is called Blade Runner
 
 The user settled the name left open when the theme came in: "Blade Runner", without the year, next to "Glass". The file is `themes/blade-runner.css`. It replaces `blade-runner-2042` in the entries below. Done before any release held it, so no app has to change its import. After a release, a name stays.

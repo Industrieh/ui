@@ -9,6 +9,7 @@ const config: ViteUserConfig = defineConfig({
   resolve: {
     alias: {
       '@industrieh/ui-react/desktop': src('desktop.ts'),
+      '@industrieh/ui-react/docs': src('docs.ts'),
       '@industrieh/ui-react': src('index.ts'),
     },
   },

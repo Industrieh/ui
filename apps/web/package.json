@@ -11,8 +11,7 @@
     "@industrieh/ui-react": "workspace:*",
     "@industrieh/ui-styles": "workspace:*",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "sugar-high": "2.7.1"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

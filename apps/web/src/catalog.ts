@@ -31,6 +31,12 @@ const FAMILIES = [
         files: ['button'],
       },
       {
+        id: 'link',
+        name: 'Link',
+        use: 'In a text, leads to another page. Its words say where.',
+        files: ['link'],
+      },
+      {
         id: 'tooltip',
         name: 'Tooltip',
         use: 'What a button without text does, and its key. Never important information.',
@@ -248,6 +254,23 @@ const FAMILIES = [
         files: ['board'],
       },
       { id: 'tree', name: 'Tree', use: 'Objects attached to each other.', files: ['tree'] },
+    ],
+  },
+  {
+    title: 'Docs',
+    entries: [
+      {
+        id: 'code-block',
+        name: 'CodeBlock',
+        use: 'A code to read and to copy, under the name of its file.',
+        files: ['code-block'],
+      },
+      {
+        id: 'callout',
+        name: 'Callout',
+        use: 'Next to a text to read: a note, or a trap. Two or three per page.',
+        files: ['callout'],
+      },
     ],
   },
   {
