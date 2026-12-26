@@ -41,6 +41,25 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 
 ## 2026-12-26
 
+### The site wears the themes to import
+
+- **Request:** choose a theme for the whole site on the fly, next to the accent and to dark or light, and check that it can be used on a phone. In a new branch.
+- **Done:**
+  - "Theme" in the bar: Default, Blade Runner, Glass. Kept for the next visit, followed by the phone frames, and there from the first paint. The list is the files of `packages/ui-styles/themes`: a new one shows by itself, in the editor too, now in alphabetical order;
+  - below 1024px, the button "Display" opens a Drawer with the four settings, each with its name and its current value. It was a menu, which only listed what was not chosen, and would have had eleven lines;
+  - on the home page, "Make it yours" has a card per theme, and "Dark or light" is no longer called "Theme";
+  - with a theme to import, the accent is the one of the theme: [why](decisions.md#2026-12-26-the-site-wears-the-themes-to-import);
+  - with a theme, the list of the components has a box behind it: the lit windows of Blade Runner crossed its words. The sticky bar of the editor shows the background of the page.
+- **Corrected on the way:** the preview of the editor gave the radii, the shadows and the fonts of a theme to the components, not to the Tailwind classes such as `rounded-block`.
+- **Checked, in Chrome:**
+  - seven pages in the three themes, dark and light, at 1280px; Blade Runner and the default theme at 320px, Glass at 390px: no error, nothing wider than the page;
+  - the panel with a finger at 320, 390 and 768px: opens, chooses, closes, gives the focus back, and the choice is there after a reload;
+  - the bar with the keyboard at 1024px, on one row, and the focus stays on the list after a choice;
+  - on the built site: the background before any script of React, the phone frames, the preview of the editor, which stays apart, an accent found again after a theme, and the high contrast colors, which win;
+  - format, lint, types, build, and tests: 79 in `tests/`, 3,303 in `ui-styles`, 1,161 in `ui-react` (1 skipped).
+- **Not checked:** Safari, Firefox, a real phone, a screen reader.
+- **claude.ai:** nothing to send, the command says it is up to date. No changeset: only the site changes.
+
 ### The theme is called Blade Runner
 
 - **Request:** keep "Blade Runner" for the name of the theme, without the year. The two themes to import are Glass and Blade Runner.

@@ -84,7 +84,7 @@ export function Foundations({ section }: { section?: string }) {
       <Part
         id="color"
         title="Color"
-        intro="Color signals, it does not decorate: green says it is done, amber that it needs a look, red that it is broken. The swatches follow the theme and the accent chosen at the top; the values are those of bone."
+        intro="Color signals, it does not decorate: green says it is done, amber that it needs a look, red that it is broken. The swatches follow the theme and the accent chosen at the top; the values are those of the default theme, in bone."
       >
         <Colors />
       </Part>

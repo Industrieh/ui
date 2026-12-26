@@ -2,6 +2,8 @@ import { describe, expect, test } from 'bun:test'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
+import { readLooks } from '../apps/web/scripts/looks'
+import { THEME_SCREEN } from '../apps/web/src/site/route'
 import { isLow, measure, shown } from '../apps/web/src/theme/checks'
 import {
   fromOklch,
@@ -22,6 +24,7 @@ import {
 import { decodeTheme, encodeTheme } from '../apps/web/src/theme/share'
 import {
   isSafe,
+  lookCss,
   previewCss,
   readSides,
   readTheme,
@@ -177,6 +180,43 @@ describe('a value', () => {
       '--ih-blur-above: blur(9px);',
     ])
       expect(css).toContain(line)
+  })
+})
+
+describe('the site', () => {
+  test('can wear every theme to import, and show a sample of the default one', () => {
+    const looks = [...readLooks().matchAll(/\[data-look='([\w-]+)'\]\[data-look\]/g)]
+    const files = readdirSync(THEMES).map((file) => file.replace('.css', ''))
+    expect(looks.map((match) => match[1])).toEqual(['default', ...files])
+  })
+
+  test('tells the Tailwind classes what is not a color, too', () => {
+    const css = lookCss('glass', { '--color-block': '#111', '--radius-block': '9px' })
+    for (const line of ['--ih-block: #111;', '--ih-radius-block: 9px;', ' --radius-block: 9px;'])
+      expect(css).toContain(line)
+    // It points to `--ih-block` in `tailwind.css`: the accent of the site would no longer reach it.
+    expect(css).not.toContain('--color-block')
+  })
+
+  test('wears it from the first paint, but not in the preview of the editor', () => {
+    const page = readFileSync(join(import.meta.dirname, '../apps/web/index.html'), 'utf8')
+    const early = page.slice(page.indexOf('<script>'), page.indexOf('</script>'))
+    const wear = (saved: string | null, search: string) => {
+      const dataset: Record<string, string> = {}
+      const storage = { getItem: (key: string) => (key === 'ih-site-look' ? saved : null) }
+      // oxlint-disable-next-line no-new-func
+      new Function('localStorage', 'location', 'document', early.replace('<script>', ''))(
+        storage,
+        { search },
+        { documentElement: { dataset } },
+      )
+      return dataset.look
+    }
+    expect(wear('glass', '')).toBe('glass')
+    expect(wear('glass', '?phone=button')).toBe('glass')
+    expect(wear('glass', `?phone=${THEME_SCREEN}`)).toBeUndefined()
+    expect(wear('default', '')).toBeUndefined()
+    expect(wear(null, '')).toBeUndefined()
   })
 })
 

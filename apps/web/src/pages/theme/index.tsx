@@ -100,7 +100,7 @@ export function ThemeEditor({ shared }: { shared: string | undefined }) {
         </p>
       </div>
 
-      <div className="z-10 -my-1 flex flex-wrap items-center gap-2 bg-ground py-3 lg:sticky lg:top-0">
+      <div className="z-10 -my-1 flex flex-wrap items-center gap-2 py-3 lg:sticky lg:top-0 lg:bg-ground lg:bg-page lg:bg-fixed">
         <Segmented
           label="Theme of the preview"
           value={mode}

@@ -1,19 +1,33 @@
 import { readTheme, type Values } from './values'
 
-/** The themes that an app can import, next to the default one. */
-import bladeRunner from '../../../../packages/ui-styles/themes/blade-runner.css?raw'
-import glass from '../../../../packages/ui-styles/themes/glass.css?raw'
+/** The themes that an app can import: the files of the package, so that none is forgotten. */
+const files = import.meta.glob<string>('../../../../packages/ui-styles/themes/*.css', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+})
 
 export interface ShippedTheme {
+  /** The name of its file: `blade-runner`. */
+  id: string
   label: string
   values: Values
 }
 
-/** The default theme changes nothing. */
-export const SHIPPED: ShippedTheme[] = [
-  { label: 'Default', values: {} },
-  { label: 'Glass', values: readTheme(glass).values },
-  { label: 'Blade Runner', values: readTheme(bladeRunner).values },
+/** `Blade Runner` for `blade-runner`. */
+const labelOf = (id: string) =>
+  id
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ')
+
+/** The default theme, which changes nothing, then the ones to import. */
+export const SHIPPED: [ShippedTheme, ...ShippedTheme[]] = [
+  { id: 'default', label: 'Default', values: {} },
+  ...Object.entries(files).map(([path, css]) => {
+    const id = path.replace(/^.*\/|\.css$/g, '')
+    return { id, label: labelOf(id), values: readTheme(css).values }
+  }),
 ]
 
 /** The one that these values are, when nothing in it was changed. */

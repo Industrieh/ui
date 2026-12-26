@@ -6,3 +6,6 @@
 main :is(h1, section):focus {
   outline: none;
 }
+
+/* When the site wears a theme to import, which can draw something behind the page. */
+@custom-variant look (:root[data-look] &);
