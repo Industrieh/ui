@@ -6,16 +6,25 @@
     "@industrieh/ui-styles": "0.0.0"
   },
   "changesets": [
+    "a-page-to-read",
     "accessible-components",
     "another-logo",
+    "any-page",
+    "around-a-site",
     "beta-readme",
+    "blade-runner-theme",
     "centered-dialog",
     "code-colors",
     "described-props",
     "first-version",
+    "glass-theme",
     "kept-focus",
+    "lists-that-stay-open",
     "new-accents",
+    "one-file-theme",
+    "pages-of-docs",
     "solid-components",
+    "steps-to-follow",
     "tier-identity-progress",
     "touch-height"
   ]
