@@ -43,13 +43,16 @@ export interface Sync {
   at: string
 }
 
-/** The files of a folder, or the file itself. Not the hidden ones, like the `.DS_Store` of macOS. */
+/**
+ * The files of a folder, or the file itself. Not the hidden ones, like the `.DS_Store` of macOS.
+ * With forward slashes: with the `\` of Windows, the same files would give another hash.
+ */
 function filesIn(path: string): string[] {
   const full = join(ROOT, path)
   if (statSync(full).isFile()) return [path]
   return readdirSync(full, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile() && !entry.name.startsWith('.'))
-    .map((entry) => relative(ROOT, join(entry.parentPath, entry.name)))
+    .map((entry) => relative(ROOT, join(entry.parentPath, entry.name)).replaceAll('\\', '/'))
 }
 
 /** One hash for all the inputs: the same files give the same hash. */

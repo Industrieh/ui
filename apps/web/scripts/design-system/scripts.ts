@@ -46,6 +46,12 @@ function fromWindow(globals: Globals): BunPlugin {
   }
 }
 
+/**
+ * A file to import in a source given to `classicScript`, quoted. With forward slashes: on Windows,
+ * the `\u` of `C:\Users\...\ui` would be read as an escape, and the source would not compile.
+ */
+export const importOf = (path: string): string => JSON.stringify(path.replaceAll('\\', '/'))
+
 /** Compiles a source into one script, that can be written inside a `<script>`. */
 export async function classicScript(source: string, globals: Globals = {}): Promise<string> {
   // Only in memory, as a file of the site: it imports the packages that the site has.

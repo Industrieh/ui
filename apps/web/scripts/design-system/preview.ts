@@ -3,7 +3,7 @@ import { join } from 'node:path'
 
 import type { ComponentDoc } from '../../src/site/api'
 import { EXAMPLES, type Page, type PageExample } from './pages'
-import { classicScript, COMPONENTS, REACT } from './scripts'
+import { classicScript, COMPONENTS, importOf, REACT } from './scripts'
 
 /** The examples of a page that show this component, the main one first. */
 function examplesOf(component: ComponentDoc, page: Page): PageExample[] {
@@ -21,7 +21,7 @@ export async function previewOf(component: ComponentDoc, page: Page): Promise<st
   const code = await classicScript(
     `import { UiProvider } from '@industrieh/ui-react'
 import { createRoot } from 'react-dom/client'
-${examples.map(({ file }, i) => `import Example${i} from '${join(EXAMPLES, file)}'`).join('\n')}
+${examples.map(({ file }, i) => `import Example${i} from ${importOf(join(EXAMPLES, file))}`).join('\n')}
 
 const titles = ${JSON.stringify(titles)}
 const examples = [${examples.map((_, i) => `Example${i}`).join(', ')}]

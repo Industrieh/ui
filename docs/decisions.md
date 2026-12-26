@@ -2,6 +2,12 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-26: LF everywhere, on Windows too
+
+**`.gitattributes` asks for LF on disk for every text file** (`* text=auto eol=lf`), and marks the PNGs, the fonts and the `.ico` as binary. Git for Windows checks files out with CRLF by default (`core.autocrlf=true`): `oxfmt --check` then refused 344 files that did not change, a test of the site failed on the `\r`, the SVGs of `brand/` looked changed to the design system, and its fingerprint never matched the one recorded, so the hook asked for a sync at every stop. Git already held every file with LF: nothing in the repository changes, only how a Windows checkout writes it. Ruled out: asking each one to set `core.autocrlf=false`, which is forgotten on the next machine; making the format, the test and the fingerprint ignore `\r`, three places to keep in step instead of one.
+
+**The scripts of the design system write paths with forward slashes** where they leave Node: in a source given to `Bun.build`, where the `\u` of `C:\Users` is an escape, and in the fingerprint, where `\` gives another hash than on Linux and macOS.
+
 ## 2026-12-25: what leaves gives the focus back
 
 **The focus goes back the way it came** (`lib/focus.ts`). What opens above the page, or comes and goes in it, notes what had the focus before it, and what had it before that: they can leave together, like the row of a menu and its list, or the button of a `Drawer` and the drawer. The first one that is still there takes it. When the answer to a question, or a choice in a menu, removes the button that it came from, the `Drawer` or the `Dialog` that it was in, still open, comes before the page behind, which would take the reader out of it. An item that left its list says what stands in for it, even later, once a `Dialog` was answered: the next tab, or the same card in its new column, where it is another element. Ruled out: the browser alone. It gives the focus back when a `<dialog>` closes, but to the element that had it, and that one is often gone.
