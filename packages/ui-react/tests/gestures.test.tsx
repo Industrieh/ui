@@ -14,6 +14,7 @@ import {
   Dialog,
   Drawer,
   Filters,
+  Footer,
   Horizon,
   List,
   ListRow,
@@ -435,6 +436,7 @@ const links = (navigate?: (path: string) => void) => (
       <ListRow title="Shop" href="/shop" />
     </List>
     <Button href="/new">New</Button>
+    <Footer links={[{ label: 'Legal', href: '/legal' }]} />
   </UiProvider>
 )
 /** Clicks, and says whether the browser is left to follow the link. */
@@ -455,7 +457,7 @@ describe('a link', () => {
     show(links(navigate))
     const all = screen.getAllByRole('link')
     expect(all.map((link) => leftToBrowser(link))).toEqual(all.map(() => false))
-    const paths = ['/home', '/deploys', '/team', '/late', '/shop', '/new']
+    const paths = ['/home', '/deploys', '/team', '/late', '/shop', '/new', '/legal']
     expect(navigate.mock.calls).toEqual(paths.map((path) => [path]))
   })
 

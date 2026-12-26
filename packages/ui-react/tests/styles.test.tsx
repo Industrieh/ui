@@ -25,6 +25,7 @@ import {
   EmptyState,
   Field,
   Figure,
+  Footer,
   Icon,
   ListRow,
   Notice,
@@ -80,6 +81,7 @@ const PLACES: Record<string, (it: React.ReactNode) => React.ReactNode> = {
     </EmptyState>
   ),
   Figure: (it) => <Figure value={1} label={it} trend={it} />,
+  Footer: (it) => <Footer>{it}</Footer>,
   Heading: (it) => <Heading id="a">{it}</Heading>,
   Launch: (it) => (
     <Launch title={it} text={it}>

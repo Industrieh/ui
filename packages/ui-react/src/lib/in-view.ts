@@ -24,6 +24,12 @@ export function revealFocused({ currentTarget: box, target }: React.FocusEvent<H
   if (target.matches(':focus-visible')) reveal(box, target)
 }
 
+/** The same for the current page of a list that has just opened. */
+export function revealCurrent(box: HTMLElement | null): void {
+  const item = box?.querySelector('[aria-current]')
+  if (box && item) reveal(box, item)
+}
+
 /**
  * For a row that scrolls sideways, like the pages of an AppBar: its current item is in sight, on
  * arrival and each time it changes. `index`: its place in the row, -1 for none.

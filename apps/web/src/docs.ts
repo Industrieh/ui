@@ -172,6 +172,7 @@ export const docs: Record<PageId, Doc> = {
       ['More than four choices, or long names', 'select'],
       ['A filter that can be turned off', 'filters'],
       ['Contents that replace each other', 'tabs'],
+      ['Dark or light', 'theme-switch'],
     ],
     examples: [
       {
@@ -807,7 +808,7 @@ export const docs: Record<PageId, Doc> = {
       'A page with an `href` is a link, which a middle click opens in a new tab. With a client router, give its `navigate` to UiProvider. A page without an `href` is a button: `onSelect` does the rest.',
       'With `name` next to it, the logo is decorative.',
     ],
-    related: ['page', 'window-bar', 'another-logo', 'ui-provider'],
+    related: ['page', 'footer', 'theme-switch', 'window-bar', 'another-logo', 'ui-provider'],
   },
 
   page: {
@@ -825,16 +826,17 @@ export const docs: Record<PageId, Doc> = {
       'It is the `<main>` of the page, and `title` is its `<h1>`: there is only one of each. A Page inside another, in a demo, has neither.',
       'Only one action goes in `action`: the others sit near what they change.',
     ],
-    related: ['app-bar', 'box-list', 'side-nav'],
+    related: ['app-bar', 'footer', 'box-list', 'side-nav'],
   },
 
   'side-nav': {
     about: [
-      'What a settings page is made of. **SideNav** is its table of contents, on the left: each page shows its current value, so most answers are there without opening anything. **Setting** is a row: what it sets on the left, the control on the right.',
-      'The app holds the current page. Setting rows go in a flush Box, or in a Drawer.',
+      'What a settings page is made of. **SideNav** lists its pages, on the left: each one shows its current value, so most answers are there without opening anything. **Setting** is a row: what it sets on the left, the control on the right.',
+      'SideNav also lists the pages of a guide. The app holds the current page. Setting rows go in a flush Box, or in a Drawer.',
+      'On a phone, SideNav is a box that shows the current page. It opens on the list, and closes once the reader has chosen. Its own width decides: more than 280px, and it is a box.',
     ],
     use: [
-      'SideNav: more than three pages of settings.',
+      'SideNav: more than three pages of settings, or the pages of a guide.',
       'Setting: a Switch, a Select or a Stepper with its explanation.',
     ],
     instead: [
@@ -842,13 +844,78 @@ export const docs: Record<PageId, Doc> = {
       ['Two or three parts', 'tabs'],
       ['The parts of a page to read', 'table-of-contents'],
     ],
-    keys: [[['Tab'], 'Goes from one page to the next.'], PRESS],
+    examples: [
+      {
+        file: 'guide',
+        title: 'The pages of a guide',
+        note: 'Narrow the window, or choose "Phone": the list becomes a box, and the text comes right after it.',
+      },
+    ],
+    keys: [
+      [['Tab'], 'Goes from one page to the next.'],
+      PRESS,
+      [['Enter', 'Space'], 'On its box, opens or closes it.'],
+    ],
     accessibility: [
       'SideNav is a navigation named by `label`, and the current page says so. Give `href` when the pages have an address: they become links, which a middle click opens in a new tab.',
       'The title of a Setting does not name its control: give it the same `label`, hidden with `hideLabel` or `bare`.',
-      'On a phone, a Select does the same job in less space.',
+      'Once a page is chosen in the box, the box has the focus. An app that brings the reader to the title of the new page does it after that.',
     ],
-    related: ['save-bar', 'checkbox-switch', 'select', 'drawer'],
+    related: ['save-bar', 'checkbox-switch', 'select', 'drawer', 'table-of-contents'],
+  },
+
+  'theme-switch': {
+    about: [
+      'The choice of the reader between the two themes, for the whole page. It writes `data-theme` on `<html>`, and the browser keeps it for the next visit.',
+      'Before any choice, it shows what the page has on: its own `data-theme`, or the setting of the computer when it has none. Two of them on a page say the same thing, and so do two tabs.',
+      'So that the page never shows the wrong theme for a moment as it loads, `index.html` reads the choice before anything else. The lines to copy are in "Get started", under "Dark or light".',
+    ],
+    use: ['In the AppBar of a site.', 'In the settings of an app, on a Setting.'],
+    instead: [
+      ['Any other choice between two to four words', 'segmented'],
+      ['A part that is always dark, like a screen', 'box-list'],
+    ],
+    examples: [
+      {
+        file: 'setting',
+        title: 'In the settings',
+        note: 'It applies right away: no SaveBar for it.',
+      },
+      {
+        file: 'held',
+        title: 'Held by the app',
+        note: 'With `value`, it only shows the choice and tells the next one: the app keeps it, and puts it where it wants. Here, on a part of the page.',
+      },
+    ],
+    keys: [[['Tab'], 'Goes from one theme to the other.'], PRESS],
+    accessibility: [
+      'It is a group named "Dark or light", or by `label`. Each theme is a button that says whether it is on.',
+      'Its words are in the language of the app, in English or in French.',
+      'What the reader asks of the computer still counts: more contrast, or a high contrast theme, wins over both.',
+    ],
+    related: ['segmented', 'app-bar', 'side-nav', 'ui-provider'],
+  },
+
+  footer: {
+    about: [
+      'The end of a site, the same on every page: what it is and its license on the left, a few links on the right. It lines up with the Page, as the AppBar does.',
+      'On a page shorter than the window, it comes right after the content. To keep it at the bottom, make what holds the AppBar, the Page and the Footer a column as tall as the window: `display: flex`, `flex-direction: column` and `min-height: 100dvh`.',
+    ],
+    use: ['Once, after the Page, on a site that anyone can visit.'],
+    instead: [
+      ['The page before and the page after', 'pager'],
+      ['The pages of the app', 'app-bar'],
+    ],
+    keys: [
+      [['Tab'], 'Goes from one link to the next.'],
+      [['Enter'], 'Follows the link.'],
+    ],
+    accessibility: [
+      'It is the `<footer>` of the page when it comes after the Page, not inside: a screen reader can go straight to it.',
+      'Its links are a list. Each one says where it leads: "GitHub", "Legal".',
+      'An app where people work has no Footer: it would be under every screen.',
+    ],
+    related: ['page', 'app-bar', 'link', 'pager'],
   },
 
   'ui-provider': {
@@ -865,9 +932,9 @@ export const docs: Record<PageId, Doc> = {
       'Set `lang` on `<html>` too: that is what tells a screen reader how to pronounce the page.',
       'It has no effect on the texts of the app: they are yours to translate.',
       'With `navigate`, a link stays a link: a middle click still opens it in a new tab.',
-      'The theme is not here: it is `data-theme` on `<html>`.',
+      'The theme is not here: it is `data-theme` on `<html>`, which ThemeSwitch changes.',
     ],
-    related: ['date-field', 'link', 'menu', 'app-bar'],
+    related: ['date-field', 'link', 'menu', 'app-bar', 'theme-switch'],
   },
 
   'horizon-figure': {
@@ -1167,7 +1234,7 @@ export const docs: Record<PageId, Doc> = {
   'table-of-contents': {
     about: [
       'The titles of a long page, each one a link to its place. The one being read is marked as the page scrolls.',
-      'In a column it is a list, which stays in sight. In a wider place, above the text or on a phone, it is a box to open, which closes once the reader has chosen. Its own width decides: more than 260px, and it is a box.',
+      'In a column it is a list, which stays in sight. In a wider place, above the text or on a phone, it is a box to open, which closes once the reader has chosen. Its own width decides: more than 280px, and it is a box.',
       'It comes from `@industrieh/ui-react/docs`.',
     ],
     use: [
@@ -1175,7 +1242,7 @@ export const docs: Record<PageId, Doc> = {
       'A page of more than three parts. A shorter one is read at a glance.',
     ],
     instead: [
-      ['The pages of the settings', 'side-nav'],
+      ['The pages of the settings, or of a guide', 'side-nav'],
       ['Contents of which one is shown', 'tabs'],
     ],
     keys: [

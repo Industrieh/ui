@@ -2,6 +2,28 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-26: SideNav on a phone, ThemeSwitch and Footer
+
+The details of line 8 of [the order](#2026-12-26-the-components-for-a-site-of-docs-and-their-order). This site uses the three. They are in the main entry, not in `docs`: an app has settings, a theme and sometimes a public site, with no page to read.
+
+**`SideNav` and `TableOfContents` fold the same way**, with the same code: a list in a column, a box to open in a wider place. The width that parts them is now 280px for both, where it was 260 for `TableOfContents`: a menu with its values needs more, and the narrowest page of a phone leaves 296. Ruled out: a prop, for the reason already given for `TableOfContents`; the `Select` that this site and starmap put in its place, which is a second list to keep right, loses the groups and the values, and is not made of links.
+
+**The box shows the current page, with the sign of a menu.** `TableOfContents` shows its own name instead: a page can have both, and they have to be told apart.
+
+**The list opens in the page, and scrolls past 60% of the window**, on the current page. Ruled out: a `Drawer`, one more thing to open and close, and a screen of its own for eight pages; a list as long as it is, where the button to close it is soon out of sight.
+
+**A container that asks for the width of its content gets 200px.** What folds is a size container, which has no width of its own: a `SideNav` in an `auto` column would have been gone.
+
+**The page itself holds the theme**, in the `data-theme` of `<html>`, and `ThemeSwitch` only reads it there. Whoever changes it, another switch, another tab or the app, every one of them follows. Ruled out: a provider, which would hold it a second time.
+
+**`ThemeSwitch` has two choices, Dark and Light.** Until the reader chooses, the page follows the computer, or what the app wrote. Ruled out: a third one, "System", a word that few readers know, for what already happens.
+
+**The choice is kept under `ih-theme`, the same name for every app.** The sites of Industrieh share a domain, so a choice made on one holds on the others. Ruled out: a prop for the name. An app that keeps it elsewhere gives `value` and `onChange`, and does the rest.
+
+**The script that puts the theme on before the page shows is to copy**, five lines in `<head>`. Without it `ThemeSwitch` does it as it appears, a moment too late. Ruled out: a component that writes the script, which only helps an app drawn on a server.
+
+**`Footer` has a text and one row of links.** Ruled out: columns of links with their titles, for sites of a few pages. It has no `<nav>`: a footer is already a place that screen readers know. It goes to the bottom of the window under a short page when the app is a column as tall as the window: a `Page` takes the whole width there.
+
 ## 2026-12-26: Steps, Preview and Pager
 
 The details of line 7 of [the order](#2026-12-26-the-components-for-a-site-of-docs-and-their-order). This site uses the three: `Steps` to get started, `Preview` for every example, `Pager` at the end of each component.

@@ -1,0 +1,42 @@
+/* Footer: the last line of a site, lined up with the page like the AppBar. */
+
+.ih-footer {
+  --ih-aside: max(0px, (100% - var(--ih-page-width)) / 2);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  /* At the bottom of the window under a short page, when the app is a column as tall as the window. */
+  margin-top: auto;
+  padding: 20px calc(24px + var(--ih-aside));
+  border-top: 1px solid var(--ih-line);
+  color: var(--ih-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+.ih-page--wide ~ .ih-footer {
+  --ih-aside: 0px;
+}
+.ih-footer__text {
+  max-width: 72ch;
+  padding-block: 4px;
+}
+.ih-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  padding: 0;
+  list-style: none;
+}
+.ih-footer__link {
+  display: block;
+  padding-block: 4px;
+  text-decoration: underline;
+}
+@media (hover: hover) {
+  .ih-footer__link:hover {
+    color: var(--ih-ink);
+  }
+}

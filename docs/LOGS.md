@@ -27,8 +27,8 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Node 20, the oldest one promised, gets no more fixes since April 2026: decide whether the packages still promise it when they leave the beta. It changes the ruleset of `main`, and concerns starmap.
 - [ ] Before leaving the beta, rename `ih-setting`, the line of a `Switch`, or `ih-set`, the component `Setting`: the two names mislead.
 - [ ] Decide what a `DateField` left with a part erased gives: the last whole date, as React Aria does now, or `null`, as a date field of the browser.
-- [ ] Write the other components that starmap has on its side, in the order of [the decision](decisions.md#2026-12-26-the-components-for-a-site-of-docs-and-their-order): `SideNav` on a phone, `Footer` and `ThemeSwitch` next, in one pull request, then `CommandPalette`.
-- [ ] Once the corrections of 2026-12-26 are on npm, tell the user: starmap puts a `Combobox` back on its home page, and drops its copies as the components come.
+- [ ] Write the other components that starmap has on its side, in the order of [the decision](decisions.md#2026-12-26-the-components-for-a-site-of-docs-and-their-order): only `CommandPalette` is left, in a pull request of its own.
+- [ ] Once the corrections of 2026-12-26 are on npm, tell the user: starmap puts a `Combobox` back on its home page, and drops its copies as the components come. Its `index.html` then reads `ih-theme`, like this site: until then, dark or light is chosen on each of the two.
 - [ ] `Combobox`: Tab to one that is out of the window opens its list, and the browser, which scrolls to the field, closes it at once. The arrows or a letter open it again.
 - [ ] Move Orbit to `@industrieh/ui-react`.
 - [ ] Draw the Releases page of Orbit.
@@ -40,6 +40,26 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
 
 ## 2026-12-26
+
+### SideNav on a phone, ThemeSwitch and Footer
+
+- **Request:** the fourth set of [the components for a site of docs](decisions.md#2026-12-26-the-components-for-a-site-of-docs-and-their-order), once the third one was merged.
+- **Done:**
+  - in `@industrieh/ui-react`: `SideNav` becomes a box to open where there is no room for a column, `ThemeSwitch` and `Footer` are new. Two pages on the site, five examples, two drawings, a changeset, `minor`;
+  - `Fold`, not exported, for what `SideNav` and `TableOfContents` share, and `useTheme` in `lib/theme.ts`;
+  - the site uses the three. The list of the components on a phone was a `Select`, a second list to keep. Its theme is now kept under `ih-theme`, and a choice made before is still read;
+  - "Get started" has a part on dark or light, with the script for the first paint. A test ties its lines, and the ones of the site, to the package;
+  - the guidelines, the two READMEs and the test of the installed packages follow. The choices are in [the decisions](decisions.md#2026-12-26-sidenav-on-a-phone-themeswitch-and-footer).
+- **Corrected on the way**, seen in a browser: the open list touched its button, in `TableOfContents` too; `Footer` was not lined up with the page on a phone.
+- **Checked, in Chrome:**
+  - the pages of the three, `TableOfContents`, `AppBar`, `Page`, the overview and "Get started": dark and light, bone and violet, 1280px, 390px and the "Phone" switch. No error, nothing wider than the page. The pages of the three in Glass and Blade Runner too;
+  - at 390px, the list of the components: it opens on the current page, its lines are 44px high, a tap or Enter closes it and the title of the new page has the focus. In the example, where nobody moves the reader, the box has it;
+  - `SideNav` in columns of 200, 280 and 281px, in an `auto` column, in a row, alone, and written by hand without the new classes;
+  - dark or light: two switches and two tabs that follow each other, a reload, a choice made on the site before this version;
+  - `Footer` lined up with the page at 390, 1280 and 2200px, and at the bottom of the window under a short page.
+- **Checked elsewhere:** six pages read again next to the code, and signed: `AppBar`, `Footer`, `Page`, `SideNav`, `TableOfContents` and `ThemeSwitch`. The two packages, packed then installed by npm in an empty project, draw the three components on a server, and a test lets React take over a `ThemeSwitch` drawn that way. Format, lint, types, both builds and tests, on Windows: 79 in `tests/`, 3,303 in `ui-styles`, 1,363 in `ui-react` (1 skipped).
+- **Not checked:** Safari, Firefox, a real phone, a screen reader, a real app drawn on a server.
+- **claude.ai:** updated, twelve files changed and four new ones, `preview.html` and `README.md` for `Footer` and `ThemeSwitch`. The version online was the last one sent from here. Read back, its 143 files are the ones built here. The previews of eight components ran in both themes without an error, and four of these pictures were looked at. The page itself was not opened on claude.ai.
 
 ### Steps, Preview and Pager
 

@@ -48,6 +48,18 @@ export function App() {
   return <UiProvider navigate={navigate}>…</UiProvider>
 }`
 
+const SWITCH = `<AppBar name="shop">
+  <ThemeSwitch />
+</AppBar>`
+
+const FIRST_PAINT = `<script>
+  // The theme of the last visit, before the page shows.
+  try {
+    const theme = localStorage.getItem('ih-theme')
+    if (theme) document.documentElement.dataset.theme = theme
+  } catch {}
+</script>`
+
 const ACCENT = `@import '@industrieh/ui-react/styles.css';
 @import '@industrieh/ui-styles/accents/violet.css';`
 
@@ -144,6 +156,14 @@ export function Start({ section }: { section?: string }) {
         intro="Give its navigation to `UiProvider`: the links of the components then change the page without loading it again. In Next.js, it is the `push` of `useRouter`."
       >
         <CodeBlock title="app.tsx" code={ROUTER} />
+      </Part>
+
+      <Part
+        title="Dark or light"
+        intro="`ThemeSwitch` lets the reader choose, and the browser keeps the choice. The script goes in the `<head>` of the page: without it, the other theme shows for a moment on each visit."
+      >
+        <CodeBlock title="app.tsx" code={SWITCH} />
+        <CodeBlock title="index.html" code={FIRST_PAINT} />
       </Part>
 
       <Part

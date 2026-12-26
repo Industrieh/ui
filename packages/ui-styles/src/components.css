@@ -30,11 +30,13 @@
 @import "./components/accordion.css";
 @import "./components/setting.css";
 
+@import "./components/fold.css";
 @import "./components/nav.css";
 @import "./components/tabs.css";
 @import "./components/app-bar.css";
 @import "./components/side-nav.css";
 @import "./components/page.css";
+@import "./components/footer.css";
 
 @import "./components/field.css";
 @import "./components/checkbox.css";

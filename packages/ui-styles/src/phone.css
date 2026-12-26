@@ -12,6 +12,9 @@
     flex-wrap: wrap;
     gap: 0 12px;
   }
+  .ih-footer {
+    padding-inline: 12px;
+  }
 
   .ih-appbar__top {
     padding: 0 12px;

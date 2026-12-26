@@ -1,6 +1,7 @@
-/* SideNav: the table of contents of a settings page. */
+/* SideNav: the pages of a settings screen or of a guide. */
 
-.ih-side {
+.ih-side,
+.ih-side__groups {
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -59,4 +60,14 @@
   color: var(--ih-muted);
   font-size: 14px;
   font-weight: 400;
+}
+
+/* In a box to open. A long list scrolls there: its button and the page stay in sight. */
+@container (min-width: 281px) {
+  .ih-side__groups {
+    max-height: max(60vh, 240px);
+    padding: 10px 3px 6px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
 }

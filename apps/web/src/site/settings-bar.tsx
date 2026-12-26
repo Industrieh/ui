@@ -1,10 +1,10 @@
-import { Button, Drawer, Segmented, Select, Setting } from '@industrieh/ui-react'
+import { Button, Drawer, Segmented, Select, Setting, ThemeSwitch } from '@industrieh/ui-react'
 import { useState } from 'react'
 
 import { SHIPPED } from '../theme/shipped'
 import { ACCENT_CHOICES } from './accents'
 import { REPO } from './links'
-import { asOptions, LOCALES, THEMES, useSettings } from './settings'
+import { asOptions, LOCALES, useSettings } from './settings'
 
 /** The settings of the site, side by side in the bar. */
 export function SettingsBar() {
@@ -12,7 +12,7 @@ export function SettingsBar() {
     <>
       <LookSelect className="w-36" />
       <AccentSelect className="w-32" />
-      <ThemeChoice />
+      <ThemeSwitch />
       <LocaleChoice />
     </>
   )
@@ -39,7 +39,7 @@ export function SettingsPanel() {
           <LookSelect />
         </Setting>
         <Setting title="Dark or light">
-          <ThemeChoice />
+          <ThemeSwitch />
         </Setting>
         <Setting title="Accent" hint={ownAccent && 'To choose one, take the default theme.'}>
           <AccentSelect />
@@ -84,18 +84,6 @@ function AccentSelect({ className }: { className?: string }) {
       value={ownAccent ? 'own' : accent}
       onChange={setAccent}
       options={ownAccent ? [{ value: 'own', label: 'Own accent' }] : asOptions(ACCENT_CHOICES)}
-    />
-  )
-}
-
-function ThemeChoice() {
-  const { theme, setTheme } = useSettings()
-  return (
-    <Segmented
-      label="Dark or light"
-      value={theme}
-      onChange={setTheme}
-      options={asOptions(THEMES)}
     />
   )
 }

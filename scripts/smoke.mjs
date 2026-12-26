@@ -50,7 +50,7 @@ const page = (locale) =>
         addLabel: 'Open',
         onClose: () => {},
       }),
-      h(ui.AppBar, { name: 'smoke' }),
+      h(ui.AppBar, { name: 'smoke' }, h(ui.ThemeSwitch)),
       h(
         ui.Page,
         { title: 'Smoke' },
@@ -59,6 +59,11 @@ const page = (locale) =>
         h(ui.Combobox, { label: 'Branch', options: ['main'] }),
         h(ui.DateField, { label: 'End', defaultValue: '2026-12-27' }),
         h(ui.Button, { variant: 'primary' }, 'Create'),
+        h(ui.SideNav, {
+          label: 'Settings',
+          value: 'team',
+          groups: [{ items: [{ id: 'team', label: 'Team', href: '/team' }] }],
+        }),
         h(
           docs.Prose,
           { aside: h(docs.TableOfContents, { items: [{ id: 'secrets', title: 'Secrets' }] }) },
@@ -80,6 +85,7 @@ const page = (locale) =>
           }),
         ),
       ),
+      h(ui.Footer, { links: [{ label: 'Legal', href: '/legal' }] }, 'MIT license'),
     ),
   )
 
@@ -123,6 +129,7 @@ const checks = {
   'the components render on a server, in both languages': () => {
     const en = page('en-GB')
     const written = ['ih-btn--primary', 'Create', '12,480', 'Close shop']
+    written.push('Dark or light', 'ih-fold__button', 'MIT license')
     // From `/docs`: the words of the code have their colors, which come from a dependency.
     written.push('One at a time', 'Copy deploy.ts', 'ih-code__keyword', 'ih-code__string')
     written.push('On this page', 'href="#secrets"', 'ih-inline-code', 'ih-props')
@@ -131,7 +138,13 @@ const checks = {
       assert.ok(en.includes(text), `"${text}" is missing from the page`)
     }
     const fr = page('fr-FR')
-    for (const text of ['Fermer shop', 'Sur cette page', 'obligatoire', 'page suivante']) {
+    for (const text of [
+      'Fermer shop',
+      'Sombre ou clair',
+      'Sur cette page',
+      'obligatoire',
+      'page suivante',
+    ]) {
       assert.ok(fr.includes(text), `"${text}" is missing from the page in French`)
     }
   },

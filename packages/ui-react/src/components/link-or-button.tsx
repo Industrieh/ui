@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { opensElsewhere } from '../lib/navigate'
 import { Link } from './link'
 
 interface LinkOrButtonProps {
@@ -8,6 +9,8 @@ interface LinkOrButtonProps {
   /** The page being shown. */
   current?: boolean | undefined
   onSelect?: (() => void) | undefined
+  /** Once the reader has left for the page. Not when it opens in a new tab. */
+  onLeave?: (() => void) | undefined
   children: React.ReactNode
 }
 
@@ -20,12 +23,16 @@ export function LinkOrButton({
   className,
   current,
   onSelect,
+  onLeave,
   children,
 }: LinkOrButtonProps): React.JSX.Element {
   const shared = {
     className,
     'aria-current': current ? ('page' as const) : undefined,
-    onClick: () => onSelect?.(),
+    onClick: (e: React.MouseEvent) => {
+      onSelect?.()
+      if (!opensElsewhere(e)) onLeave?.()
+    },
   }
   if (typeof href === 'string')
     return (

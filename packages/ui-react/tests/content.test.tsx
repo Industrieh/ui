@@ -36,6 +36,7 @@ import {
   Field,
   Figure,
   Filters,
+  Footer,
   HealthBars,
   Horizon,
   Icon,
@@ -265,6 +266,11 @@ const WRITTEN: Written[] = [
     written: '4 days label',
   },
   {
+    name: 'Footer',
+    component: <Footer links={[{ label: 'link', href: '/a' }]}>children</Footer>,
+    written: 'children link',
+  },
+  {
     name: 'Filters',
     component: <Filters label="label" options={[{ value: 'a', label: 'option', tone: 'ok' }]} />,
     written: '* option',
@@ -443,7 +449,8 @@ const WRITTEN: Written[] = [
         groups={[{ title: 'title', items: [{ id: 'a', label: 'page', value: 'value' }] }]}
       />
     ),
-    written: 'title page value',
+    // The button of the box, for a phone, then the list.
+    written: '* page , label * title page value',
   },
   {
     name: 'Slider',
@@ -503,7 +510,7 @@ const WRITTEN: Written[] = [
       />
     ),
     // Its name twice: above the list in a column, on the button of the box elsewhere.
-    written: 'label label * title part',
+    written: 'label * label title part',
   },
   { name: 'Tag', component: <Tag>children</Tag>, written: 'children' },
   {
