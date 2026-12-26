@@ -20,6 +20,18 @@ The user tried several themes, chose this one, and asked to make it official. It
 
 **Left open:** the name is close to the one of a film, and npm is public. To be looked at before the next release: a file that was published cannot change its name without breaking the apps that import it.
 
+## 2026-12-26: npm trusts the release workflow, without a token
+
+**Trusted publishing, as in starmap**, where the user set it up and released with it. GitHub signs an identity for the run, npm exchanges it for the right to publish. It replaces "The npm token lives in the `npm` environment", below. A token has to be scoped, renewed and kept, and one with a wrong scope stopped a release of starmap halfway.
+
+**Bun packs, npm uploads.** `bun publish` still wants a token in 1.4.5, and npm does not rewrite `workspace:`. The tarball that was checked is the one that is sent.
+
+**The next package waits until npm serves the one before.** npm accepts a package a minute or two before it can be installed: `ui-react` could come out before the `ui-styles` it asks for, and the site before both.
+
+**The npm answer is read more strictly than in starmap.** Before anything is sent, a npm that does not answer stops the release, as decided on 2026-12-24. Once a package is sent, a failed look only means "not yet".
+
+**Each package gets its link with npm right before a release that publishes it.** npm drops a link that has not served within 2 days, and a release does not always hold both packages.
+
 ## 2026-12-26: the theme editor is as wide as the other pages
 
 The user saw the menu move to the left on this page, and turned it down: the menu of the site stays at the same place on every page. The preview loses some width on a large screen, and keeps the two columns of its app. Ruled out: a `wide` page under a bar that stays in the middle, where the title no longer starts under the logo.

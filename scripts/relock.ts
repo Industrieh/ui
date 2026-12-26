@@ -3,7 +3,7 @@
  * `package.json` files — and touches nothing else.
  *
  * Run by `bun run changeset:version`, right after the versions are bumped. Same
- * script as in starmap, where it is vital: with Bun 1.3.11, `bun publish` reads
+ * script as in starmap, where it is vital: with Bun 1.3.11, `bun pm pack` reads
  * the version it writes in place of a `workspace:` range from `bun.lock`, and
  * `bun install` leaves a stale one there. `ui-react@0.2.0` would then ship
  * asking for `ui-styles@0.1.0`, and could not be installed.

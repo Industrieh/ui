@@ -7,8 +7,8 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | Topic                   | State                                    |
 | ----------------------- | ---------------------------------------- |
 | Guidelines              | Approved, in their clean, pastel version |
-| `ui-styles`, `ui-react` | `0.1.0-beta.2` on npm since 2026-12-23   |
-| Publishing              | Works, from a GitHub release             |
+| `ui-styles`, `ui-react` | `0.1.0-beta.3` on npm since 2026-12-26   |
+| Publishing              | Without a token, not tried here yet      |
 | `main`                  | Protected: pull request and green CI     |
 | Site                    | Online, updated with each release        |
 | `ui-native`             | Not started, only its theme exists       |
@@ -21,9 +21,10 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 ### To do
 
 - [ ] When leaving the beta (`bunx changeset pre exit`), take `@beta` off the READMEs. A test asks for it.
-- [ ] Protect `main` of starmap too: it has no ruleset.
-- [ ] Bring to starmap the correction of `scripts/publish.ts` made on 2026-12-24: when npm does not answer, nothing is published. In both, `distTag`, which keeps a beta away from `latest`, has no test. Two comments of its workflows, corrected here the same day, may be wrong there too.
-- [ ] Require `Node 26 · packed packages` in the ruleset of `main`: Settings, Rules, `main`. The job runs on every pull request, but does not block one yet. Add Node 26 to starmap too.
+- [ ] Make this repository the trusted publisher of `ui-styles` on npm, less than two days before the release of `0.1.0-beta.4`. The command is at the top of `release.yml`.
+- [ ] The same for `ui-react`, right before the first release that publishes it: `0.1.0-beta.4` only holds `ui-styles`.
+- [ ] Once a release went through without it, delete the `NPM_TOKEN` secret of the `npm` environment, and revoke the token on npm.
+- [ ] Bring to starmap the correction of `scripts/publish.ts` made on 2026-12-24: when npm does not answer, nothing is published. With it, the one of 2026-12-26: a failed look while waiting for a package only means "not yet". In both, `distTag`, which keeps a beta away from `latest`, has no test. Two comments of its workflows, corrected here the same day, may be wrong there too.
 - [ ] Node 20, the oldest one promised, gets no more fixes since April 2026: decide whether the packages still promise it when they leave the beta. It changes the ruleset of `main`, and concerns starmap.
 - [ ] Before leaving the beta, rename `ih-setting`, the line of a `Switch`, or `ih-set`, the component `Setting`: the two names mislead.
 - [ ] Decide what a `DateField` left with a part erased gives: the last whole date, as React Aria does now, or `null`, as a date field of the browser.
@@ -37,7 +38,6 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Before the next release, settle the name of the theme Blade Runner 2042: it is close to the one of a film, and a published name is hard to change.
 - [ ] Decide whether to ship other themes, "glass" for example. Each one in its own pull request.
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
-- [ ] Give starmap the same `.gitattributes`: it probably has the same CRLF on Windows.
 
 ## 2026-12-26
 
@@ -59,6 +59,25 @@ What was done, day by day, the most recent at the top. Choices and their reasons
   - format, lint, types and tests: 72 in `tests/`, 3,303 in `ui-styles`, 1,135 in `ui-react`.
 - **Not checked:** Safari, Firefox, a real phone, a slower computer, a screen reader. The font of the theme, Bahnschrift, is only on Windows: macOS shows DIN Alternate, the others Barlow, not looked at.
 - **claude.ai:** updated, the rules on themes in its README. Read again there. Nothing else changed.
+
+### Publishing to npm without a token
+
+- **Request:** a pull request that brings here the new way of publishing of starmap, and a guide for the steps to do by hand.
+- **Done:**
+  - `release.yml`: the job that publishes signs its identity (`id-token: write`) and no longer reads `NPM_TOKEN`. Node 24, and a clear failure if npm is too old;
+  - `scripts/publish.ts`: Bun packs, npm sends the tarball that was checked. When a package is refused, the script says what went out before it. It waits until npm serves a package before going on, up to 10 minutes each;
+  - the README, and the comments of `ci.yml` and `relock.ts`. Why is in [the decisions](decisions.md#2026-12-26-npm-trusts-the-release-workflow-without-a-token).
+- **Kept from here:** when npm does not answer before publishing, nothing is published. starmap does not have it yet.
+- **To know:** `0.1.0-beta.4` only holds `ui-styles`. A link made now for `ui-react` would be dropped by npm after 2 days.
+- **Checked:**
+  - on Windows, `bun run check`: 68 tests in `tests/`, 3,302 in `ui-styles`, 1,135 in `ui-react`;
+  - both packages packed: `ui-react` asks for `ui-styles` `^0.1.0-beta.3`, no `workspace:` left;
+  - parts of the script, one by one: a version that is on npm, one that is not, an npm that does not answer, and the wait with made-up answers, a failed one among them;
+  - the check of the version of npm: 11.5.0 is refused, 11.5.1 and 11.21.3 pass;
+  - the release `0.1.0-beta.2` of starmap, in its log on GitHub: npm accepted the identity of the run for both packages.
+- **Not checked:** `scripts/publish.ts` as a whole, even with `--dry-run`: the settings of the repository keep Claude Code from running it. The exchange with npm, which only happens in a real release.
+- **Taken off "To do", seen done on GitHub:** the ruleset of `main` in starmap, Node 26 required here and tried there, the `.gitattributes` of starmap.
+- **claude.ai:** nothing to send, no component or token changed.
 
 ### The theme editor, as wide as the other pages
 
