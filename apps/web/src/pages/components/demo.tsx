@@ -15,6 +15,20 @@ interface DemoProps {
   size?: PhoneProps['size']
 }
 
+/**
+ * A link to a place of the example, `#install`, has already moved the reader there. Its address would
+ * lead out of the page: here, the one of the site is after the `#`.
+ */
+const stayHere = (e: MouseEvent) => {
+  const link = e.target instanceof Element && e.target.closest('a')
+  if (link && /^#[^/]/.test(link.getAttribute('href') ?? '')) e.preventDefault()
+}
+
+const keepPage = (example: HTMLElement | null) => {
+  example?.addEventListener('click', stayHere)
+  return () => example?.removeEventListener('click', stayHere)
+}
+
 /** An example, live, then its code. */
 export function Demo({ name, example, phone, size }: DemoProps) {
   const { Live, file, code } = example
@@ -28,7 +42,10 @@ export function Demo({ name, example, phone, size }: DemoProps) {
           content: phone ? (
             <InPhone name={name} screen={example.name} size={size} />
           ) : (
-            <div className="relative flex min-h-48 flex-col justify-center overflow-hidden rounded-block border border-line p-4 sm:p-8">
+            <div
+              ref={keepPage}
+              className="relative flex min-h-48 flex-col justify-center overflow-hidden rounded-block border border-line p-4 sm:p-8"
+            >
               {/* A block, so that a lone button keeps its width. */}
               <div className="min-w-0">
                 <Live />

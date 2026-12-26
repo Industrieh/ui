@@ -819,6 +819,7 @@ export const docs: Record<PageId, Doc> = {
     instead: [
       ['A part of a screen', 'box-list'],
       ['The first screen of a desktop app', 'launch'],
+      ['A text to read, in a Page without a `title`', 'prose'],
     ],
     accessibility: [
       'It is the `<main>` of the page, and `title` is its `<h1>`: there is only one of each. A Page inside another, in a demo, has neither.',
@@ -839,6 +840,7 @@ export const docs: Record<PageId, Doc> = {
     instead: [
       ['The pages of the app', 'app-bar'],
       ['Two or three parts', 'tabs'],
+      ['The parts of a page to read', 'table-of-contents'],
     ],
     keys: [[['Tab'], 'Goes from one page to the next.'], PRESS],
     accessibility: [
@@ -1091,7 +1093,7 @@ export const docs: Record<PageId, Doc> = {
       'A long line scrolls in its block, and never makes the page wider. A command goes to the next line, between two words.',
       'A browser only gives the clipboard to a page in HTTPS, or on your own computer. Elsewhere the button does nothing: the text can still be selected.',
     ],
-    related: ['callout', 'segmented', 'box-list'],
+    related: ['callout', 'prose', 'props-table', 'segmented'],
   },
 
   callout: {
@@ -1122,7 +1124,98 @@ export const docs: Record<PageId, Doc> = {
       'The icon is read before the title: "Note", "Warning" or "Danger". The color never says it alone.',
       'The `title` is not a title of the page: a screen reader does not list it. What deserves an anchor deserves a real one.',
     ],
-    related: ['notice', 'code-block', 'link'],
+    related: ['notice', 'prose', 'code-block', 'link'],
+  },
+
+  prose: {
+    about: [
+      'A page of docs or a guide: titles, paragraphs, lists, quotes, small tables, in lines short enough to be followed. It styles the bare tags that it holds, so what Markdown gives goes in as it is. A component keeps its own look there.',
+      '**Heading** is a title that is also the link to its place: a `#` says so next to it. **Code** is a word of code in a sentence. A bare `<h2>` and a bare `<code>` look the same: use these two for the link, and for a short code that a line never cuts.',
+      'They come from `@industrieh/ui-react/docs`. With MDX, give Heading for `<h2>` and `<h3>`, Code for `<code>` and CodeBlock for `<pre>`. For a text that comes as HTML, put the class `ih-prose` on the element that gets it.',
+    ],
+    use: [
+      'A page to read from the top to the bottom.',
+      'A help page in an app, in a Page without a `title`: the `<h1>` of the text is the one of the page.',
+    ],
+    instead: [
+      ['A screen of an app', 'page'],
+      ['A note next to a text', 'callout'],
+    ],
+    examples: [
+      {
+        file: 'beside',
+        title: 'With its table of contents',
+        note: '`aside` goes on the right of the text when there is room, and above it otherwise.',
+      },
+      {
+        file: 'markdown',
+        title: 'From Markdown',
+        note: 'Only bare tags. A table is for a few short words: put more in a Box, with the class `ih-table`.',
+      },
+    ],
+    keys: [[['Tab'], 'Goes to each Heading, which is a link, and to the links of the text.']],
+    accessibility: [
+      'The text has one `<h1>`, then its levels follow each other: that is how a screen reader goes through it.',
+      'The `id` of a Heading is its address. Keep it when the words change: links lead there.',
+      'When the router of the app keeps its own addresses after the `#`, `hrefOf` gives the ones of the parts.',
+      'A link to a part of the page brings the focus to its title: Tab goes on from there.',
+    ],
+    related: ['table-of-contents', 'code-block', 'callout', 'page'],
+  },
+
+  'table-of-contents': {
+    about: [
+      'The titles of a long page, each one a link to its place. The one being read is marked as the page scrolls.',
+      'In a column it is a list, which stays in sight. In a wider place, above the text or on a phone, it is a box to open, which closes once the reader has chosen. Its own width decides: more than 260px, and it is a box.',
+      'It comes from `@industrieh/ui-react/docs`.',
+    ],
+    use: [
+      'In the `aside` of a Prose, which gives it its place and its addresses.',
+      'A page of more than three parts. A shorter one is read at a glance.',
+    ],
+    instead: [
+      ['The pages of the settings', 'side-nav'],
+      ['Contents of which one is shown', 'tabs'],
+    ],
+    keys: [
+      [['Tab'], 'Goes from one part to the next.'],
+      [['Enter'], 'Goes to the part: the next Tab goes on from its title.'],
+      [['Enter', 'Space'], 'On its box, opens or closes it.'],
+    ],
+    accessibility: [
+      'It is a navigation named "On this page", or by `label`, and the part being read says so.',
+      'Each `id` is the one of a title of the page. A part whose title is not there is never the current one.',
+      'Near the end of the page, where nothing scrolls any more, the last parts still get their turn.',
+    ],
+    related: ['prose', 'side-nav'],
+  },
+
+  'props-table': {
+    about: [
+      'What a component, a function or an object is made of: the name, the type, what it is when it is left out, and what it does. This site uses it for its own props.',
+      'It draws its own box. In a narrow place, the cells of a row are stacked: nothing scrolls sideways.',
+      'It comes from `@industrieh/ui-react/docs`.',
+    ],
+    use: [
+      'Under the title of what it describes.',
+      'With `required` on what has to be given. The rest can be left out: no need to say it on every row.',
+    ],
+    instead: [
+      ['Values to compare: a table, with the class `ih-table`', 'box-list'],
+      ['One setting that the reader changes', 'side-nav'],
+    ],
+    examples: [
+      {
+        file: 'fields',
+        title: 'Without default values',
+        note: 'When no row has a `default`, there is no column for them. A `type` that has a page of its own is a link.',
+      },
+    ],
+    accessibility: [
+      'It is a table named by `label`: "Options of deploy". Each row starts with its name.',
+      'Stacked, the titles of the columns are gone: the order says it, and "Default" is written before its value.',
+    ],
+    related: ['prose', 'code-block', 'box-list'],
   },
 
   logo: {

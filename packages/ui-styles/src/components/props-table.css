@@ -1,0 +1,79 @@
+/* PropsTable: a row per prop. Its cells are stacked in a narrow place, and side by side in a wide one. */
+
+.ih-props {
+  container-type: inline-size;
+}
+.ih-props__head {
+  display: none;
+}
+.ih-props__row {
+  display: grid;
+  align-items: baseline;
+  gap: 6px 20px;
+  padding: 12px 16px;
+}
+.ih-props__row + .ih-props__row {
+  border-top: 1px solid var(--ih-line);
+}
+.ih-props__row > * {
+  min-width: 0;
+}
+.ih-props :is(.ih-props__name, .ih-props__type, .ih-props__default) code {
+  font-family: var(--ih-font-mono);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.ih-props__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.ih-props__name code {
+  font-weight: 500;
+}
+.ih-props__type,
+.ih-props__default {
+  order: 1;
+  color: var(--ih-muted);
+}
+.ih-props__default:empty {
+  display: none;
+}
+.ih-props__label {
+  font-size: 14px;
+}
+.ih-props__value {
+  white-space: nowrap;
+}
+:where(.ih-props__type, .ih-props__text) :where(a) {
+  text-decoration: underline;
+}
+
+@container (min-width: 640px) {
+  .ih-props__head {
+    display: block;
+    border-bottom: 1px solid var(--ih-line);
+    color: var(--ih-muted);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .ih-props__head > .ih-props__row {
+    padding-block: 8px;
+  }
+  .ih-props__row {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 8fr);
+  }
+  .ih-props--four .ih-props__row {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 2fr) minmax(0, 7fr);
+  }
+  .ih-props__row > * {
+    order: 0;
+  }
+  .ih-props__default:empty {
+    display: block;
+  }
+  .ih-props__label {
+    display: none;
+  }
+}

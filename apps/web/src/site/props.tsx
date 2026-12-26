@@ -1,88 +1,30 @@
-import { Box, Tag } from '@industrieh/ui-react'
+import { PropsTable } from '@industrieh/ui-react/docs'
 
 import type { ComponentDoc, PropDoc } from './api'
 import { source } from './links'
 import { rich } from './rich'
 import { href } from './route'
 
-/** Four columns, stacked on a phone: the name, what it does, its type, its default. */
-const COLUMNS = {
-  all: 'md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)_minmax(0,2fr)_minmax(0,7fr)] md:gap-x-5',
-  /** No prop has a default: the column would be empty. */
-  short: 'md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)_minmax(0,8fr)] md:gap-x-5',
-}
-
 const mono = 'font-mono text-sm [overflow-wrap:anywhere]'
 
-/** A union only breaks between its values. */
-const typeText = (type: string) =>
-  type.startsWith("'")
-    ? type.split(' | ').map((value, i) => (
-        <span key={value}>
-          {i > 0 && ' | '}
-          <span className="whitespace-nowrap">{value}</span>
-        </span>
-      ))
-    : type
-
-function Row({ prop, defaults }: { prop: PropDoc; defaults: boolean }) {
-  return (
-    <div
-      role="row"
-      className={`grid items-baseline gap-y-1.5 border-t border-line px-4 py-3 first:border-t-0 ${defaults ? COLUMNS.all : COLUMNS.short}`}
-    >
-      <div role="rowheader" className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-        <code className={`${mono} font-medium`}>{prop.name}</code>
-        {prop.required && <Tag>required</Tag>}
-      </div>
-      <div role="cell" className="min-w-0 text-muted max-md:order-1">
-        {prop.type === 'IconName' ? (
-          <a className={`${mono} underline`} href={href({ page: 'foundations', section: 'icons' })}>
-            IconName
-          </a>
-        ) : (
-          <code className={mono}>{typeText(prop.type)}</code>
-        )}
-      </div>
-      {defaults && (
-        <div
-          role="cell"
-          className={`min-w-0 text-muted max-md:order-2 ${prop.default ? '' : 'max-md:hidden'}`}
-        >
-          {prop.default && (
-            <>
-              <span className="text-sm md:hidden">Default: </span>
-              <code className={mono}>{prop.default}</code>
-            </>
-          )}
-        </div>
-      )}
-      <div role="cell" className="min-w-0">
-        {rich(prop.description)}
-      </div>
-    </div>
+/** The names of the icons have a page of their own. */
+const typeOf = (type: string) =>
+  type === 'IconName' ? (
+    <a href={href({ page: 'foundations', section: 'icons' })}>IconName</a>
+  ) : (
+    type
   )
-}
 
 function Table({ label, props }: { label: string; props: PropDoc[] }) {
-  const defaults = props.some((p) => p.default)
   return (
-    <div role="table" aria-label={label}>
-      <div
-        role="row"
-        className={`hidden border-b border-line px-4 py-2 text-sm font-medium text-muted md:grid ${defaults ? COLUMNS.all : COLUMNS.short}`}
-      >
-        <span role="columnheader">Prop</span>
-        <span role="columnheader">Type</span>
-        {defaults && <span role="columnheader">Default</span>}
-        <span role="columnheader">What it does</span>
-      </div>
-      <div role="rowgroup">
-        {props.map((p) => (
-          <Row key={p.name} prop={p} defaults={defaults} />
-        ))}
-      </div>
-    </div>
+    <PropsTable
+      label={label}
+      rows={props.map(({ type, description, ...prop }) => ({
+        ...prop,
+        type: typeOf(type),
+        description: rich(description),
+      }))}
+    />
   )
 }
 
@@ -104,9 +46,7 @@ export function Props({ component }: { component: ComponentDoc }) {
         <p className="max-w-[70ch] text-muted">{rich(description)}</p>
       </div>
 
-      <Box flush>
-        <Table label={`Props of ${name}`} props={props} />
-      </Box>
+      <Table label={`Props of ${name}`} props={props} />
 
       {attributes.length > 0 && (
         <p className="text-muted">
@@ -122,9 +62,7 @@ export function Props({ component }: { component: ComponentDoc }) {
             <code className={`${mono} font-medium`}>{shape.name}</code>
           </h4>
           {shape.description && <p className="text-muted">{rich(shape.description)}</p>}
-          <Box flush>
-            <Table label={shape.name} props={shape.props} />
-          </Box>
+          <Table label={shape.name} props={shape.props} />
         </div>
       ))}
     </div>

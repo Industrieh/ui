@@ -1,0 +1,19 @@
+/* Code: a word of code in a sentence. A bare `<code>` of a text to read has the same look. */
+
+.ih-inline-code,
+:where(.ih-props__text, .ih-prose > :is(h2, h3, h4, p, ul, ol, blockquote, table))
+  :where(code):where(:not(pre > *)) {
+  padding: 2px 3px;
+  border-radius: 5px;
+  background: var(--ih-head);
+  color: var(--ih-ink);
+  font-family: var(--ih-font-mono);
+  font-size: 0.9em;
+  /* Longer than a line, it is cut, and each piece has its own corners. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  overflow-wrap: anywhere;
+}
+.ih-inline-code--whole {
+  white-space: nowrap;
+}

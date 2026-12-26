@@ -1,0 +1,97 @@
+/*
+ * TableOfContents: the parts of a page. In a column, a list that stays in sight. In a wide place, above
+ * the text, a box to open: its own width tells which.
+ */
+
+.ih-toc {
+  container-type: inline-size;
+  position: sticky;
+  top: 0;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+/* In line with the title of the text, and away from the edge once it has reached it. */
+.ih-toc__box {
+  padding: 10px 0;
+}
+.ih-toc__title {
+  font-weight: 600;
+}
+.ih-toc__button {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: var(--ih-radius-block);
+  background: none;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  text-align: left;
+}
+.ih-toc__mark {
+  color: var(--ih-muted);
+  transition: transform var(--ih-move);
+}
+.ih-toc__box--open .ih-toc__mark {
+  transform: rotate(180deg);
+}
+.ih-toc__list {
+  max-height: calc(100vh - 60px);
+  margin-top: 8px;
+  padding: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  list-style: none;
+}
+/* One line down the list, in as many pieces: the one of the current part has the accent. */
+.ih-toc__item {
+  display: block;
+  padding: 4px 0 4px 14px;
+  border-left: 1px solid var(--ih-line);
+  color: var(--ih-muted);
+  overflow-wrap: anywhere;
+  transition: color var(--ih-fast);
+}
+.ih-toc__item--part {
+  padding-left: 28px;
+}
+@media (hover: hover) {
+  .ih-toc__item:hover {
+    color: var(--ih-ink);
+  }
+}
+.ih-toc__item[aria-current] {
+  border-color: var(--ih-accent);
+  color: var(--ih-ink);
+  font-weight: 500;
+}
+/* Inside: the list scrolls, and would cut it. */
+.ih-toc__item:focus-visible {
+  outline-offset: -2px;
+}
+
+@container (min-width: 261px) {
+  .ih-toc__box {
+    padding: 0;
+    border: 1px solid var(--ih-line);
+    border-radius: var(--ih-radius-block);
+    background: var(--ih-block);
+  }
+  .ih-toc__title,
+  .ih-toc__box:not(.ih-toc__box--open) > .ih-toc__list {
+    display: none;
+  }
+  .ih-toc__button {
+    display: flex;
+  }
+  .ih-toc__list {
+    max-height: none;
+    margin: 0;
+    padding: 0 16px 14px;
+  }
+}

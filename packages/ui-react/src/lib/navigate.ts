@@ -20,3 +20,18 @@ export const routeOf = (href: string): string | undefined => {
   if (!link.href.startsWith(`${site}/`) || link.href.startsWith(`${page}#`)) return undefined
   return href.includes('//') ? link.href.slice(site.length) : href
 }
+
+/** In a new tab, in a new window, or in a file. */
+export const opensElsewhere = (e: React.MouseEvent<HTMLAnchorElement>): boolean => {
+  const link = e.currentTarget
+  // Not `link.target`: in a page shown inside another one, Firefox gives `_parent` to all of them.
+  const target = link.getAttribute('target') || '_self'
+  return (
+    target !== '_self' ||
+    link.hasAttribute('download') ||
+    e.ctrlKey ||
+    e.metaKey ||
+    e.shiftKey ||
+    e.altKey
+  )
+}

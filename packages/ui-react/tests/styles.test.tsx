@@ -3,7 +3,7 @@ import { expect, test } from 'vitest'
 
 import { componentsCss, readRules } from '../../ui-styles/scripts/components.ts'
 import { Launch, WindowBar } from '../src/desktop'
-import { Callout, CodeBlock } from '../src/docs'
+import { Callout, CodeBlock, Heading, PropsTable, Prose, TableOfContents } from '../src/docs'
 import {
   Accordion,
   AppBar,
@@ -70,6 +70,7 @@ const PLACES: Record<string, (it: React.ReactNode) => React.ReactNode> = {
     </EmptyState>
   ),
   Figure: (it) => <Figure value={1} label={it} trend={it} />,
+  Heading: (it) => <Heading id="a">{it}</Heading>,
   Launch: (it) => (
     <Launch title={it} text={it}>
       {it}
@@ -86,6 +87,10 @@ const PLACES: Record<string, (it: React.ReactNode) => React.ReactNode> = {
       {it}
     </Page>
   ),
+  PropsTable: (it) => (
+    <PropsTable label="Props" rows={[{ name: 'a', type: it, default: 'b', description: it }]} />
+  ),
+  Prose: (it) => <Prose aside={it}>{it}</Prose>,
   SaveBar: (it) => (
     <SaveBar onDiscard={no} onSave={no}>
       {it}
@@ -99,6 +104,7 @@ const PLACES: Record<string, (it: React.ReactNode) => React.ReactNode> = {
   ),
   Stats: (it) => <Stats label="Stats" items={[{ label: 'A', value: it }]} />,
   Switch: (it) => <Switch>{it}</Switch>,
+  TableOfContents: (it) => <TableOfContents items={[{ id: 'a', title: it }]} />,
   Tabs: (it) => <Tabs label="Tabs" items={[{ id: 'a', label: 'A', content: it }]} />,
   Toast: (it) => <Toast onClose={no}>{it}</Toast>,
   WindowBar: (it) => (
@@ -165,6 +171,50 @@ test.each(Object.entries(PLACES))('%s: its style stops at what it writes itself'
     const expected = new Set([...WANTED, ...reaching((it) => it, html)])
     expect(reaching(place, html).filter((selector) => !expected.has(selector))).toEqual([])
   }
+})
+
+test('Prose: gives a look to the bare tags it holds, never to what is in a component', () => {
+  const text = (
+    <>
+      <h2>Limits</h2>
+      <h3>To have more</h3>
+      <p>
+        <img alt="" />
+      </p>
+      <ul>
+        <li>One</li>
+      </ul>
+      <ol>
+        <li>Two</li>
+      </ol>
+      <blockquote>Three</blockquote>
+      <hr />
+      <pre>four</pre>
+      <table>
+        <tbody>
+          <tr>
+            <td>Five</td>
+          </tr>
+        </tbody>
+      </table>
+    </>
+  )
+  const ofProse = readRules(componentsCss())
+    .map(({ selector }) => selector)
+    .filter((selector) => selector.includes('.ih-prose >') && !selector.includes('::'))
+  /** The tags of this text that have their look from Prose. */
+  const dressed = (node: React.ReactNode) => {
+    const { container, unmount } = show(<Prose>{node}</Prose>)
+    const tags = [...container.querySelectorAll('.ih-prose :is(p, h2) ~ *, .ih-prose img, h2')]
+      .filter((element) => ofProse.some((selector) => element.matches(selector)))
+      .map(({ localName }) => localName)
+    unmount()
+    return tags.toSorted()
+  }
+  const every = ['blockquote', 'h2', 'h3', 'hr', 'img', 'ol', 'p', 'pre', 'table', 'ul']
+  expect(dressed(text)).toEqual(every)
+  expect(dressed(<Box title="Plans">{text}</Box>)).toEqual([])
+  expect(dressed(<Callout>{text}</Callout>)).toEqual([])
 })
 
 test('An icon is a word of the line in a text, and a block of its own elsewhere', () => {

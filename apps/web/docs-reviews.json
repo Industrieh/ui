@@ -31,6 +31,10 @@
     "code": "b5a7951d5a9f",
     "style": "b82bdad498e7"
   },
+  "code": {
+    "code": "201d01894187",
+    "style": "f7d81f8fc778"
+  },
   "code-block": {
     "code": "0cfe35d186f2",
     "style": "4976a1e08e44"
@@ -100,7 +104,7 @@
     "style": "44ddbedffa00"
   },
   "link": {
-    "code": "2304dd65f80d",
+    "code": "bc9563f74381",
     "style": "e3b0c44298fc"
   },
   "list": {
@@ -126,6 +130,14 @@
   "progress": {
     "code": "eff184337353",
     "style": "cd1009c6734e"
+  },
+  "props-table": {
+    "code": "0df3a9711800",
+    "style": "63fce33b04ef"
+  },
+  "prose": {
+    "code": "56922d25148d",
+    "style": "d558da0700c9"
   },
   "save-bar": {
     "code": "52526cc48cb7",
@@ -170,6 +182,10 @@
   "switch": {
     "code": "550d1d3d7ec1",
     "style": "d7cbcc02e362"
+  },
+  "table-of-contents": {
+    "code": "5f49dcf7562f",
+    "style": "ce36d6d4cd05"
   },
   "tabs": {
     "code": "1a6a6c6f4d47",

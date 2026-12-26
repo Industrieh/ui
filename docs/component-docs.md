@@ -89,6 +89,9 @@ In this order. `bun run check` fails for each step marked with a star, through T
 | A dialog that opens, and what opens from it      | `showDialog`, `AboveContext`                            |
 | What opens at the end of the page                | `keepTheme`: dark, when it opens from a `Box screen`    |
 | A text to copy, and to say that it is            | `useCopy`                                               |
+| A link to a part of the page                     | `useSectionLink`: the focus goes to the title too       |
+| The part of the page being read                  | `useCurrentSection`                                     |
+| A click that is the browser's, for a new tab     | `opensElsewhere`                                        |
 | The words of a code, each with its kind          | `highlight`, `languageOf` for the name of a file        |
 
 And in `components/`: `Link`, which goes through the router of the app, in place of a bare `<a>`\*. Then three that are not exported: `LinkOrButton`, `Popover`, for whatever opens from a button, and `useFieldNote`.

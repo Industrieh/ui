@@ -73,7 +73,18 @@ const ACCENT_NAMES = new Intl.ListFormat('en-GB', { type: 'disjunction' }).forma
 
 const DESKTOP = `import { Launch, WindowBar } from '@industrieh/ui-react/desktop'`
 
-const DOCS = `import { Callout, CodeBlock } from '@industrieh/ui-react/docs'`
+const DOCS = `import { CodeBlock, Heading, Prose, TableOfContents } from '@industrieh/ui-react/docs'
+
+const parts = [{ id: 'build', title: 'Build' }]
+
+export const Guide = () => (
+  <Prose aside={<TableOfContents items={parts} />}>
+    <h1>Deploy a site</h1>
+    <p>The site goes online with its address.</p>
+    <Heading id="build">Build</Heading>
+    <CodeBlock language="shell" code="bun run build" />
+  </Prose>
+)`
 
 const LOGO = `<AppBar name="acme" logo={<img src="/acme.svg" alt="" />} />`
 
@@ -169,9 +180,9 @@ export function Start({ section }: { section?: string }) {
 
       <Part
         title="A page to read"
-        intro="Blocks of code and asides, for a site of docs or a guide in an app. The other apps do not load them."
+        intro="Texts, blocks of code, tables of props, for a site of docs or a guide in an app. The other apps do not load them."
       >
-        <CodeBlock title="app.tsx" code={DOCS} />
+        <CodeBlock title="guide.tsx" code={DOCS} />
       </Part>
 
       <Part

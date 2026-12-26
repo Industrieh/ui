@@ -61,11 +61,22 @@ import { Launch, WindowBar } from '@industrieh/ui-react/desktop'
 
 ### A page to read
 
-`@industrieh/ui-react/docs` adds what a site of docs or a guide needs: `CodeBlock`, a code in color with its button to copy it, and `Callout`, a note or a trap next to the text. An app that does not import it does not load what colors the code.
+`@industrieh/ui-react/docs` adds what a site of docs or a guide needs. An app that does not import it does not load what colors the code.
 
 ```tsx
-import { Callout, CodeBlock } from '@industrieh/ui-react/docs'
+import { CodeBlock, Heading, Prose, TableOfContents } from '@industrieh/ui-react/docs'
+
+;<Prose aside={<TableOfContents items={[{ id: 'build', title: 'Build' }]} />}>
+  <h1>Deploy a site</h1>
+  <p>The site goes online with its address.</p>
+  <Heading id="build">Build</Heading>
+  <CodeBlock title="deploy.ts" code={code} />
+</Prose>
 ```
+
+- `Prose` gives a look to the bare tags it holds, so what Markdown gives goes in as it is. With MDX, give `Heading` for `h2` and `h3`, `Code` for `code` and `CodeBlock` for `pre`. For a text that comes as HTML, put the class `ih-prose` on the element that gets it.
+- `TableOfContents` marks the part being read. In a narrow place, it is a box to open above the text.
+- `Callout` is a note or a trap next to the text, and `PropsTable` the props of a component or the options of a function.
 
 ### Your own logo
 

@@ -85,7 +85,8 @@ A share on every row of a list, like the health of an item, is a number with a s
 ## Text
 
 - **Barlow** everywhere, in three weights: 400 for reading, 500 for buttons and labels, 600 for titles.
-- Five sizes are enough: `figure` 56, `page-title` 24, `block-title` 16, `body` 15, `detail` 14. `tag` (13) is for tags and counters only.
+- Six sizes are enough: `figure` 56, `article-title` 40, `page-title` 24, `block-title` 16, `body` 15, `detail` 14. `tag` (13) is for tags and counters only. The two largest have the weight 500.
+- `article-title` is the title of a page to read. A screen of an app never has it: its title is a `page-title`.
 - Sentence case everywhere. No spaced-out capitals and no small label above a title.
 - Numbers aligned in a column use `font-variant-numeric: tabular-nums`.
 - A word longer than its line, an address or a hash, is cut in two rather than going out of its box. A number never is. What has to stay on one line, like the name of a tab or of a column, is short.
@@ -154,6 +155,11 @@ Numbers to compare in a table line up on the right: `ih-number`, on the title of
 
 A guide, a page of docs. Its own components come from `@industrieh/ui-react/docs`.
 
+- The text goes in a `Prose`: one title of 40px, a sentence or two that say what the page is about, then parts. Its lines stop at 72 characters.
+- A title that someone may want to share is a `Heading`, the link to its own place. Its `id` stays the same when its words change.
+- With more than three parts, a `TableOfContents` goes in the `aside` of the `Prose`, on the right. When there is no room, it is a box to open above the text.
+- What a component, a function or an object is made of: `PropsTable`. On a phone, its rows are stacked, where a table would go out of the screen.
+- A word of code in a sentence is a `Code`: a file, a prop, a command. Never a button or the name of a product.
 - A code, a command or a tree of files: `CodeBlock`, under the name of its file. The reader copies it with the button.
 - A note or a trap next to the text: `Callout`, two or three per page. A tip is not green, which says that something is done.
 - `Notice` is not for that: it says what is happening now, and screen readers say it as soon as it appears.

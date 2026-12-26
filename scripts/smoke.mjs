@@ -59,8 +59,18 @@ const page = (locale) =>
         h(ui.Combobox, { label: 'Branch', options: ['main'] }),
         h(ui.DateField, { label: 'End', defaultValue: '2026-12-27' }),
         h(ui.Button, { variant: 'primary' }, 'Create'),
-        h(docs.Callout, { title: 'One at a time' }, 'The second one waits.'),
-        h(docs.CodeBlock, { title: 'deploy.ts', code: "import { deploy } from 'atlas'" }),
+        h(
+          docs.Prose,
+          { aside: h(docs.TableOfContents, { items: [{ id: 'secrets', title: 'Secrets' }] }) },
+          h(docs.Heading, { id: 'secrets' }, 'Secrets'),
+          h('p', null, 'In ', h(docs.Code, null, 'atlas.config.ts')),
+          h(docs.Callout, { title: 'One at a time' }, 'The second one waits.'),
+          h(docs.CodeBlock, { title: 'deploy.ts', code: "import { deploy } from 'atlas'" }),
+          h(docs.PropsTable, {
+            label: 'Options',
+            rows: [{ name: 'region', type: 'string', required: true, description: 'Where.' }],
+          }),
+        ),
       ),
     ),
   )
@@ -107,10 +117,14 @@ const checks = {
     const written = ['ih-btn--primary', 'Create', '12,480', 'Close shop']
     // From `/docs`: the words of the code have their colors, which come from a dependency.
     written.push('One at a time', 'Copy deploy.ts', 'ih-code__keyword', 'ih-code__string')
+    written.push('On this page', 'href="#secrets"', 'ih-inline-code', 'ih-props')
     for (const text of written) {
       assert.ok(en.includes(text), `"${text}" is missing from the page`)
     }
-    assert.ok(page('fr-FR').includes('Fermer shop'), 'the French words are missing')
+    const fr = page('fr-FR')
+    for (const text of ['Fermer shop', 'Sur cette page', 'obligatoire']) {
+      assert.ok(fr.includes(text), `"${text}" is missing from the page in French`)
+    }
   },
 }
 

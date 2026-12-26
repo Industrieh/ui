@@ -628,6 +628,55 @@ export const PICTOS: Record<PageId, ReactNode> = {
     </Drawing>
   ),
 
+  prose: (
+    <Drawing>
+      <Text x={24} y={12} w={70} h={9} tone="fill-ink" />
+      <Text x={24} y={28} w={96} />
+      <Rule x={24} y={41} w={112} />
+      <Text x={24} y={49} w={44} h={6} tone="fill-ink" />
+      <Text x={24} y={62} w={108} tone="fill-line" />
+      <Text x={24} y={72} w={92} tone="fill-line" />
+      <Text x={24} y={82} w={60} tone="fill-line" />
+    </Drawing>
+  ),
+
+  'table-of-contents': (
+    <Drawing>
+      <Text x={14} y={18} w={48} h={6} tone="fill-ink" />
+      <Text x={14} y={32} w={74} tone="fill-line" />
+      <Text x={14} y={42} w={62} tone="fill-line" />
+      <Text x={14} y={58} w={38} h={6} tone="fill-ink" />
+      <Text x={14} y={72} w={74} tone="fill-line" />
+      <Text x={14} y={82} w={50} tone="fill-line" />
+      <rect x={106} y={18} width={1} height={64} className="fill-line" />
+      <rect x={105.5} y={34} width={2} height={16} className="fill-accent" />
+      <Text x={114} y={24} w={26} />
+      <Text x={114} y={40} w={32} tone="fill-ink" />
+      <Text x={120} y={56} w={22} />
+      <Text x={114} y={72} w={28} />
+    </Drawing>
+  ),
+
+  'props-table': (
+    <Drawing>
+      <Titled x={12} y={16} w={136} h={68} r={7} band={14} />
+      <Text x={22} y={21} w={16} />
+      <Text x={56} y={21} w={14} />
+      <Text x={94} y={21} w={24} />
+      <Text x={22} y={38} w={22} tone="fill-ink" />
+      <Text x={56} y={38} w={26} />
+      <Text x={94} y={38} w={44} tone="fill-line" />
+      <Rule x={12} y={48} w={136} />
+      <Text x={22} y={56} w={16} tone="fill-ink" />
+      <Text x={56} y={56} w={20} />
+      <Text x={94} y={56} w={36} tone="fill-line" />
+      <Rule x={12} y={66} w={136} />
+      <Text x={22} y={73} w={26} tone="fill-ink" />
+      <Text x={56} y={73} w={28} />
+      <Text x={94} y={73} w={42} tone="fill-line" />
+    </Drawing>
+  ),
+
   logo: <Logo size={44} />,
 
   'another-logo': (

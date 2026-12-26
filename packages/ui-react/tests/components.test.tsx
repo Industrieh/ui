@@ -5,7 +5,7 @@ import * as React from 'react'
 import { expect, test, vi } from 'vitest'
 
 import { Launch, WindowBar } from '../src/desktop'
-import { Callout, CodeBlock } from '../src/docs'
+import { Callout, CodeBlock, Heading, PropsTable, Prose, TableOfContents } from '../src/docs'
 import {
   AppBar,
   Board,
@@ -542,4 +542,169 @@ test('Callout: is a note, whose icon says the tone, and announces nothing', () =
     expect(screen.queryByRole('alert')).toBeNull()
     unmount()
   }
+})
+
+const PARTS = [
+  { id: 'start', title: 'Start' },
+  { id: 'build', title: 'Build' },
+  { id: 'deploy', title: 'Deploy' },
+]
+
+/**
+ * A page of 2,000px seen through a window of 800px, with the titles of its parts at these places.
+ * jsdom has no layout.
+ */
+const layOut = (scroller: Element, tops: Record<string, number>) => {
+  const sizes = { scrollHeight: 2000, clientHeight: 800, scrollTop: 0 }
+  for (const [name, value] of Object.entries(sizes))
+    Object.defineProperty(scroller, name, { value, configurable: true, writable: true })
+  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+    const top = this.id in tops ? tops[this.id]! - scroller.scrollTop : 0
+    return { top, bottom: top, left: 0, right: 0 } as DOMRect
+  })
+  vi.useFakeTimers()
+  return {
+    scroll: (top: number) => {
+      scroller.scrollTop = top
+      fireEvent.scroll(scroller)
+      act(() => vi.advanceTimersByTime(20))
+    },
+    restore: () => {
+      vi.useRealTimers()
+      vi.restoreAllMocks()
+      for (const name of Object.keys(sizes)) Reflect.deleteProperty(scroller, name)
+    },
+  }
+}
+const currentPart = () => document.querySelector('[aria-current]')?.textContent
+
+test.each(['the page', 'a box of the app'])(
+  'TableOfContents: marks the part being read, down to the last one, in %s',
+  (place) => {
+    const inBox = place !== 'the page'
+    show(
+      <div data-testid="box" style={inBox ? { overflowY: 'auto' } : undefined}>
+        <Prose aside={<TableOfContents items={PARTS} />}>
+          {PARTS.map(({ id, title }) => (
+            <Heading key={id} id={id}>
+              {title}
+            </Heading>
+          ))}
+        </Prose>
+      </div>,
+    )
+    // The last title never gets to the top: the page ends before.
+    const page = layOut(inBox ? screen.getByTestId('box') : document.documentElement, {
+      start: 300,
+      build: 900,
+      deploy: 1900,
+    })
+    const read = [0, 150, 600, 850, 1200].map((top) => {
+      page.scroll(top)
+      return currentPart()
+    })
+    page.restore()
+    expect(read).toEqual([undefined, 'Start', 'Start', 'Build', 'Deploy'])
+  },
+)
+
+test('TableOfContents: a part that is chosen is the current one until the reader scrolls', () => {
+  show(
+    <Prose aside={<TableOfContents items={PARTS} />}>
+      {PARTS.map(({ id, title }) => (
+        <Heading key={id} id={id}>
+          {title}
+        </Heading>
+      ))}
+    </Prose>,
+  )
+  const page = layOut(document.documentElement, { start: 100, build: 1700, deploy: 1900 })
+  const list = within(screen.getByRole('navigation', { name: 'On this page' }))
+  // Where the browser stops, at the end of the page: the last title is the one read there.
+  page.scroll(1200)
+  expect(currentPart()).toBe('Deploy')
+  fireEvent.click(list.getByRole('link', { name: 'Build' }))
+  page.scroll(1200)
+  expect(currentPart()).toBe('Build')
+  // The keyboard goes on from the text.
+  expect(document.activeElement).toBe(document.getElementById('build'))
+  page.scroll(0)
+  page.restore()
+  expect(currentPart()).toBe('Start')
+})
+
+test('TableOfContents: its box opens, and closes once a part is chosen', () => {
+  show(<TableOfContents label="In this guide" items={PARTS} />)
+  const button = screen.getByRole('button', { name: 'In this guide' })
+  const isOpen = () => button.getAttribute('aria-expanded')
+  expect(document.getElementById(button.getAttribute('aria-controls')!)?.localName).toBe('ul')
+  expect(isOpen()).toBe('false')
+  fireEvent.click(button)
+  expect(isOpen()).toBe('true')
+  // In a new tab, the reader has not left this one.
+  fireEvent.click(screen.getByRole('link', { name: 'Build' }), { ctrlKey: true })
+  expect(isOpen()).toBe('true')
+  fireEvent.click(screen.getByRole('link', { name: 'Build' }))
+  expect(isOpen()).toBe('false')
+})
+
+test('Heading: is a title named by its words, and the link to its place', () => {
+  show(
+    <Prose>
+      <Heading id="secrets" level={3}>
+        Secrets
+      </Heading>
+    </Prose>,
+  )
+  const title = screen.getByRole('heading', { level: 3, name: 'Secrets' })
+  const link = within(title).getByRole('link', { name: 'Secrets' })
+  expect(link.getAttribute('href')).toBe('#secrets')
+  fireEvent.click(link, { metaKey: true })
+  expect(document.activeElement).toBe(document.body)
+  fireEvent.click(link)
+  expect(document.activeElement).toBe(title)
+})
+
+test('Prose: gives their addresses to its titles and to what is beside it', () => {
+  show(
+    <Prose
+      hrefOf={(id) => `#/guide/${id}`}
+      aside={<TableOfContents items={[{ id: 'a', title: 'Secrets' }]} />}
+    >
+      <Heading id="a">Secrets</Heading>
+    </Prose>,
+  )
+  const links = screen.getAllByRole('link', { name: 'Secrets' })
+  expect(links.map((link) => link.getAttribute('href'))).toEqual(['#/guide/a', '#/guide/a'])
+})
+
+test('TableOfContents and PropsTable: nothing to list, nothing on the page', () => {
+  const { container } = show(
+    <>
+      <TableOfContents items={[]} />
+      <PropsTable label="Props of Button" rows={[]} />
+    </>,
+  )
+  expect(container.innerHTML).toBe('')
+})
+
+const columns = () => screen.getAllByRole('columnheader').map((it) => it.textContent)
+
+test('PropsTable: is a table, with a column for the defaults only when there are some', () => {
+  const row = { name: 'size', type: 'string', description: 'Its height.' }
+  const { rerender } = show(<PropsTable label="Props of Button" rows={[row]} />, 'fr-FR')
+  const table = screen.getByRole('table', { name: 'Props of Button' })
+  expect(columns()).toEqual(['Nom', 'Type', 'Description'])
+  rerender(
+    <PropsTable label="Props of Button" rows={[row, { ...row, name: 'tone', default: 'ok' }]} />,
+  )
+  expect(columns()).toEqual(['Nom', 'Type', 'Par d\u00e9faut', 'Description'])
+  // As many cells as columns, even without a default: a screen reader counts them.
+  const rows = within(table).getAllByRole('row').slice(1)
+  expect(rows.map((it) => it.children.length)).toEqual([4, 4])
+  expect(
+    within(table)
+      .getAllByRole('rowheader')
+      .map((it) => it.textContent),
+  ).toEqual(['size', 'tone'])
 })
