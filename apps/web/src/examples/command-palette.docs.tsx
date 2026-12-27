@@ -10,7 +10,7 @@ export default function CommandPaletteDocs() {
   return (
     <CommandPalette
       label="Search the docs"
-      className="md:w-64"
+      className="w-64"
       items={PAGES.flatMap(({ title, path, parts }) => [
         { label: title, icon: 'book' as const, href: path },
         ...parts.map((part) => ({ label: part, detail: title, href: path, searchOnly: true })),

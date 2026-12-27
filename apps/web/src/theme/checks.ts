@@ -1,7 +1,7 @@
 /** Can it be read? Every text and every mark of a theme, on what is behind it. */
 import pairs from '../../../../packages/ui-styles/contrast.json'
 import { contrast, luminance, over, type ReadColor, type Rgba } from './color'
-import { cut, resolve, type Theme, valueOf, type Values } from './values'
+import { cut, resolve, SIDES, type Theme, valueOf, type Values } from './values'
 
 export interface Check {
   /** The theme it is seen in. A `Box` with `screen` is dark in both. */
@@ -152,13 +152,11 @@ const each = ({ least, pairs: list }: Rule) =>
 
 const PAGE = [pairs.text, pairs.marks].flatMap(each)
 const SCREEN = [pairs.screenText, pairs.screenMarks].flatMap(each)
-const THEMES: Theme[] = ['light', 'dark']
-
 /** Everything that is measured in a theme, the worst first. `only`: the pairs of one front color. */
 export function measure(values: Values, read: ReadColor, only?: string): Check[] {
   const look = new Look(values, read)
   const asked = ({ front }: { front: string }) => only === undefined || front === only
-  const found = THEMES.flatMap((theme) => [
+  const found = SIDES.flatMap((theme) => [
     ...PAGE.filter(asked).map((pair) => ({
       ...pair,
       theme,

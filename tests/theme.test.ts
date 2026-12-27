@@ -22,6 +22,7 @@ import {
   tintOf,
 } from '../apps/web/src/theme/quick'
 import { decodeTheme, encodeTheme } from '../apps/web/src/theme/share'
+import { reduce, startWith, type Step } from '../apps/web/src/theme/steps'
 import {
   isSafe,
   lookCss,
@@ -379,5 +380,49 @@ describe('a link', () => {
     const long = 'a'.repeat(200_000)
     const bytes = Bun.deflateSync(`--font-sans:${long};`)
     expect(await decodeTheme(Buffer.from(bytes).toString('base64url'))).toBeNull()
+  })
+})
+
+const UNDO: Step = { type: 'undo' }
+const REDO: Step = { type: 'redo' }
+/** A radius, given at this time by the setting `key`. */
+const radius = (px: number, at: number, key?: string): Step => ({
+  type: 'set',
+  values: { '--radius-block': `${px}px` },
+  key,
+  at,
+})
+/** The radius after these steps, and how many of them can be undone, and done again. */
+const after = (...steps: Step[]) => {
+  const { values, past, future } = steps.reduce(reduce, startWith({}))
+  return [values['--radius-block'], past.length, future.length]
+}
+
+describe('the steps', () => {
+  test('go back, then forth again, until another one is made', () => {
+    const two = [radius(1, 0), radius(2, 0)]
+    expect(after(...two, UNDO)).toEqual(['1px', 1, 1])
+    expect(after(...two, UNDO, REDO)).toEqual(['2px', 2, 0])
+    expect(after(...two, UNDO, radius(3, 0))).toEqual(['3px', 2, 0])
+    expect(after(UNDO, REDO)).toEqual([undefined, 0, 0])
+  })
+
+  test('are one for a slider that is dragged, and another when it is taken again', () => {
+    expect(after(radius(1, 0, 'a'), radius(2, 100, 'a'), radius(3, 200, 'a'))).toEqual([
+      '3px',
+      1,
+      0,
+    ])
+    expect(after(radius(1, 0, 'a'), radius(2, 5000, 'a'))).toEqual(['2px', 2, 0])
+    expect(after(radius(1, 0, 'a'), radius(2, 100, 'b'))).toEqual(['2px', 2, 0])
+  })
+
+  test('are only there for what changes something', () => {
+    expect(after(radius(1, 0), radius(1, 5000))).toEqual(['1px', 1, 0])
+    // Nor does it take away what could be done again.
+    expect(after(radius(1, 0), radius(2, 0), UNDO, radius(1, 5000))).toEqual(['1px', 1, 1])
+    // The quick settings know their own result by its object: a slider could no longer move.
+    const values = { '--radius-block': '1px' }
+    expect(reduce(startWith({ ...values }), { type: 'set', values, at: 0 }).values).toBe(values)
   })
 })

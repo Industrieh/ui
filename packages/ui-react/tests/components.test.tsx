@@ -24,6 +24,7 @@ import {
   Button,
   Combobox,
   DateField,
+  Dial,
   Figure,
   Footer,
   Identity,
@@ -132,11 +133,36 @@ test('Combobox: filters as you type, and says when nothing matches', async () =>
   expect(screen.getByText('No result')).toBeTruthy()
 })
 
+test.each([
+  ['cote', 'C\u00F4te d\u2019Ivoire'],
+  ["d'i", 'C\u00F4te d\u2019Ivoire'],
+  ['aether', '\u00C6ther'],
+])('Combobox: finds a choice as most people type it, %s for %s', async (typed, choice) => {
+  show(<Combobox label="Place" options={['Paris', choice]} />)
+  await userEvent.type(screen.getByRole('combobox'), typed)
+  expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([choice])
+})
+
 test('Combobox: coming in shows every choice, whatever was chosen before', async () => {
   const user = userEvent.setup()
   show(<Combobox label="Branch" options={['main', 'feat/checkout']} defaultValue="main" />)
   await user.click(screen.getByRole('combobox', { name: 'Branch' }))
-  expect(screen.getAllByRole('option')).toHaveLength(2)
+  expect(await screen.findAllByRole('option')).toHaveLength(2)
+})
+
+// A list closes when the page scrolls. With Tab, the browser scrolls to a field that is out of the
+// window, and says so when it draws the page again. jsdom does neither.
+test('Combobox: opens once the page has scrolled to it', async () => {
+  show(<Combobox label="Branch" options={['main']} />)
+  const input = screen.getByRole('combobox')
+  const scrollIntoView = vi.fn()
+  Object.assign(input, { scrollIntoView })
+  input.addEventListener('focus', () => requestAnimationFrame(() => fireEvent.scroll(document)))
+  await userEvent.tab()
+  await act(() => new Promise((done) => setTimeout(done, 100)))
+  expect(screen.getByRole('listbox')).toBeTruthy()
+  // An app can ask for a smooth scroll, which would close the list all along.
+  expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'instant', block: 'nearest' })
 })
 
 test('Combobox: what is typed takes the place of the last choice', async () => {
@@ -186,6 +212,7 @@ test.skipIf(import.meta.env.STRICT === 'yes')(
     })
     const asked: unknown[] = []
     Element.prototype.scrollIntoView = function (this: Element, options) {
+      if (this.matches('input')) return
       asked.push(options)
       const box = scrollers(this)[0]
       if (box && this.matches(ROW)) box.scrollTop += Math.max(0, topOf(this) + 36 - 300)
@@ -340,6 +367,23 @@ test('numbers follow the locale', () => {
   expect(screen.getAllByRole('status')[0]!.textContent).toBe('40\u00A0%')
 })
 
+test.each([
+  { what: 'Figure', it: <Figure value={1234567} label="Requests" />, number: '1,234,567' },
+  { what: 'Dial', it: <Dial label="Volume" min={0} max={10000} value={1200} />, number: '1,200' },
+])('$what: its number says how long it is, to be written smaller in a narrow place', (one) => {
+  show(one.it)
+  const { style } = screen.getByText(one.number)
+  expect(style.getPropertyValue('--ih-letters')).toBe(String(one.number.length))
+})
+
+test('PropsTable: in French, a no-break space comes before the colon', () => {
+  const rows = [
+    { name: 'open', type: 'boolean', default: 'false', description: 'Whether it is open.' },
+  ]
+  show(<PropsTable label="Props" rows={rows} />, 'fr-FR')
+  expect(screen.getAllByRole('cell')[1]!.textContent).toBe('Par d\u00E9faut\u00A0: false')
+})
+
 test('Board: a card changes column with the arrow keys', async () => {
   const user = userEvent.setup()
   const onMove = vi.fn()
@@ -487,6 +531,23 @@ test('CodeBlock: copies the code as it was given, and says so for two seconds', 
   vi.useRealTimers()
 })
 
+test('CodeBlock: "Copied" is for the code that was copied, two seconds after the last time', async () => {
+  vi.useFakeTimers()
+  giveClipboard({ writeText: () => Promise.resolve() })
+  const { rerender } = show(<CodeBlock title="With bun" label="the command" code="bun add ui" />)
+  const button = screen.getByRole('button')
+  for (let i = 0; i < 2; i++) {
+    // eslint-disable-next-line no-await-in-loop -- The second time is after the first one.
+    await act(async () => fireEvent.click(button))
+    act(() => vi.advanceTimersByTime(1500))
+  }
+  expect(button.textContent).toBe('Copied')
+  // The reader chooses another tool, whose command was not copied.
+  rerender(<CodeBlock title="With npm" label="the command" code="npm install ui" />)
+  expect(button.textContent).toBe('Copy')
+  vi.useRealTimers()
+})
+
 test.each([
   ['refused', { writeText: () => Promise.reject(new Error('NotAllowedError')) }],
   ['not there, outside HTTPS', undefined],
@@ -564,6 +625,17 @@ const PARTS = [
   { id: 'deploy', title: 'Deploy' },
 ]
 
+/** A page with these parts, and the list of them. */
+const Guide = () => (
+  <Prose aside={<TableOfContents items={PARTS} />}>
+    {PARTS.map(({ id, title }) => (
+      <Heading key={id} id={id}>
+        {title}
+      </Heading>
+    ))}
+  </Prose>
+)
+
 /**
  * A page of 2,000px seen through a window of 800px, with the titles of its parts at these places.
  * jsdom has no layout.
@@ -592,19 +664,20 @@ const layOut = (scroller: Element, tops: Record<string, number>) => {
 }
 const currentPart = () => document.querySelector('[aria-current]')?.textContent
 
-test.each(['the page', 'a box of the app'])(
+test.each(['the page', 'a page with an overflow on its <body>', 'a box of the app'])(
   'TableOfContents: marks the part being read, down to the last one, in %s',
   (place) => {
-    const inBox = place !== 'the page'
+    const inBox = place === 'a box of the app'
+    const { body } = document
+    if (place.includes('<body>')) {
+      // The browser gives this overflow to the page: `<body>` is taller than itself, and never scrolls.
+      body.style.overflowY = 'auto'
+      for (const [name, value] of Object.entries({ scrollHeight: 2000, clientHeight: 800 }))
+        Object.defineProperty(body, name, { value, configurable: true })
+    }
     show(
       <div data-testid="box" style={inBox ? { overflowY: 'auto' } : undefined}>
-        <Prose aside={<TableOfContents items={PARTS} />}>
-          {PARTS.map(({ id, title }) => (
-            <Heading key={id} id={id}>
-              {title}
-            </Heading>
-          ))}
-        </Prose>
+        <Guide />
       </div>,
     )
     // The last title never gets to the top: the page ends before.
@@ -618,20 +691,14 @@ test.each(['the page', 'a box of the app'])(
       return currentPart()
     })
     page.restore()
+    body.removeAttribute('style')
+    for (const name of ['scrollHeight', 'clientHeight']) Reflect.deleteProperty(body, name)
     expect(read).toEqual([undefined, 'Start', 'Start', 'Build', 'Deploy'])
   },
 )
 
 test('TableOfContents: a part that is chosen is the current one until the reader scrolls', () => {
-  show(
-    <Prose aside={<TableOfContents items={PARTS} />}>
-      {PARTS.map(({ id, title }) => (
-        <Heading key={id} id={id}>
-          {title}
-        </Heading>
-      ))}
-    </Prose>,
-  )
+  show(<Guide />)
   const page = layOut(document.documentElement, { start: 100, build: 1700, deploy: 1900 })
   const list = within(screen.getByRole('navigation', { name: 'On this page' }))
   // Where the browser stops, at the end of the page: the last title is the one read there.
@@ -644,6 +711,25 @@ test('TableOfContents: a part that is chosen is the current one until the reader
   expect(document.activeElement).toBe(document.getElementById('build'))
   page.scroll(0)
   page.restore()
+  expect(currentPart()).toBe('Start')
+})
+
+test('TableOfContents: the part that is chosen stays the current one at the end of a smooth scroll', () => {
+  document.documentElement.style.scrollBehavior = 'smooth'
+  show(<Guide />)
+  const page = layOut(document.documentElement, { start: 100, build: 1700, deploy: 1900 })
+  fireEvent.click(within(screen.getByRole('navigation')).getByRole('link', { name: 'Build' }))
+  // On its way, a frame after the other, down to the end of the page.
+  const onItsWay = [300, 700, 1100, 1200].map((top) => {
+    page.scroll(top)
+    return currentPart()
+  })
+  // The reader goes on by hand.
+  act(() => vi.advanceTimersByTime(500))
+  page.scroll(0)
+  page.restore()
+  document.documentElement.removeAttribute('style')
+  expect(onItsWay).toEqual(['Build', 'Build', 'Build', 'Build'])
   expect(currentPart()).toBe('Start')
 })
 

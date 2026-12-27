@@ -55,3 +55,7 @@
 .ih-page--wide > .ih-page__head {
   flex: none;
 }
+/* The bars around it line up with it, as they do with any page. */
+:is(.ih-appbar:has(~ .ih-page--wide), .ih-page--wide ~ .ih-footer) {
+  --ih-page-width: 1800px;
+}

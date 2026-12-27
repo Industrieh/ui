@@ -2,13 +2,14 @@ import { type CommandItem, CommandPalette } from '@industrieh/ui-react'
 import api from 'virtual:api'
 
 import { entries, type Entry, groups } from '../entries'
+import { componentsOf } from './find'
 import { goTo } from './navigation'
 import { FOUNDATIONS, PAGES, REFERENCE, START } from './pages'
 import { href, type Route } from './route'
 
 /** Everything the site has to read, in one field. */
 export function Search() {
-  return <CommandPalette label="Search the docs" className="md:w-56" items={ITEMS} />
+  return <CommandPalette label="Search the docs" className="w-56" items={ITEMS} />
 }
 
 /** Only found by typing: the list starts with the pages. */
@@ -48,13 +49,12 @@ const ITEMS: CommandItem[] = [
     href: href({ page }),
   })),
   ...groups.flatMap(({ title, entries: pages }) =>
-    pages.map(({ id, name, use, files }) => ({
-      label: name,
-      detail: use,
+    pages.map((page) => ({
+      label: page.name,
+      detail: page.use,
       group: title,
-      // The page of Status is the one of Kbd too.
-      keywords: api.filter(({ file }) => files.includes(file)).map((one) => one.name),
-      href: href({ page: 'components', id }),
+      keywords: componentsOf(page),
+      href: href({ page: 'components', id: page.id }),
     })),
   ),
   ...partsOf('start', START),

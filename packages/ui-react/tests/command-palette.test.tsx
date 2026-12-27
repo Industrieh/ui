@@ -225,13 +225,16 @@ describe('the list', () => {
     expect(isOpen()).toBe(true)
   })
 
-  test('says when it finds nothing', async () => {
-    show(palette({ open: true }))
+  // In French: what an earlier test had said in English stays in the page for a while.
+  test('says when it finds nothing, once', async () => {
+    const words = 'Aucun r\u00E9sultat'
+    show(palette({ open: true }), 'fr-FR')
     await userEvent.type(field(), 'zzz')
-    expect(rows()).toEqual(['No result'])
-    await waitFor(() =>
-      expect(document.querySelector('[aria-live=polite]')?.textContent).toBe('No result'),
-    )
+    expect(rows()).toEqual([words])
+    await waitFor(() => {
+      const said = [...document.querySelectorAll('[aria-live=polite] > *')]
+      expect(said.filter((line) => line.textContent === words)).toHaveLength(1)
+    })
   })
 
   test('stops at 50, and says how many are left', async () => {

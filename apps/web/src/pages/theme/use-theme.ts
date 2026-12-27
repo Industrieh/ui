@@ -1,63 +1,13 @@
 import { useCallback, useEffect, useMemo, useReducer } from 'react'
 
+import { load, save } from '../../site/storage'
+import { reduce, startWith } from '../../theme/steps'
 import { changed, readTheme, type Values, writeTheme } from '../../theme/values'
-
-interface State {
-  values: Values
-  /** What to go back to, the latest last. */
-  past: Values[]
-  future: Values[]
-  /** The setting that moved last, and when: a slider that is dragged is one step, not a hundred. */
-  last: { key: string; at: number } | null
-}
-
-type Action =
-  | { type: 'set'; values: Values; key: string | undefined; at: number }
-  | { type: 'undo' }
-  | { type: 'redo' }
-
-const STEPS = 200
-const ONE_GESTURE = 800
-
-function reduce(state: State, action: Action): State {
-  const { values, past, future } = state
-  if (action.type === 'undo') {
-    const before = past.at(-1)
-    if (!before) return state
-    return { values: before, past: past.slice(0, -1), future: [values, ...future], last: null }
-  }
-  if (action.type === 'redo') {
-    const [next, ...rest] = future
-    return next ? { values: next, past: [...past, values], future: rest, last: null } : state
-  }
-  const { key, at } = action
-  const same = key !== undefined && state.last?.key === key && at - state.last.at < ONE_GESTURE
-  return {
-    values: action.values,
-    past: same ? past : [...past, values].slice(-STEPS),
-    future: [],
-    last: key === undefined ? null : { key, at },
-  }
-}
 
 const KEY = 'ih-site-draft'
 
-/** The theme of the last visit. A browser can refuse to keep anything: it starts from nothing. */
-function load(): Values {
-  try {
-    return readTheme(localStorage.getItem(KEY) ?? '').values
-  } catch {
-    return {}
-  }
-}
-
-function save(values: Values): void {
-  try {
-    localStorage.setItem(KEY, writeTheme(values))
-  } catch {
-    // Nothing to do: the theme lasts until the page is closed.
-  }
-}
+/** The theme of the last visit. */
+const lastOne = () => startWith(readTheme(load(KEY) ?? '').values)
 
 /** A text that is being written has its own undo. */
 const isWriting = (target: EventTarget | null) =>
@@ -78,13 +28,7 @@ export interface ThemeState {
 
 /** The theme being made, with its steps to go back, kept for the next visit. */
 export function useTheme(): ThemeState {
-  const [state, dispatch] = useReducer(reduce, null, () => ({
-    values: load(),
-    past: [],
-    future: [],
-    last: null,
-  }))
-  const { values, past, future } = state
+  const [{ values, past, future }, dispatch] = useReducer(reduce, null, lastOne)
 
   const set = useCallback(
     (next: Values, key?: string) => dispatch({ type: 'set', values: next, key, at: Date.now() }),
@@ -97,7 +41,7 @@ export function useTheme(): ThemeState {
   const undo = useCallback(() => dispatch({ type: 'undo' }), [])
   const redo = useCallback(() => dispatch({ type: 'redo' }), [])
 
-  useEffect(() => save(values), [values])
+  useEffect(() => save(KEY, writeTheme(values)), [values])
 
   useEffect(() => {
     const press = (e: KeyboardEvent) => {

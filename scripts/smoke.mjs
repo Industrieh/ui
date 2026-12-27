@@ -106,6 +106,9 @@ const checks = {
     const sheets = [
       '@industrieh/ui-styles/styles.css',
       '@industrieh/ui-styles/tailwind.css',
+      '@industrieh/ui-styles/theme.css',
+      '@industrieh/ui-styles/themes/blade-runner.css',
+      '@industrieh/ui-styles/themes/glass.css',
       '@industrieh/ui-styles/heroui.css',
       '@industrieh/ui-styles/heroui.violet.css',
       '@industrieh/ui-styles/heroui-native.css',

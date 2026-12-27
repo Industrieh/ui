@@ -12,7 +12,8 @@
 }
 .ih-accordion > li > button {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto 16px;
+  /* What is on the right takes half of the row at most, as in a ListRow: the title keeps the rest. */
+  grid-template-columns: minmax(0, 1fr) fit-content(50%) 16px;
   align-items: center;
   gap: 0 12px;
   width: 100%;
@@ -34,6 +35,9 @@
 .ih-accordion__detail {
   color: var(--ih-muted);
   font-size: 14px;
+}
+.ih-accordion__aside {
+  text-align: right;
 }
 .ih-accordion__detail {
   grid-column: 1 / -1;

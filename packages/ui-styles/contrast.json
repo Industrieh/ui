@@ -42,6 +42,7 @@
         "grounds": ["ground", "block", "head", "well", "button", "above", "dialog"]
       },
       { "fronts": ["action"], "grounds": ["ground", "block", "above", "dialog"] },
+      { "fronts": ["accent"], "grounds": ["ground", "window", "track"] },
       { "fronts": ["switch-knob"], "grounds": ["switch-off"] },
       { "fronts": ["ok-bar", "warn-bar", "danger", "muted", "ink"], "grounds": ["track", "block"] },
       {

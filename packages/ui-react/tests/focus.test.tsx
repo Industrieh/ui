@@ -341,9 +341,10 @@ describe('what opens above the page gives the focus back', () => {
     expect(focused()).toBe('More')
   })
 
-  test('Dialog: next to the list of a Combobox, it can be read as soon as it takes the focus', () => {
+  test('Dialog: next to the list of a Combobox, it can be read as soon as it takes the focus', async () => {
     const { rerender } = show(besideField(false))
     act(() => screen.getByRole('combobox').focus())
+    await screen.findByRole('listbox')
     const dialog = document.querySelector('dialog')!
     expect(dialog.ariaHidden).toBe('true')
     const hidden = vi.fn()
@@ -665,11 +666,11 @@ describe('what opens above the page gives the focus back', () => {
     for (const reader of ['in it', 'elsewhere']) {
       rerender(townToFill(true))
       const field = screen.getByRole('combobox')
+      act(() => (reader === 'in it' ? field : button('Next')).focus())
       field.scrollIntoView = (options) => {
         scrolledTo(reader, options)
         document.documentElement.scrollTop = 0
       }
-      act(() => (reader === 'in it' ? field : button('Next')).focus())
       document.documentElement.scrollTop = 900
       rerender(townToFill(false))
       expect(document.documentElement.scrollTop).toBe(900)
@@ -743,11 +744,13 @@ describe('what opens above the page gives the focus back', () => {
     // Coming in opens the list, with every choice.
     await user.click(screen.getByRole('textbox'))
     await user.tab()
-    expect(screen.getAllByRole('option')).toHaveLength(2)
+    expect(await screen.findAllByRole('option')).toHaveLength(2)
     await user.keyboard('Pa{ArrowDown}{Enter}')
     onFocus.mockClear()
     await goBack()
     expect(document.activeElement).toBe(screen.getByRole('combobox'))
+    // It opens a moment after the reader comes in.
+    await act(() => new Promise((done) => setTimeout(done, 100)))
     expect(screen.queryByRole('listbox')).toBeNull()
     expect(onFocus).not.toHaveBeenCalled()
     // It is still told what the reader types.

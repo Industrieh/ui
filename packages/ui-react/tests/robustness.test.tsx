@@ -1136,6 +1136,11 @@ describe('structure', () => {
     expect(screen.getByRole('img').textContent).toBe('😀R')
   })
 
+  test('Figure: a number that is not there yet leaves its place empty', () => {
+    const { container } = show(<Figure value={null!} label="Visits" />)
+    expect(container.textContent).toBe('Visits')
+  })
+
   test.each([null, ' '])('Avatar: nobody, when the data of the app says %j', (name) => {
     show(<Avatar name={name!} />)
     const nobody = screen.getByRole('img', { name: 'Nobody' })

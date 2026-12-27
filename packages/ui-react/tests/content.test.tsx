@@ -400,7 +400,7 @@ const WRITTEN: Written[] = [
     ),
     // "Default" is written again in the row, for a narrow place.
     written:
-      "Name Type Default Description name required tag type Default : default description other 'a' | 'b' description",
+      "Name Type Default Description name required tag type Default: default description other 'a' | 'b' description",
   },
   {
     name: 'Prose',

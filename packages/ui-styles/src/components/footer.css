@@ -16,8 +16,9 @@
   font-size: 14px;
   line-height: 20px;
 }
-.ih-page--wide ~ .ih-footer {
-  --ih-aside: 0px;
+/* A word longer than the line is cut in two, rather than going out. */
+:is(.ih-footer__text, .ih-footer__links, .ih-footer__links > li) {
+  min-width: 0;
 }
 .ih-footer__text {
   max-width: 72ch;

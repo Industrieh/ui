@@ -1,11 +1,10 @@
 import * as React from 'react'
 
 import { AboveContext } from '../lib/above'
-import { showDialog } from '../lib/dialogs'
-import { giveFocus, noteOpener, useReturnFocus } from '../lib/focus'
 import { hasContent } from '../lib/has-content'
 import { useLabels } from '../lib/labels'
 import { LevelContext } from '../lib/level'
+import { useModal } from '../lib/use-modal'
 import { Button } from './button'
 
 export interface DialogProps {
@@ -40,19 +39,12 @@ export function Dialog({
   const textId = `${titleId}-text`
   const explained = hasContent(children)
 
-  React.useLayoutEffect(() => {
-    const element = dialog.current
-    if (!element || !open) return
-    noteOpener(element)
-    const close = showDialog(element)
-    // The first button, the one that keeps everything: Enter pressed too fast deletes nothing.
-    giveFocus(buttons.current?.querySelector('button, a[href]'), true)
-    // Even when the app stops rendering it: nothing behind it takes the focus until it is closed.
-    return close
-  }, [open])
-  // After the effect above, which closes it. The browser gives the focus back by itself, but not when
-  // it was on something that is gone since: the row of a menu, a card that moved.
-  const { onFocus } = useReturnFocus(open && !inline)
+  const modal = useModal(dialog, {
+    open: open && !inline,
+    onClose,
+    // The one that keeps everything: Enter pressed too fast deletes nothing.
+    first: () => buttons.current?.querySelector('button, a[href]'),
+  })
 
   const shared = {
     role: 'alertdialog',
@@ -78,23 +70,5 @@ export function Dialog({
     ),
   }
   if (inline) return open ? <div {...shared} /> : null
-  return (
-    <dialog
-      ref={dialog}
-      {...shared}
-      // Without `onBlur`: a click on its text takes the focus from its buttons, and nobody left.
-      onFocus={onFocus}
-      // Escape asks, and `open` decides.
-      onCancel={(e) => {
-        // A field for files has a `cancel` of its own, which comes through here.
-        if (e.target !== e.currentTarget) return
-        e.preventDefault()
-        onClose()
-      }}
-      // A second Escape closes it whatever the app says: it is told.
-      onClose={() => {
-        if (open && !dialog.current?.open) onClose()
-      }}
-    />
-  )
+  return <dialog ref={dialog} {...shared} {...modal} />
 }

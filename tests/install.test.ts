@@ -21,3 +21,22 @@ test('the READMEs install the version that was published last', () => {
     )
   }
 })
+
+// A file left out of the package, or a wrong path, only shows once it is installed.
+test('the smoke test loads every stylesheet that an app can import', () => {
+  const tried = [...read('scripts/smoke.mjs').matchAll(/'(@industrieh\/\S+\.css)'/g)].map(
+    ([, name = '']) => name,
+  )
+  const names = ['ui-react', 'ui-styles'].flatMap((name) => {
+    const { exports } = JSON.parse(read(`packages/${name}/package.json`)) as { exports: object }
+    return Object.keys(exports).map((path) => `@industrieh/${name}${path.slice(1)}`)
+  })
+  const missing = names.filter((name) => {
+    // `themes/*.css`: one of them is enough.
+    const pattern = new RegExp(
+      `^${name.replaceAll('.', String.raw`\.`).replace('*', String.raw`[\w-]+`)}$`,
+    )
+    return name.endsWith('.css') && !tried.some((one) => pattern.test(one))
+  })
+  expect(missing).toEqual([])
+})

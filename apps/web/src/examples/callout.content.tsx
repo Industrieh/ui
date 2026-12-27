@@ -11,7 +11,12 @@ export default function CalloutContentExample() {
       <Callout tone="warn" title="Keep the key out of the code">
         <p>Whoever reads the repository could use it. Put it in the settings of the project:</p>
         <CodeBlock language="shell" code="bunx atlas secret set SHOP_KEY" />
-        <p>It is then there in every deploy, and shown nowhere.</p>
+        <ul>
+          <li>
+            Every deploy gets it, as <code>SHOP_KEY</code>.
+          </li>
+          <li>The logs never show it.</li>
+        </ul>
       </Callout>
     </div>
   )

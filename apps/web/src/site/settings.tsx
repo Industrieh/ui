@@ -14,6 +14,7 @@ import {
 import { useTheme } from '../../../../packages/ui-react/src/lib/theme'
 import { SHIPPED } from '../theme/shipped'
 import { ACCENT_CHOICES } from './accents'
+import { load, save } from './storage'
 
 /** What a visitor can choose. The first choice of a list is the default. */
 type Choices<Id extends string> = readonly [{ id: Id }, ...{ id: Id }[]]
@@ -39,24 +40,6 @@ export const SCREENS = [
 /** Choices, as a Segmented or a Select takes them. */
 export const asOptions = (choices: readonly { id: string; label: string }[]) =>
   choices.map(({ id, label }) => ({ value: id, label }))
-
-// A browser can refuse to keep anything, and says so with an error: a choice then only lasts
-// until the page is closed.
-function load(key: string): string | null {
-  try {
-    return localStorage.getItem(key)
-  } catch {
-    return null
-  }
-}
-
-function save(key: string, value: string): void {
-  try {
-    localStorage.setItem(key, value)
-  } catch {
-    // Nothing to do: the page still follows the choice.
-  }
-}
 
 /**
  * A choice of the visitor, kept for the next visit. `index.html` reads `look` before React, and what

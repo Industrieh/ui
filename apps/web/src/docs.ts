@@ -295,7 +295,7 @@ export const docs: Record<PageId, Doc> = {
       },
     ],
     keys: [
-      [['A–Z'], 'Keeps the choices that hold these letters.'],
+      [['A–Z'], 'Keeps the choices that hold these letters, without accents or capitals.'],
       [['↑', '↓'], 'Moves in the list, or opens it on its first or its last choice.'],
       [['Page Up', 'Page Down'], 'In the list, goes up or down by what it shows at once.'],
       [['Enter'], 'Chooses.'],
@@ -825,7 +825,7 @@ export const docs: Record<PageId, Doc> = {
   page: {
     about: [
       'The body of a screen, below the AppBar: its width, its margins, its title, and the main action on the right of it.',
-      '`wide` gives it the whole window, for a tree or a board. An empty `title` leaves it to the content, for a settings page or a Launch.',
+      '`wide` gives it the whole window, up to 1800px, for a tree or a board: the AppBar and the Footer take the same width. An empty `title` leaves it to the content, for a settings page or a Launch.',
     ],
     use: ['Once per screen.'],
     instead: [
@@ -929,7 +929,7 @@ export const docs: Record<PageId, Doc> = {
 
   'theme-switch': {
     about: [
-      'The choice of the reader between the two themes, for the whole page. It writes `data-theme` on `<html>`, and the browser keeps it for the next visit.',
+      'The choice of the reader between dark and light, for the whole page. It writes `data-theme` on `<html>`, and the browser keeps it for the next visit.',
       'Before any choice, it shows what the page has on: its own `data-theme`, or the setting of the computer when it has none. Two of them on a page say the same thing, and so do two tabs.',
       'So that the page never shows the wrong theme for a moment as it loads, `index.html` reads the choice before anything else. The lines to copy are in "Get started", under "Dark or light".',
     ],
@@ -1002,7 +1002,7 @@ export const docs: Record<PageId, Doc> = {
 
   'horizon-figure': {
     about: [
-      'The signature of the design system. **Figure** gives the number of the screen, very large. **Horizon** shows where it comes from: three to nine values standing on a curved horizon, one of them lit.',
+      'The signature of the design system. **Figure** gives the number of the screen, very large. On a phone, a long one is smaller, and never cut. **Horizon** shows where it comes from: three to nine values standing on a curved horizon, one of them lit.',
       'A ray starts from zero, so two of them can be compared. The highest one is lit at first.',
     ],
     use: ['The main number of a dashboard, over a week or a few months. One per screen.'],
@@ -1220,7 +1220,7 @@ export const docs: Record<PageId, Doc> = {
     ],
     accessibility: [
       'The button says what it copies, "Copy deploy.ts": there are often several blocks on a page.',
-      '"Copied" is read by screen readers, and shown for two seconds.',
+      '"Copied" is read by screen readers, and shown for two seconds, or until the code is another one.',
       'A long line scrolls in its block, and never makes the page wider. A command goes to the next line, between two words.',
       'A browser only gives the clipboard to a page in HTTPS, or on your own computer. Elsewhere the button does nothing: the text can still be selected.',
     ],
@@ -1247,7 +1247,7 @@ export const docs: Record<PageId, Doc> = {
       {
         file: 'content',
         title: 'A sentence, or more',
-        note: 'Without a `title`, the text says it all. With paragraphs or a CodeBlock in `children`, a space comes between them.',
+        note: 'Without a `title`, the text says it all. Bare tags have their look there, as in a Prose: a few paragraphs, a list, a code.',
       },
     ],
     accessibility: [

@@ -7,7 +7,7 @@ export default function CommandPaletteExample() {
     <div className="flex flex-wrap items-center gap-3">
       <CommandPalette
         label="Search atlas"
-        className="md:w-64"
+        className="w-64"
         items={[
           {
             label: 'New ticket',

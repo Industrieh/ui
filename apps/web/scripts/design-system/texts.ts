@@ -12,8 +12,10 @@ import { ROOT } from './paths'
 export function repositoryDoc(path: string): string {
   return readFileSync(join(ROOT, path), 'utf8').replace(
     /\]\((?!https?:|#)([^)#]+)(#[^)]+)?\)/g,
-    (_, link: string, anchor = '') =>
-      `](${source(relative(ROOT, join(ROOT, dirname(path), link)))}${anchor})`,
+    (_, link: string, anchor = '') => {
+      const file = relative(ROOT, join(ROOT, dirname(path), link)).replaceAll('\\', '/')
+      return `](${source(file)}${anchor})`
+    },
   )
 }
 

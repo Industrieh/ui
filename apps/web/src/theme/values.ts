@@ -4,6 +4,9 @@ import { ownName, THEME, type Theme } from '../../../../packages/ui-styles/scrip
 export type { Theme }
 export { ownName, THEME }
 
+/** The two sides of a theme, in the order of `light-dark()`. */
+export const SIDES: readonly Theme[] = ['light', 'dark']
+
 /** What a theme changes, by name of variable: `--color-block`. The rest keeps its default value. */
 export type Values = Readonly<Record<string, string>>
 
@@ -13,6 +16,11 @@ const DEFAULTS = new Map(VARIABLES.map(({ name, value }) => [name, value]))
 
 export const defaultOf = (name: string): string => DEFAULTS.get(name) ?? ''
 export const valueOf = (values: Values, name: string): string => values[name] ?? defaultOf(name)
+
+/** Whether two themes change the same variables, in the same way. */
+export const isSameTheme = (one: Values, other: Values): boolean =>
+  Object.keys(one).length === Object.keys(other).length &&
+  Object.entries(one).every(([name, value]) => other[name] === value)
 
 /** `block` for `--color-block`: how a color is called on the site. */
 export const shortName = (name: string): string => name.replace(/^--(color-)?/, '')

@@ -37,6 +37,10 @@ function detailOf(route: Route): string | undefined {
   return route.page === 'theme' ? route.shared : undefined
 }
 
+/** The page alone: neither its section, nor the theme that someone sent. */
+export const pageOf = (route: Route): string =>
+  href(route.page === 'components' ? { page: route.page, id: route.id } : { page: route.page })
+
 /** The part of the page that the address points to. */
 export function sectionOf(route: Route): string | undefined {
   return 'section' in route ? route.section : undefined

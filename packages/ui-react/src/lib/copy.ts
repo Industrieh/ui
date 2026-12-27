@@ -1,22 +1,23 @@
 import * as React from 'react'
 
-/** Copies a text, and says so for two seconds. */
-export function useCopy(): [copied: boolean, copy: (text: string) => void] {
-  const [copied, setCopied] = React.useState(false)
+/** Copies this text, and says so for two seconds, or until it is another one. */
+export function useCopy(text: string): [copied: boolean, copy: () => void] {
+  /** A new one each time: a second copy starts the two seconds again. */
+  const [last, setLast] = React.useState<{ text: string } | null>(null)
 
   React.useEffect(() => {
-    if (!copied) return
-    const timer = setTimeout(() => setCopied(false), 2000)
+    if (!last) return
+    const timer = setTimeout(() => setLast(null), 2000)
     return () => clearTimeout(timer)
-  }, [copied])
+  }, [last])
 
-  const write = async (text: string) => {
+  const write = async () => {
     try {
       await navigator.clipboard.writeText(text)
-      setCopied(true)
+      setLast({ text })
     } catch {
       // Refused by the browser, or not there at all outside HTTPS: nothing then says "Copied".
     }
   }
-  return [copied, (text) => void write(text)]
+  return [last?.text === text, () => void write()]
 }

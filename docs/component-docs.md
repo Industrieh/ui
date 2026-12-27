@@ -1,6 +1,6 @@
 # Keeping the pages of the components right
 
-Every component has a page on the site: what it is, when to use it, examples, props, keyboard, accessibility. **A component and its page change together, in the same commit.** This page says how. It is written for Claude and for anyone who edits a component.
+Every component has a page on the site: what it is, when to use it, examples, props, keyboard, accessibility. **A component and its page change together, in the same commit.** This page says how. It is written for Claude and for anyone who edits a component. How the code itself is written is in [conventions.md](conventions.md).
 
 ## In short
 
@@ -52,7 +52,9 @@ The pages that name this component matter too: `grep -n "<Name>" apps/web/src/do
 
 ## A new component
 
-In this order. `bun run check` fails for each step marked with a star, through TypeScript or a test.
+Read [conventions.md](conventions.md) first, then the component [that looks like it the most](conventions.md#start-from-what-is-there), its style and its tests.
+
+Then, in this order. `bun run check` fails for each step marked with a star, through TypeScript or a test.
 
 1. The component in `packages/ui-react/src/components/<file>.tsx`, with a comment on the component\* and on every prop\*. Its style in `packages/ui-styles/src/components/<file>.css`, added to the list of `components.css`\* next to its family: the order of the list is the one of the rules.
 2. Its export in `index.ts`. In `desktop.ts` if it only makes sense in a desktop app, in `docs.ts` if it only does in a page to read, a site of docs or a guide.
@@ -62,54 +64,8 @@ In this order. `bun run check` fails for each step marked with a star, through T
 6. Its drawing in `pictos.tsx`\*.
 7. In `catalog.ts`, `edges: true` if it touches the edges of a phone, like a bar or a whole page.
 8. The other way round: add it to `related` and `instead` in the pages that should lead to it.
-9. Its tests in `packages/ui-react/tests`: what it writes, and what it does if it reacts to something. [Below](#what-it-owes-the-app), where each goes. Then a changeset.
+9. Its tests in `packages/ui-react/tests`: what it writes, and what it does if it reacts to something, [each in its place](conventions.md#tests). Try it with [what an app gives it](conventions.md#what-an-app-gives-it) and [in a narrow place](conventions.md#in-a-narrow-place). Then a changeset.
 10. `bun run docs:review <file>`\*, once the page was read in the site.
-
-### What is already there
-
-`packages/ui-react/src/lib/` holds what several components need, written and tested once:
-
-| For                                              | Use                                                     |
-| ------------------------------------------------ | ------------------------------------------------------- |
-| A value that the app holds, or not               | `useValue`, `useNumber` between two bounds              |
-| An element around a content that can be left out | `hasContent`: `n > 0 && n` gives `false`, a data `null` |
-| The color and the icon of an item                | `lookOf`                                                |
-| A title, and the level of the titles under it    | `useHeading`                                            |
-| A word, a number                                 | `useLabels`, `useFormat`                                |
-| A place in a range, a step                       | `shareOf`, `clamp`, `snap`                              |
-| A key that closes, a key that is not ours        | `closeOnEscape`, `isShortcut`                           |
-| What appears and has to be said                  | `useAnnounce`, `useAnnounceContent`                     |
-| What can leave with the focus inside, even alone | `useReturnFocus`                                        |
-| An item that leaves while its list stays         | `useKeptFocus`                                          |
-| A field of React Aria that gets the focus back   | `hearBack`: the field hears it, the app does not        |
-| A field whose list opens while it has the focus  | `keepPlace`: once it is gone, Tab goes on from there    |
-| What takes the focus as it opens                 | `giveFocus`: the page stays where it is                 |
-| Whether the focus is on an element, or inside it | `holdsFocus`, in a frame and a shadow root too          |
-| A row that scrolls                               | `useCurrentInView`, `revealFocused`                     |
-| A list that has just opened                      | `revealCurrent`: its current page is in sight           |
-| A dialog that opens, and what opens from it      | `showDialog`, `AboveContext`                            |
-| What opens at the end of the page                | `keepTheme`: dark, when it opens from a `Box screen`    |
-| A text to copy, and to say that it is            | `useCopy`                                               |
-| A link to a part of the page                     | `useSectionLink`: the focus goes to the title too       |
-| The part of the page being read                  | `useCurrentSection`                                     |
-| Dark or light, as the page has it                | `useTheme`                                              |
-| A click that is the browser's, for a new tab     | `opensElsewhere`                                        |
-| The words of a code, each with its kind          | `highlight`, `languageOf` for the name of a file        |
-| What answers a typed text, the best first        | `search`, then `inGroups` for its titles                |
-
-And in `components/`: `Link`, which goes through the router of the app, in place of a bare `<a>`\*. Then five that are not exported: `LinkOrButton`, `Popover`, for whatever opens from a button, `Fold`, for a navigation that is a list in a column and a box to open elsewhere, `Anchor`, for a title that is the link to its place, and `useFieldNote`.
-
-### What it owes the app
-
-- What the app gives it is on the page. All that it writes has its line in `WRITTEN`, in `content.test.tsx`, and a prop that only changes how it looks has one in `DRAWN`.
-- A callback gives a value, `onChange(value)`, `onSelect(id)`, or nothing at all, `onClose()`. Never the event: an app can give a function that takes something else. Each one has its line in `gestures.test.tsx`.
-- Its style stops at what it writes itself. What an app writes in it keeps its own look: a rule on a bare tag goes through a child, `.ih-setting > p`. A component that takes any content goes in `PLACES`, in `styles.test.tsx`, which checks it.
-
-### What an app gives it
-
-Try the component with what an app gives it sooner or later: a list that is empty or arrives late, a value that is not in the list, `null`, a number out of its range, a handler that changes nothing. `packages/ui-react/tests/robustness.test.tsx` has an example of each.
-
-No test sees the rest, look at it in a browser, 390px wide: a word longer than its place, a value at each end of a drawing, a link and a button where only text was expected.
 
 ## A component removed or renamed
 
@@ -137,7 +93,9 @@ The [voice of the guidelines](guidelines.md) applies, in English. On top of it:
 
 TypeScript asks for the rest: the id of a page of `catalog.ts` is a type, so a page without its text or its drawing, or a link to a page that does not exist, does not compile.
 
-`packages/ui-react/tests/examples.test.tsx` runs axe on every example, as it is then after each of its buttons is pressed, and checks that what is written on a control is in its name. A new file is checked as soon as it exists.
+`packages/ui-react/tests/examples.test.tsx` runs axe on every example, as it is then after each of its buttons is pressed, and checks that what is written on a control is in its name, and that a list is still one in Safari. A new file is checked as soon as it exists.
+
+`tests/conventions.test.ts` keeps the habits of [conventions.md](conventions.md) that nothing else checks.
 
 When Claude Code finishes, `.claude/hooks/docs-reminder.ts` sends it back once with the list of the pages to read again.
 

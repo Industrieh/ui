@@ -5,11 +5,12 @@
     display: none;
   }
 
-  /* Its name goes away, and its label still says it. */
+  /* Its name goes away, and its label still says it. The width that the app gives is for its name. */
   .ih-palette-button {
     flex: none;
     justify-content: center;
     width: var(--ih-control-height);
+    max-width: var(--ih-control-height);
     padding: 0;
   }
   :is(.ih-palette-button__text, .ih-palette-button__key) {

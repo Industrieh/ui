@@ -1,4 +1,4 @@
-import { readTheme, type Values } from './values'
+import { isSameTheme, readTheme, type Values } from './values'
 
 /** The themes that an app can import: the files of the package, so that none is forgotten. */
 const files = import.meta.glob<string>('../../../../packages/ui-styles/themes/*.css', {
@@ -32,10 +32,4 @@ export const SHIPPED: [ShippedTheme, ...ShippedTheme[]] = [
 
 /** The one that these values are, when nothing in it was changed. */
 export const shippedAs = (values: Values): ShippedTheme | undefined =>
-  SHIPPED.find((one) => {
-    const names = Object.keys(one.values)
-    return (
-      names.length === Object.keys(values).length &&
-      names.every((name) => one.values[name] === values[name])
-    )
-  })
+  SHIPPED.find((one) => isSameTheme(one.values, values))

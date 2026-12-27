@@ -1,9 +1,12 @@
 /* Figure: the number the screen is there to give. */
 
-/* A number is never cut in two. */
+/*
+ * A number is never cut in two: on a phone, a long one is written smaller. The page and its box take 56px
+ * of the window there, and a character is half as wide as its size. Without React, nobody counts them.
+ */
 .ih-figure__n {
   overflow-wrap: normal;
-  font-size: 56px;
+  font-size: min(56px, (100vw - 56px) * 2 / var(--ih-letters, 1));
   line-height: 1;
   font-weight: 500;
   letter-spacing: -0.02em;

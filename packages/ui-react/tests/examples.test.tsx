@@ -60,9 +60,16 @@ function unsaid(): string[] {
   })
 }
 
+/** Without bullets, a list is no longer one in Safari, and axe says nothing. Steps has some, empty. */
+const forgottenLists = () =>
+  [...document.querySelectorAll(':is(ul, ol)[class*="ih-"]:not([role], .ih-steps)')].map(
+    (list) => list.className,
+  )
+
 async function expectNoProblem() {
   expect(await problems()).toEqual([])
   expect(unsaid()).toEqual([])
+  expect(forgottenLists()).toEqual([])
 }
 
 const files = Object.entries(examples).map(([path, Example]) => ({

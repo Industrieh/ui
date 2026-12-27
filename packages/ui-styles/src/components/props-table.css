@@ -43,8 +43,9 @@
 .ih-props__label {
   font-size: 14px;
 }
+/* Whole on its line, and only cut when it is longer than one. */
 .ih-props__value {
-  white-space: nowrap;
+  display: inline-block;
 }
 :where(.ih-props__type, .ih-props__text) :where(a) {
   text-decoration: underline;

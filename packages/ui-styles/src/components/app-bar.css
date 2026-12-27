@@ -8,7 +8,6 @@
   border-bottom: 1px solid var(--ih-line);
   background: var(--ih-bar);
 }
-.ih-appbar:has(~ .ih-page--wide),
 .ih-appbar--compact {
   --ih-aside: 0px;
 }

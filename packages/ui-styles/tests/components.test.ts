@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { componentFiles, componentsCss, readRules, type CssRule } from '../scripts/components.ts'
@@ -46,6 +46,27 @@ test('every file is in the list, once, and the wishes of the reader come last', 
     './motion.css',
     './contrast.css',
   ])
+})
+
+// In the file of its component, it would lose against any rule of the same weight that comes after.
+test('what a finger, a phone and the wishes of the reader change is in those last files', () => {
+  const asked = componentFiles()
+    .slice(0, -4)
+    .flatMap((file) =>
+      readRules(readFileSync(join(import.meta.dirname, '../src', file), 'utf8'))
+        .flatMap(({ conditions }) => conditions)
+        .filter((it) => it.startsWith('@media') && it !== '@media (hover: hover)')
+        .map((it) => `${file}: ${it}`),
+    )
+  expect(asked).toEqual([])
+})
+
+// Under a finger, `:hover` stays on what was touched, until something else is.
+test('what a mouse changes on its way is only for a mouse', () => {
+  const hovered = rules.filter(({ selector }) => selector.includes(':hover'))
+  expect(hovered).not.toEqual([])
+  const always = hovered.filter((rule) => !under(rule, 'hover: hover'))
+  expect(always.map(({ selector }) => selector)).toEqual([])
 })
 
 // They weigh the same: only the order says which outline is drawn.
@@ -164,6 +185,24 @@ test('the texts have the sizes of the tokens, and no other', () => {
   expect([...new Set(written)].toSorted()).toEqual(wanted.toSorted())
 })
 
+/** What a theme decides, and the ways to write it. */
+const THEMED: [property: RegExp, value: RegExp][] = [
+  [/-radius$/, /^(0|inherit)$|var\(--ih-radius-/],
+  // A line around a box is a shadow too.
+  [/^box-shadow$/, /^none$|^(inset )?0 0 0 \dpx |^var\(--ih-shadow-/],
+  [/^font(-family)?$/, /^inherit$|var\(--ih-font-/],
+]
+
+// Written in full, a corner stays round in a theme where every other one is square.
+test('the corners, the shadows and the fonts follow the theme', () => {
+  const own = rules.flatMap(({ selector, declarations }) =>
+    declarations
+      .filter(([name, value]) => THEMED.some(([it, way]) => it.test(name) && !way.test(value)))
+      .map(([name, value]) => `${selector} ${name}: ${value}`),
+  )
+  expect(own).toEqual([])
+})
+
 test('every variable in use exists', () => {
   // A component gives them on its element: they depend on its props.
   const given = ['--ih-filled', '--ih-columns', '--ih-letters', '--ih-x']
@@ -176,6 +215,13 @@ test('every variable in use exists', () => {
   expect(used.filter((name) => !defined.has(name) && name !== '--trigger-width')).toEqual([])
 })
 
+// The classes are also written by hand, without React: nothing counts the letters there.
+test('a number has its size even where nobody gives its length', () => {
+  const uses = [...css.matchAll(/var\(--ih-letters[^)]*\)/g)].map(([use]) => use)
+  expect(uses.length).toBeGreaterThan(1)
+  expect(uses.filter((use) => use !== 'var(--ih-letters, 1)')).toEqual([])
+})
+
 test('a variable of a component starts with --ih-, like the tokens', () => {
   const set = rules.flatMap((rule) => rule.declarations.map(([name]) => name))
   expect(set.filter((name) => name.startsWith('--') && !name.startsWith('--ih-'))).toEqual([])
@@ -185,6 +231,41 @@ test('a variable of a component starts with --ih-, like the tokens', () => {
 test('an ih-root counts its own padding in its width: a list that opens is one', () => {
   const sized = rules.filter((rule) => valueOf(rule, 'box-sizing') === 'border-box')
   expect(sized.flatMap((rule) => rule.selector.split(','))).toContain('.ih-root')
+})
+
+// `w-64`, which an app writes for a computer, weighs more than any width of ours.
+test('on a phone, the button of a CommandPalette is an icon, whatever its width elsewhere', () => {
+  const phone = rules.find(
+    (rule) => under(rule, 'max-width: 760px') && rule.selector === '.ih-palette-button',
+  )!
+  expect(valueOf(phone, 'max-width')).toBe(valueOf(phone, 'width')!)
+})
+
+// As wide as it wishes, a long status or a long button leaves one letter per line to what is beside it.
+test('what is on the right of a name takes half of the row at most, or goes below', () => {
+  const columns = rules
+    .map((rule) => valueOf(rule, 'grid-template-columns') ?? '')
+    .filter((value) => value.includes('minmax(0, 1fr)'))
+  expect(columns).toContain('minmax(0, 1fr) fit-content(50%) 16px')
+  expect(columns.filter((value) => /auto|(min|max)-content/.test(value))).toEqual([])
+
+  const rows = ['.ih-box__head', '.ih-notice', '.ih-page__head', '.ih-savebar', '.ih-set']
+  for (const row of [...rows, '.ih-toast'])
+    expect(valueOf(rules[placeOf(row)]!, 'flex-wrap')).toBe('wrap')
+})
+
+/** What is on, or the current one, among several. */
+const isOn = ({ selector }: CssRule) => /aria-(current|(pressed|selected)="true")/.test(selector)
+
+// All the lines are as strong there: a color alone does not say which one is on.
+test('in a high contrast theme, what is on differs from the rest by more than its color', () => {
+  // The ray of the first is thicker, with its value above it. The second is an `.ih-seg` too.
+  const without = new Set(['.ih-horizon__arc', '.ih-seg--filter'])
+  const on = rules.filter((rule) => !isAdapted(rule) && isOn(rule)).flatMap(classesOf)
+  const forced = rules.filter((rule) => under(rule, 'forced-colors: active'))
+  const seen = new Set(forced.filter(isOn).flatMap(classesOf))
+  expect(on).toContain('.ih-toc__item')
+  expect(on.filter((name) => !seen.has(name) && !without.has(name))).toEqual([])
 })
 
 test('on a phone, the controls are taller', () => {

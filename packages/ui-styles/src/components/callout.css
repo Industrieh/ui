@@ -20,11 +20,10 @@
 .ih-callout__title {
   font-weight: 600;
 }
-/* What the app writes there. These rules weigh nothing: its own style wins. */
-:where(.ih-callout__text) > :where(p, ul, ol, div):where(:not(:first-child)) {
-  margin-top: 8px;
+/* What it holds is a text to read, with the rules of `prose.css`, only closer together. */
+:where(.ih-callout__text > * + *) {
+  margin: 8px 0 0;
 }
-:where(.ih-callout__text) > :where(a) {
-  font-weight: 500;
-  text-decoration: underline;
+:where(.ih-callout__text > :is(p, ul, ol, blockquote)) {
+  line-height: inherit;
 }

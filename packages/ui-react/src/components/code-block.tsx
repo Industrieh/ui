@@ -85,7 +85,7 @@ function Word({ text, kind, whole }: CodeWord & { whole: boolean }) {
 /** Several blocks on a page: "Copy" alone would not say which one. */
 function Copy({ text, name, iconOnly }: { text: string; name: string; iconOnly?: boolean }) {
   const labels = useLabels()
-  const [copied, copy] = useCopy()
+  const [copied, copy] = useCopy(text)
   const word = copied ? labels.copied : labels.copy
   useAnnounce(copied ? labels.copied : undefined)
   return (
@@ -94,7 +94,7 @@ function Copy({ text, name, iconOnly }: { text: string; name: string; iconOnly?:
       variant="ghost"
       icon={copied ? 'check' : 'copy'}
       label={`${word} ${name}`}
-      onClick={() => copy(text)}
+      onClick={() => copy()}
     >
       {iconOnly ? undefined : word}
     </Button>

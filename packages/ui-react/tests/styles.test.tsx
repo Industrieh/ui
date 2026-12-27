@@ -20,6 +20,7 @@ import {
   Board,
   Box,
   Button,
+  CommandPalette,
   Dialog,
   Drawer,
   EmptyState,
@@ -41,6 +42,13 @@ import {
 import { show } from './show'
 
 const no = () => {}
+
+/** What the styles give to an element: the last rule wins, as they weigh the same here. */
+const valueOn = (element: Element, property: string) =>
+  readRules(componentsCss())
+    .filter(({ selector }) => !selector.includes('::') && element.matches(selector))
+    .flatMap(({ declarations }) => declarations)
+    .findLast(([name]) => name === property)?.[1]
 
 /** Every component that takes content from the app, with this content in each of its places. */
 const PLACES: Record<string, (it: React.ReactNode) => React.ReactNode> = {
@@ -195,49 +203,148 @@ test.each(Object.entries(PLACES))('%s: its style stops at what it writes itself'
   }
 })
 
+/** The rules that Prose has for the tags of the app. */
+const ofProse = readRules(componentsCss()).filter(
+  ({ selector }) => selector.includes('.ih-prose >') && !selector.includes('::'),
+)
+
+/** The tags of this text that have their look from Prose. */
+const dressed = (node: React.ReactNode) => {
+  const { container, unmount } = show(<Prose>{node}</Prose>)
+  const tags = [...container.querySelectorAll('.ih-prose :is(p, h2) ~ *, .ih-prose img, h2')]
+    .filter((element) => ofProse.some(({ selector }) => element.matches(selector)))
+    .map(({ localName }) => localName)
+  unmount()
+  return tags.toSorted()
+}
+
+/** What Markdown puts anywhere in a text. */
+const TEXT = (
+  <>
+    <p>
+      <img alt="" />
+    </p>
+    <ul>
+      <li>One</li>
+    </ul>
+    <ol>
+      <li>Two</li>
+    </ol>
+    <blockquote>Three</blockquote>
+    <pre>four</pre>
+    <table>
+      <tbody>
+        <tr>
+          <td>Five</td>
+        </tr>
+      </tbody>
+    </table>
+  </>
+)
+
 test('Prose: gives a look to the bare tags it holds, never to what is in a component', () => {
   const text = (
     <>
       <h2>Limits</h2>
       <h3>To have more</h3>
-      <p>
-        <img alt="" />
-      </p>
-      <ul>
-        <li>One</li>
-      </ul>
-      <ol>
-        <li>Two</li>
-      </ol>
-      <blockquote>Three</blockquote>
+      {TEXT}
       <hr />
-      <pre>four</pre>
-      <table>
-        <tbody>
-          <tr>
-            <td>Five</td>
-          </tr>
-        </tbody>
-      </table>
     </>
   )
-  const ofProse = readRules(componentsCss())
-    .map(({ selector }) => selector)
-    .filter((selector) => selector.includes('.ih-prose >') && !selector.includes('::'))
-  /** The tags of this text that have their look from Prose. */
-  const dressed = (node: React.ReactNode) => {
-    const { container, unmount } = show(<Prose>{node}</Prose>)
-    const tags = [...container.querySelectorAll('.ih-prose :is(p, h2) ~ *, .ih-prose img, h2')]
-      .filter((element) => ofProse.some((selector) => element.matches(selector)))
-      .map(({ localName }) => localName)
-    unmount()
-    return tags.toSorted()
-  }
   const every = ['blockquote', 'h2', 'h3', 'hr', 'img', 'ol', 'p', 'pre', 'table', 'ul']
   expect(dressed(text)).toEqual(every)
   expect(dressed(<Box title="Plans">{text}</Box>)).toEqual([])
-  expect(dressed(<Callout>{text}</Callout>)).toEqual([])
   expect(dressed(<Preview label="Limits">{text}</Preview>)).toEqual([])
+  // These two hold a text to read, with the same look.
+  expect(dressed(<Callout>{text}</Callout>)).toEqual(every)
+  expect(dressed(<Step title="Choose">{text}</Step>)).toEqual(every)
+})
+
+/** What Prose gives to each of these tags, but for what depends on the room they have. */
+const looksOf = (node: React.ReactNode) => {
+  const { container, unmount } = show(<Prose>{node}</Prose>)
+  const looks = ['img', 'p ~ ul', 'p ~ ol', 'p ~ blockquote', 'pre', 'table', 'td'].map((tag) => {
+    const element = container.querySelector(tag)!
+    const given = ofProse
+      .filter(({ selector }) => element.matches(selector))
+      .flatMap(({ declarations }) => declarations)
+      .filter(([property]) => !/^(margin|max-width|line-height)/.test(property))
+    return [tag, Object.fromEntries(given)]
+  })
+  unmount()
+  return looks
+}
+
+test('Prose: a tag has the same look in a list and in a quote', () => {
+  const wanted = looksOf(TEXT)
+  const list = (
+    <ol>
+      <li>{TEXT}</li>
+    </ol>
+  )
+  expect(looksOf(list)).toEqual(wanted)
+  expect(looksOf(<blockquote>{TEXT}</blockquote>)).toEqual(wanted)
+  const deep = (
+    <ul>
+      <li>{list}</li>
+    </ul>
+  )
+  expect(looksOf(deep)).toEqual(wanted)
+})
+
+test('Prose: a component in one of its lists keeps its own look', () => {
+  const items = ['a', 'b'].map((id) => ({ id, title: id, content: id }))
+  const { container } = show(
+    <Prose>
+      <ol>
+        <li>
+          Open one:
+          <Accordion items={items} defaultValue="a" />
+        </li>
+      </ol>
+    </Prose>,
+  )
+  const own = [...container.querySelectorAll('.ih-accordion *')]
+  expect(own).not.toEqual([])
+  expect(
+    ofProse.filter(({ selector }) => own.some((element) => element.matches(selector))),
+  ).toEqual([])
+})
+
+test('CommandPalette: an item without a group is set apart from the group above it', () => {
+  const items = [{ label: 'shop', group: 'Projects' }, { label: 'Log out' }]
+  const { getByRole } = show(<CommandPalette label="Search" open items={items} />)
+  const isApart = (name: string) =>
+    readRules(componentsCss()).some(
+      ({ selector, declarations }) =>
+        selector.endsWith('.ih-option') &&
+        getByRole('option', { name }).matches(selector) &&
+        declarations.some(([property]) => property === 'margin-top'),
+    )
+  expect(['shop', 'Log out'].map(isApart)).toEqual([false, true])
+})
+
+test.each([
+  ['a page', undefined],
+  ['a wide page', true],
+])('AppBar and Footer: as wide as %s between them', (_, wide) => {
+  const { container } = show(
+    <>
+      <AppBar name="shop" />
+      <Page title="Board" wide={wide}>
+        Tickets
+      </Page>
+      <Footer>MIT</Footer>
+    </>,
+  )
+  const given = (selector: string, property: string) =>
+    valueOn(container.querySelector(selector)!, property)
+  // Without one of its own, a bar takes the width of any page.
+  const ofPage = given('.ih-page', 'max-width')
+  for (const bar of ['.ih-appbar', '.ih-footer']) {
+    expect(given(bar, '--ih-aside')).toContain('var(--ih-page-width)')
+    expect(given(bar, '--ih-page-width') ?? 'var(--ih-page-width)').toBe(ofPage!)
+  }
 })
 
 test('An icon is a word of the line in a text, and a block of its own elsewhere', () => {
@@ -254,12 +361,8 @@ test('An icon is a word of the line in a text, and a block of its own elsewhere'
       </div>
     </>,
   )
-  const drawn = readRules(componentsCss()).filter(({ selector }) => selector.includes('.ih-icon'))
   const displays = [...container.querySelectorAll('.ih-icon')].map((icon) =>
-    drawn
-      .filter(({ selector }) => icon.matches(selector))
-      .flatMap(({ declarations }) => declarations)
-      .findLast(([property]) => property === 'display'),
+    valueOn(icon, 'display'),
   )
-  expect(displays.map((found) => found?.[1])).toEqual(['inline-block', 'inline-block', 'block'])
+  expect(displays).toEqual(['inline-block', 'inline-block', 'block'])
 })

@@ -12,7 +12,7 @@ export interface SideNavProps {
   label: string
   /** The parts of the menu, in display order. */
   groups: {
-    /** Above the group, in gray. */
+    /** Above the group, in gray. Unique in the menu. */
     title?: string
     /** The pages of the group. */
     items: {
