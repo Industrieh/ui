@@ -125,10 +125,9 @@ test('a theme file is Tailwind and nothing else, and each name is there once', (
 // A name that no style reads would be a promise that nothing keeps.
 test('every variable of a theme changes something', () => {
   const css = componentsCss()
-  // The logo is drawn by its component, in ui-react. No component shows code: an app does.
-  const elsewhere = /^--(color-logo|color-code-|font-mono)/
+  // The logo is drawn by its component, in ui-react.
   const unused = variables.filter(
-    ({ name }) => !elsewhere.test(name) && !css.includes(`var(${ownName(name)})`),
+    ({ name }) => !name.startsWith('--color-logo') && !css.includes(`var(${ownName(name)})`),
   )
   expect(unused.map(({ name }) => name)).toEqual([])
 })

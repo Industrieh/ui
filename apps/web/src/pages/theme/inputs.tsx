@@ -32,7 +32,7 @@ export function ValueField({ value, check, onChange, ...field }: ValueFieldProps
     <Field
       {...field}
       // Not while it is written: every text starts by being wrong.
-      {...(wrong !== null && !writing ? { error: `This ${wrong}.` } : {})}
+      error={wrong !== null && !writing ? `This ${wrong}.` : undefined}
       className="font-mono"
       value={text}
       spellCheck={false}

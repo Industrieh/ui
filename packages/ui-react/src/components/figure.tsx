@@ -17,9 +17,16 @@ export interface FigureProps {
 /** The number the screen is there to give. */
 export function Figure({ value, label, trend, trendTone = 'ok' }: FigureProps): React.JSX.Element {
   const { number } = useFormat()
+  const written = typeof value === 'number' ? number(value) : value
   return (
     <div className="ih-figure">
-      <div className="ih-figure__n">{typeof value === 'number' ? number(value) : value}</div>
+      <div
+        className="ih-figure__n"
+        // `?.`: the data of an app can be late, whatever its type says.
+        style={{ '--ih-letters': written?.length } as React.CSSProperties}
+      >
+        {written}
+      </div>
       <p>{label}</p>
       {hasContent(trend) && <p className={`ih-${trendTone}`}>{trend}</p>}
     </div>

@@ -1,7 +1,6 @@
-import * as ui from '@industrieh/ui-react'
 import { Button, type IconName, icons, Stats } from '@industrieh/ui-react'
-import * as desktop from '@industrieh/ui-react/desktop'
 import tokens from '@industrieh/ui-styles/tokens.json'
+import api from 'virtual:api'
 
 import { href } from '../../site/route'
 import { Desktop } from './desktop'
@@ -28,15 +27,11 @@ export function Home() {
   )
 }
 
-/** Components are the exports whose name starts with a capital: Button, ListRow, UiProvider. */
-const countComponents = (module: object) =>
-  Object.keys(module).filter((name) => /^[A-Z]/.test(name)).length
-
 /** What there is, and a way to it. */
 const NUMBERS: { label: string; value: number; icon: IconName; href: string }[] = [
   {
     label: 'Components',
-    value: countComponents(ui) + countComponents(desktop),
+    value: api.length,
     icon: 'overview',
     href: href({ page: 'components' }),
   },

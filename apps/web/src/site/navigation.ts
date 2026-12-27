@@ -1,6 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
 
-import { href, parse, type Route, sectionOf } from './route'
+import { pageOf, parse, type Route, sectionOf } from './route'
 
 const subscribe = (change: () => void) => {
   addEventListener('hashchange', change)
@@ -27,7 +27,7 @@ export function goTo(element: HTMLElement | null, scroll = true): void {
  */
 export function usePage(route: Route, title: string): void {
   const section = sectionOf(route)
-  const page = href('section' in route ? { ...route, section: undefined } : route)
+  const page = pageOf(route)
   const shown = useRef(page)
 
   useEffect(() => {

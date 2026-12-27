@@ -57,7 +57,7 @@ describe('drawings', () => {
     const { at, style } = place(shape, 3)
     const [first, middle, last] = [0, 1, 2].map((index) => at(index, 0))
     expect(middle).toEqual({ x: 100, y: 50 })
-    expect(style(middle!)).toEqual({ left: '50.0%', top: '50.0%' })
+    expect(style(middle!)).toEqual({ left: '50.0%', '--ih-y': '50.0%' })
     expect(first!.x).toBeLessThan(100)
     // The land goes down on both sides, as much.
     expect(first!.y).toBeGreaterThan(50)
@@ -210,6 +210,9 @@ describe('the words of a code', () => {
     )
     // The third line is still the command of the second one.
     expect(colored).toEqual([['comment # First'], ['keyword bun'], [], [], ['keyword cd']])
+    // Not what it is given before its name.
+    const given = highlight('CI=yes PORT=3000 bun run dev', 'shell').flat()
+    expect(given.filter(({ kind }) => kind).map(({ text }) => text)).toEqual(['bun'])
   })
 
   test.each([
@@ -234,6 +237,14 @@ describe('the words of a code', () => {
       'html',
       'shell',
     ])
+    expect(['a.cjs', 'a.cts', 'a.jsonc', 'a.htm', 'a.bash', 'a.zsh'].map(languageOf)).toEqual([
+      'typescript',
+      'typescript',
+      'json',
+      'html',
+      'shell',
+      'shell',
+    ])
     // Colored as TypeScript, it would be wrong.
     expect(languageOf('main.py')).toBe('text')
     // No file there.
@@ -256,6 +267,8 @@ describe('a search', () => {
   test.each([
     ['capitals', 'BUTTON', 'Button'],
     ['accents', 'resume', 'R\u00E9sum\u00E9'],
+    ['letters tied together', 'coeur', 'C\u0152UR'],
+    ['the apostrophe of a printer', "today's", 'Today\u2019s orders'],
     ['a name in one word', 'date field', 'DateField'],
     ['a dash', 'date-field', 'DateField'],
     ['any order', 'field date', 'DateField'],

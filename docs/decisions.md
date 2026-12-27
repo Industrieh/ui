@@ -2,6 +2,40 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-27: One way to write every component
+
+The review of what came since the beta 3 found the same thing written in several ways, and the same defect in components that do not share their code.
+
+**The habits are on one page, [conventions.md](conventions.md)**, to read before writing or changing a component. `CLAUDE.md` sends Claude there. Ruled out: all of it in `CLAUDE.md`, which every session reads, even one that corrects a word; a rule in `.claude/`, loaded with the files of the components, which only Claude Code would read.
+
+**What can be checked is checked**, and a star on the page says what is. These are tests, not rules of our own for the linter: they read the page itself, the types of the props and the style sheets. The rest is a habit, and only reading keeps it.
+
+**A page says a thing once.** The list of what components share, and what a component owes to an app, went from [component-docs.md](component-docs.md) to the new page. The first one says what to do, in order, the second one how the code is written.
+
+**One hook, `useModal`, for whatever blocks the page.** `Dialog` and `CommandPalette` each had a copy of the same lines: open it, give it the focus, listen to Escape, give the focus back.
+
+## 2026-12-27: What the review since the beta 3 settled
+
+**What is on the right of a name takes half of the row at most, or goes below it.** It was so in a `ListRow`. An `Accordion` follows, and a `Toast` keeps 120px for its message, then sends its buttons below. As wide as it wished, a long value left one letter per line to the name.
+
+**A long `Figure` is smaller on a phone**, from the width of the window and the number of its characters. A number is never cut, so it went out of its box. Ruled out: the width of the box, with a size container, which has no width of its own: in a row of boxes, the number would be gone.
+
+**A day of a `Horizon` ends with its drawing, and `Stats` is `overflow: clip`.** A `Box` hides what goes past it, and to show whole what has the focus there, the browser moves all that the box holds and leaves it so: by 11px on a tablet, with the title cut. Ruled out: `clip` for every `Box`, which nothing could move. It changes how a box shrinks in a column and holds what floats, and it could not be tried in Safari here.
+
+**The bars around a `wide` Page take its width**, 1800px at most, as they take the one of any page.
+
+**The text of a `Callout` is a `Prose`, like the one of a `Step`**: a few paragraphs, then a list or a code, had no look there. Ruled out: a second set of rules for the same tags, which would soon look different; `@scope`, which would say all of it more simply, but asks for Firefox 146 and Safari 26.4, where the rest of the styles asks for Firefox 121 and Safari 17.5.
+
+**The list of a `Combobox` opens one frame after the reader comes in, once its field is in sight.** With Tab, the browser scrolls to a field that is out of the window, and React Aria closes a list as soon as the page scrolls. So the field comes in sight at once, even where the app asks for smooth scrolls. Ruled out: waiting until the field stops, which a smooth scroll makes too long; opening the list again once it has closed, which would also undo Escape; an observer on each field.
+
+**A `Combobox` forgives what the search forgives**: capitals and accents, as before, and now the apostrophe of a printer and two letters tied together. React Aria's own filter does not know these two.
+
+**"Copied" is about the text that was copied.** In a `CodeBlock` with a choice, like the tool of a command, it went on for a command that nobody had copied.
+
+**In the theme editor, the "Undo" of a message brings back the theme that this message replaced**, whatever was changed since, and is not there when nothing was replaced. The one of the bar still goes back one step. Ruled out: one step back for both, which undid something else once the reader had gone on.
+
+**The accent is also measured as a mark**, 3:1, on the page, on a window and on the empty part of a bar: it draws the ticks of a `Dial` next to the empty ones, the line of a quote and the one of the current part in a `TableOfContents`. Every accent and every theme to import passes. The lowest is the blue one, 3.68 on the empty part of a bar, in the light theme.
+
 ## 2026-12-26: CommandPalette
 
 The last line of [the order](#2026-12-26-the-components-for-a-site-of-docs-and-their-order). This site uses it, in its bar. It is in the main entry, not in `docs`: an app with many screens needs it as much as a site to read.

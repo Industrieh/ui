@@ -6,7 +6,8 @@ Before starting, read:
 
 1. [docs/LOGS.md](docs/LOGS.md), "Where things stand" and the latest entries;
 2. [docs/decisions.md](docs/decisions.md), so as not to reopen a choice already made;
-3. [docs/guidelines.md](docs/guidelines.md), before drawing anything.
+3. [docs/guidelines.md](docs/guidelines.md), before drawing anything;
+4. [docs/conventions.md](docs/conventions.md), before writing or changing the code of a component.
 
 ## Everything is in English
 
@@ -49,6 +50,7 @@ The packages go to npm, in public, the same way as starmap ([how a release happe
 | `packages/ui-styles/src/components.css`                   | The list of these files, in their order     |
 | `packages/ui-styles/scripts/themes.ts`                    | What is generated: CSS, theme file, HeroUI  |
 | `packages/ui-react/src/components/`                       | One file per component                      |
+| `packages/ui-react/src/lib/`                              | What several components need, written once  |
 | `packages/ui-react/src/index.ts`, `desktop.ts`, `docs.ts` | What is exported                            |
 | `apps/web/src/examples/`, `catalog.ts`                    | One example per file, listed in the gallery |
 | `apps/web/src/docs.ts`                                    | What each page says around its props        |
@@ -57,7 +59,7 @@ The packages go to npm, in public, the same way as starmap ([how a release happe
 | `apps/web/docs-reviews.json`                              | Which pages were read again, by a command   |
 | `apps/web/scripts/design-system/`                         | The design system of claude.ai, built       |
 | `docs/design-system.json`                                 | What the design system on claude.ai shows   |
-| `docs/`                                                   | Guidelines, log, decisions, method          |
+| `docs/`                                                   | Guidelines, conventions, log, decisions     |
 | `scripts/`                                                | Versions, publishing, test of the packages  |
 | `tests/`                                                  | Checks on the repository as a whole         |
 
@@ -79,6 +81,7 @@ A change is done when `bun run check` passes, the result was looked at in the ga
 
 ## Rules
 
+- **Every component is written the same way**: the one of [docs/conventions.md](docs/conventions.md), starting from the closest one that is there. Never a second name, a second helper or a second style for what already has one. A pattern that comes back is written on that page, with a test when one can keep it, and the components that are already there take it too.
 - **Behavior comes from React Aria** as soon as there is a list, a calendar or something that opens. Do not rewrite the keyboard or the focus by hand.
 - **No hard-coded color**, in CSS or in TSX: `var(--ih-…)`. A test checks it.
 - **A theme is one file of Tailwind 4**, `@theme`, with a closed list of variables. A look that a theme has to change is a token, never a rule on a component.

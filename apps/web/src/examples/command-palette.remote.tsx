@@ -20,7 +20,7 @@ export default function CommandPaletteRemote() {
   return (
     <CommandPalette
       label="Search the commits"
-      className="md:w-64"
+      className="w-64"
       items={answer?.items ?? []}
       onSearch={setText}
       busy={answer?.text !== text}

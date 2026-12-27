@@ -44,8 +44,8 @@ export function PropsTable({ label, rows }: PropsTableProps): React.JSX.Element 
           </div>
         </div>
         <div role="rowgroup">
-          {rows.map((row) => (
-            <div key={row.name} role="row" className="ih-props__row">
+          {rows.map((row, i) => (
+            <div key={i} role="row" className="ih-props__row">
               <div role="rowheader" className="ih-props__name">
                 <code>{row.name}</code>
                 {row.required && <Tag>{labels.required}</Tag>}
@@ -58,7 +58,7 @@ export function PropsTable({ label, rows }: PropsTableProps): React.JSX.Element 
                 <div role="cell" className="ih-props__default">
                   {row.default && (
                     <>
-                      <span className="ih-props__label">{labels.byDefault}: </span>
+                      <span className="ih-props__label">{labels.defaultIs} </span>
                       <code>{row.default}</code>
                     </>
                   )}

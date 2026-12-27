@@ -73,14 +73,16 @@ export function Toast({
       <span ref={message} id={messageId} className="ih-toast__text">
         {children}
       </span>
-      {action && <Action {...action} />}
-      <Button
-        variant="ghost"
-        size="small"
-        icon="close"
-        label={labels.close}
-        onClick={() => onClose()}
-      />
+      <span className="ih-toast__buttons">
+        {action && <Action {...action} />}
+        <Button
+          variant="ghost"
+          size="small"
+          icon="close"
+          label={labels.close}
+          onClick={() => onClose()}
+        />
+      </span>
     </div>
   )
 }

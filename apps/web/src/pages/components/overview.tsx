@@ -2,6 +2,7 @@ import { Box, Counter, EmptyState, Field } from '@industrieh/ui-react'
 import { useState } from 'react'
 
 import { type Entry, groups } from '../../entries'
+import { findPages } from '../../site/find'
 import { PICTOS } from '../../site/pictos'
 import { href } from '../../site/route'
 
@@ -9,9 +10,10 @@ import { href } from '../../site/route'
 export function Overview() {
   const [query, setQuery] = useState('')
 
-  const wanted = query.trim().toLowerCase()
+  // Each family stays in its place: only what does not answer goes away.
+  const found = findPages(query)
   const shown = groups
-    .map(({ title, entries }) => ({ title, entries: entries.filter((e) => matches(e, wanted)) }))
+    .map(({ title, entries }) => ({ title, entries: entries.filter((entry) => found.has(entry)) }))
     .filter(({ entries }) => entries.length > 0)
   const count = shown.reduce((sum, { entries }) => sum + entries.length, 0)
 
@@ -37,7 +39,7 @@ export function Overview() {
         />
         {/* The list changes below the field: said to who does not see it. */}
         <p role="status" className="sr-only">
-          {wanted && (count === 1 ? '1 component' : `${count} components`)}
+          {query.trim() && (count === 1 ? '1 component' : `${count} components`)}
         </p>
       </div>
 
@@ -66,9 +68,6 @@ export function Overview() {
     </div>
   )
 }
-
-const matches = ({ name, use }: Entry, wanted: string) =>
-  `${name} ${use}`.toLowerCase().includes(wanted)
 
 /** One component as a card: its drawing, its name, when to use it. */
 function Card({ entry }: { entry: Entry }) {

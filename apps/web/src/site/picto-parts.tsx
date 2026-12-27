@@ -27,7 +27,7 @@ export function Drawing({ children, screen }: { children: ReactNode; screen?: bo
       viewBox="0 0 160 100"
       className="h-full w-full"
       aria-hidden
-      {...(screen ? { 'data-theme': 'dark' } : {})}
+      data-theme={screen ? 'dark' : undefined}
     >
       {screen && <rect x={0} y={0} width={160} height={100} rx={8} className="fill-block" />}
       {children}

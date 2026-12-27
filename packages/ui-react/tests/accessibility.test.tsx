@@ -836,7 +836,7 @@ describe('what changes is said', () => {
     )
     const { rerender } = show(page(true))
     await userEvent.click(screen.getAllByRole(opener)[0]!)
-    expect(document.querySelector('.ih-pop')).not.toBeNull()
+    await waitFor(() => expect(document.querySelector('.ih-pop')).not.toBeNull())
     rerender(page(false))
     await waitFor(() => expect(said()).toContain('One change'))
     const place = document.querySelector('body > [aria-live=polite]')!

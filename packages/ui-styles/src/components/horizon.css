@@ -10,9 +10,12 @@
   display: block;
   width: 100%;
 }
-/* The sky of the drawing goes up behind the Figure above. */
+/*
+ * The sky of the drawing goes up behind the Figure above: by 64px, less on a small drawing, where a
+ * ray would cross its words.
+ */
 .ih-horizon__wide {
-  margin-top: -64px;
+  margin-top: max(-64px, -7.8%);
 }
 .ih-horizon__narrow {
   display: none;
@@ -59,14 +62,22 @@
   container-type: inline-size;
   pointer-events: none;
 }
+/*
+ * On a small drawing, less than 22px are left below a name: its button ends there. Past the edge of
+ * the Box, the browser would move all that the Box holds to show it, and leave it there.
+ */
 .ih-horizon__arc button {
   position: absolute;
+  top: var(--ih-y);
+  display: flex;
+  justify-content: center;
   width: 44px;
   height: 44px;
+  max-height: calc(100% - var(--ih-y, 0%) + 22px);
   margin: -22px 0 0 -22px;
-  padding: 0;
+  padding: calc(22px - 0.5lh) 0 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--ih-radius-control);
   background: none;
   color: var(--ih-muted);
   font-weight: 500;

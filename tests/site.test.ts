@@ -7,7 +7,7 @@ import { blocksIn, compare, describe, pending } from '../apps/web/scripts/review
 import { CATALOG } from '../apps/web/src/catalog'
 import { docs } from '../apps/web/src/docs'
 import { FOUNDATIONS, START } from '../apps/web/src/site/pages'
-import { href, parse, type Route } from '../apps/web/src/site/route'
+import { href, pageOf, parse, type Route } from '../apps/web/src/site/route'
 import { highlight, languageOf } from '../packages/ui-react/src/lib/highlight'
 
 const web = join(import.meta.dirname, '../apps/web/src')
@@ -55,6 +55,15 @@ test('an address leads to the page it was made for', () => {
   )
   expect(parse('#/unknown')).toEqual({ page: 'home' })
   expect(parse('')).toEqual({ page: 'home' })
+  // The page starts at its top when this changes: not from one of its sections to the next.
+  expect([...new Set(routes.map(pageOf))]).toEqual([
+    '#/',
+    '#/start',
+    '#/foundations',
+    '#/components',
+    '#/components/button',
+    '#/theme',
+  ])
 })
 
 // Its styles come later: until then, the browser paints the page in its own light or dark.

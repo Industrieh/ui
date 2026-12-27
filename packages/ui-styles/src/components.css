@@ -17,7 +17,6 @@
 @import "./components/status.css";
 @import "./components/tag.css";
 @import "./components/notice.css";
-@import "./components/callout.css";
 @import "./components/fill.css";
 @import "./components/kbd.css";
 
@@ -71,6 +70,7 @@
 @import "./components/props-table.css";
 @import "./components/preview.css";
 @import "./components/prose.css";
+@import "./components/callout.css";
 @import "./components/table-of-contents.css";
 @import "./components/steps.css";
 @import "./components/pager.css";

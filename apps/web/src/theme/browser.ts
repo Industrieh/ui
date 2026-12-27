@@ -1,6 +1,6 @@
 /** What only a browser can say of a value: whether CSS reads it, and the color it gives. */
 import { type ReadColor, readPlain, type Rgba } from './color'
-import { isSafe, resolve, type Theme, type Values } from './values'
+import { isSafe, resolve, SIDES, type Values } from './values'
 
 const known = new Map<string, Rgba | null>()
 let pixel: CanvasRenderingContext2D | null | undefined
@@ -43,8 +43,6 @@ const KINDS: [start: string, property: string, name: string][] = [
   ['--font-', 'font-family', 'a list of fonts'],
 ]
 
-const THEMES: Theme[] = ['light', 'dark']
-
 /** What is wrong with a value, or null. It says it as the end of a sentence. */
 export function wrongWith(values: Values, name: string, value: string): string | null {
   if (/[;{}]/.test(value)) return 'is not finished: something is not closed'
@@ -52,7 +50,7 @@ export function wrongWith(values: Values, name: string, value: string): string |
   if (!isSafe(value)) return 'holds signs that a value cannot have'
   const [, property, kind] = KINDS.find(([start]) => name.startsWith(start)) ?? []
   if (property === undefined) return null
-  const holds = THEMES.every((theme) => {
+  const holds = SIDES.every((theme) => {
     const seen = resolve(values, value, theme)
     if (/\bvar\(/i.test(seen)) return false
     return CSS.supports(property, property === 'filter' ? `blur(${seen})` : seen)

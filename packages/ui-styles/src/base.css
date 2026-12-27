@@ -55,7 +55,7 @@
 }
 /* A link in a text has no box: its ring is round like the others, on each line when it wraps. */
 :where(.ih-root) :where(p) :where(a):focus-visible {
-  border-radius: 2px;
+  border-radius: min(2px, var(--ih-radius-inner));
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }

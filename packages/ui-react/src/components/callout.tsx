@@ -14,7 +14,7 @@ export interface CalloutProps {
   tone?: Exclude<Tone, 'ok' | 'muted'>
   /** What it is about, in a few words. */
   title?: React.ReactNode
-  /** The aside itself: a sentence, a few paragraphs, a CodeBlock. */
+  /** The aside itself: a sentence, or bare tags, as in a Prose, and components. */
   children: React.ReactNode
 }
 
@@ -29,7 +29,7 @@ export function Callout({ tone = 'info', title, children }: CalloutProps): React
       </span>
       <div className="ih-callout__body">
         {hasContent(title) && <p className={cx('ih-callout__title', `ih-${tone}`)}>{title}</p>}
-        <div className="ih-callout__text">{children}</div>
+        <div className="ih-prose ih-callout__text">{children}</div>
       </div>
     </div>
   )

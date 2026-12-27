@@ -137,7 +137,7 @@ The gallery follows what you change, in the components and in the styles.
 
 ## Changing the design
 
-1. A color, a size, a radius or a shadow: `packages/ui-styles/tokens.json`. The theme file, the variables and the classes come from it. The size of a text is also written in the styles, and a test says where they differ. A rule: `docs/guidelines.md`. A component: `packages/ui-react`, and its style in `packages/ui-styles/src/components`.
+1. A color, a size, a radius or a shadow: `packages/ui-styles/tokens.json`. The theme file, the variables and the classes come from it. The size of a text is also written in the styles, and a test says where they differ. A rule: `docs/guidelines.md`. A component: `packages/ui-react`, and its style in `packages/ui-styles/src/components`, written [like the others](docs/conventions.md).
 2. For a component, read its page of the gallery again: `bun run docs:review` ([how](docs/component-docs.md)).
 3. Look at the result in the gallery, then run `bun run check`.
 4. Run `bun run changeset` and say what changes, in one sentence.
@@ -145,7 +145,7 @@ The gallery follows what you change, in the components and in the styles.
 
 **A pull request that changes a published package carries a changeset.** Without one, the change is merged and never released. Docs, tests, CI and the gallery need none. Never edit a `version` field by hand: that is what `bun run changeset:version` is for.
 
-**`main` only changes through a pull request**, for everyone, administrators included. The four checks of the [CI](.github/workflows/ci.yml) must be green, and the merge is a squash or a rebase. No approval is needed.
+**`main` only changes through a pull request**, for everyone, administrators included. Every check of the [CI](.github/workflows/ci.yml) must be green, and the merge is a squash or a rebase. No approval is needed.
 
 ## How a release happens
 

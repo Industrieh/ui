@@ -1,5 +1,5 @@
 import { Button, Menu, Segmented, Tabs, Toast } from '@industrieh/ui-react'
-import { useDeferredValue, useEffect, useMemo, useState } from 'react'
+import { useDeferredValue, useEffect, useEffectEvent, useMemo, useState } from 'react'
 
 import { useCopy } from '../../../../../packages/ui-react/src/lib/copy'
 import { href } from '../../site/route'
@@ -7,7 +7,7 @@ import { asOptions, SCREENS, THEMES, useSettings } from '../../site/settings'
 import { readColor, wrongWith } from '../../theme/browser'
 import { isLow, measure } from '../../theme/checks'
 import { decodeTheme, encodeTheme } from '../../theme/share'
-import { type Theme, type Values, writeTheme } from '../../theme/values'
+import { isSameTheme, type Theme, type Values, writeTheme } from '../../theme/values'
 import { ChecksTab } from './checks-tab'
 import { ColorsTab } from './colors-tab'
 import { FileTab } from './file-tab'
@@ -20,9 +20,9 @@ type Tab = 'quick' | 'colors' | 'shapes' | 'checks' | 'file'
 
 interface Message {
   text: string
-  /** The theme was replaced: it can come back. */
-  undo?: boolean
   tone?: 'ok' | 'danger'
+  /** Brings back the theme that was replaced. */
+  undo?: () => void
 }
 
 const PANES = [
@@ -34,14 +34,15 @@ const PANES = [
 export function ThemeEditor({ shared }: { shared: string | undefined }) {
   const site = useSettings()
   const theme = useTheme()
-  const { values, set, undo } = theme
+  const { values, set } = theme
   const [mode, setMode] = useState<Theme>(site.theme)
   const [screen, setScreen] = useState('computer')
   /** On a narrow screen, only one of the two is there. */
   const [pane, setPane] = useState('edit')
   const [tab, setTab] = useState<Tab>('quick')
   const [open, setOpen] = useState<string | null>(null)
-  const [message, setMessage] = useState<Message | null>(null)
+  /** `id`: the same words said again are another message, which stays as long as the first. */
+  const [message, setMessage] = useState<(Message & { id: number }) | null>(null)
 
   // The settings and the preview move first, the measures follow.
   const measured = useDeferredValue(values)
@@ -56,37 +57,42 @@ export function ThemeEditor({ shared }: { shared: string | undefined }) {
     [measured],
   )
 
-  // A theme that someone sent: it takes the place of the current one, which can come back.
-  useEffect(() => {
-    if (shared === undefined) return
-    let left = false
-    const openIt = async () => {
-      const found = await decodeTheme(shared)
-      if (left) return
-      if (found) set(found)
-      setMessage(
-        found
-          ? { text: 'Theme opened from its link', undo: true }
-          : { text: 'This link holds no theme', tone: 'danger' },
-      )
-      // The address would soon no longer be the one of this theme.
-      history.replaceState(null, '', href({ page: 'theme' }))
+  const say = (next: Message) => setMessage((last) => ({ ...next, id: (last?.id ?? 0) + 1 }))
+  const replace = (next: Values, text: string) => {
+    // Not the last step: other changes can come before the button is used.
+    const undo = () => {
+      set(values)
+      setMessage(null)
     }
-    void openIt()
-    return () => {
-      left = true
-    }
-  }, [shared, set])
-
+    set(next)
+    say({ text, undo: isSameTheme(next, values) ? undefined : undo })
+  }
   const edit = (name: string, side?: Theme) => {
     if (side) setMode(side)
     setOpen(name)
     setTab(name.startsWith('--color-') ? 'colors' : 'shapes')
   }
-  const replace = (next: Values, text: string) => {
-    set(next)
-    setMessage({ text, undo: true })
-  }
+
+  // A theme that someone sent: it takes the place of the current one, which can come back.
+  const receive = useEffectEvent((found: Values | null) => {
+    if (found) replace(found, 'Theme opened from its link')
+    else say({ text: 'This link holds no theme', tone: 'danger' })
+    // The address would soon no longer be the one of this theme. The site has to hear about it:
+    // the same link can be opened again.
+    location.replace(href({ page: 'theme' }))
+  })
+  useEffect(() => {
+    if (shared === undefined) return
+    let left = false
+    const openIt = async () => {
+      const found = await decodeTheme(shared)
+      if (!left) receive(found)
+    }
+    void openIt()
+    return () => {
+      left = true
+    }
+  }, [shared])
 
   return (
     <div className="flex flex-col gap-4">
@@ -118,7 +124,7 @@ export function ThemeEditor({ shared }: { shared: string | undefined }) {
         <Actions
           theme={theme}
           onReset={() => replace({}, 'Back to the default theme')}
-          onMessage={setMessage}
+          onMessage={say}
         />
       </div>
 
@@ -162,7 +168,7 @@ export function ThemeEditor({ shared }: { shared: string | undefined }) {
               {
                 id: 'checks',
                 label: 'Checks',
-                ...(low.length + wrong.length > 0 ? { count: low.length + wrong.length } : {}),
+                count: low.length + wrong.length || undefined,
                 content: <ChecksTab theme={theme} low={low} wrong={wrong} onEdit={edit} />,
               },
               {
@@ -187,21 +193,11 @@ export function ThemeEditor({ shared }: { shared: string | undefined }) {
 
       {message && (
         <Toast
-          key={message.text}
+          key={message.id}
+          tone={message.tone}
+          action={message.undo && { label: 'Undo', onSelect: message.undo }}
           duration={20_000}
           onClose={() => setMessage(null)}
-          {...(message.tone ? { tone: message.tone } : {})}
-          {...(message.undo
-            ? {
-                action: {
-                  label: 'Undo',
-                  onSelect: () => {
-                    undo()
-                    setMessage(null)
-                  },
-                },
-              }
-            : {})}
         >
           {message.text}
         </Toast>
@@ -216,7 +212,8 @@ function download(text: string): void {
   link.href = URL.createObjectURL(new Blob([text], { type: 'text/css' }))
   link.download = 'theme.css'
   link.click()
-  URL.revokeObjectURL(link.href)
+  // Not at once: a browser can ask first where to keep it.
+  setTimeout(() => URL.revokeObjectURL(link.href), 60_000)
 }
 
 function Actions({
@@ -229,7 +226,8 @@ function Actions({
   onMessage: (message: Message) => void
 }) {
   const { values, undo, redo, canUndo, canRedo } = theme
-  const [copied, copy] = useCopy()
+  const [copied, copy] = useCopy(writeTheme(values))
+  const untouched = isSameTheme(values, {})
 
   const share = async () => {
     const code = await encodeTheme(values)
@@ -249,21 +247,29 @@ function Actions({
       <Menu
         label="More"
         items={[
-          { label: 'Copy a link to this theme', icon: 'external', onSelect: () => void share() },
+          {
+            label: 'Copy a link to this theme',
+            icon: 'external',
+            // It would hold nothing.
+            disabled: untouched,
+            onSelect: () => void share(),
+          },
           {
             label: 'Download theme.css',
             icon: 'download',
             onSelect: () => download(writeTheme(values)),
           },
           'separator',
-          { label: 'Start over', icon: 'trash', danger: true, onSelect: onReset },
+          {
+            label: 'Start over',
+            icon: 'trash',
+            danger: true,
+            disabled: untouched,
+            onSelect: onReset,
+          },
         ]}
       />
-      <Button
-        variant="primary"
-        icon={copied ? 'check' : 'copy'}
-        onClick={() => copy(writeTheme(values))}
-      >
+      <Button variant="primary" icon={copied ? 'check' : 'copy'} onClick={() => copy()}>
         {copied ? 'Copied' : 'Copy theme.css'}
       </Button>
       <span role="status" className="sr-only">

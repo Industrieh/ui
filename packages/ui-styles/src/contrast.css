@@ -38,6 +38,14 @@
   .ih-progress {
     outline: 1px solid var(--ih-control);
   }
+  /* The line of the current part is thicker: the others are as strong. */
+  .ih-toc__item[aria-current] {
+    padding-left: 12px;
+    border-left-width: 3px;
+  }
+  .ih-toc__item--part[aria-current] {
+    padding-left: 26px;
+  }
 }
 
 /*

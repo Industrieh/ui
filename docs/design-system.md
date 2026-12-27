@@ -27,7 +27,7 @@ Sending the files takes the tools of claude.ai artifacts, which only Claude has.
 3. `bun run design-system`. It builds the packages, then `.design-system/project/`.
 4. If it lists pictures of `brand/` to upload: `upload_asset` them to the design system, write their ids in `.design-system/uploads.json` (`{ "<file>": { "blob", "size", "type", "sha" } }`, `sha` being the sha256 of the file in `brand/`), and run it again. The file is not committed: the ids belong to a private artifact. Lost, it is written again from `list_assets`, where the `source_sha256` of a picture is our `sha`.
 5. Look at a few previews, in both themes: they are the examples of the site, run by the bundle.
-6. `publish_files` with `mode: "replace"`: every file of `.design-system/project/`, each `as` its path under `project/`, `design-system.json` included. "replace" removes what the repository no longer has.
+6. `publish_files` with `mode: "replace"`: every file of `.design-system/project/`, each `as` its path under `project/`, `design-system.json` included. "replace" removes what the repository no longer has. When none has to go, the files that differ from the ones online are enough, with `mode: "patch"`: `list_files` gives the `sha256` of each.
 7. `bun run design-system --synced`, and commit `docs/design-system.json` with the change.
 8. In the log: what changed on claude.ai, and what was looked at.
 

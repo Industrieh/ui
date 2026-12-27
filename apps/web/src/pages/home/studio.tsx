@@ -15,7 +15,7 @@ import type { ReactNode } from 'react'
 import { ACCENT_CHOICES, type AccentChoice } from '../../site/accents'
 import { href } from '../../site/route'
 import { asOptions, LOCALES, THEMES, useSettings } from '../../site/settings'
-import { SHIPPED, type ShippedTheme } from '../../theme/shipped'
+import { SHIPPED } from '../../theme/shipped'
 import { Heading } from './heading'
 import { ReleasePoints } from './release-points'
 
@@ -38,13 +38,11 @@ export function Studio() {
             note="One file to import: the colors, the radii, the shadows and the background."
           >
             <div className="grid grid-cols-3 gap-3">
-              {SHIPPED.map((choice) => (
-                <LookCard
-                  key={choice.id}
-                  choice={choice}
-                  selected={look === choice.id}
-                  onSelect={() => setLook(choice.id)}
-                />
+              {SHIPPED.map(({ id, label }) => (
+                <Card key={id} selected={look === id} onSelect={() => setLook(id)}>
+                  <Miniature look={id} theme={theme} />
+                  <span className="font-medium">{label}</span>
+                </Card>
               ))}
             </div>
           </Choice>
@@ -53,13 +51,14 @@ export function Studio() {
             note="Dark by default. Without a choice, an app follows the computer."
           >
             <div className="grid grid-cols-2 gap-3">
-              {THEMES.map((choice) => (
-                <ThemeCard
-                  key={choice.id}
-                  choice={choice}
-                  selected={theme === choice.id}
-                  onSelect={() => setTheme(choice.id)}
-                />
+              {THEMES.map(({ id, label, icon }) => (
+                <Card key={id} selected={theme === id} onSelect={() => setTheme(id)}>
+                  <Miniature theme={id} />
+                  <span className="flex items-center gap-2 font-medium">
+                    <Icon name={icon} />
+                    {label}
+                  </span>
+                </Card>
               ))}
             </div>
           </Choice>
@@ -72,14 +71,17 @@ export function Studio() {
             }
           >
             <div className="grid grid-cols-2 gap-3">
-              {ACCENT_CHOICES.map((choice) => (
-                <AccentCard
-                  key={choice.id}
-                  choice={choice}
-                  selected={!ownAccent && accent === choice.id}
+              {ACCENT_CHOICES.map(({ id, label, colors }) => (
+                <Card
+                  key={id}
+                  selected={!ownAccent && accent === id}
                   disabled={ownAccent}
-                  onSelect={() => setAccent(choice.id)}
-                />
+                  onSelect={() => setAccent(id)}
+                  className="items-center"
+                >
+                  <Dots colors={colors} />
+                  <span className="font-medium">{label}</span>
+                </Card>
               ))}
             </div>
           </Choice>
@@ -113,43 +115,26 @@ function Choice({ title, note, children }: { title: string; note: string; childr
   )
 }
 
-interface CardProps<Choice> {
-  choice: Choice
+interface CardProps {
   selected: boolean
   disabled?: boolean
   onSelect: () => void
+  className?: string
+  /** What the choice looks like, then its name. */
+  children: ReactNode
 }
 
-/** A theme, on the side that the site shows. */
-function LookCard({ choice, selected, onSelect }: CardProps<ShippedTheme>) {
-  const { theme } = useSettings()
+/** One of the choices, shown rather than told. */
+function Card({ selected, disabled, onSelect, className = 'flex-col', children }: CardProps) {
   return (
     <button
       type="button"
       aria-pressed={selected}
+      disabled={disabled}
       onClick={onSelect}
-      className="ih-card flex flex-col gap-3"
+      className={`ih-card flex gap-3 disabled:cursor-default disabled:*:opacity-50 ${className}`}
     >
-      <Miniature look={choice.id} theme={theme} />
-      <span className="font-medium">{choice.label}</span>
-    </button>
-  )
-}
-
-/** The dark or the light side of the theme that the site wears. */
-function ThemeCard({ choice, selected, onSelect }: CardProps<(typeof THEMES)[number]>) {
-  return (
-    <button
-      type="button"
-      aria-pressed={selected}
-      onClick={onSelect}
-      className="ih-card flex flex-col gap-3"
-    >
-      <Miniature theme={choice.id} />
-      <span className="flex items-center gap-2 font-medium">
-        <Icon name={choice.icon} />
-        {choice.label}
-      </span>
+      {children}
     </button>
   )
 }
@@ -176,27 +161,19 @@ function Miniature({ look, theme }: { look?: string; theme: string }) {
   )
 }
 
-function AccentCard({ choice, selected, disabled, onSelect }: CardProps<AccentChoice>) {
+/** The two sides of an accent. */
+function Dots({ colors }: Pick<AccentChoice, 'colors'>) {
   return (
-    <button
-      type="button"
-      aria-pressed={selected}
-      disabled={disabled}
-      onClick={onSelect}
-      className="ih-card flex items-center gap-3 disabled:cursor-default disabled:*:opacity-50"
-    >
-      <span className="flex gap-1" aria-hidden>
-        {/* The values of the accent, from the JSON files: they are data, not a style. */}
-        {Object.entries(choice.colors).map(([theme, color]) => (
-          <span
-            key={theme}
-            className="size-5 rounded-full border border-control"
-            style={{ background: color }}
-          />
-        ))}
-      </span>
-      <span className="font-medium">{choice.label}</span>
-    </button>
+    <span className="flex gap-1" aria-hidden>
+      {/* The values of the accent, from the JSON files: they are data, not a style. */}
+      {Object.entries(colors).map(([theme, color]) => (
+        <span
+          key={theme}
+          className="size-5 rounded-full border border-control"
+          style={{ background: color }}
+        />
+      ))}
+    </span>
   )
 }
 

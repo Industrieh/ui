@@ -1,6 +1,8 @@
 /* Stats: numbers side by side in one box. */
 
+/* `clip`: its lines go past the box by 1px, and the focus would move the numbers to show them. */
 .ih-stats {
+  overflow: clip;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
   padding: 0;

@@ -47,6 +47,18 @@
 .ih-palette__group:not(:first-child) {
   margin-top: 8px;
 }
+/* A row without a group, after one: the line of a Menu parts them. */
+.ih-palette__group + .ih-option {
+  position: relative;
+  margin-top: 13px;
+}
+.ih-palette__group + .ih-option::before {
+  content: "";
+  position: absolute;
+  inset: -7px -6px auto;
+  height: 1px;
+  background: var(--ih-line);
+}
 .ih-palette__title {
   padding: 6px 10px 4px;
   color: var(--ih-muted);

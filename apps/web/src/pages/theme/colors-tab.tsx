@@ -1,6 +1,8 @@
 import { Accordion, Button, EmptyState, Field, Select, Status, Tag } from '@industrieh/ui-react'
 import { useEffect, useState } from 'react'
 
+// Not exported by the package: there, `CommandPalette` is what uses it.
+import { search } from '../../../../../packages/ui-react/src/lib/search'
 import { wrongWith } from '../../theme/browser'
 import { type Check, isLow, shown, sideOf } from '../../theme/checks'
 import {
@@ -21,6 +23,16 @@ const GROUPS = THEME.map(({ title, variables }) => ({
   variables: variables.filter(({ name }) => name.startsWith('--color-')),
 })).filter(({ variables }) => variables.length > 0)
 
+/** Every color, as a search sees it. */
+const COLORS = GROUPS.flatMap(({ title, variables }) =>
+  variables.map((one) => ({
+    ...one,
+    label: shortName(one.name),
+    detail: one.usage,
+    group: title,
+  })),
+)
+
 const groupOf = (name: string) =>
   GROUPS.find(({ variables }) => variables.some((one) => one.name === name))?.title
 
@@ -35,13 +47,11 @@ interface ColorsTabProps {
 }
 
 export function ColorsTab({ theme, checks, open, onOpen, onMode }: ColorsTabProps) {
-  const [search, setSearch] = useState('')
+  const [text, setText] = useState('')
   const [group, setGroup] = useState(groupOf(open ?? '') ?? GROUPS[0]?.title ?? '')
-  const wanted = search.trim().toLowerCase()
+  const wanted = text.trim()
   const list = wanted
-    ? GROUPS.flatMap(({ variables }) => variables).filter(({ name, usage }) =>
-        `${name} ${usage}`.toLowerCase().includes(wanted),
-      )
+    ? search(COLORS, wanted).map(({ item }) => item)
     : (GROUPS.find(({ title }) => title === group)?.variables ?? [])
 
   // Opened from the checks: the row can be far down the list.
@@ -58,8 +68,8 @@ export function ColorsTab({ theme, checks, open, onOpen, onMode }: ColorsTabProp
           type="search"
           icon="search"
           placeholder="Find a color: button, code, dialog"
-          value={search}
-          onChange={(e) => setSearch(e.currentTarget.value)}
+          value={text}
+          onChange={(e) => setText(e.currentTarget.value)}
         />
         {!wanted && (
           <Select

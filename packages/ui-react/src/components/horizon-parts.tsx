@@ -28,7 +28,7 @@ export interface Placed {
   /** Where a value stands, this far above the line of the horizon. */
   at: (index: number, above: number) => Point
   /** The same point, for an element laid over the drawing. */
-  style: (point: Point) => { left: string; top: string }
+  style: (point: Point) => React.CSSProperties
 }
 
 export function place({ width, height, radius, sky, spread }: HorizonShape, count: number): Placed {
@@ -39,10 +39,11 @@ export function place({ width, height, radius, sky, spread }: HorizonShape, coun
       const side = count > 1 ? (index / (count - 1)) * 2 - 1 : 0
       return onCircle(center, radius + above, side * spread)
     },
-    style: ({ x, y }) => ({
-      left: `${short((x / width) * 100)}%`,
-      top: `${short((y / height) * 100)}%`,
-    }),
+    style: ({ x, y }) =>
+      ({
+        left: `${short((x / width) * 100)}%`,
+        '--ih-y': `${short((y / height) * 100)}%`,
+      }) as React.CSSProperties,
   }
 }
 

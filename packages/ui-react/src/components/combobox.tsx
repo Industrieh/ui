@@ -11,6 +11,7 @@ import {
 import { cx } from '../lib/cx'
 import { hearBack, isGiven, keepPlace } from '../lib/focus'
 import { useLabels } from '../lib/labels'
+import { isIn } from '../lib/search'
 import { useFieldNote } from './field-note'
 import { Icon } from './icon'
 import { OptionList, toOption } from './option'
@@ -59,6 +60,7 @@ export function Combobox({
       // refuses it as long as the error is there: an app that checks when it is sent never could.
       validationBehavior="aria"
       name={name}
+      defaultFilter={isIn}
       allowsEmptyCollection
       onOpenChange={(isOpen, trigger) => {
         // Every choice is there again, so what is typed next looks for another one: it takes the place
@@ -92,15 +94,32 @@ export function Combobox({
 /** Where the reader types. Coming in opens the list, with every choice. */
 function TextBox({ placeholder }: Pick<ComboboxProps, 'placeholder'>) {
   const state = React.useContext(ComboBoxStateContext)
+  /** The reader has just come in, and the list is not open yet. */
+  const [entered, setEntered] = React.useState(false)
+  if (entered && state?.isOpen) setEntered(false)
+  const open = React.useEffectEvent(() => state?.open(null, 'manual'))
+
+  // A list closes when the page scrolls, and with Tab, the browser scrolls to a field that is out of the
+  // window. A page says that it has scrolled right before it draws: the list opens after that.
+  React.useEffect(() => {
+    if (!entered) return
+    const frame = requestAnimationFrame(open)
+    return () => cancelAnimationFrame(frame)
+  }, [entered])
+
   return (
     <Input
       ref={keepPlace}
       placeholder={placeholder}
-      onFocus={() => {
+      onFocus={({ currentTarget }) => {
         // Not when the focus comes back by itself, from a Dialog or a Toast that closes. React Aria
         // has `menuTrigger="focus"`, which makes no difference.
-        if (!state?.isFocused && !isGiven()) state?.open(null, 'manual')
+        if (state?.isFocused || isGiven()) return
+        // At once, where the app asks for a smooth scroll: the list would close all along.
+        currentTarget.scrollIntoView?.({ behavior: 'instant', block: 'nearest' })
+        setEntered(true)
       }}
+      onBlur={() => setEntered(false)}
     />
   )
 }

@@ -23,8 +23,25 @@ export interface Results<T> {
 /** What a reader can go through. Past that, one more letter goes faster. */
 const MOST = 50
 
-/** Without its capitals and its accents, which few people type. */
-const plain = (text: string): string => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+/** What a keyboard writes another way: two letters tied together, the apostrophe of a printer. */
+const TYPED: Record<string, string> = {
+  '\u0153': 'oe',
+  '\u00E6': 'ae',
+  '\u00DF': 'ss',
+  '\u2019': "'",
+}
+const PRINTED = new RegExp(`[${Object.keys(TYPED).join('')}]`, 'g')
+
+/** As most people type it: without its capitals, its accents or its signs of a printer. */
+const plain = (text: string): string =>
+  text
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(PRINTED, (sign) => TYPED[sign] ?? sign)
+
+/** Whether a part of a text is typed. */
+export const isIn = (text: string, typed: string): boolean => plain(text).includes(plain(typed))
 
 /** The words that are typed. A dash or a slash parts them too: `date-field` finds `DateField`. */
 const wordsOf = (text: string): string[] =>

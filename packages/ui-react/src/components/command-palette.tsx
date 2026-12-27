@@ -13,12 +13,13 @@ import {
 import type { IconName } from '../icons'
 import { useAnnounce } from '../lib/announce'
 import { cx } from '../lib/cx'
-import { showDialog, topDialog } from '../lib/dialogs'
-import { giveFocus, noteOpener, useReturnFocus } from '../lib/focus'
+import { topDialog } from '../lib/dialogs'
+import { giveFocus } from '../lib/focus'
 import { useFormat } from '../lib/format'
 import { isPaletteKey, usePaletteKey } from '../lib/keys'
 import { useLabels } from '../lib/labels'
 import { type Found, inGroups, search } from '../lib/search'
+import { useModal } from '../lib/use-modal'
 import { useValue } from '../lib/use-value'
 import { Button } from './button'
 import { Icon } from './icon'
@@ -132,15 +133,7 @@ function Panel({ label, items, onSearch, busy, onClose, ref }: PanelProps) {
   /** A text can be selected from the field to the outside: only what starts there closes. */
   const outside = React.useRef(false)
 
-  React.useLayoutEffect(() => {
-    const dialog = ref.current
-    if (!dialog) return
-    noteOpener(dialog)
-    const close = showDialog(dialog)
-    giveFocus(field.current, true)
-    return close
-  }, [ref])
-  const { onFocus } = useReturnFocus()
+  const modal = useModal(ref, { open: true, onClose, first: () => field.current })
 
   const tellSearch = React.useEffectEvent((typed: string) => onSearch?.(typed))
   React.useEffect(() => tellSearch(text), [text])
@@ -182,9 +175,9 @@ function Panel({ label, items, onSearch, busy, onClose, ref }: PanelProps) {
     // oxlint-disable-next-line jsx-a11y/click-events-have-key-events
     <dialog
       ref={ref}
+      {...modal}
       aria-label={label}
       className="ih-box ih-dialog ih-palette"
-      onFocus={onFocus}
       onKeyDownCapture={(e) => {
         noteKeys(e)
         chooseFirst(e)
@@ -195,14 +188,6 @@ function Panel({ label, items, onSearch, busy, onClose, ref }: PanelProps) {
       }}
       onClick={(e) => {
         if (outside.current && e.target === e.currentTarget) onClose()
-      }}
-      onCancel={(e) => {
-        e.preventDefault()
-        onClose()
-      }}
-      // A second Escape closes it whatever the app says: it is told.
-      onClose={() => {
-        if (ref.current && !ref.current.open) onClose()
       }}
     >
       <Autocomplete inputValue={text} onInputChange={setText}>

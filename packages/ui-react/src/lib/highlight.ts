@@ -53,6 +53,9 @@ export function highlight(code: string, language: CodeLanguage): CodeWord[][] {
   })
 }
 
+/** `PORT=3000 bun run dev`: what a program is given comes before it. */
+const isProgram = (word: string): boolean => /\S/.test(word) && !/^\w+=/.test(word)
+
 /** A command reads as one sentence: only the program, its first word, stands out. */
 function commands(code: string): CodeWord[][] {
   const lines = code.split('\n')
@@ -61,18 +64,24 @@ function commands(code: string): CodeWord[][] {
     const goesOn = lines[i - 1]?.endsWith('\\')
     if (!goesOn && line.trimStart().startsWith('#')) return [{ text: line, kind: 'comment' }]
     const words = line.split(/(\s+)/).filter(Boolean)
-    const program = goesOn ? -1 : words.findIndex((word) => word.trim())
+    const program = goesOn ? -1 : words.findIndex(isProgram)
     return words.map((text, at) => (at === program ? { text, kind: 'keyword' } : { text }))
   })
 }
 
 const EXTENSIONS: Record<string, CodeLanguage> = {
   css: 'css',
+  htm: 'html',
   html: 'html',
   svg: 'html',
   xml: 'html',
   json: 'json',
+  jsonc: 'json',
+  bash: 'shell',
   sh: 'shell',
+  zsh: 'shell',
+  cjs: 'typescript',
+  cts: 'typescript',
   js: 'typescript',
   jsx: 'typescript',
   mjs: 'typescript',

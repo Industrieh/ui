@@ -38,10 +38,13 @@ export function useSectionLink(): (
 
 /** What scrolls around an element: a box of the app, or the page. */
 function scrollerOf(element: Element): Element {
-  for (let box = element.parentElement; box; box = box.parentElement)
+  const { documentElement: page, body } = document
+  // An `overflow` on `<body>` is the one of the page, unless `<html>` has its own: it scrolls nothing.
+  const last = getComputedStyle(page).overflowY === 'visible' ? body : page
+  for (let box = element.parentElement; box && box !== last; box = box.parentElement)
     if (box.scrollHeight > box.clientHeight && /auto|scroll/.test(getComputedStyle(box).overflowY))
       return box
-  return document.documentElement
+  return page
 }
 
 /**
@@ -60,6 +63,18 @@ function lineIn(scroller: Element): number {
 
 const topOf = (id: string) => document.getElementById(id)?.getBoundingClientRect().top
 
+/** A smooth scroll moves at each frame. After this long without a move, in milliseconds, it is over. */
+const PAUSE = 150
+
+/** The part that the reader asked for. */
+interface Asked {
+  id: string
+  /** Where its title is. Near the end of the page, it does not stop at the top. */
+  top: number | undefined
+  /** Until then, the page can still be on its way there by itself. */
+  until: number
+}
+
 /**
  * The part of the page being read, by the id of its title, or nothing before the first one. `follow`
  * says that the reader asked for one: it stays the current one until they scroll.
@@ -68,15 +83,21 @@ export function useCurrentSection(
   ids: string[],
 ): [current: string | undefined, follow: (id: string) => void] {
   const [current, setCurrent] = React.useState<string>()
-  /** Where the title stopped. Near the end of the page, it is not at the top. */
-  const asked = React.useRef<{ id: string; top: number | undefined }>(null)
+  const asked = React.useRef<Asked>(null)
   const list = ids.join(' ')
 
   React.useEffect(() => {
+    /** Whether the page is still where the reader asked to go, or on its way there. */
+    const isThere = ({ id, top: before = Infinity, until }: Asked) => {
+      const top = topOf(id)
+      if (top === undefined) return false
+      const now = Date.now()
+      if (now < until) asked.current = { id, top, until: now + PAUSE }
+      return now < until || Math.abs(top - before) < 2
+    }
     const read = () => {
-      const { id, top } = asked.current ?? {}
-      if (id && top !== undefined && Math.abs((topOf(id) ?? Infinity) - top) < 2) {
-        setCurrent(id)
+      if (asked.current && isThere(asked.current)) {
+        setCurrent(asked.current.id)
         return
       }
       asked.current = null
@@ -101,7 +122,10 @@ export function useCurrentSection(
   }, [list])
 
   const follow = (id: string) => {
-    asked.current = { id, top: topOf(id) }
+    const title = document.getElementById(id)
+    // An app can ask for smooth scrolls: this one has only started.
+    const smooth = title && getComputedStyle(scrollerOf(title)).scrollBehavior === 'smooth'
+    asked.current = { id, top: topOf(id), until: smooth ? Date.now() + PAUSE : 0 }
     setCurrent(id)
   }
   return [current, follow]
