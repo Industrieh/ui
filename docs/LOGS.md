@@ -14,6 +14,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | `ui-native`             | Not started, only its theme exists       |
 | claude.ai               | Built from here, sent with each change   |
 | Accessibility           | WCAG 2.2 AA, but no screen reader yet    |
+| Code                    | Reviewed on 2026-12-27, one way to write |
 | Themes                  | One file, its editor, and two to import  |
 | Orbit                   | Mockups done, code not changed yet       |
 | Other apps              | Not started                              |
@@ -28,15 +29,50 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Before leaving the beta, rename `ih-setting`, the line of a `Switch`, or `ih-set`, the component `Setting`: the two names mislead.
 - [ ] Decide what a `DateField` left with a part erased gives: the last whole date, as React Aria does now, or `null`, as a date field of the browser.
 - [ ] Once the corrections of 2026-12-26 are on npm, tell the user: starmap puts a `Combobox` back on its home page, and drops its copies: every component it asked for is here, with a search for its docs, `CommandPalette`, that it does not have yet. Its `index.html` then reads `ih-theme`, like this site: until then, dark or light is chosen on each of the two.
-- [ ] `Combobox`: Tab to one that is out of the window opens its list, and the browser, which scrolls to the field, closes it at once. The arrows or a letter open it again.
 - [ ] Move Orbit to `@industrieh/ui-react`.
 - [ ] Draw the Releases page of Orbit.
 - [ ] Try the components in a real Tauri window.
 - [ ] Go through the site with a screen reader, VoiceOver and NVDA, then in Safari and in Firefox.
 - [ ] Decide whether the checks made in a browser (focus, contrast, size of the targets) join the CI: it means Playwright as a dependency.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
-- [ ] On a window wider than 1800px, line `AppBar` up with a `wide` `Page`: the bar goes to the edges, the page does not.
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
+
+## 2026-12-27
+
+### The whole code since the beta 3, and one way to write a component
+
+- **Request:** a complete review of the project, above all of what changed since the beta 3, every problem corrected, the code improved where it needs it, and the patterns that repeat written down, so that Claude keeps the same habits for each new component.
+- **Done:**
+  - [conventions.md](conventions.md): how a component is written, what several of them share, what one owes to an app, what to try in a narrow place. A star marks what a test, the linter or TypeScript refuses. `CLAUDE.md` sends there, and `tests/conventions.test.ts` keeps seven of these habits;
+  - every source file that changed since the beta 3 was read, then the rest of `ui-react`. What was wrong is below. What a test can see has one, which failed on the code of before;
+  - what was written twice is written once: `useModal` for `Dialog` and `CommandPalette`, the search of the package for the two lists of the site, the steps of the theme editor, what the browser keeps;
+  - new tests for every style at once: a corner, a shadow or a font that does not follow the theme, a `:hover` that stays under a finger, a phone or a wish of the reader handled outside of the last four files, a mark that high contrast colors hide;
+  - a changeset, `patch`, for what the beta 3 already had. The ones of `Prose` and of `Callout`, not on npm yet, were completed. The choices are in [the decisions](decisions.md#2026-12-27-what-the-review-since-the-beta-3-settled).
+- **Corrected in the components:**
+  - `Combobox`: reached with Tab from out of the window, its list closed at once. A name with a printed apostrophe or with tied letters was not found;
+  - `TableOfContents`: no part was ever the current one when `<body>` has an `overflow`, and the one that was chosen lost its mark after a smooth scroll. With high contrast colors, its line was like the others;
+  - `CommandPalette`: on a phone, its button kept the width given for a computer. A row without a group seemed to be in the group above it;
+  - `Prose`: what is in a list or in a quote had no look, a code, a table or a picture, and neither had an `h5`, an `h6` or a list of things to do. Nor a list or a code in a `Callout`;
+  - `CodeBlock`: "Copied" stayed when the code became another one. Six kinds of files, `jsonc` and `cjs` among them, had no color, and in `PORT=3000 bun run dev` the color was on `PORT=3000`;
+  - long words: in `Accordion`, `Toast`, `Footer`, `PropsTable`, and a long number in `Figure` on a phone;
+  - next to a `wide` `Page`, in a window wider than 1800px, `AppBar` and `Footer` went to the edges;
+  - `Horizon` in a window of 780 to 1180px: choosing a day moved all that is in its `Box` up, by as much as 11px, and left it there. A ray crossed the words of the `Figure` above it. `Stats` moved too, by 1px on a phone;
+  - corners that stayed round in a theme where all are square: `Code`, the ring of a `Dial`, of a value of `Horizon` and of a link in a text.
+- **Corrected on the site:** "kbd", "ListRow" and "date field" found nothing in the list of the components. The home page counted 54 of them, without the ones of `docs`: there are 65. In the theme editor, the "Undo" of a message brought back the last step in place of the theme it had just replaced, the same link did not open twice, and two actions were offered on a theme with nothing changed.
+- **Corrected on the way**, in this very change: without React, `Figure` lost its size, and with a number that is still missing it broke the page. Two figures of the decisions were wrong, and are now measured.
+- **Corrected around them:**
+  - the smoke test loads the three stylesheets it had forgotten, `theme.css` and the two themes, and a test asks for every one;
+  - a test of `CommandPalette` sometimes failed on a busy computer: it read what an earlier one had announced;
+  - on claude.ai, a link of `method.md` had the `\` of Windows, where it was built.
+- **Checked, in Chrome:**
+  - the pages of the 24 components that changed, next to their props: on a computer in dark, on a phone in light. Three of them on a tablet too;
+  - the built site, 55 pages at 320, 390, 820, 1280 and 1920px: nothing goes out of the window, no text is cut, no error. At seven or eight widths from 320 to 1600px, no words are over other words, and the focus moves nothing in a box;
+  - axe on these pages, colors included, in the three themes, dark and light: no contrast is too low. The rest of what it says comes from examples that stand in a page: a second bar with the same name, a title that starts at level 3. Or from the key written on the button of a search, which screen readers get another way;
+  - six of these components with the violet accent, in Blade Runner and in Glass, with the ring of the keyboard;
+  - `Accordion`, `Footer`, `PropsTable` and `AppBar`, before and after, at 320, 390 and 560px. `Combobox` reached with Tab, with smooth scrolls and without. The two dialogs, and the whole theme editor.
+- **Checked elsewhere:** the pages of these 24 components read again next to the code, and signed. The two packages, packed then installed by npm in an empty project, draw the components on a server. Format, lint, types, both builds and tests, on Linux: 92 in `tests/`, 3,383 in `ui-styles`, 1,477 in `ui-react` (1 skipped).
+- **Not checked:** Safari, Firefox, a real phone, a screen reader, a real app drawn on a server. The link of `method.md` was tried with the paths that Windows gives, not on Windows.
+- **claude.ai:** updated, in two times, seventeen files changed: the bundle with its styles and its types, the page of eight components, the preview of two, a link of the method, and the commit in the others. The version online was the last one sent from here. Read back, its 145 files are the ones built here. The 66 previews ran in both themes without an error, and eleven of them were looked at. The page itself was not opened on claude.ai.
 
 ## 2026-12-26
 
