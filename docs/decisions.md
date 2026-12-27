@@ -20,6 +20,8 @@ The review of what came since the beta 3 found the same thing written in several
 
 **A long `Figure` is smaller on a phone**, from the width of the window and the number of its characters. A number is never cut, so it went out of its box. Ruled out: the width of the box, with a size container, which has no width of its own: in a row of boxes, the number would be gone.
 
+**A day of a `Horizon` ends with its drawing, and `Stats` is `overflow: clip`.** A `Box` hides what goes past it, and to show whole what has the focus there, the browser moves all that the box holds and leaves it so: by 11px on a tablet, with the title cut. Ruled out: `clip` for every `Box`, which nothing could move. It changes how a box shrinks in a column and holds what floats, and it could not be tried in Safari here.
+
 **The bars around a `wide` Page take its width**, 1800px at most, as they take the one of any page.
 
 **The text of a `Callout` is a `Prose`, like the one of a `Step`**: a few paragraphs, then a list or a code, had no look there. Ruled out: a second set of rules for the same tags, which would soon look different; `@scope`, which would say all of it more simply, but asks for Firefox 146 and Safari 26.4, where the rest of the styles asks for Firefox 121 and Safari 17.5.

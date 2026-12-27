@@ -150,6 +150,7 @@ That is where reviews find the most. A component is tried 320px wide, on a phone
 - **What is on the right of a name takes half of the row at most**, `fit-content(50%)`, **or goes below**\*. As wide as it wishes, a date leaves one letter per line to the title.
 - A long word is cut, `overflow-wrap: anywhere`. Next to a button, the text also keeps a width of its own: it would shrink down to a letter.
 - A width given by an app, `w-64`, weighs more than ours. Where a phone needs something else, `max-width` stops it.
+- **What can take the focus ends where its box does**, like a day of a `Horizon`, or the box is `overflow: clip`, like `Stats`. In an `overflow: hidden`, the browser moves all that the box holds to show it whole, and nobody can move it back.
 
 ## What it owes the app
 

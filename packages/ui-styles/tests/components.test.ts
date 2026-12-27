@@ -205,7 +205,7 @@ test('the corners, the shadows and the fonts follow the theme', () => {
 
 test('every variable in use exists', () => {
   // A component gives them on its element: they depend on its props.
-  const given = ['--ih-filled', '--ih-columns', '--ih-letters', '--ih-x']
+  const given = ['--ih-filled', '--ih-columns', '--ih-letters', '--ih-x', '--ih-y']
   const defined = new Set([
     ...given,
     ...[...tokens, ...rules].flatMap((rule) => rule.declarations.map(([name]) => name)),
@@ -231,6 +231,15 @@ test('a variable of a component starts with --ih-, like the tokens', () => {
 test('an ih-root counts its own padding in its width: a list that opens is one', () => {
   const sized = rules.filter((rule) => valueOf(rule, 'box-sizing') === 'border-box')
   expect(sized.flatMap((rule) => rule.selector.split(','))).toContain('.ih-root')
+})
+
+// To show what has the focus whole, the browser moves all that its box holds, and leaves it there.
+test('the focus moves nothing in a box: what takes it ends where the box does', () => {
+  const day = rules.find(({ selector }) => selector === '.ih-horizon__arc button')!
+  expect(valueOf(day, 'top')).toBe('var(--ih-y)')
+  expect(valueOf(day, 'max-height')).toBe('calc(100% - var(--ih-y, 0%) + 22px)')
+  // Its lines go past it by 1px, and the links with them.
+  expect(valueOf(rules[placeOf('.ih-stats')]!, 'overflow')).toBe('clip')
 })
 
 // `w-64`, which an app writes for a computer, weighs more than any width of ours.

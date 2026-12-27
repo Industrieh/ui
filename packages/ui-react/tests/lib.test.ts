@@ -57,7 +57,7 @@ describe('drawings', () => {
     const { at, style } = place(shape, 3)
     const [first, middle, last] = [0, 1, 2].map((index) => at(index, 0))
     expect(middle).toEqual({ x: 100, y: 50 })
-    expect(style(middle!)).toEqual({ left: '50.0%', top: '50.0%' })
+    expect(style(middle!)).toEqual({ left: '50.0%', '--ih-y': '50.0%' })
     expect(first!.x).toBeLessThan(100)
     // The land goes down on both sides, as much.
     expect(first!.y).toBeGreaterThan(50)
