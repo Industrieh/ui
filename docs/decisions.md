@@ -2,6 +2,20 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-28: Blade Runner is a neon theme
+
+The user asked for a neon and futuristic theme, from four pictures, and accepted that everything changes. It replaces the city in teal and the farm of [Blade Runner 2042](#2026-12-26-blade-runner-2042-the-first-theme-next-to-the-default-one). The name and the file stay.
+
+**Nothing is drawn behind the page.** Two lights that go out slowly, pink above and cyan below: the neon is in the components. The first try was a whole street, with a huge pink sun, buildings, signs, lit windows, rain and a wet ground. The user turned it down, "too busy", and asked for something simpler. Ruled out too: the sun alone, whose edge still crossed the texts.
+
+**Dark and light are the same place**, at night and at dawn. Not suggested again for light: the sun over the desert and the city in orange dust, turned down on 2026-12-26.
+
+**Pink is what you can do, cyan is what is chosen**, as on the signs. Errors go from pink to a coral red, away from the action. The text is a warm cream rather than white: the light of a bulb.
+
+**Buttons are pills**, since the glass of a sign never makes a corner. Ruled out: the square corners of before.
+
+**Three tokens for the light**, `shadow-action`, `shadow-current` and `text-shadow-title`. A neon that lights nothing around it is a pink button, and a theme cannot style a component. They are for every theme, and off in the default one, whose rule stays: no glow. Ruled out: a light for each component, a list without an end.
+
 ## 2026-12-28: What an app made for the phone was missing
 
 An app that is used on a phone first wrote ten things by hand on top of the beta 4. Five were corrections, five were components.

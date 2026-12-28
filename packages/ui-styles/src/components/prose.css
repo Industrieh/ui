@@ -46,6 +46,7 @@
   line-height: 1.1;
   font-weight: 500;
   letter-spacing: -0.02em;
+  text-shadow: var(--ih-text-shadow-title);
 }
 /* What the page is about, in a sentence or two. */
 :where(.ih-prose > h1 + p) {

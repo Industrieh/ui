@@ -292,7 +292,7 @@ const given = ({ name, value }: Token) => `--theme(${name} inline, ${value})`
 export function tailwind(): string {
   const list = THEME.flatMap((group) => group.variables)
   const colors = list.filter(({ name }) => name.startsWith('--color-'))
-  const shadows = list.filter(({ name }) => name.startsWith('--shadow-'))
+  const shadows = list.filter(({ name }) => /^--(text-)?shadow-/.test(name))
   const others = list.filter((one) => !colors.includes(one) && !shadows.includes(one))
   return `${GENERATED}
 @theme default {

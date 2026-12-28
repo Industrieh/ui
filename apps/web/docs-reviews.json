@@ -9,7 +9,7 @@
   },
   "app-bar": {
     "code": "b4c313ca9e90",
-    "style": "403f5cc61bcd"
+    "style": "e80858116aca"
   },
   "avatar": {
     "code": "7bec44c6af6b",
@@ -25,11 +25,11 @@
   },
   "button": {
     "code": "5c239bb36a50",
-    "style": "0fa368e4f48d"
+    "style": "00746b6dd26b"
   },
   "callout": {
     "code": "b6e440b23042",
-    "style": "6278f3bedcc7"
+    "style": "345b9c29a520"
   },
   "checkbox": {
     "code": "b5a7951d5a9f",
@@ -57,7 +57,7 @@
   },
   "date-field": {
     "code": "0aa68967aea2",
-    "style": "da31b051443c"
+    "style": "1fa647626cb1"
   },
   "dial": {
     "code": "51cd5059e180",
@@ -81,7 +81,7 @@
   },
   "figure": {
     "code": "5b60c5ac1e02",
-    "style": "da4f8c5e0d62"
+    "style": "668e9c906fa2"
   },
   "filters": {
     "code": "72ac4f3472ac",
@@ -113,7 +113,7 @@
   },
   "launch": {
     "code": "c7a91a01e341",
-    "style": "b23c573332ee"
+    "style": "bba24253f111"
   },
   "link": {
     "code": "bc9563f74381",
@@ -137,7 +137,7 @@
   },
   "page": {
     "code": "3dea37127f16",
-    "style": "e4d4c60527a8"
+    "style": "a6aea9c28638"
   },
   "pager": {
     "code": "16c83db015b2",
@@ -157,7 +157,7 @@
   },
   "prose": {
     "code": "e2b3280a5e84",
-    "style": "4b324f3d029b"
+    "style": "6e9245e7783d"
   },
   "radio-group": {
     "code": "c68087c9b84c",
@@ -189,7 +189,7 @@
   },
   "side-nav": {
     "code": "a4d20b90253b",
-    "style": "42a3f624b54d"
+    "style": "6fa4a2e0f089"
   },
   "slider": {
     "code": "a7a479a4611c",
@@ -213,11 +213,11 @@
   },
   "steps": {
     "code": "ebc8de13ab4c",
-    "style": "fc8b18680873"
+    "style": "fc2502766d9f"
   },
   "switch": {
     "code": "550d1d3d7ec1",
-    "style": "9f93318d9b4d"
+    "style": "39f77f501708"
   },
   "table": {
     "code": "c36fb1e9b198",
@@ -229,7 +229,7 @@
   },
   "tabs": {
     "code": "1a6a6c6f4d47",
-    "style": "8b5671533b60"
+    "style": "1809541a5a5e"
   },
   "tag": {
     "code": "fd0ef4067701",
@@ -265,6 +265,6 @@
   },
   "window-bar": {
     "code": "66e931fec3c0",
-    "style": "53a3d144a520"
+    "style": "53ec4d59b541"
   }
 }

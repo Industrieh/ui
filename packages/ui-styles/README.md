@@ -58,7 +58,7 @@ To change the look, paste a theme in your app and import it too. It is one file,
 }
 ```
 
-Two are ready to import: `@industrieh/ui-styles/themes/glass.css`, clear panels on a soft light, and `themes/blade-runner.css`, a city in the rain when it is dark, a farm under a gray sky when it is light.
+Two are ready to import: `@industrieh/ui-styles/themes/glass.css`, clear panels on a soft light, and `themes/blade-runner.css`, neon signs, pink and cyan, at night when it is dark, at dawn when it is light.
 
 [How a theme works](https://github.com/Industrieh/ui#an-app-with-its-own-theme).
 

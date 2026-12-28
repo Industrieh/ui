@@ -45,6 +45,7 @@
   border-color: var(--ih-button-line);
   background: var(--ih-button);
   color: var(--ih-ink);
+  box-shadow: var(--ih-shadow-current);
   font-weight: 600;
 }
 .ih-side__item > * {
