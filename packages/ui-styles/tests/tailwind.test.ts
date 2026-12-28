@@ -69,7 +69,7 @@ test('without a theme of its own, an app has the same values with Tailwind and w
 // Each value is another one, so that none can be right by chance.
 const other = (name: string, i: number) => {
   if (name.startsWith('--color-')) return `light-dark(rgb(${i} 0 0), rgb(0 ${i} 0 / 0.5))`
-  if (name.startsWith('--shadow-')) return `0 ${i}px light-dark(red, blue)`
+  if (/^--(text-)?shadow-/.test(name)) return `0 ${i}px light-dark(red, blue)`
   if (name.startsWith('--background-image-')) return 'linear-gradient(light-dark(red, blue), blue)'
   return name.startsWith('--font-') ? `"Font ${i}", serif` : `${i}px`
 }
@@ -88,10 +88,12 @@ test('one file changes everything a theme can change, wherever it is imported', 
 test('a theme of the package reaches the components', async () => {
   const file = join(import.meta.dirname, '../themes/blade-runner.css')
   const page = await themeOf(`${tailwind()} ${readFileSync(file, 'utf8')}`)
-  expect(page.get('--ih-ground')).toBe('light-dark(#c3c7ba, #040d0e)')
-  expect(page.get('--ih-radius-block')).toBe('2px')
+  expect(page.get('--ih-ground')).toBe('light-dark(#dcdcee, #070814)')
+  expect(page.get('--ih-radius-block')).toBe('14px')
   expect(page.get('--ih-blur-above')).toBe('blur(16px)')
-  expect(page.get('--ih-background-image-page')).toContain('conic-gradient(')
+  expect(page.get('--ih-background-image-page')).toContain('radial-gradient(')
+  expect(page.get('--ih-shadow-action')).toContain('light-dark(')
+  expect(page.get('--ih-text-shadow-title')).toContain('light-dark(')
 })
 
 test('a line that a theme leaves out keeps its value', async () => {
@@ -117,7 +119,9 @@ test('a theme file is Tailwind and nothing else, and each name is there once', (
     tokens.color.tokens.map(({ name }) => `--color-${name}`).toSorted(),
   )
   expect(
-    names.filter((name) => !/^--(color|radius|shadow|blur|font|background-image)-/.test(name!)),
+    names.filter(
+      (name) => !/^--(color|radius|(text-)?shadow|blur|font|background-image)-/.test(name!),
+    ),
   ).toEqual([])
   expect(readRules(themeFile()).map(({ selector }) => selector)).toEqual(['@theme'])
 })

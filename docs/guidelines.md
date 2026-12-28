@@ -60,7 +60,7 @@ An app can replace bone with its own color, for `action` and `accent` only: viol
 
 ### A theme of its own
 
-An app can load a theme: one file, in plain Tailwind 4, that gives other values to the colors, the radii, the shadows, the background of the page, the blur of what opens above it and the fonts. [How to write one](../README.md#an-app-with-its-own-theme).
+An app can load a theme: one file, in plain Tailwind 4, that gives other values to the colors, the radii, the shadows, the light of a title, the background of the page, the blur of what opens above it and the fonts. [How to write one](../README.md#an-app-with-its-own-theme).
 
 - **The list of variables is closed.** A theme never styles a component on its own. When one is missing, it is added here, for every theme.
 - **What a color means does not change.** Green is done, amber needs a look, red is broken: a theme picks the shade. The logo and its eye are not a state: a theme can color them.

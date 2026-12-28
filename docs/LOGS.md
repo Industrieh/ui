@@ -45,6 +45,22 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 
 ## 2026-12-28
 
+### Blade Runner, in neon
+
+- **Request:** work on the theme Blade Runner again, even if everything has to change. A neon, futuristic theme, from four pictures: a pink hologram over a city at night, a huge pink sun behind two silhouettes, a dark street with its signs, orange and pink mirrored by a wet ground.
+- **Done:**
+  - `themes/blade-runner.css`, written again whole: pink, cyan and a cream text, round buttons, boxes lit in pink from above and in cyan from below. Behind the page, two soft lights and nothing else;
+  - three tokens, `shadow-action`, `shadow-current` and `text-shadow-title`, that do nothing in the default theme. The editor has a ready-made light for each;
+  - the READMEs, the page Start, the guidelines, a changeset, `minor`, and [the decisions](decisions.md#2026-12-28-blade-runner-is-a-neon-theme).
+- **Turned down by the user:** the first background, a street with a huge pink sun, buildings, signs, lit windows, rain and a wet ground, "too busy". Two simpler ones were compared, the sun alone and two lights without a shape. The second one was kept.
+- **Checked:**
+  - the contrasts of the theme, both sides, by the tests: none is low;
+  - format, lint, types, and the tests of the repository and of the three packages;
+  - in Edge, with the first background: the home page at 390, 1280, 1440 and 1600px, the overview at 2200px, an open list and the palette. The thirteen pages whose style changed, in Blade Runner dark and light and in the default theme at 1280px, in Blade Runner at 390px. Nothing wider than its page, and the default theme looks the same;
+  - in Edge, with the final one: the home page, dark and light, at 390 and 1440px, `Button`, `Prose` and `Callout`.
+- **Not checked:** Safari, Firefox, a real phone, a screen reader, the speed of the scrolling, the "Phone" switch, the default theme in light and with another accent. The font, Bahnschrift, is only on Windows, as before.
+- **claude.ai:** updated once the user approved the look: the three tokens, the sentence of the guidelines and the styles, four files. The rest was already the same as `main`. The previews of six components were looked at before, in both themes. The page of claude.ai itself was not opened.
+
 ### What an app made for the phone was missing
 
 - **Request:** ten things that an app used on a phone first wrote by hand on top of the beta 4. Five corrections: a `Drawer` as wide as the phone, the notch and the home bar, 16px in the fields, `Stats` without a frame, a table that scrolls anywhere. Five additions: a row that does something, a choice in a list, the bar at the top of a screen, the one at the bottom, the steps of a task. The names were suggestions. Out of scope: what lays out a page, and what belongs to one game.

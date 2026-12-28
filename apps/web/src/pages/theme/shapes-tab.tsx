@@ -35,6 +35,19 @@ const SHADOWS: Record<string, Ready> = {
     Deep: '-12px 0 64px rgb(0 0 0 / 0.36)',
     Hard: '-6px 0 0 var(--color-control)',
   },
+  '--shadow-action': {
+    None: NO_SHADOW,
+    Glow: '0 0 18px color-mix(in srgb, var(--color-action) 50%, transparent)',
+  },
+  '--shadow-current': {
+    None: NO_SHADOW,
+    Glow: 'inset 0 -20px 18px -18px color-mix(in srgb, var(--color-accent) 50%, transparent)',
+  },
+}
+
+const TITLES: Ready = {
+  None: NO_SHADOW,
+  Glow: '0 0 26px color-mix(in srgb, var(--color-accent) 60%, transparent)',
 }
 
 const FONTS: Record<string, Ready> = {
@@ -98,6 +111,12 @@ export function ShapesTab({ theme, open }: { theme: ThemeState; open: string | n
         ))}
       </Group>
       <Group title="Effects">
+        <Written
+          theme={theme}
+          name="--text-shadow-title"
+          usage="Around the title of a page and a figure: a light."
+          ready={TITLES}
+        />
         <Written
           theme={theme}
           name="--background-image-page"

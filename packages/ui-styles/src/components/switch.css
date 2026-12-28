@@ -46,6 +46,7 @@
 .ih-switch[aria-checked="true"] {
   border-color: var(--ih-action);
   background: var(--ih-action);
+  box-shadow: var(--ih-shadow-action);
 }
 .ih-switch[aria-checked="true"] span {
   left: 18px;

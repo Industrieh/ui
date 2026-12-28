@@ -10,6 +10,7 @@
   line-height: 1;
   font-weight: 500;
   letter-spacing: -0.02em;
+  text-shadow: var(--ih-text-shadow-title);
   font-variant-numeric: tabular-nums;
 }
 .ih-figure > p:first-of-type {
