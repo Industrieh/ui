@@ -1,0 +1,111 @@
+/*
+ * RadioGroup: a list of choices in one frame, that a line parts. The mark is the `<input>` itself, its
+ * dot is drawn inside.
+ */
+
+/* `clip`: the focus would move the rows of a box that only hides what goes past it. */
+.ih-radios__list {
+  overflow: clip;
+  border: 1px solid var(--ih-line);
+  border-radius: var(--ih-radius-control);
+}
+.ih-radio {
+  position: relative;
+  display: grid;
+  /* As in a ListRow: what is on the right takes half of the row at most, and the name keeps the rest. */
+  grid-template-columns: 18px minmax(0, 1fr) fit-content(50%);
+  gap: 0 12px;
+  align-items: start;
+  align-content: center;
+  min-height: calc(var(--ih-control-height) + 4px);
+  padding: 9px 12px;
+  cursor: pointer;
+  transition: background-color var(--ih-fast);
+}
+.ih-radio:not(:last-child) {
+  border-bottom: 1px solid var(--ih-line);
+}
+@media (hover: hover) {
+  .ih-radio:hover {
+    background: var(--ih-hover);
+  }
+}
+.ih-radio:has(> input:checked) {
+  background: var(--ih-selected);
+}
+.ih-radio > input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  /* In the middle of the first line. */
+  margin: 2px 0 0;
+  border: 1px solid var(--ih-control);
+  border-radius: var(--ih-radius-round);
+  background: var(--ih-well);
+  color: var(--ih-action);
+  cursor: inherit;
+}
+.ih-radio > input:checked {
+  border: 2px solid var(--ih-action);
+}
+.ih-radio > input:checked::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--ih-radius-round);
+  background: currentColor;
+}
+/* The row shows the focus in place of its mark, as round as the frame at its ends. */
+.ih-radio > input:focus-visible {
+  outline: 0;
+}
+.ih-radio:has(> input:focus-visible) {
+  outline: 2px solid var(--ih-ink);
+  outline-offset: -2px;
+  border-radius: calc(var(--ih-radius-control) - 1px);
+}
+.ih-radio__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ih-radio__detail,
+.ih-radio__aside {
+  color: var(--ih-muted);
+  font-size: 14px;
+}
+.ih-radio__aside {
+  padding-top: 1px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Off: the reason below it says why. */
+.ih-radio:has(> input:disabled) {
+  background: none;
+  color: var(--ih-muted);
+  cursor: not-allowed;
+}
+.ih-radio > input:disabled {
+  border-color: var(--ih-line);
+  background: none;
+  color: inherit;
+}
+
+/* In a flush box, the list is a part of it: no box in a box. */
+.ih-box__body--flush > .ih-radios > .ih-field__label {
+  padding: 11px 16px 0;
+}
+.ih-box__body--flush > .ih-radios > .ih-radios__list {
+  border: 0;
+  border-radius: 0;
+}
+.ih-box__body--flush > .ih-radios .ih-radio {
+  padding-inline: 16px;
+}
+.ih-box__body--flush > .ih-radios .ih-radio:has(> input:focus-visible) {
+  border-radius: calc(var(--ih-radius-block) - 1px);
+}

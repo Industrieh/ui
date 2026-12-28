@@ -5,6 +5,7 @@ import { useCopy } from '../lib/copy'
 import { cx } from '../lib/cx'
 import { hasContent } from '../lib/has-content'
 import { type CodeLanguage, type CodeWord, highlight, languageOf } from '../lib/highlight'
+import { useScrolls } from '../lib/in-view'
 import { useLabels } from '../lib/labels'
 import { Button } from './button'
 
@@ -99,19 +100,4 @@ function Copy({ text, name, iconOnly }: { text: string; name: string; iconOnly?:
       {iconOnly ? undefined : word}
     </Button>
   )
-}
-
-/** Whether something is out of sight on the side: after a turn of the phone, or another code. */
-function useScrolls(box: React.RefObject<HTMLElement | null>): boolean {
-  const [scrolls, setScrolls] = React.useState(false)
-  React.useEffect(() => {
-    const { current: outside } = box
-    // The tests of an app run without a layout, and without this observer.
-    if (!outside?.firstElementChild || typeof ResizeObserver === 'undefined') return
-    const watch = new ResizeObserver(() => setScrolls(outside.scrollWidth > outside.clientWidth))
-    watch.observe(outside)
-    watch.observe(outside.firstElementChild)
-    return () => watch.disconnect()
-  }, [box])
-  return scrolls
 }

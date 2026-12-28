@@ -15,13 +15,14 @@ The closest component is the model: the same names, the same order, the same kin
 | ----------------------------------- | ---------------------------------------- |
 | names a state, a kind or a key      | `Status`, `Tag`, `Kbd`                   |
 | shows things of the same kind       | `ListRow`, `Accordion`                   |
-| chooses between a few things        | `Segmented`, `Filters`                   |
+| chooses between a few things        | `Segmented`, `Filters`, `RadioGroup`     |
 | is a field                          | `Field`, or `Select` when a list opens   |
 | sets a number                       | `Slider`, `Stepper`                      |
 | opens from a button                 | `Menu`, with `Popover`                   |
 | blocks the page                     | `Dialog`, with `useModal`                |
 | comes above the page, or next to it | `Toast`, `Drawer`, with `useReturnFocus` |
 | leads to other pages                | `SideNav`, with `Fold`                   |
+| stays in sight at an edge           | `ScreenBar`, `ActionBar`, with `useRoom` |
 | draws numbers                       | `Progress`, `Horizon`                    |
 | holds a text that the app writes    | `Callout`, `Step`                        |
 
@@ -35,7 +36,7 @@ It is in `packages/ui-react/src/lib/`, written and tested once. **What a second 
 | An element around a content that can be left out | `hasContent`: `n > 0 && n` gives `false`, a data `null`             |
 | The classes of an element                        | `cx`                                                                |
 | The color and the icon of an item, and their say | `lookOf`, `toneIcon`, `useToneLabel`                                |
-| A title, and the level of the titles under it    | `useHeading`, `LevelContext`                                        |
+| A title, and the level of the titles under it    | `useHeading`, `LevelContext`, `InPageContext` for the first one     |
 | A word, a number, a date                         | `useLabels`, `useFormat`                                            |
 | A place in a range, a step                       | `shareOf`, `clamp`, `snap`, `tidy` for 0.1 + 0.2                    |
 | A drawing: a circle, a line, a short number      | `onCircle`, `angleOf`, `line`, `short`                              |
@@ -52,6 +53,8 @@ It is in `packages/ui-react/src/lib/`, written and tested once. **What a second 
 | A focus that the reader did not move             | `isGiven`: nothing opens, nothing scrolls                           |
 | Whether the focus is on an element, or inside it | `holdsFocus`, in a frame and a shadow root too                      |
 | A row that scrolls                               | `useCurrentInView`, `revealFocused`                                 |
+| What scrolls on its side when it is too wide     | `useScrolls`: the keyboard reaches it then, and only then           |
+| A bar that stays in sight                        | `useRoom`: what gets the focus stops next to it, a `Toast` above it |
 | A list that has just opened                      | `revealCurrent`: its current page is in sight                       |
 | A text to copy, and to say that it is            | `useCopy`                                                           |
 | A page to go to                                  | `Link`. Under it, `NavigateContext`, `routeOf` and `opensElsewhere` |
@@ -61,7 +64,7 @@ It is in `packages/ui-react/src/lib/`, written and tested once. **What a second 
 | The words of a code, each with its kind          | `highlight`, `languageOf` for the name of a file                    |
 | What answers a typed text                        | `search`, the best first, then `inGroups`; `isIn` for a single text |
 
-`Link` goes through the router of the app: it is in place of every bare `<a>`\*. Next to it, in `components/`, some parts are not exported: `LinkOrButton`; `Popover`, for whatever opens from a button; `Fold`, for a navigation that is a list in a column and a box to open elsewhere; `Anchor`, for a title that is the link to its place; `useFieldNote`, for what a field says below itself.
+`Link` goes through the router of the app: it is in place of every bare `<a>`\*. Next to it, in `components/`, some parts are not exported: `LinkOrButton`; `BackButton`, the way back of a bar; `Popover`, for whatever opens from a button; `Fold`, for a navigation that is a list in a column and a box to open elsewhere; `Anchor`, for a title that is the link to its place; `useFieldNote`, for what a field says below itself.
 
 ## A file
 
@@ -77,23 +80,24 @@ It is in `packages/ui-react/src/lib/`, written and tested once. **What a second 
 
 The same thing has the same name everywhere. See how the others say it before looking for a word.
 
-| Prop                                | Is                                                                                                |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `label`                             | The name, a `string`. Written on a field. When it is not, its comment says "for screen readers"   |
-| `title`                             | What is written on top. A `ReactNode`, unless something else has to read it as a text             |
-| `options`, `items`, `groups`        | A list to choose from, a list to show, a list in parts. Or the word of the thing: `cards`, `days` |
-| `id`                                | What a callback gives. What serves as a key says so: "Unique in the list."                        |
-| `value`, `defaultValue`, `onChange` | A choice, held by the app or by the component                                                     |
-| `selected`, `onSelect`              | What was pressed, most often to show its details                                                  |
-| `open`, `onClose`                   | What the app opens. `onOpenChange` for what also opens by itself                                  |
-| `tone`, `icon`                      | The state, and the kind. An `icon` replaces the one of the `tone`                                 |
-| `detail`, `aside`, `footer`         | A second line in gray, what is on the right, what is below                                        |
-| `action`                            | The one thing to do about it                                                                      |
-| `hint`, `error`                     | Below a field. The error replaces the hint, and is read as soon as it appears                     |
-| `busy`, `disabled`                  | Something runs. It cannot be used, and the reason is written next to it                           |
-| `size`, `variant`                   | A few words. Never a number of pixels, except for an `Icon` and a `Logo`                          |
-| `href`                              | Makes it a link                                                                                   |
-| `className`                         | For an app that has a width to set: its comment says on what                                      |
+| Prop                                | Is                                                                                                 |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `label`                             | The name, a `string`. Written on a field. When it is not, its comment says "for screen readers"    |
+| `title`                             | What is written on top. A `ReactNode`, unless something else has to read it as a text              |
+| `options`, `items`, `groups`        | A list to choose from, a list to show, a list in parts. Or the word of the thing: `cards`, `days`  |
+| `id`                                | What a callback gives. What serves as a key says so: "Unique in the list."                         |
+| `value`, `defaultValue`, `onChange` | A choice, held by the app or by the component                                                      |
+| `selected`, `onSelect`              | What was pressed, most often to show its details. Without `href`, a button                         |
+| `onBack`, `backHref`, `backLabel`   | The way back to the screen before                                                                  |
+| `open`, `onClose`                   | What the app opens. `onOpenChange` for what also opens by itself                                   |
+| `tone`, `icon`                      | The state, and the kind. An `icon` replaces the one of the `tone`                                  |
+| `detail`, `aside`, `footer`         | A second line in gray, what is on the right, what is below                                         |
+| `action`                            | The one thing to do about it                                                                       |
+| `hint`, `error`                     | Below a field. The error replaces the hint, and is read as soon as it appears                      |
+| `busy`, `disabled`                  | Something runs. It cannot be used, and the reason is written next to it: in a list, it is the text |
+| `size`, `variant`                   | A few words. Never a number of pixels, except for an `Icon` and a `Logo`                           |
+| `href`                              | Makes it a link                                                                                    |
+| `className`                         | For an app that has a width to set: its comment says on what                                       |
 
 - **Every prop has a comment\***: what the reader or the app gets, in one sentence. A default that the code does not show is told, "By default…". The site and the editors show it.
 - **A boolean says what it adds, and is `false` by default**: `flush`, `hideLabel`. Only a part that nearly every app wants is there without asking: `copy` of `CodeBlock`, `buttons` of `Dial`.
@@ -140,6 +144,8 @@ The same thing has the same name everywhere. See how the others say it before lo
 - The focus ring is the one of `base.css`. `outline-offset: -2px` puts it inside, for what touches an edge, scrolls, or has a neighbor.
 - **What a finger, a phone, less motion and more contrast change is in the last four files\***, `touch.css`, `phone.css`, `motion.css` and `contrast.css`, never in the file of the component.
 - **What opens, closes or changes place does not move here.** `packages/ui-motion` does it from outside, in the apps that want it: it knows a component by its classes and its `aria-` attributes\*, and changes nothing of it. A new component that opens gets its lines in its `styles.css`, and one that a class is renamed in keeps its motion only once it is renamed there too.
+- **What touches an edge of the window stays away from the notch and from the home bar**\*: `max(12px, env(safe-area-inset-left))`, on each side that it touches, in `phone.css` too. Its background goes up to the edge.
+- **A bar that is `sticky` says how much room it takes**\*, in `--ih-room-top` or `--ih-room-bottom`: a value for one row in its file, for an app without React, and `useRoom` measures the rest. The `scroll-margin` of what gets the focus reads them, and so does what comes above the page at that edge.
 - What depends on the room that is left, and not on the window, is in a `@container`. 280px parts a column from the width of a phone.
 - In a high contrast theme, what is on differs from the rest by more than its color: a thicker line, a background.
 

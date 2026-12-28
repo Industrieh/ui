@@ -82,7 +82,11 @@ export function PhoneApp() {
         <Avatar name="Maya Chen" />
       </AppBar>
 
-      {page === 'Tickets' ? <Sprint tickets={tickets} onOpen={setOpenId} /> : <Settings />}
+      {page === 'Tickets' ? (
+        <Sprint tickets={tickets} openId={openId} onOpen={setOpenId} />
+      ) : (
+        <Settings />
+      )}
 
       <Details
         ticket={open}
@@ -111,7 +115,15 @@ export function PhoneApp() {
 }
 
 /** The first page: where the sprint stands, then its tickets. */
-function Sprint({ tickets, onOpen }: { tickets: Ticket[]; onOpen: (id: string) => void }) {
+function Sprint({
+  tickets,
+  openId,
+  onOpen,
+}: {
+  tickets: Ticket[]
+  openId: string | null
+  onOpen: (id: string) => void
+}) {
   /** The only state to show, or null for all of them. */
   const [filter, setFilter] = useState<string | null>(null)
   const total = pointsOf(tickets)
@@ -141,17 +153,15 @@ function Sprint({ tickets, onOpen }: { tickets: Ticket[]; onOpen: (id: string) =
       />
       <Box title="Tickets" flush>
         <List>
-          {shown.map(({ id, title, state }) => (
+          {shown.map(({ id, title, state, points }) => (
             <ListRow
               key={id}
               tone={STATES[state].tone}
               icon={STATES[state].icon}
               title={title}
-              aside={
-                <Button size="small" label={`Open ${title}`} onClick={() => onOpen(id)}>
-                  Open
-                </Button>
-              }
+              selected={id === openId}
+              onSelect={() => onOpen(id)}
+              aside={points === 1 ? '1 point' : `${points} points`}
             />
           ))}
         </List>

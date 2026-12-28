@@ -2,6 +2,7 @@ import * as React from 'react'
 
 import { useAnnounceContent } from '../lib/announce'
 import { useReturnFocus } from '../lib/focus'
+import { useRoom } from '../lib/in-view'
 import { useLabels } from '../lib/labels'
 import { Button } from './button'
 
@@ -31,13 +32,15 @@ export function SaveBar({
 }: SaveBarProps): React.JSX.Element {
   const labels = useLabels()
   const id = React.useId()
+  const bar = React.useRef<HTMLDivElement>(null)
   const message = React.useRef<HTMLSpanElement>(null)
+  useRoom(bar, 'bottom')
   // It appears far from the setting that was changed.
   useAnnounceContent([message])
   // It leaves with the button that was pressed.
   const returnFocus = useReturnFocus()
   return (
-    <div className="ih-savebar" role="region" aria-labelledby={id} {...returnFocus}>
+    <div ref={bar} className="ih-savebar" role="region" aria-labelledby={id} {...returnFocus}>
       <span id={id} ref={message}>
         {children}
       </span>

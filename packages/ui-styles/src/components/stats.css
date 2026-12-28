@@ -1,4 +1,4 @@
-/* Stats: numbers side by side in one box. */
+/* Stats: numbers side by side in one box, or on one line in a box that is already there. */
 
 /* `clip`: its lines go past the box by 1px, and the focus would move the numbers to show them. */
 .ih-stats {
@@ -68,6 +68,66 @@
   border: 0;
   border-radius: 0;
 }
-.ih-box__body--flush > .ih-stats:not(:last-child) {
+.ih-box__body--flush > .ih-stats:not(:last-child, .ih-stats--plain) {
   border-bottom: 1px solid var(--ih-line);
+}
+
+/*
+ * `plain`: a name and its number, then a line, then the next ones. They go to the next line when there
+ * is no room left. The line before the first one of a row is out of the list, where nothing is drawn,
+ * but for the 4px that the ring of the focus takes.
+ */
+.ih-stats--plain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 25px;
+  overflow: visible;
+  clip-path: inset(-4px);
+}
+/* In the middle of a row whose links are taller, under a finger. */
+.ih-stats--plain > li {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  border: 0;
+  margin: 0;
+}
+.ih-stats--plain > li::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 8px);
+  left: -13px;
+  height: 16px;
+  border-left: 1px solid var(--ih-line);
+}
+.ih-stats--plain > li > * {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0;
+  border-radius: var(--ih-radius-inner);
+}
+@media (hover: hover) {
+  .ih-stats--plain > li > a:hover {
+    background: none;
+    text-decoration: underline;
+  }
+}
+.ih-stats--plain > li > a:focus-visible {
+  outline-offset: 2px;
+  border-radius: var(--ih-radius-inner);
+}
+.ih-stats__label {
+  min-width: 0;
+  color: var(--ih-muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.ih-stats__label + b {
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
 }

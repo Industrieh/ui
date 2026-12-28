@@ -7,6 +7,7 @@ import { describe, expect, onTestFinished, test, vi } from 'vitest'
 import { Launch, WindowBar } from '../src/desktop'
 import {
   Accordion,
+  ActionBar,
   Board,
   Button,
   Combobox,
@@ -18,6 +19,7 @@ import {
   Menu,
   Notice,
   SaveBar,
+  ScreenBar,
   Select,
   Tabs,
   Toast,
@@ -1019,8 +1021,37 @@ const work = (done: boolean) => {
   )
 }
 
+/** A task in two steps, whose bars have a way back from the second one only. */
+function Task() {
+  const [first, set] = React.useState(false)
+  const back = first ? {} : { onBack: () => set(true) }
+  return (
+    <>
+      <ScreenBar title="Move" {...back} onClose={no} />
+      <ActionBar {...back} backLabel="Sites" action={<Button>Next</Button>} />
+    </>
+  )
+}
+
+test.each([
+  { what: 'ActionBar', pressed: 'Sites', next: 'Next' },
+  { what: 'ScreenBar', pressed: 'Back', next: 'Close' },
+])('$what: its back button leaves, and what follows takes the focus', ({ pressed, next }) => {
+  show(<Task />)
+  act(() => button(pressed).focus())
+  fireEvent.click(button(pressed))
+  expect(screen.queryByRole('button', { name: pressed })).toBeNull()
+  expect(document.activeElement).toBe(button(next))
+})
+
 describe('what comes and goes in the page gives the focus back', () => {
   test.each([
+    {
+      what: 'ActionBar',
+      pressed: 'Archive',
+      before: <ActionBar action={<Button>Archive</Button>}>2 selected</ActionBar>,
+      after: null,
+    },
     {
       what: 'SaveBar',
       pressed: 'Save',

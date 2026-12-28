@@ -66,6 +66,9 @@ const page = (locale) =>
         h(ui.Combobox, { label: 'Branch', options: ['main'] }),
         h(ui.DateField, { label: 'End', defaultValue: '2026-12-27' }),
         h(ui.Button, { variant: 'primary' }, 'Create'),
+        h(ui.RadioGroup, { label: 'Machine', options: [{ value: 's', label: 'Small' }] }),
+        h(ui.List, null, h(ui.ListRow, { title: 'atlas-1', onSelect: () => {} })),
+        h(ui.Table, { label: 'Pages' }),
         h(ui.SideNav, {
           label: 'Settings',
           value: 'team',
@@ -92,6 +95,9 @@ const page = (locale) =>
           }),
         ),
       ),
+      h(ui.ScreenBar, { title: 'Move a site', onClose: () => {} }),
+      h(ui.StepNav, { label: 'Move a site', items: [{ label: 'Site', current: true }] }),
+      h(ui.ActionBar, { onBack: () => {}, action: h(ui.Button, null, 'Next') }, '1 of 2'),
       h(ui.Footer, { links: [{ label: 'Legal', href: '/legal' }] }, 'MIT license'),
     ),
   )
@@ -147,6 +153,7 @@ const checks = {
     const en = page('en-GB')
     const written = ['ih-btn--primary', 'Create', '12,480', 'Close shop']
     written.push('Search the docs', 'Ctrl K', 'Dark or light', 'ih-fold__button', 'MIT license')
+    written.push('ih-radio', 'ih-row__button', 'ih-table', 'ih-screenbar', 'ih-stepnav', '1 of 2')
     // From `/docs`: the words of the code have their colors, which come from a dependency.
     written.push('One at a time', 'Copy deploy.ts', 'ih-code__keyword', 'ih-code__string')
     written.push('On this page', 'href="#secrets"', 'ih-inline-code', 'ih-props')

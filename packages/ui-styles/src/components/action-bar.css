@@ -1,0 +1,64 @@
+/*
+ * ActionBar: the bottom of a screen that takes the whole window. Like a ScreenBar, it stays in sight,
+ * and what scrolls goes behind it.
+ */
+
+.ih-actionbar {
+  --ih-aside: max(0px, (100% - var(--ih-page-width)) / 2);
+
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  /* At the bottom of the window under a short page, when the app is a column as tall as the window. */
+  margin-top: auto;
+  /* Above the bar of the system, at the bottom of a phone. */
+  padding: 8px max(24px + var(--ih-aside), env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(24px + var(--ih-aside), env(safe-area-inset-left));
+  border-top: 1px solid var(--ih-line);
+}
+.ih-actionbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ih-above);
+  -webkit-backdrop-filter: var(--ih-blur-above);
+  backdrop-filter: var(--ih-blur-above);
+}
+/* It has no edge: its arrow lines up with the page. */
+.ih-actionbar > .ih-btn {
+  margin-left: -12px;
+}
+/* A few words take two lines before the action goes below. Without any, it only pushes the action. */
+.ih-actionbar__status {
+  flex: 1 1 88px;
+  min-width: 0;
+  color: var(--ih-muted);
+  font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.ih-actionbar__status:empty {
+  flex-basis: 0;
+}
+.ih-actionbar__action {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 100%;
+  margin-left: auto;
+}
+/* What gets the focus stops above it, and so does a Toast: `useRoom` measures it with React. */
+:where(.ih-root:has(.ih-actionbar)) {
+  --ih-room-bottom: calc(var(--ih-control-height) + 17px + env(safe-area-inset-bottom));
+}
+
+/* What opens from one of the two bars goes over the other one. */
+:is(.ih-screenbar, .ih-actionbar):has(.ih-drawer, .ih-toast) {
+  z-index: 15;
+}

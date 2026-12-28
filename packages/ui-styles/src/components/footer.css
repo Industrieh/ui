@@ -10,7 +10,8 @@
   gap: 4px 24px;
   /* At the bottom of the window under a short page, when the app is a column as tall as the window. */
   margin-top: auto;
-  padding: 20px calc(24px + var(--ih-aside));
+  padding: 20px max(24px + var(--ih-aside), env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom)) max(24px + var(--ih-aside), env(safe-area-inset-left));
   border-top: 1px solid var(--ih-line);
   color: var(--ih-muted);
   font-size: 14px;

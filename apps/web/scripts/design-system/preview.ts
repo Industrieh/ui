@@ -42,6 +42,7 @@ createRoot(document.getElementById('root')).render(
 
   const height = Math.min(1200, 160 * examples.length)
   // claude.ai reads the first line: the group of the card, and its height.
+  // Its frame then grows with what it shows: an example as tall as the window would never stop it.
   return `<!-- @dsCard group="${page.group}" height=${height} -->
 <!doctype html>
 <html lang="en">
@@ -53,6 +54,7 @@ body { margin: 0; background: var(--ih-ground) }
 .ds-example { padding: 24px }
 .ds-example + .ds-example { border-top: 1px solid var(--ih-line) }
 .ds-example > p { margin: 0 0 12px; color: var(--ih-muted); font-size: 14px; font-weight: 500 }
+.min-h-dvh { min-height: 0 }
 </style>
 </head>
 <body class="ih-root">

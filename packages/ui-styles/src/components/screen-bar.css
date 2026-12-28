@@ -1,0 +1,63 @@
+/*
+ * ScreenBar: the top of a screen that takes the whole window. It stays in sight, and what scrolls goes
+ * behind it: its background is the one of what is above the page.
+ */
+
+.ih-screenbar {
+  --ih-aside: max(0px, (100% - var(--ih-page-width)) / 2);
+
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  /* Under the notch, and next to it when the phone is on its side: its background, not its words. */
+  padding: env(safe-area-inset-top) max(24px + var(--ih-aside), env(safe-area-inset-right)) 0
+    max(24px + var(--ih-aside), env(safe-area-inset-left));
+  border-bottom: 1px solid var(--ih-line);
+}
+/* On its own: a blur on the bar would keep a Drawer opened from it inside the bar. */
+.ih-screenbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ih-above);
+  -webkit-backdrop-filter: var(--ih-blur-above);
+  backdrop-filter: var(--ih-blur-above);
+}
+/* An arrow and a cross are lighter than the edge of their button: closer to the side of the page. */
+.ih-screenbar__top {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 56px;
+}
+.ih-screenbar__top > .ih-btn:first-child {
+  margin-left: -10px;
+}
+.ih-screenbar__top > :is(.ih-btn, .ih-screenbar__aside):last-child {
+  margin-right: -10px;
+}
+/* One line: what is below stays at its place from one screen to the next. */
+.ih-screenbar__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ih-screenbar__aside {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+.ih-screenbar__more {
+  padding-bottom: 10px;
+}
+/* What gets the focus stops below it: `useRoom` measures it, this is the one without React. */
+:where(.ih-root:has(.ih-screenbar)) {
+  --ih-room-top: 57px;
+}

@@ -72,7 +72,7 @@
  * What touches the edges of a box: the ring of the focus is inside, and as round as the box, whose
  * corners would cut a square one.
  */
-.ih-row:has(.ih-row__name a:focus-visible),
+.ih-row:has(.ih-row__name :is(a, .ih-row__button):focus-visible),
 .ih-accordion > li > button:focus-visible,
 .ih-stats > li > a:focus-visible,
 .ih-box > [role="tabpanel"]:focus-visible {

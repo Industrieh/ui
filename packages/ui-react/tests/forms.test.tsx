@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import * as React from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
-import { Button, Combobox, DateField } from '../src/index'
+import { Button, Combobox, DateField, RadioGroup } from '../src/index'
 import { show } from './show'
 
 /*
@@ -31,7 +31,40 @@ function CheckedByTheApp() {
   )
 }
 
+/** What the form of the page would send. */
+const sent = () => Object.fromEntries(new FormData(document.querySelector('form')!))
+
 describe('a form', () => {
+  test('RadioGroup: sends its choice under its name, and nothing without one', () => {
+    const options = ['Small', 'Large'].map((label) => ({ value: label, label }))
+    show(
+      <form>
+        <RadioGroup label="Machine" name="machine" options={options} />
+        <RadioGroup label="Spare" options={options} defaultValue="Small" />
+      </form>,
+    )
+    expect(sent()).toEqual({})
+    fireEvent.click(screen.getAllByRole('radio', { name: 'Large' })[0]!)
+    expect(sent()).toEqual({ machine: 'Large' })
+    // The other group is on its own.
+    const on = screen.getAllByRole<HTMLInputElement>('radio').map((radio) => radio.checked)
+    expect(on).toEqual([false, true, true, false])
+  })
+
+  // React does it after each `action`: the browser puts back what was there at first.
+  test('RadioGroup: what shows is still what is sent once the form was emptied', () => {
+    const options = ['Small', 'Large'].map((label) => ({ value: label, label }))
+    show(
+      <form>
+        <RadioGroup label="Machine" name="machine" options={options} defaultValue="Small" />
+      </form>,
+    )
+    fireEvent.click(screen.getByRole('radio', { name: 'Large' }))
+    act(() => document.querySelector('form')!.reset())
+    expect(screen.getByRole<HTMLInputElement>('radio', { name: 'Large' }).checked).toBe(true)
+    expect(sent()).toEqual({ machine: 'Large' })
+  })
+
   test('is sent again after an error of the app, with a Combobox and a DateField', async () => {
     const user = userEvent.setup()
     const onSubmit = vi.fn()

@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { Launch } from '../src/desktop'
 import {
   Accordion,
+  ActionBar,
   AppBar,
   Avatar,
   Board,
@@ -29,6 +30,8 @@ import {
   ListRow,
   Page,
   Progress,
+  RadioGroup,
+  ScreenBar,
   Section,
   Segmented,
   Select,
@@ -36,6 +39,7 @@ import {
   SideNav,
   Slider,
   Stats,
+  StepNav,
   Stepper,
   Switch,
   Tabs,
@@ -126,6 +130,15 @@ const sent = (missing?: undefined) => {
       <Stepper label="Copies" value={missing} defaultValue={40} reset={missing} />
       <Progress label="Disk" total={100} parts={[{ value: 40, tone: 'ok' }]} limit={missing} />
       <AppBar name="shop" nav={missing} />
+      <ListRow title="Cart" href={missing} selected={missing} onSelect={missing} />
+      <RadioGroup
+        label="Machine"
+        options={[{ value: 'a', label: 'Small', detail: missing, disabled: missing }]}
+      />
+      <ScreenBar title="Move" onBack={missing} backHref={missing} onClose={missing}>
+        <StepNav label="Move" items={[{ label: 'Site', href: missing, onSelect: missing }]} />
+      </ScreenBar>
+      <ActionBar action="Next" onBack={missing} backHref={missing} />
     </>
   )
 }
@@ -154,6 +167,14 @@ const places = (content?: React.ReactNode) => (
       {content}
     </EmptyState>
     <Figure value={3} label="Errors" trend={content} />
+    <ScreenBar title="Move" aside={content}>
+      {content}
+    </ScreenBar>
+    <ActionBar action="Next">{content}</ActionBar>
+    <RadioGroup
+      label="Machine"
+      options={[{ value: 'a', label: 'Small', detail: content, aside: content }]}
+    />
     <Setting title="Sync" hint={content}>
       Text
     </Setting>

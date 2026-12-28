@@ -2,6 +2,36 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-28: What an app made for the phone was missing
+
+An app that is used on a phone first wrote ten things by hand on top of the beta 4. Five were corrections, five were components.
+
+**A `Drawer` is as wide as the phone, up to 600px.** At 400px at most, it left a band of the page beside it, too narrow to be of any use. Ruled out: 760px, where the other rules for a phone start. A phone on its side is from 667 to 930px wide, and has room for the page beside the panel.
+
+**The components know the edges of a phone**, with `env(safe-area-inset-…)`, wherever one of them touches an edge. It is 0 everywhere else, and in an app that does not ask for `viewport-fit=cover`: nothing moves there. A background goes up to the edge, and what it holds stays away from it. Ruled out: a prop, or a class for the app to add, that everybody would forget.
+
+**What gets the focus is never under a bar.** `SaveBar` had a rule for that since the first versions, but the one of the focus ring, which came later, weighed more: two buttons out of three were hidden under it once reached with Tab. A bar now says how much room it takes, in a variable of the page, and the only rule left reads it. The bar is measured, since a text can take two lines and an app puts what it wants in a `ScreenBar`. Ruled out: a number written in the style for each bar, wrong as soon as its content changes; it only stays as a first value, and for the classes used without React. A `Toast` reads the same variable: it hid the buttons of the bar.
+
+**`Stats` has a `variant`, `plain`**, for the numbers of one item. The name and the number are side by side, a line parts them from the next ones. The color goes to the number, as there is no icon to give it to, and an icon only shows if the app asks for one. Ruled out: another component, for the same list with the same data; the class of the app on `Stats`, which would have to undo most of its style.
+
+**`Table` is a component.** It replaces the decision that a table is only a class: a `<table>` cannot scroll by itself, so a wide one was cut anywhere but alone in a flush `Box`. The component adds the element that scrolls, and the keyboard reaches it when there is something out of sight, as in `CodeBlock`. The class stays, for an app without React. Ruled out: `display: block` on the table, whose columns no longer fill the width; the scroll on whatever holds an `ih-table`, which would cut what opens from the rest of its content.
+
+**A row does something with `onSelect`**, the name that the other components already use, and `selected` marks the current one. It is a real button, in the title, that covers the row: what is in `aside` stays out of it, so a `Stepper` or a button there still works on its own, which a button around the whole row would not allow. The current row is read as the current one, `aria-current`. Ruled out: `aria-pressed`, which says that a second press lets go of it, and a list of options, whose rows cannot hold a button.
+
+**`RadioGroup` is made of the radio buttons of the browser**, not of React Aria: nothing opens, and the arrow keys, the group and the form come with the tag. Nothing is chosen at first unless the app says so. `disabled` is the reason itself, a text: the guidelines ask for one next to what is off, and a boolean would let it be forgotten. A form that is emptied keeps the choice that shows, since React empties it after each `action`.
+
+**`ScreenBar` and `ActionBar` are two components**, not one screen that holds everything: a page for one item has the first without the second. The arrow is on the left and the cross on the right, where `Drawer` and `Dialog` have it. The title is on one line, so that nothing below moves from one screen to the next. The action is a `Button` that the app writes: it already knows how to be busy, off or dangerous. Ruled out: `AppBar` with a way back, whose logo, pages and search have no place on a screen for one task.
+
+**A `ScreenBar` scrolls away in a window less than 400px high**, a phone on its side or a page zoomed in at 400%. Between two bars, there would be no room left to read. The `ActionBar` stays: it is the shorter one, and what the reader looks for.
+
+**`StepNav` is not called `Steps`**, the name of the numbered instructions of a page to read, nor `Stepper`, the one that sets a number. The names share the width, and a short one leaves its room to a long one: five of them fit in 320px, in French too. Ruled out: the name of the current step alone on a phone, which hides what is left to do; a row that scrolls, which hides it too.
+
+**When a way back leaves, the focus goes to what follows it in the bar.** On the first step of a task, the button that was just pressed is gone.
+
+**Not here: what lays out a page**, a stack or two columns. An app does it with Tailwind, as before. Nor anything about one game or one trade.
+
+**The fields already had 16px under a finger**, so that Safari does not zoom in, and the beta 4 has it on npm. Nothing kept it: a test does now.
+
 ## 2026-12-28: Motion is a package of its own
 
 **An app chooses to move.** The user asked for an extension: `@industrieh/ui-motion` is one component to put in the app, and nothing in `ui-react` knows of it. Ruled out: a prop on each component, or motion in `ui-react` with a way to turn it off. Every app would load it.

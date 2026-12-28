@@ -1,4 +1,4 @@
-import { Box, Progress } from '@industrieh/ui-react'
+import { Box, Progress, Table } from '@industrieh/ui-react'
 
 // The bar stays gray while all is well. It only takes a color below a threshold.
 function toneOf(left: number) {
@@ -16,7 +16,7 @@ const DISKS = [
 export default function ProgressRowsExample() {
   return (
     <Box title="Disks" flush>
-      <table className="ih-table">
+      <Table label="Disks">
         <thead>
           <tr>
             <th scope="col">Disk</th>
@@ -43,7 +43,7 @@ export default function ProgressRowsExample() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </Table>
     </Box>
   )
 }

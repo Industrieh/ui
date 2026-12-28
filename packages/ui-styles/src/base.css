@@ -51,7 +51,22 @@
 :where(.ih-root) :focus-visible {
   outline: 2px solid var(--ih-ink);
   outline-offset: 2px;
-  scroll-margin: 8px;
+  /* Next to a bar that stays in sight, never under it: `useRoom` says how much room the bar takes. */
+  scroll-margin: calc(var(--ih-room-top, 0px) + 8px) 8px calc(var(--ih-room-bottom, 0px) + 8px);
+}
+/* What they hold is always in sight: no margin at all, the focus there would move the page. */
+.ih-screenbar,
+.ih-actionbar,
+.ih-savebar {
+  --ih-room-top: -8px;
+  --ih-room-bottom: -8px;
+}
+/* They hide nothing of what is above the page. */
+.ih-dialog,
+.ih-drawer,
+.ih-pop {
+  --ih-room-top: 0px;
+  --ih-room-bottom: 0px;
 }
 /* A link in a text has no box: its ring is round like the others, on each line when it wraps. */
 :where(.ih-root) :where(p) :where(a):focus-visible {
