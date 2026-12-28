@@ -3,7 +3,8 @@
   "tag": "beta",
   "initialVersions": {
     "@industrieh/ui-react": "0.0.0",
-    "@industrieh/ui-styles": "0.0.0"
+    "@industrieh/ui-styles": "0.0.0",
+    "@industrieh/ui-motion": "0.1.0-beta.0"
   },
   "changesets": [
     "a-page-to-read",
@@ -24,6 +25,7 @@
     "one-file-theme",
     "pages-of-docs",
     "room-for-words",
+    "smooth-motion",
     "solid-components",
     "steps-to-follow",
     "tier-identity-progress",

@@ -33,7 +33,7 @@
     },
     "packages/ui-motion": {
       "name": "@industrieh/ui-motion",
-      "version": "0.0.0",
+      "version": "0.1.0-beta.1",
       "dependencies": {
         "@industrieh/ui-styles": "workspace:^",
         "motion": "^15.0.3",
