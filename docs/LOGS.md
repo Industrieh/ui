@@ -8,7 +8,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | ----------------------- | ---------------------------------------- |
 | Guidelines              | Approved, in their clean, pastel version |
 | `ui-styles`, `ui-react` | `0.1.0-beta.4` on npm since 2026-12-28   |
-| `ui-motion`             | First version done, not on npm yet       |
+| `ui-motion`             | `0.1.0-beta.0` on npm since 2026-12-28   |
 | Publishing              | Without a token since `0.1.0-beta.4`     |
 | `main`                  | Protected: pull request and green CI     |
 | Site                    | Online, updated with each release        |
@@ -23,7 +23,8 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 ### To do
 
 - [ ] When leaving the beta (`bunx changeset pre exit`), take `@beta` off the READMEs. A test asks for it.
-- [ ] Publish the first version of `ui-motion` by hand, once the "Version packages" pull request is merged: a package that npm does not know cannot have a trusted publisher. `bun install`, `bun run build`, `npm login`, then `bun run release:publish`. The command at the top of `release.yml` comes later, less than two days before the next release that holds this package.
+- [ ] Make this repository the trusted publisher of `ui-motion` on npm, less than two days before the next release that holds it. The command is at the top of `release.yml`, and needs npm 11.15 or newer.
+- [ ] `scripts/publish.ts` stops before publishing in Git Bash on Windows, whose `tar` takes `C:` for a computer. It works from PowerShell. To correct, here and in starmap.
 - [ ] Try `ui-motion` in Safari and on a real phone, and tell whether the times are right once it was used for a few days: they are in its `styles.css` and in `src/times.ts`.
 - [ ] A release went through without it on 2026-12-28: delete the `NPM_TOKEN` secret of the `npm` environment, and revoke the token on npm.
 - [ ] Bring to starmap the correction of `scripts/publish.ts` made on 2026-12-24: when npm does not answer, nothing is published. With it, the one of 2026-12-26: a failed look while waiting for a package only means "not yet". In both, `distTag`, which keeps a beta away from `latest`, has no test. Two comments of its workflows, corrected here the same day, may be wrong there too.
@@ -40,6 +41,14 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
 
 ## 2026-12-28
+
+### Motion on the home page of the site
+
+- **Request:** the home page should mention motion.
+- **Done:** a part, "It moves, if you want it to", after the live components: what the package does, its install command, a link to its part of "Get started", and next to them the same sample as there, without its `Accordion`. Its switch stops and starts the motion of the whole site.
+- **Checked:** in Chrome, on the built site: the list sorted, a row removed and put back, the switch, the link, no error. Pictures in dark with bone at 1280px, in light with violet at 1280 and 390px. At 320, 390, 820 and 1024px, nothing is wider than the page. Format, lint, types and the 92 tests of `tests/`.
+- **Not checked:** Safari, Firefox, a real phone, a screen reader.
+- **Also:** `ui-motion` `0.1.0-beta.0` is on npm, published by the user from their computer, then the site updated. The three packages installed from npm in an empty project pass the smoke test on Node 24.
 
 ### The components move, for the apps that want it
 

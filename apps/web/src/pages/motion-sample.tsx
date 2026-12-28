@@ -32,8 +32,11 @@ const ORDERS: Record<string, (a: Project, b: Project) => number> = {
   Points: (a, b) => b.points - a.points,
 }
 
-/** Everything that `@industrieh/ui-motion` moves, in one box, to try with it and without. */
-export function MotionSample() {
+/**
+ * What `@industrieh/ui-motion` moves, to try with it and without. `short`: without what folds, for a
+ * page that only gives an idea of it.
+ */
+export function MotionSample({ short }: { short?: boolean }) {
   const [order, setOrder] = useState('Name')
   const [projects, setProjects] = useState<readonly Project[]>(PROJECTS)
   /** The project that the dialog asks about. It stays there while the dialog closes. */
@@ -60,6 +63,7 @@ export function MotionSample() {
       </Box>
       <Box
         flush
+        level={3}
         title="Projects"
         aside={
           <Segmented
@@ -90,14 +94,20 @@ export function MotionSample() {
           ))}
         </List>
       </Box>
-      <Box flush>
-        <Accordion
-          items={[
-            { id: 'open', title: 'What opens', content: 'A little fast, then it settles.' },
-            { id: 'close', title: 'What closes', content: 'Faster: it is no longer of interest.' },
-          ]}
-        />
-      </Box>
+      {!short && (
+        <Box flush>
+          <Accordion
+            items={[
+              { id: 'open', title: 'What opens', content: 'A little fast, then it settles.' },
+              {
+                id: 'close',
+                title: 'What closes',
+                content: 'Faster: it is no longer of interest.',
+              },
+            ]}
+          />
+        </Box>
+      )}
       <div className="flex flex-wrap gap-2">
         <Button onClick={() => setDrawerOpen(true)}>Open a panel</Button>
         <Menu
