@@ -6,6 +6,12 @@ import { hasContent } from './has-content'
 export const LevelContext: React.Context<number> = React.createContext(1)
 
 /**
+ * Set by a Page for what it holds. A document has one `<main>` and one `<h1>`: what is shown inside
+ * another page, in a demo, has neither.
+ */
+export const InPageContext: React.Context<boolean> = React.createContext(false)
+
+/**
  * The tag of a title, one level down: `h2` in a page, `h3` in a Box. `inside` is the level to hand
  * down, for a component that holds something under that title. Without a title, it is the one above.
  */

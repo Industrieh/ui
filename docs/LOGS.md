@@ -17,6 +17,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | Accessibility           | WCAG 2.2 AA, but no screen reader yet    |
 | Code                    | Reviewed on 2026-12-27, one way to write |
 | Themes                  | One file, its editor, and two to import  |
+| On a phone              | Edges and bars done, no real iPhone yet  |
 | Orbit                   | Mockups done, code not changed yet       |
 | Other apps              | Not started                              |
 
@@ -30,6 +31,8 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Bring to starmap the correction of `scripts/publish.ts` made on 2026-12-24: when npm does not answer, nothing is published. With it, the one of 2026-12-26: a failed look while waiting for a package only means "not yet". In both, `distTag`, which keeps a beta away from `latest`, has no test. Two comments of its workflows, corrected here the same day, may be wrong there too.
 - [ ] Node 20, the oldest one promised, gets no more fixes since April 2026: decide whether the packages still promise it when they leave the beta. It changes the ruleset of `main`, and concerns starmap.
 - [ ] Before leaving the beta, rename `ih-setting`, the line of a `Switch`, or `ih-set`, the component `Setting`: the two names mislead.
+- [ ] On a real iPhone: the notch and the home bar around each bar, the `Drawer` and the `Toast`, upright and on its side, and that Safari does not zoom in on a field. The site asks for the whole screen, `viewport-fit=cover`, so its pages and its examples will do.
+- [ ] The app that asked for the phone drops what it wrote by hand once the next beta is on npm. For the size of the text in its fields, the beta 4 is enough.
 - [ ] Decide what a `DateField` left with a part erased gives: the last whole date, as React Aria does now, or `null`, as a date field of the browser.
 - [ ] The corrections of 2026-12-26 are on npm since `0.1.0-beta.4`: starmap puts a `Combobox` back on its home page, and drops its copies: every component it asked for is here, with a search for its docs, `CommandPalette`, that it does not have yet. Its `index.html` then reads `ih-theme`, like this site: until then, dark or light is chosen on each of the two.
 - [ ] Move Orbit to `@industrieh/ui-react`.
@@ -41,6 +44,30 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
 
 ## 2026-12-28
+
+### What an app made for the phone was missing
+
+- **Request:** ten things that an app used on a phone first wrote by hand on top of the beta 4. Five corrections: a `Drawer` as wide as the phone, the notch and the home bar, 16px in the fields, `Stats` without a frame, a table that scrolls anywhere. Five additions: a row that does something, a choice in a list, the bar at the top of a screen, the one at the bottom, the steps of a task. The names were suggestions. Out of scope: what lays out a page, and what belongs to one game.
+- **Done:**
+  - `RadioGroup`, `ScreenBar`, `ActionBar`, `StepNav` and `Table`, each with its page or its part of one, its examples and its tests. `ListRow` takes `onSelect` and `selected`, `Stats` takes `variant="plain"`;
+  - the `Drawer`, 100% wide up to 600px, and the safe areas of the phone in every component that touches an edge. The site and the READMEs say how an app asks for them;
+  - the phone of the site opens a ticket by its row instead of a button "Open";
+  - "On a phone", a new part of the guidelines, the new habits in [conventions.md](conventions.md), the choices in [the decisions](decisions.md#2026-12-28-what-an-app-made-for-the-phone-was-missing), a changeset, `minor`, and the new components in the smoke test of the packages.
+- **Already there:** the 16px of the fields under a finger, since the beta 4. Nothing kept them, a test does now.
+- **Corrected on the way:**
+  - reached with Tab, a button went under the `SaveBar`: 27 out of 40 at 390px, 24 at 1280px, now none. A rule for the focus ring, written later, weighed more than the one of the bar;
+  - a `Toast` covered the buttons of the `SaveBar`;
+  - in a `ListRow` with an `href`, a press next to the button on the right opened the link;
+  - the focus was lost when the way back of a bar, or a whole `ActionBar`, left the page;
+  - on claude.ai, the frame of a preview grows with what it holds: an example as tall as the window would have made it grow up to its limit. Seen before it was sent.
+- **Checked:**
+  - `bun run check`. Twelve of the corrections were taken away, one at a time: each one fails a test. The packed packages, installed with npm in an empty project on Node 24, and rendered there without a browser;
+  - in Edge: the new examples at 320, 390 and 1280px, in both themes, bone and violet, then in the two themes to import, with more contrast, and in the colors of the system. No error, nothing wider than its page. Their pages on the site, on a computer and in the "Phone" view;
+  - with the keyboard: the rows, the arrows of `RadioGroup`, the table that scrolls, a whole task from a step to the next and back, Tab and Shift+Tab through forty buttons between the bars;
+  - the notch and the home bar, simulated by Edge, upright and on the side, on each component that touches an edge;
+  - the 97 examples of before, at 390 and 1280px, compared with the ones of the last commit: the same pictures, but for one `Toast` whose difference cannot be seen;
+  - claude.ai: 103 files sent, with the five new components, the guidelines and every page that changed. The previews of twelve components were looked at before, in both themes, in a frame that grows like the one there.
+- **Not checked:** a real iPhone and the iOS simulator, so neither the real notch nor the zoom of Safari on a field. Safari and Firefox. A screen reader. The previews on claude.ai itself, after they were sent.
 
 ### Motion on the home page of the site
 

@@ -16,6 +16,7 @@ import {
 } from '../src/docs'
 import {
   Accordion,
+  ActionBar,
   AppBar,
   Board,
   Box,
@@ -31,11 +32,14 @@ import {
   ListRow,
   Notice,
   Page,
+  RadioGroup,
   SaveBar,
+  ScreenBar,
   Section,
   Setting,
   Stats,
   Switch,
+  Table,
   Tabs,
   Toast,
 } from '../src/index'
@@ -58,6 +62,7 @@ const PLACES: Record<string, (it: React.ReactNode) => React.ReactNode> = {
       items={[{ id: 'a', title: it, detail: it, aside: it, content: it }]}
     />
   ),
+  ActionBar: (it) => <ActionBar action={it}>{it}</ActionBar>,
   AppBar: (it) => <AppBar name="shop">{it}</AppBar>,
   'AppBar compact': (it) => (
     <AppBar name="shop" compact>
@@ -116,10 +121,18 @@ const PLACES: Record<string, (it: React.ReactNode) => React.ReactNode> = {
     <PropsTable label="Props" rows={[{ name: 'a', type: it, default: 'b', description: it }]} />
   ),
   Prose: (it) => <Prose aside={it}>{it}</Prose>,
+  RadioGroup: (it) => (
+    <RadioGroup label="Radios" options={[{ value: 'a', label: 'A', detail: it, aside: it }]} />
+  ),
   SaveBar: (it) => (
     <SaveBar onDiscard={no} onSave={no}>
       {it}
     </SaveBar>
+  ),
+  ScreenBar: (it) => (
+    <ScreenBar title="Screen" aside={it}>
+      {it}
+    </ScreenBar>
   ),
   Section: (it) => <Section title={it}>{it}</Section>,
   Setting: (it) => (
@@ -128,6 +141,9 @@ const PLACES: Record<string, (it: React.ReactNode) => React.ReactNode> = {
     </Setting>
   ),
   Stats: (it) => <Stats label="Stats" items={[{ label: 'A', value: it }]} />,
+  'Stats plain': (it) => (
+    <Stats label="Stats" variant="plain" items={[{ label: 'A', value: it }]} />
+  ),
   Steps: (it) => (
     <Steps>
       <Step title={it}>{it}</Step>
@@ -135,6 +151,15 @@ const PLACES: Record<string, (it: React.ReactNode) => React.ReactNode> = {
   ),
   Switch: (it) => <Switch>{it}</Switch>,
   TableOfContents: (it) => <TableOfContents items={[{ id: 'a', title: it }]} />,
+  Table: (it) => (
+    <Table label="Table">
+      <tbody>
+        <tr>
+          <td>{it}</td>
+        </tr>
+      </tbody>
+    </Table>
+  ),
   Tabs: (it) => <Tabs label="Tabs" items={[{ id: 'a', label: 'A', content: it }]} />,
   Toast: (it) => <Toast onClose={no}>{it}</Toast>,
   WindowBar: (it) => (
@@ -327,13 +352,15 @@ test('CommandPalette: an item without a group is set apart from the group above 
 test.each([
   ['a page', undefined],
   ['a wide page', true],
-])('AppBar and Footer: as wide as %s between them', (_, wide) => {
+])('The bars around it: as wide as %s between them', (_, wide) => {
   const { container } = show(
     <>
       <AppBar name="shop" />
+      <ScreenBar title="Board" />
       <Page title="Board" wide={wide}>
         Tickets
       </Page>
+      <ActionBar action="Next" />
       <Footer>MIT</Footer>
     </>,
   )
@@ -341,7 +368,7 @@ test.each([
     valueOn(container.querySelector(selector)!, property)
   // Without one of its own, a bar takes the width of any page.
   const ofPage = given('.ih-page', 'max-width')
-  for (const bar of ['.ih-appbar', '.ih-footer']) {
+  for (const bar of ['.ih-appbar', '.ih-screenbar', '.ih-actionbar', '.ih-footer']) {
     expect(given(bar, '--ih-aside')).toContain('var(--ih-page-width)')
     expect(given(bar, '--ih-page-width') ?? 'var(--ih-page-width)').toBe(ofPage!)
   }

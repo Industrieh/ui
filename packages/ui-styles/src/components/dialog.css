@@ -5,7 +5,8 @@
 
 .ih-dialog {
   width: min(480px, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px);
+  /* In the middle of the screen: as far from the notch as from the home bar. */
+  max-height: calc(100dvh - 2 * max(12px, env(safe-area-inset-top), env(safe-area-inset-bottom)));
   padding: 0;
   background: var(--ih-dialog);
 }

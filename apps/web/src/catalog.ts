@@ -85,6 +85,12 @@ const FAMILIES = [
         files: ['date-field'],
       },
       {
+        id: 'radio-group',
+        name: 'RadioGroup',
+        use: 'One choice in a list, where each one needs more than a word.',
+        files: ['radio-group'],
+      },
+      {
         id: 'checkbox-switch',
         name: 'Checkbox and Switch',
         use: 'Checkbox to select, Switch for a setting that applies right away.',
@@ -153,7 +159,7 @@ const FAMILIES = [
         id: 'box-list',
         name: 'Box and List',
         use: 'A thin line, a header, some content. Never a box inside a box.',
-        files: ['box', 'list', 'section', 'health-bars'],
+        files: ['box', 'list', 'table', 'section', 'health-bars'],
       },
       {
         id: 'stats-progress',
@@ -197,6 +203,26 @@ const FAMILIES = [
         use: 'The body of a screen: its width, its title, its main action.',
         files: ['page'],
         edges: true,
+      },
+      {
+        id: 'screen-bar',
+        name: 'ScreenBar',
+        use: 'The top of a screen that takes the whole window: the way out, its title.',
+        files: ['screen-bar'],
+        edges: true,
+      },
+      {
+        id: 'action-bar',
+        name: 'ActionBar',
+        use: 'The bottom of a screen that takes the whole window: what is done, what to do next.',
+        files: ['action-bar'],
+        edges: true,
+      },
+      {
+        id: 'step-nav',
+        name: 'StepNav',
+        use: 'The steps of a task: the ones that are done, the current one, what is left.',
+        files: ['step-nav'],
       },
       {
         id: 'side-nav',

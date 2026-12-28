@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { Launch, WindowBar } from '../src/desktop'
 import {
+  ActionBar,
   AppBar,
   Board,
   Box,
@@ -25,11 +26,14 @@ import {
   Notice,
   Page,
   Progress,
+  RadioGroup,
   SaveBar,
+  ScreenBar,
   Section,
   Select,
   SideNav,
   Slider,
+  StepNav,
   Stepper,
   Switch,
   Tabs,
@@ -150,6 +154,18 @@ function WithToast() {
   )
 }
 
+/** The two bars of a screen, with their way back. */
+const bars = (backLabel?: string) => (
+  <>
+    <ScreenBar title="Move" onBack={() => {}} backLabel={backLabel} onClose={() => {}} />
+    <ActionBar onBack={() => {}} backLabel={backLabel} action="" />
+  </>
+)
+const picked = (words?: string) => <ActionBar action={<Button>Archive</Button>}>{words}</ActionBar>
+/** The names of all the buttons. */
+const buttonNames = () =>
+  screen.getAllByRole('button').map((each) => each.getAttribute('aria-label') ?? each.textContent)
+
 describe('titles', () => {
   test('follow each other without a gap: page, box, section', () => {
     show(
@@ -185,6 +201,18 @@ describe('titles', () => {
     expect(screen.getAllByRole('main')).toHaveLength(1)
     expect(screen.getAllByRole('heading', { level: 1 }).map((h) => h.textContent)).toEqual(['Docs'])
     expect(screen.getByRole('heading', { name: 'Inside', level: 3 })).toBeTruthy()
+  })
+
+  test('a ScreenBar has the title of its screen, whole, and leaves it to a Page around it', () => {
+    const title = 'Move the shop to a machine that is closer to its readers'
+    const { rerender } = show(<ScreenBar title={title} />)
+    expect(screen.getByRole('heading', { name: title, level: 1 })).toBeTruthy()
+    rerender(
+      <Page title="Docs">
+        <ScreenBar title={title} />
+      </Page>,
+    )
+    expect(screen.getByRole('heading', { name: title, level: 2 })).toBeTruthy()
   })
 })
 
@@ -303,6 +331,99 @@ describe('names', () => {
     expect(link.getAttribute('aria-current')).toBe('page')
     fireEvent.click(within(list).getByRole('button', { name: 'Keys' }))
     expect(onSelect).toHaveBeenCalledWith('keys')
+  })
+
+  test('ListRow: with onSelect, a button named by its title, and what is on the right on its own', () => {
+    const [onOpen, onAdd] = [vi.fn(), vi.fn()]
+    const row = (selected: boolean) => (
+      <List>
+        <ListRow
+          tone="ok"
+          title="atlas-1"
+          detail="Paris"
+          selected={selected}
+          onSelect={onOpen}
+          aside={<Stepper label="Copies" defaultValue={1} onChange={onAdd} />}
+        />
+      </List>
+    )
+    const { rerender } = show(row(false))
+    expect(button('atlas-1').closest('[aria-current]')).toBeNull()
+    rerender(row(true))
+    expect(button('atlas-1').getAttribute('aria-current')).toBe('true')
+    // Once: the row around it says nothing.
+    expect(document.querySelectorAll('[aria-current]')).toHaveLength(1)
+    fireEvent.click(button('More, Copies'))
+    expect(onAdd).toHaveBeenCalledWith(2)
+    expect(onOpen).not.toHaveBeenCalled()
+    fireEvent.click(button('atlas-1'))
+    expect(onOpen).toHaveBeenCalledTimes(1)
+  })
+
+  test('ListRow: the current one says so, on its link or on the row when nothing opens it', () => {
+    show(
+      <List>
+        <ListRow title="atlas-1" href="/atlas-1" selected />
+        <ListRow title="atlas-2" selected />
+        <ListRow title="atlas-3" />
+      </List>,
+    )
+    const current = [...document.querySelectorAll('[aria-current=true]')]
+    expect(current.map((element) => element.localName)).toEqual(['a', 'li'])
+  })
+
+  test('RadioGroup: a choice says its name, then the rest of its row', () => {
+    show(
+      <RadioGroup
+        label="Machine"
+        options={[
+          { value: 'small', label: 'Small', detail: 'For a blog', aside: '2 cores' },
+          { value: 'huge', label: 'Huge', aside: '32 cores', disabled: 'Not in Paris yet' },
+          { value: 'bare', label: 'Bare' },
+        ]}
+      />,
+    )
+    const group = within(screen.getByRole('radiogroup', { name: 'Machine' }))
+    const radio = (name: string) => group.getByRole<HTMLInputElement>('radio', { name })
+    const described = (name: string) =>
+      (radio(name).getAttribute('aria-describedby') ?? '')
+        .split(' ')
+        .map((id) => document.getElementById(id)?.textContent)
+    expect(described('Small')).toEqual(['For a blog', '2 cores'])
+    expect(described('Huge')).toEqual(['Not in Paris yet', '32 cores'])
+    expect(radio('Bare').hasAttribute('aria-describedby')).toBe(false)
+    expect([radio('Small').disabled, radio('Huge').disabled]).toEqual([false, true])
+  })
+
+  test('StepNav: says which steps are done, and which one is the current one', () => {
+    show(
+      <StepNav
+        label="Create a project"
+        items={[
+          { label: 'Name', done: true, href: '#name' },
+          { label: 'Machine', current: true, onSelect: () => {} },
+          { label: 'Region' },
+        ]}
+      />,
+    )
+    const steps = within(screen.getByRole('navigation', { name: 'Create a project' }))
+    expect(steps.getAllByRole('listitem').map((step) => step.textContent)).toEqual([
+      'Name, done',
+      'Machine',
+      'Region',
+    ])
+    expect(steps.getByRole('link').textContent).toBe('Name, done')
+    expect(steps.getByRole('button').getAttribute('aria-current')).toBe('step')
+    expect(document.querySelectorAll('[aria-current]')).toHaveLength(1)
+  })
+
+  test('ScreenBar and ActionBar: their buttons have a name, in the language of the app', () => {
+    const { unmount } = show(bars('To the sites'))
+    expect(buttonNames()).toEqual(['To the sites', 'Close', 'To the sites'])
+    unmount()
+    show(bars(), 'fr-FR')
+    expect(buttonNames()).toEqual(['Retour', 'Fermer', 'Retour'])
+    expect(screen.getByRole('region', { name: 'Actions' })).toBeTruthy()
   })
 
   test('Progress: next to its number, the bar says nothing', () => {
@@ -429,6 +550,31 @@ describe('keyboard', () => {
       />,
     )
     expect(screen.getAllByRole('button')).toHaveLength(1)
+  })
+
+  test('RadioGroup: Tab goes to the current choice, and the arrows go past the one that is off', async () => {
+    const user = userEvent.setup()
+    const onChange = vi.fn()
+    show(
+      <RadioGroup
+        label="Machine"
+        defaultValue="Large"
+        onChange={onChange}
+        options={[
+          { value: 'Small', label: 'Small' },
+          { value: 'Large', label: 'Large' },
+          { value: 'Huge', label: 'Huge', disabled: 'Not in Paris yet' },
+        ]}
+      />,
+    )
+    await user.tab()
+    expect(document.activeElement).toBe(screen.getByRole('radio', { name: 'Large' }))
+    await user.keyboard('{ArrowDown}')
+    expect(document.activeElement).toBe(screen.getByRole('radio', { name: 'Small' }))
+    await user.keyboard('{ArrowUp}')
+    expect(onChange.mock.calls).toEqual([['Small'], ['Large']])
+    await user.tab()
+    expect(document.activeElement).toBe(document.body)
   })
 
   test('Stepper: every button says what it changes', () => {
@@ -841,6 +987,14 @@ describe('what changes is said', () => {
     await waitFor(() => expect(said()).toContain('One change'))
     const place = document.querySelector('body > [aria-live=polite]')!
     expect(place.closest('[inert], [aria-hidden=true]')).toBeNull()
+  })
+
+  test('ActionBar: what it says is read when it changes, even when it said nothing at first', () => {
+    const { rerender } = show(picked())
+    const place = screen.getByRole('status')
+    rerender(picked('2 of 5 selected'))
+    expect(screen.getByRole('status')).toBe(place)
+    expect(place.textContent).toBe('2 of 5 selected')
   })
 
   test('Notice: the message is read without its button', () => {

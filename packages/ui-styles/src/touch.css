@@ -39,7 +39,7 @@
   .ih-check {
     min-width: 44px;
   }
-  :is(.ih-check, .ih-setting) {
+  :is(.ih-check, .ih-setting, .ih-stats--plain > li > a) {
     min-height: 44px;
   }
   .ih-slider input {

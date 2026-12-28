@@ -258,8 +258,8 @@ test('what is on the right of a name takes half of the row at most, or goes belo
   expect(columns).toContain('minmax(0, 1fr) fit-content(50%) 16px')
   expect(columns.filter((value) => /auto|(min|max)-content/.test(value))).toEqual([])
 
-  const rows = ['.ih-box__head', '.ih-notice', '.ih-page__head', '.ih-savebar', '.ih-set']
-  for (const row of [...rows, '.ih-toast'])
+  const rows = ['.ih-actionbar', '.ih-box__head', '.ih-notice', '.ih-page__head', '.ih-savebar']
+  for (const row of [...rows, '.ih-set', '.ih-toast'])
     expect(valueOf(rules[placeOf(row)]!, 'flex-wrap')).toBe('wrap')
 })
 
@@ -281,4 +281,95 @@ test('on a phone, the controls are taller', () => {
   const touch = rules.filter((rule) => under(rule, 'pointer: coarse'))
   const root = touch.find((rule) => rule.selector === '.ih-root')
   expect(root && valueOf(root, '--ih-control-height')).toBe('var(--ih-control-height-touch)')
+})
+
+// Safari zooms in on a smaller one as soon as it gets the focus, and stays there.
+test('under a finger, what is typed is 16px in every field', () => {
+  const touch = rules.filter((rule) => under(rule, 'pointer: coarse'))
+  const large = touch.filter((rule) => valueOf(rule, 'font-size') === '16px')
+  expect(large.map(({ selector }) => selector)).toEqual([
+    '.ih-input :is(input, select), :is(.ih-input--button, .ih-input--combo)',
+  ])
+  // No other rule gives its size to a field, unless it is as large.
+  const sized = rules.filter(
+    (rule) =>
+      !large.includes(rule) && classesOf(rule)[0] === '.ih-input' && valueOf(rule, 'font-size'),
+  )
+  expect(sized.map((rule) => pixelsIn(valueOf(rule, 'font-size')))).toEqual([])
+})
+
+/** What goes up to the edges of the window, and the sides that it touches. */
+const EDGES = {
+  '.ih-page': ['right', 'bottom', 'left'],
+  '.ih-page--wide': ['bottom'],
+  '.ih-appbar': ['top'],
+  '.ih-appbar__top': ['right', 'left'],
+  '.ih-screenbar': ['top', 'right', 'left'],
+  '.ih-actionbar': ['right', 'bottom', 'left'],
+  '.ih-footer': ['right', 'bottom', 'left'],
+}
+/** The four sides of a `padding`, or of the part of it that a rule sets. */
+const sidesOf = (name: string, value: string): [side: string, value: string][] => {
+  // Between the parts, not inside a `calc()`.
+  const parts = value.match(/(?:[^\s(]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+/g)!
+  const [a, b = a, c = a, d = b] = parts as [string, ...string[]]
+  const inline = name === 'padding-inline'
+  if (name === 'padding')
+    return Object.entries({ top: a, right: b, bottom: c, left: d }) as [string, string][]
+  if (inline) return Object.entries({ left: a, right: b }) as [string, string][]
+  return [[name.replace('padding-', ''), value]]
+}
+
+// The notch, the round corners and the home bar of a phone, once the app draws under them.
+test('what goes up to the edges of a phone keeps what it holds away from them', () => {
+  for (const [name, sides] of Object.entries(EDGES)) {
+    const last = new RegExp(`\\${name}(?![\\w-])[^ ]*$`)
+    const paddings = rules
+      .filter(({ selector }) => selector.split(/,\s*(?![^(]*\))/).some((it) => last.test(it)))
+      .flatMap((rule) => rule.declarations)
+      .filter(([property]) => /^padding(-(inline|top|right|bottom|left))?$/.test(property))
+      .flatMap(([property, value]) => sidesOf(property, value))
+      .filter(([side]) => sides.includes(side))
+    // Each side is there, and no rule for a phone forgets it.
+    expect([name, ...new Set(paddings.map(([side]) => side))].toSorted()).toEqual(
+      [name, ...sides].toSorted(),
+    )
+    for (const [side, value] of paddings) expect(value).toContain(`env(safe-area-inset-${side})`)
+  }
+  const above = { '.ih-savebar': 'bottom', '.ih-toast': 'bottom', '.ih-skip': 'top' }
+  for (const [name, side] of Object.entries(above))
+    expect(valueOf(rules[placeOf(name)]!, side)).toContain(`env(safe-area-inset-${side})`)
+})
+
+test('on a phone, a Drawer takes the whole width, unless it is a part of the page', () => {
+  const phone = rules.filter((rule) => under(rule, 'max-width: 600px'))
+  expect(phone.map(({ selector }) => selector)).toEqual(['.ih-drawer:not(.ih-drawer--inline)'])
+  expect(phone[0]!.declarations).toEqual([
+    ['width', '100%'],
+    ['border-left', '0'],
+  ])
+})
+
+// A rule of a component weighed less than the one of the focus: under a SaveBar, two buttons out of
+// three were hidden once reached with Tab.
+test('what gets the focus stops next to a bar that stays in sight, and so does a Toast', () => {
+  const margins = rules.filter((rule) =>
+    ['scroll-margin', 'scroll-margin-bottom'].some((name) => valueOf(rule, name)),
+  )
+  expect(margins.map(({ selector }) => selector)).toEqual([':where(.ih-root) :focus-visible'])
+  const [margin] = margins.map((rule) => valueOf(rule, 'scroll-margin'))
+  const toast = valueOf(rules[placeOf('.ih-toast')]!, 'bottom')
+  for (const value of [margin, toast]) expect(value).toContain('var(--ih-room-bottom, 0px)')
+  expect(margin).toContain('var(--ih-room-top, 0px)')
+
+  // Without React, each bar gives its room itself.
+  const bars = rules.filter((rule) => valueOf(rule, 'position') === 'sticky').flatMap(classesOf)
+  const rooms = rules.filter(({ selector }) => selector.startsWith(':where(.ih-root:has('))
+  for (const bar of bars.filter((name) => name !== '.ih-toc')) {
+    const room = rooms.find(({ selector }) => selector.includes(bar))
+    expect([bar, room?.declarations[0]?.[0]]).toEqual([
+      bar,
+      `--ih-room-${bar === '.ih-screenbar' ? 'top' : 'bottom'}`,
+    ])
+  }
 })

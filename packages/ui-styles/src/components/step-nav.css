@@ -1,0 +1,89 @@
+/*
+ * StepNav: the steps of a task, side by side. The names share the width: a short one leaves its room to
+ * a long one, and five of them fit on the narrowest phone.
+ */
+
+.ih-stepnav > ol {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  /* Not `none`: Safari would no longer say that it is a list. */
+  list-style: "";
+  counter-reset: ih-stepnav;
+}
+.ih-stepnav > ol > li {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  counter-increment: ih-stepnav;
+}
+.ih-stepnav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 4px 3px;
+  border: 0;
+  border-radius: var(--ih-radius-inner);
+  background: none;
+  color: var(--ih-muted);
+  font-size: 14px;
+  line-height: 18px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition: color var(--ih-fast);
+}
+@media (hover: hover) {
+  .ih-stepnav__item:is(a, button):hover {
+    color: var(--ih-ink);
+  }
+}
+.ih-stepnav__item:focus-visible {
+  outline-offset: -2px;
+}
+.ih-stepnav__item[aria-current] {
+  color: var(--ih-ink);
+  font-weight: 600;
+}
+.ih-stepnav__name {
+  max-width: 100%;
+}
+
+.ih-stepnav__mark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--ih-control);
+  border-radius: var(--ih-radius-round);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.ih-stepnav__mark:empty::before {
+  content: counter(ih-stepnav);
+}
+/* On the mark, not on its icon: a high contrast theme of Windows would leave the icon as it is. */
+.ih-stepnav__mark:has(> .ih-icon) {
+  color: var(--ih-ok);
+}
+.ih-stepnav__item[aria-current] > .ih-stepnav__mark {
+  border: 2px solid var(--ih-action);
+}
+/* From a mark to the next one, whatever the width of their names: each step draws its two halves. */
+.ih-stepnav > ol > li:not(:first-child)::before,
+.ih-stepnav > ol > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  height: 1px;
+  background: var(--ih-line);
+}
+.ih-stepnav > ol > li:not(:first-child)::before {
+  right: calc(50% + 16px);
+  left: 0;
+}
+.ih-stepnav > ol > li:not(:last-child)::after {
+  right: 0;
+  left: calc(50% + 16px);
+}

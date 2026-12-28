@@ -5,9 +5,9 @@ import { cx } from '../lib/cx'
 import { hasContent } from '../lib/has-content'
 import { toneIcon, type Tone, useToneLabel } from '../lib/tone'
 import { Icon } from './icon'
-import { Link } from './link'
+import { LinkOrButton } from './link-or-button'
 
-export interface ListRowProps extends Omit<React.ComponentProps<'li'>, 'title'> {
+export interface ListRowProps extends Omit<React.ComponentProps<'li'>, 'title' | 'onSelect'> {
   /** The state of the item: colors its icon. */
   tone?: Tone
   /** Replaces the icon of the tone. */
@@ -21,11 +21,18 @@ export interface ListRowProps extends Omit<React.ComponentProps<'li'>, 'title'> 
   title: React.ReactNode
   /** Makes the title a link: the whole row can then be pressed. */
   href?: string
+  /**
+   * The row was pressed, to open its details or to pick it. Without `href`, it makes the title a
+   * button, and the whole row can be pressed too.
+   */
+  onSelect?: () => void
+  /** The row whose details are shown, or the one that was picked. The app holds it. */
+  selected?: boolean
   /** After the title: one or two `Tag`. */
   tags?: React.ReactNode
   /** A second line, in gray. */
   detail?: React.ReactNode
-  /** On the right: a date, a value, a button. */
+  /** On the right: a date, a value, a button or a Stepper, which can still be pressed on its own. */
   aside?: React.ReactNode
 }
 
@@ -36,6 +43,8 @@ export function ListRow({
   iconLabel,
   title,
   href,
+  onSelect,
+  selected,
   tags,
   detail,
   aside,
@@ -44,13 +53,17 @@ export function ListRow({
 }: ListRowProps): React.JSX.Element {
   const toneLabel = useToneLabel()
   const mark = icon ?? (tone && toneIcon[tone])
+  const current = selected ? 'true' : undefined
   return (
     <li
+      // Unless its title can be pressed: a screen reader says it there, with the focus.
+      aria-current={href || onSelect ? undefined : current}
       {...rest}
       className={cx(
         'ih-row',
         !hasContent(detail) && 'ih-row--compact',
         !mark && 'ih-row--plain',
+        selected && 'ih-row--on',
         className,
       )}
     >
@@ -61,13 +74,36 @@ export function ListRow({
       )}
       <div>
         <div className="ih-row__title">
-          <span className="ih-row__name">{href ? <Link href={href}>{title}</Link> : title}</span>
+          <span className="ih-row__name">
+            <Name href={href} onSelect={onSelect} current={current}>
+              {title}
+            </Name>
+          </span>
           {tags}
         </div>
         {hasContent(detail) && <div className="ih-row__detail">{detail}</div>}
       </div>
       {hasContent(aside) && <span className="ih-row__aside">{aside}</span>}
     </li>
+  )
+}
+
+interface NameProps extends Pick<ListRowProps, 'href' | 'onSelect' | 'children'> {
+  current: 'true' | undefined
+}
+
+/** The title of a row: what is pressed, when something is. Its style covers the whole row with it. */
+function Name({ href, onSelect, current, children }: NameProps) {
+  if (!href && !onSelect) return children
+  return (
+    <LinkOrButton
+      href={href || undefined}
+      className={href ? undefined : 'ih-row__button'}
+      current={current}
+      onSelect={() => onSelect?.()}
+    >
+      {children}
+    </LinkOrButton>
   )
 }
 

@@ -18,6 +18,7 @@ import {
   TableOfContents,
 } from '../src/docs'
 import {
+  ActionBar,
   AppBar,
   Board,
   Box,
@@ -30,9 +31,12 @@ import {
   Identity,
   Menu,
   Progress,
+  SaveBar,
+  ScreenBar,
   Select,
   SideNav,
   Slider,
+  Table,
   Tier,
   Timeline,
   Tooltip,
@@ -575,24 +579,39 @@ test('CodeBlock: its button says which code, whatever is above it', () => {
   expect(nameWith({}, 'fr-FR')).toBe('Copier le code')
 })
 
-test('CodeBlock: the keyboard reaches the code when a line is longer than it, and only then', () => {
-  let look: (() => void) | undefined
+/** Stands for the browser, which says when the size of an element changes. */
+function watchSizes() {
+  const looks = new Set<() => void>()
   const watched = new Set<Element>()
   vi.stubGlobal(
     'ResizeObserver',
     class {
+      mine = new Set<Element>()
+      tell: () => void
       constructor(tell: () => void) {
-        look = tell
+        this.tell = tell
       }
-      observe = (element: Element) => watched.add(element)
-      disconnect = () => watched.clear()
+      observe = (element: Element) => {
+        looks.add(this.tell)
+        this.mine.add(element)
+        watched.add(element)
+      }
+      disconnect = () => {
+        looks.delete(this.tell)
+        for (const element of this.mine) watched.delete(element)
+      }
     },
   )
+  return { watched, look: () => act(() => [...looks].map((tell) => tell())) }
+}
+
+test('CodeBlock: the keyboard reaches the code when a line is longer than it, and only then', () => {
+  const { watched, look } = watchSizes()
   const { unmount } = show(<CodeBlock title="deploy.ts" code="b()" />)
   const code = document.querySelector('pre')!
   const isWide = (width: number) => {
     Object.defineProperty(code, 'scrollWidth', { value: width, configurable: true })
-    act(() => look?.())
+    look()
   }
   expect(code.tabIndex).toBe(-1)
   isWide(900)
@@ -604,6 +623,71 @@ test('CodeBlock: the keyboard reaches the code when a line is longer than it, an
   expect([...watched].map((element) => element.localName)).toEqual(['pre', 'code'])
   unmount()
   expect(watched.size).toBe(0)
+  vi.unstubAllGlobals()
+})
+
+test('Table: the keyboard reaches it when it is wider than its place, and only then', () => {
+  const { look } = watchSizes()
+  show(
+    <Table label="Visits" className="own">
+      <tbody>
+        <tr>
+          <td>9,340</td>
+        </tr>
+      </tbody>
+    </Table>,
+  )
+  const table = screen.getByRole('table', { name: 'Visits' })
+  expect(table.className).toBe('ih-table own')
+  const place = table.parentElement!
+  expect(place.tabIndex).toBe(-1)
+  Object.defineProperty(place, 'scrollWidth', { value: 900 })
+  look()
+  expect(screen.getByRole('group', { name: 'Visits' })).toBe(place)
+  expect(place.tabIndex).toBe(0)
+  vi.unstubAllGlobals()
+})
+
+/** A screen with its top bar, and one at the bottom. The styles are the ones of `ui-styles`, shorter. */
+const screenWith = (end?: React.ReactNode, position = 'sticky') => (
+  <div className="ih-root">
+    <style>{`.ih-screenbar, .ih-actionbar, .ih-savebar { position: ${position}; top: 0; bottom: 0 }
+      .ih-savebar { bottom: 16px }`}</style>
+    <ScreenBar title="Move" />
+    {end}
+  </div>
+)
+
+test('ScreenBar, ActionBar and SaveBar: say how much room they take, for what gets the focus', () => {
+  const { watched, look } = watchSizes()
+  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(80)
+  const { rerender, unmount } = show(screenWith(<ActionBar action="Next" />))
+  const page = document.querySelector<HTMLElement>('.ih-root')!
+  const rooms = () =>
+    ['top', 'bottom'].map((side) => page.style.getPropertyValue(`--ih-room-${side}`))
+  expect(rooms()).toEqual(['', ''])
+  look()
+  expect(rooms()).toEqual(['80px', '80px'])
+  // Above the bottom of the window, and what is below it is hidden too.
+  rerender(
+    screenWith(
+      <SaveBar onDiscard={() => {}} onSave={() => {}}>
+        2 changes
+      </SaveBar>,
+    ),
+  )
+  look()
+  expect(rooms()).toEqual(['80px', '96px'])
+  // Gone, it takes none.
+  rerender(screenWith())
+  expect(rooms()).toEqual(['80px', ''])
+  // In a low window, it scrolls away with the page.
+  rerender(screenWith(undefined, 'relative'))
+  look()
+  expect(rooms()).toEqual(['0px', ''])
+  unmount()
+  expect(watched.size).toBe(0)
+  vi.restoreAllMocks()
   vi.unstubAllGlobals()
 })
 

@@ -2,7 +2,7 @@ import * as React from 'react'
 
 import { cx } from '../lib/cx'
 import { hasContent } from '../lib/has-content'
-import { LevelContext } from '../lib/level'
+import { InPageContext, LevelContext } from '../lib/level'
 
 export interface PageProps {
   /** Empty: the page sets its own title (Launch, settings). */
@@ -17,13 +17,9 @@ export interface PageProps {
   children: React.ReactNode
 }
 
-/** Set by a Page for what it holds. */
-const InPage = React.createContext(false)
-
 /** The page body: width, margins, title and main action. */
 export function Page({ title, note, wide, action, children }: PageProps): React.JSX.Element {
-  // A document has one `<main>` and one `<h1>`: a page shown inside another, in a demo, has neither.
-  const inside = React.useContext(InPage)
+  const inside = React.useContext(InPageContext)
   const Body = inside ? 'div' : 'main'
   const Title = inside ? 'h2' : 'h1'
   return (
@@ -37,9 +33,9 @@ export function Page({ title, note, wide, action, children }: PageProps): React.
           {hasContent(action) && <div className="ih-page__actions">{action}</div>}
         </div>
       )}
-      <InPage value>
+      <InPageContext value>
         <LevelContext value={inside ? 2 : 1}>{children}</LevelContext>
-      </InPage>
+      </InPageContext>
     </Body>
   )
 }

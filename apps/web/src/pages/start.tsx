@@ -15,6 +15,12 @@ const STYLES = `@import 'tailwindcss';
 @import '@industrieh/ui-styles/tailwind.css';`
 
 const ROOT = `<html lang="en" data-theme="dark">
+  <head>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+  </head>
   <body class="ih-root">
     <div id="app"></div>
   </body>
@@ -153,7 +159,7 @@ export function Start({ section }: { section?: string }) {
         <Step level={2} title="Mark the page">
           <p className="text-muted">
             {rich(
-              '`data-theme` is `dark` or `light`. Without it, the page follows the computer. `lang` is the language of the page, for screen readers.',
+              '`data-theme` is `dark` or `light`. Without it, the page follows the computer. `lang` is the language of the page, for screen readers. With `viewport-fit=cover`, the app goes up to the edges of a phone, and the components stay away from its notch and from its home bar.',
             )}
           </p>
           <CodeBlock title="index.html" code={ROOT} />

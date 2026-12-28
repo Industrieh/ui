@@ -40,3 +40,47 @@ export function useCurrentInView(row: React.RefObject<HTMLElement | null>, index
     if (row.current && item) reveal(row.current, item)
   }, [row, index])
 }
+
+/**
+ * Whether something is out of sight on the side of a box: after a turn of the phone, or with another
+ * content. The keyboard then has to reach the box to scroll it.
+ */
+export function useScrolls(box: React.RefObject<HTMLElement | null>): boolean {
+  const [scrolls, setScrolls] = React.useState(false)
+  React.useEffect(() => {
+    const { current: outside } = box
+    // The tests of an app run without a layout, and without this observer.
+    if (!outside?.firstElementChild || typeof ResizeObserver === 'undefined') return
+    const watch = new ResizeObserver(() => setScrolls(outside.scrollWidth > outside.clientWidth))
+    watch.observe(outside)
+    watch.observe(outside.firstElementChild)
+    return () => watch.disconnect()
+  }, [box])
+  return scrolls
+}
+
+/**
+ * For a bar that stays in sight while the page scrolls: tells the page how much room it takes on this
+ * side, so that what gets the focus stops next to it, never under it, and a Toast above it. Only the
+ * browser knows: a text can take two lines, and the app writes what it wants in a ScreenBar.
+ */
+export function useRoom(bar: React.RefObject<HTMLElement | null>, side: 'top' | 'bottom'): void {
+  React.useEffect(() => {
+    const { current: element } = bar
+    const page = element?.closest<HTMLElement>('.ih-root')
+    if (!element || !page || typeof ResizeObserver === 'undefined') return
+    // Until then, and without React, `components/*.css` gives the one of a bar of one row.
+    const name = `--ih-room-${side}`
+    const watch = new ResizeObserver(() => {
+      const { position, [side]: away } = getComputedStyle(element)
+      // In a low window, a ScreenBar goes with the page: it hides nothing.
+      const room = position === 'sticky' ? element.offsetHeight + Number.parseFloat(away) : 0
+      page.style.setProperty(name, `${room}px`)
+    })
+    watch.observe(element)
+    return () => {
+      watch.disconnect()
+      page.style.removeProperty(name)
+    }
+  }, [bar, side])
+}

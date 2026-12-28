@@ -5,6 +5,7 @@ import { describe, expect, onTestFinished, test, vi } from 'vitest'
 import { Launch, WindowBar } from '../src/desktop'
 import {
   Accordion,
+  ActionBar,
   AppBar,
   Board,
   Button,
@@ -19,11 +20,14 @@ import {
   List,
   ListRow,
   Menu,
+  RadioGroup,
   SaveBar,
+  ScreenBar,
   Segmented,
   SideNav,
   Slider,
   Stats,
+  StepNav,
   Stepper,
   Switch,
   Tabs,
@@ -52,7 +56,9 @@ const slide = (value: number) => () =>
 const ON = ['pressed', 'selected', 'checked', 'expanded'].map((state) => `[aria-${state}=true]`)
 /** What is on, or the number that is written. */
 const shown = () => {
-  const places = document.querySelectorAll(`${ON.join()}, [aria-current], output, .ih-dial__text`)
+  const places = document.querySelectorAll(
+    `${ON.join()}, [type=radio]:checked, [aria-current], output, .ih-dial__text`,
+  )
   const words = [...places].map((place) => (place.closest('label') ?? place).textContent)
   return [...new Set(words)].join()
 }
@@ -135,6 +141,22 @@ describe('a value', () => {
     steps: [
       [click('Month'), 'Month', 'Month'],
       [click('Week'), 'Week', 'Week'],
+    ],
+  })
+
+  holds<string | null>('RadioGroup', {
+    draw: ({ onChange, ...props }) => (
+      <RadioGroup
+        {...props}
+        onChange={onChange}
+        label="Machine"
+        options={['Small', 'Large'].map((label) => ({ value: label, label }))}
+      />
+    ),
+    start: null,
+    steps: [
+      [click('Large'), 'Large', 'Large'],
+      [click('Small'), 'Small', 'Small'],
     ],
   })
 
@@ -238,12 +260,20 @@ const choices = (onChange: (value: string | number) => void) => (
       items={['Branches', 'Logs'].map((label) => ({ id: label, label, content: '' }))}
       onChange={onChange}
     />
+    <RadioGroup
+      label="Machine"
+      value="Small"
+      options={['Small', 'Large'].map((label) => ({ value: label, label }))}
+      onChange={onChange}
+    />
     <Stepper label="Zoom" value={50} reset={50} onChange={onChange} />
   </>
 )
 // By its role: a panel has the name of its tab.
-const pick = (name: string) =>
-  fireEvent.click(screen.queryByRole('tab', { name }) ?? screen.getByRole('button', { name }))
+const pick = (name: string) => {
+  const one = ['tab', 'radio'].flatMap((role) => screen.queryAllByRole(role, { name }))[0]
+  fireEvent.click(one ?? screen.getByRole('button', { name }))
+}
 
 describe('what the app is given', () => {
   test('Tree: the id of the object, then nothing when it was already selected', () => {
@@ -326,7 +356,7 @@ describe('what the app is given', () => {
   test('nothing, for a click on what is already on', () => {
     const onChange = vi.fn()
     show(choices(onChange))
-    for (const name of ['Cards', 'Branches', 'Back to the start, Zoom']) pick(name)
+    for (const name of ['Cards', 'Branches', 'Small', 'Back to the start, Zoom']) pick(name)
     expect(onChange).not.toHaveBeenCalled()
   })
 
@@ -351,9 +381,9 @@ describe('what the app is given', () => {
   test('the last choice, even when the first one does not show yet', () => {
     const onChange = vi.fn()
     show(choices(onChange))
-    const names = ['Table', 'Cards', 'Logs', 'Branches', 'More, Zoom', 'Back to the start, Zoom']
-    for (const name of names) pick(name)
-    expect(onChange.mock.calls.flat()).toEqual(['Table', 'Cards', 'Logs', 'Branches', 51, 50])
+    const names = ['Table', 'Cards', 'Logs', 'Branches', 'Large', 'Small']
+    for (const name of [...names, 'More, Zoom', 'Back to the start, Zoom']) pick(name)
+    expect(onChange.mock.calls.flat()).toEqual([...names, 51, 50])
   })
 
   test('nothing, when it asked for nothing: each gesture still works', () => {
@@ -366,6 +396,7 @@ describe('what the app is given', () => {
         <DateField label="End" defaultValue="2026-12-27" />
         <Horizon unit="GB" data={[{ label: 'Mon', value: 3 }]} />
         <Launch title="Orbit" points={['shop', 'api']} />
+        <RadioGroup label="Machine" options={[{ value: 'small', label: 'Small' }]} />
         <SideNav label="Tickets" groups={[{ items }]} value="all" />
         <Tree
           label="Branches"
@@ -376,6 +407,7 @@ describe('what the app is given', () => {
       </>,
     )
     for (const each of screen.getAllByRole('button')) fireEvent.click(each)
+    fireEvent.click(screen.getByRole('radio'))
     fireEvent.keyDown(named('Pay'), { key: 'ArrowRight' })
     fireEvent.change(screen.getByRole('combobox'), { target: { value: '' } })
     fireEvent.keyDown(screen.getAllByRole('spinbutton')[0]!, { key: 'ArrowUp' })
@@ -407,15 +439,30 @@ describe('what the app is given', () => {
         </Drawer>
         <Dialog inline open {...words} actions={<Button>Stay</Button>} />
         <Menu label="Actions" items={[{ label: 'Rename', onSelect: told }]} />
+        <ScreenBar title="Move" onBack={told} backLabel="To the sites" onClose={told}>
+          <StepNav
+            label="Move"
+            items={[
+              { label: 'Machine', onSelect: told },
+              { label: 'Region', onSelect: told, href: '#region' },
+            ]}
+          />
+        </ScreenBar>
+        <List>
+          <ListRow title="Paris" onSelect={told} />
+          <ListRow title="Oslo" onSelect={told} href="#oslo" />
+        </List>
+        <ActionBar backHref="#sites" onBack={told} backLabel="Sites" action="" />
       </>,
     )
-    const names = ['Deploys', 'Logs', 'Open a project', 'Put back', 'Save', 'Undo']
+    const bars = ['Deploys', 'Logs', 'Open a project', 'Put back', 'Save', 'Undo']
+    const names = [...bars, 'To the sites', 'Machine', 'Region', 'Paris', 'Oslo', 'Sites']
     for (const name of names) click(name)()
     const closing = screen.getAllByRole('button', { name: 'Close' })
     for (const button of closing) fireEvent.click(button)
     await choose('Rename')
-    expect(closing).toHaveLength(3)
-    expect(told.mock.calls).toEqual(Array.from({ length: names.length + 4 }, () => []))
+    expect(closing).toHaveLength(4)
+    expect(told.mock.calls).toEqual(Array.from({ length: names.length + 5 }, () => []))
   })
 })
 
@@ -436,6 +483,9 @@ const links = (navigate?: (path: string) => void) => (
       <ListRow title="Shop" href="/shop" />
     </List>
     <Button href="/new">New</Button>
+    <ScreenBar title="Move" backHref="/sites" />
+    <StepNav label="Move" items={[{ label: 'Machine', href: '/machine' }]} />
+    <ActionBar backHref="/back" action="" />
     <Footer links={[{ label: 'Legal', href: '/legal' }]} />
   </UiProvider>
 )
@@ -457,8 +507,8 @@ describe('a link', () => {
     show(links(navigate))
     const all = screen.getAllByRole('link')
     expect(all.map((link) => leftToBrowser(link))).toEqual(all.map(() => false))
-    const paths = ['/home', '/deploys', '/team', '/late', '/shop', '/new', '/legal']
-    expect(navigate.mock.calls).toEqual(paths.map((path) => [path]))
+    const paths = ['/home', '/deploys', '/team', '/late', '/shop', '/new', '/sites', '/machine']
+    expect(navigate.mock.calls.flat()).toEqual([...paths, '/back', '/legal'])
   })
 
   test('goes through it in a page shown inside another one, with Firefox too', () => {

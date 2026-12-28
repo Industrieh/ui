@@ -33,6 +33,22 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+/* It goes up to the edges of a phone: its title stays under the notch, its end above the home bar. */
+.ih-drawer:not(.ih-drawer--inline) > .ih-box__head {
+  padding-top: calc(5px + env(safe-area-inset-top));
+}
+.ih-drawer:not(.ih-drawer--inline) > .ih-box__foot {
+  padding-bottom: max(11px, env(safe-area-inset-bottom));
+}
+.ih-drawer:not(.ih-drawer--inline) > :is(.ih-box__head, .ih-box__foot) {
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+.ih-drawer:not(.ih-drawer--inline) > .ih-drawer__body {
+  padding-right: env(safe-area-inset-right);
+}
+.ih-drawer:not(.ih-drawer--inline) > .ih-drawer__body:last-child {
+  padding-bottom: env(safe-area-inset-bottom);
+}
 
 /* Its Setting rows: the name in gray, and more room for the value. */
 .ih-drawer .ih-set:last-child {

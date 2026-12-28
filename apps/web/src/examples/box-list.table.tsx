@@ -1,4 +1,4 @@
-import { Box } from '@industrieh/ui-react'
+import { Box, Table } from '@industrieh/ui-react'
 
 const PAGES = [
   ['Home', '6,120', '1.2 s'],
@@ -9,7 +9,7 @@ const PAGES = [
 export default function BoxTableExample() {
   return (
     <Box title="Pages" flush>
-      <table className="ih-table">
+      <Table label="Pages">
         <thead>
           <tr>
             <th scope="col">Page</th>
@@ -30,7 +30,7 @@ export default function BoxTableExample() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </Table>
     </Box>
   )
 }

@@ -19,6 +19,7 @@ import {
 } from '../src/docs'
 import {
   Accordion,
+  ActionBar,
   AppBar,
   Avatar,
   Board,
@@ -51,7 +52,9 @@ import {
   Notice,
   Page,
   Progress,
+  RadioGroup,
   SaveBar,
+  ScreenBar,
   Section,
   Segmented,
   Select,
@@ -60,8 +63,10 @@ import {
   Slider,
   Stats,
   Status,
+  StepNav,
   Stepper,
   Switch,
+  Table,
   Tabs,
   Tag,
   Tier,
@@ -102,6 +107,15 @@ interface Written {
 }
 
 const WRITTEN: Written[] = [
+  {
+    name: 'ActionBar',
+    component: (
+      <ActionBar onBack={no} backLabel="back" action={<Button>action</Button>}>
+        children
+      </ActionBar>
+    ),
+    written: '* back children action',
+  },
   {
     name: 'Accordion',
     component: (
@@ -324,6 +338,11 @@ const WRITTEN: Written[] = [
     written: '* title tags detail aside',
   },
   {
+    name: 'ListRow, a button',
+    component: <ListRow title="title" detail="detail" aside="aside" onSelect={no} />,
+    written: 'title detail aside',
+  },
+  {
     name: 'ListRow, a link with a state',
     component: <ListRow tone="ok" title="title" href="/" />,
     written: '* title',
@@ -413,6 +432,24 @@ const WRITTEN: Written[] = [
     written: 'aside title # children',
   },
   {
+    name: 'RadioGroup',
+    component: (
+      <RadioGroup
+        label="label"
+        options={[
+          { value: 'a', label: 'option', detail: 'detail', aside: 'aside' },
+          { value: 'b', label: 'other', detail: 'detail', aside: 'aside', disabled: 'disabled' },
+        ]}
+      />
+    ),
+    written: 'label option detail aside other detail disabled aside',
+  },
+  {
+    name: 'RadioGroup, its label hidden',
+    component: <RadioGroup label="label" hideLabel options={[{ value: 'a', label: 'option' }]} />,
+    written: 'option',
+  },
+  {
     name: 'SaveBar',
     component: (
       <SaveBar onDiscard={no} onSave={no} discardLabel="discard" saveLabel="save">
@@ -420,6 +457,15 @@ const WRITTEN: Written[] = [
       </SaveBar>
     ),
     written: 'children discard save',
+  },
+  {
+    name: 'ScreenBar',
+    component: (
+      <ScreenBar title="title" onBack={no} onClose={no} aside="aside">
+        children
+      </ScreenBar>
+    ),
+    written: '* title aside * children',
   },
   {
     name: 'Section',
@@ -479,6 +525,21 @@ const WRITTEN: Written[] = [
     component: <Stats label="label" items={[{ label: 'late', value: 3 }]} />,
     written: '* late 3',
   },
+  {
+    name: 'Stats, plain',
+    component: (
+      <Stats
+        label="label"
+        variant="plain"
+        items={[
+          { label: 'cores', value: 1024 },
+          { label: 'disk', value: '91%', tone: 'warn', icon: 'search' },
+        ]}
+      />
+    ),
+    // The word that goes with the color is for screen readers.
+    written: 'cores 1,024 * disk 91% , To check',
+  },
   { name: 'Status', component: <Status tone="ok">children</Status>, written: '* children' },
   {
     name: 'Stepper',
@@ -489,6 +550,13 @@ const WRITTEN: Written[] = [
     name: 'Stepper, with a way back',
     component: <Stepper label="label" defaultValue={2} reset={1} />,
     written: '* 2 * *',
+  },
+  {
+    name: 'StepNav',
+    component: (
+      <StepNav label="label" items={[{ label: 'first', done: true }, { label: 'next' }]} />
+    ),
+    written: '* first , done next',
   },
   {
     name: 'Steps',
@@ -563,6 +631,19 @@ const WRITTEN: Written[] = [
       </Toast>
     ),
     written: '* children action *',
+  },
+  {
+    name: 'Table',
+    component: (
+      <Table label="label">
+        <tbody>
+          <tr>
+            <td>children</td>
+          </tr>
+        </tbody>
+      </Table>
+    ),
+    written: 'children',
   },
   {
     name: 'Tree',
@@ -873,6 +954,16 @@ const DRAWN: Drawn[] = [
     component: <ListRow title="x" />,
     without: <ListRow title="x" tone="ok" />,
   },
+  {
+    adds: '.ih-row__button',
+    component: <ListRow title="x" onSelect={no} />,
+    without: <ListRow title="x" href="/" onSelect={no} />,
+  },
+  {
+    adds: '.ih-row--on',
+    component: <ListRow title="x" selected />,
+    without: <ListRow title="x" />,
+  },
   { adds: '.ih-brand', component: <Logo name="x" />, without: <Logo /> },
   {
     adds: '.ih-page--wide',
@@ -887,6 +978,16 @@ const DRAWN: Drawn[] = [
     adds: '.ih-progress--small',
     component: <Progress label="x" total={1} parts={[]} size="small" />,
     without: <Progress label="x" total={1} parts={[]} />,
+  },
+  {
+    adds: '.ih-screenbar__more',
+    component: <ScreenBar title="x">x</ScreenBar>,
+    without: <ScreenBar title="x" />,
+  },
+  {
+    adds: '.ih-stats--plain b.ih-ok',
+    component: <Stats label="x" variant="plain" items={[{ label: 'x', value: 1, tone: 'ok' }]} />,
+    without: <Stats label="x" items={[{ label: 'x', value: 1, tone: 'ok' }]} />,
   },
   { adds: '.ih-fill-ok', component: <Tag tone="ok">x</Tag>, without: <Tag>x</Tag> },
   {

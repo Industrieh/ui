@@ -147,8 +147,10 @@ No emoji and no exclamation marks. Each app chooses its own language. In French,
 1. `AppBar`, then `Page` with a title and at most one main action.
 2. A `Notice` when something needs attention, only one.
 3. The main information first, then the details. What you look at on the left, what you set on the right.
-4. A series of items: `List`. Values to compare: `<table className="ih-table">`.
+4. A series of items: `List`. A row that opens something, or that is picked, is pressed whole: `onSelect`, with `selected` for the current one. Values to compare: `Table`. One choice to make among a few that have to be compared: `RadioGroup`.
 5. Plan the empty, loading and failed screens, and the phone.
+
+The numbers of one item, two to six of them, go on one line in its box or below its name: `Stats` with `variant="plain"`. The ones of the whole page have a box of their own.
 
 The pages of the settings, more than three of them: a `SideNav` on the left. On a phone it is a box that shows the current page, and opens on the others.
 
@@ -157,6 +159,15 @@ The reader chooses between dark and light with `ThemeSwitch`: in the bar of a si
 An app with many screens or many actions has a `CommandPalette` in its bar: a few letters go anywhere. It is a shorter way, never the only one. In a site of docs, the list starts with the pages, and their parts come once something is typed.
 
 Numbers to compare in a table line up on the right: `ih-number`, on the title of the column and on its cells.
+
+### On a phone
+
+- **A task that takes the whole screen** has no `AppBar`: a `ScreenBar` at the top, with the way out and the name of the screen, then the `Page`, then an `ActionBar` at the bottom, with where the reader is and the one thing to do next. The three are in a column as tall as the window, `min-height: 100dvh`.
+- The way back is an arrow on the left. A cross, on the right, leaves the whole task. A screen rarely has both.
+- **Three to five steps** go in a `StepNav`, under the title of the `ScreenBar`. A step that is done can be opened again. Two steps need no list: the title says where the reader is.
+- What stays in sight takes room from what is read: a bar has one line, two at most, and a screen never has a `SaveBar` and an `ActionBar`.
+- A `Drawer` takes the whole width up to 600px. What it shows has a way back, its cross.
+- The page asks for the whole screen, with `viewport-fit=cover` in its viewport. The components then stay away from the notch and from the home bar. What an app draws by itself against an edge adds `env(safe-area-inset-…)`.
 
 ## Building a page to read
 

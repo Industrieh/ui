@@ -177,6 +177,30 @@ export const PICTOS: Record<PageId, ReactNode> = {
     </Drawing>
   ),
 
+  'radio-group': (
+    <Drawing>
+      <Panel x={22} y={11} w={116} h={78} r={7} />
+      <rect x={23} y={37.5} width={114} height={25} className="fill-selected" />
+      <Rule x={22} y={37} w={116} />
+      <Rule x={22} y={63} w={116} />
+      {[24, 50, 76].map((y) => (
+        <g key={y}>
+          <circle
+            cx={36}
+            cy={y}
+            r={5}
+            className={`fill-well ${y === 50 ? 'stroke-action' : 'stroke-control'}`}
+            {...THIN}
+          />
+          <Text x={48} y={y - 6} w={30} tone="fill-ink" />
+          <Text x={48} y={y + 2} w={42} />
+          <Text x={110} y={y - 6} w={18} />
+        </g>
+      ))}
+      <circle cx={36} cy={50} r={2.4} className="fill-action" />
+    </Drawing>
+  ),
+
   'checkbox-switch': (
     <Drawing>
       <rect x={30} y={18} width={12} height={12} rx={3} className="fill-action" />
@@ -444,6 +468,61 @@ export const PICTOS: Record<PageId, ReactNode> = {
       <Text x={24} y={41} w={28} tone="fill-ink" />
       <Text x={24} y={60} w={84} tone="fill-line" />
       <Text x={24} y={74} w={60} tone="fill-line" />
+    </Drawing>
+  ),
+
+  'screen-bar': (
+    <Drawing>
+      <Bar y={0} h={42} />
+      <path
+        d="M20 14l-4 4 4 4M16 18h9"
+        className="fill-none stroke-ink"
+        strokeWidth={1.4}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <Text x={34} y={16} w={52} tone="fill-ink" />
+      <Disc x={126} y={18} r={5} />
+      <Disc x={143} y={18} r={5} />
+      <Text x={14} y={31} w={26} />
+      <Text x={48} y={31} w={26} />
+      <Text x={14} y={56} w={104} tone="fill-line" />
+      <Text x={14} y={68} w={84} tone="fill-line" />
+      <Text x={14} y={80} w={96} tone="fill-line" />
+    </Drawing>
+  ),
+
+  'action-bar': (
+    <Drawing>
+      <Text x={14} y={16} w={96} tone="fill-line" />
+      <Text x={14} y={28} w={84} tone="fill-line" />
+      <Text x={14} y={40} w={104} tone="fill-line" />
+      <Bar y={62} h={38} />
+      <path
+        d="M20 77l-4 4 4 4M16 81h9"
+        className="fill-none stroke-ink"
+        strokeWidth={1.4}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <Text x={36} y={79} w={40} />
+      <Btn x={98} y={74} w={48} kind="primary" />
+    </Drawing>
+  ),
+
+  'step-nav': (
+    <Drawing>
+      <path d="M34 42h12M66 42h28M114 42h12" className="stroke-line" {...THIN} />
+      <Ring x={24} y={42} r={8} tone="stroke-control" />
+      <Check x={20.5} y={42} tone="stroke-ok" />
+      <Ring x={56} y={42} r={8} tone="stroke-control" />
+      <Check x={52.5} y={42} tone="stroke-ok" />
+      <circle cx={104} cy={42} r={8} className="fill-none stroke-action" strokeWidth={2.4} />
+      <Ring x={136} y={42} r={8} tone="stroke-control" />
+      <Text x={15} y={58} w={18} />
+      <Text x={46} y={58} w={20} />
+      <Text x={91} y={58} w={26} tone="fill-ink" />
+      <Text x={127} y={58} w={18} />
     </Drawing>
   ),
 

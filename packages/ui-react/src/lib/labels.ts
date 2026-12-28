@@ -1,9 +1,11 @@
 import { useLocale } from 'react-aria-components'
 
 const fr = {
+  actions: 'Actions',
   adjustLess: 'Baisser',
   adjustMore: 'Augmenter',
   attachedTo: 'rattaché à',
+  back: 'Retour',
   byDefault: 'Par défaut',
   calendar: 'Ouvrir le calendrier',
   cancel: 'Annuler',
@@ -19,6 +21,7 @@ const fr = {
   dayUpTo: "Choisir un jour jusqu'au",
   defaultIs: 'Par défaut\u00A0:',
   description: 'Description',
+  done: 'fait',
   failed: 'En erreur',
   less: 'Moins',
   light: 'Clair',
@@ -52,9 +55,11 @@ const fr = {
 }
 
 const en: typeof fr = {
+  actions: 'Actions',
   adjustLess: 'Lower',
   adjustMore: 'Raise',
   attachedTo: 'attached to',
+  back: 'Back',
   byDefault: 'Default',
   calendar: 'Open the calendar',
   cancel: 'Cancel',
@@ -70,6 +75,7 @@ const en: typeof fr = {
   dayUpTo: 'Choose a day up to',
   defaultIs: 'Default:',
   description: 'Description',
+  done: 'done',
   failed: 'Failed',
   less: 'Less',
   light: 'Light',
