@@ -6,6 +6,7 @@ import { href } from '../../site/route'
 import { Desktop } from './desktop'
 import { Heading } from './heading'
 import { Hero } from './hero'
+import { InMotion } from './in-motion'
 import { Language } from './language'
 import { OnPhone } from './on-phone'
 import { Studio } from './studio'
@@ -19,6 +20,7 @@ export function Home() {
       <Stats label="The design system in numbers" items={NUMBERS} />
       <Studio />
       <Tiles />
+      <InMotion />
       <Language />
       <Desktop />
       <OnPhone />
