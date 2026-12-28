@@ -2,6 +2,24 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-28: Motion is a package of its own
+
+**An app chooses to move.** The user asked for an extension: `@industrieh/ui-motion` is one component to put in the app, and nothing in `ui-react` knows of it. Ruled out: a prop on each component, or motion in `ui-react` with a way to turn it off. Every app would load it.
+
+**It works from outside.** It watches the page and sees what React changes before the browser draws it. The components keep their code, above all the one that gives the focus back, which took a long time to be right. In return, it knows them by their classes: a test says when one of these names is gone.
+
+**What closes is gone at once, and a copy leaves.** Keeping the real one for the time of the motion would hold the focus and the keyboard, and each app would have to wait before it takes a component away. The copy is `inert` and hidden from screen readers.
+
+**The CSS and Motion.** Three versions were compared on a page, and the user chose this one. The CSS alone does not move the rows of a list. AutoAnimate does not follow a card from a column to another, and is less smooth when a move is changed on its way. Also ruled out: GSAP, whose license is not a free one, react-spring and anime.js, which bring nothing here that Motion does not, and the View Transitions of the browser, which cover the page with a picture of it while they play.
+
+**Of Motion, only the springs.** Its components would have to be written inside ours, and all that this needs weighs 64 kB. The browser can play a spring that Motion gives as a curve, and add a move to the one that is not over. It is the same look for about 7 kB. What it costs: a `Drawer` that follows the finger would need more.
+
+**Nothing bounces, and what leaves is never slower than what comes.** From 100 to 280 ms, with the size and the distance. In an `Accordion`, both take the same time: a row closes as another one opens, and what is below goes straight to its place.
+
+**The times are not tokens, nor part of a theme**, as before: they belong to the package, in two places, `styles.css` for what opens and closes, `src/times.ts` for what changes place.
+
+**`ui-styles` is a dependency of the package, not a peer.** A peer that changes makes Changesets release a major version each time.
+
 ## 2026-12-27: One way to write every component
 
 The review of what came since the beta 3 found the same thing written in several ways, and the same defect in components that do not share their code.

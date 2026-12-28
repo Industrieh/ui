@@ -8,6 +8,7 @@ The design system of all the Industrieh apps: colors, rules, logo and components
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `@industrieh/ui-react`  | The web components, for React. `/desktop` adds the window bar and the launch screen of Tauri apps, `/docs` what a page to read is made of. |
 | `@industrieh/ui-styles` | The colors, the font, the CSS, the Tailwind theme and the HeroUI themes. Without React.                                                    |
+| `@industrieh/ui-motion` | Smooth motion for the components, for the apps that want it. The others do without.                                                        |
 
 `apps/web` is the gallery, which is also the site of the design system: how to start, the foundations, and every component with its code, in light and dark. It goes online at https://industrieh.github.io/ui/ with each release, so it shows the version that is on npm (`.github/workflows/pages.yml`). `brand` holds the logo and the icons.
 
@@ -15,7 +16,7 @@ To know where things stand: [the log](docs/LOGS.md).
 
 ## Using the components in an app
 
-Both packages are public, on npm.
+The packages are public, on npm.
 
 ### Install
 
@@ -58,6 +59,25 @@ import { CodeBlock, Prose } from '@industrieh/ui-react/docs' // A site of docs, 
 - **Links**: with a client router, give its navigation to `UiProvider` in `navigate`. The links of the components, and `Link` in your own texts, then change the page without loading it again.
 - **Tailwind**: `bg-block`, `text-muted`, `border-line`, `rounded-control`… follow the guidelines.
 - **Without Tailwind**: `@industrieh/ui-react/styles.css` is enough.
+
+### An app that moves
+
+What opens, closes, is chosen or changes place moves there instead of jumping, once `@industrieh/ui-motion@beta` is installed. An app without it works the same.
+
+```css
+@import '@industrieh/ui-react/styles.css';
+@import '@industrieh/ui-motion/styles.css';
+```
+
+```tsx
+import { UiMotion } from '@industrieh/ui-motion'
+
+;<UiProvider locale="en-GB">
+  <UiMotion />…
+</UiProvider>
+```
+
+Nothing else changes in the app, and nothing moves for a reader who asked the computer for less motion. What moves, and how long it takes: [its page](packages/ui-motion/README.md).
 
 ### An app with its own accent
 
@@ -137,7 +157,7 @@ The gallery follows what you change, in the components and in the styles.
 
 ## Changing the design
 
-1. A color, a size, a radius or a shadow: `packages/ui-styles/tokens.json`. The theme file, the variables and the classes come from it. The size of a text is also written in the styles, and a test says where they differ. A rule: `docs/guidelines.md`. A component: `packages/ui-react`, and its style in `packages/ui-styles/src/components`, written [like the others](docs/conventions.md).
+1. A color, a size, a radius or a shadow: `packages/ui-styles/tokens.json`. The theme file, the variables and the classes come from it. The size of a text is also written in the styles, and a test says where they differ. A rule: `docs/guidelines.md`. A component: `packages/ui-react`, and its style in `packages/ui-styles/src/components`, written [like the others](docs/conventions.md). How it moves: `packages/ui-motion`.
 2. For a component, read its page of the gallery again: `bun run docs:review` ([how](docs/component-docs.md)).
 3. Look at the result in the gallery, then run `bun run check`.
 4. Run `bun run changeset` and say what changes, in one sentence.
@@ -153,7 +173,7 @@ Same setup as [starmap](https://github.com/Industrieh/starmap).
 
 1. Changesets land on `main`.
 2. The [Version workflow](.github/workflows/version.yml) opens a `chore: version packages` pull request: it bumps the versions, writes the `CHANGELOG.md` files and deletes the changesets. A bot opens it, so its checks wait for a click: **Approve workflows to run**, on the pull request, again each time `main` moves and the bot updates it. **Merging it publishes nothing.**
-3. Publishing a GitHub release from the resulting commit, with a tag that starts with `v` (`v0.1.0-beta.1`), runs the full check suite and, if green, publishes to npm: `ui-styles` first, then `ui-react` once `ui-styles` can be installed, which takes npm a minute or two. No npm token is involved: each package trusts the `release.yml` of this repository ([trusted publishing](https://docs.npmjs.com/trusted-publishers)). The site is updated last.
+3. Publishing a GitHub release from the resulting commit, with a tag that starts with `v` (`v0.1.0-beta.1`), runs the full check suite and, if green, publishes to npm: `ui-styles` first, then `ui-react` and `ui-motion` once `ui-styles` can be installed, which takes npm a minute or two. No npm token is involved: each package trusts the `release.yml` of this repository ([trusted publishing](https://docs.npmjs.com/trusted-publishers)). The site is updated last.
 
 To correct the site without a release: Actions, Pages, "Run workflow". From `main`, it also shows what is not on npm yet.
 

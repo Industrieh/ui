@@ -9,7 +9,7 @@
  * So this file is plain JavaScript, and it imports the packages **by name**, as
  * an application does. It does not run from the repository itself.
  *
- * CI (the `node` job of `.github/workflows/ci.yml`) packs both packages,
+ * CI (the `node` job of `.github/workflows/ci.yml`) packs the packages,
  * installs the tarballs into an empty project with npm, and runs this file
  * there, once per Node version. By hand:
  *
@@ -17,6 +17,7 @@
  * bun run build
  * (cd packages/ui-styles && bun pm pack --destination /tmp/packs)
  * (cd packages/ui-react && bun pm pack --destination /tmp/packs)
+ * (cd packages/ui-motion && bun pm pack --destination /tmp/packs)
  * mkdir /tmp/consumer && cd /tmp/consumer
  * npm init --yes && npm install /tmp/packs/*.tgz react react-dom
  * cp <repo>/scripts/smoke.mjs . && node smoke.mjs
@@ -30,6 +31,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 
+import { UiMotion } from '@industrieh/ui-motion'
 import * as ui from '@industrieh/ui-react'
 import * as desktop from '@industrieh/ui-react/desktop'
 import * as docs from '@industrieh/ui-react/docs'
@@ -95,11 +97,13 @@ const page = (locale) =>
   )
 
 const checks = {
-  'the two tarballs fit together': () => {
+  'the tarballs fit together': () => {
     // npm installs a second, nested copy of `ui-styles` when the range written
-    // into `ui-react` does not accept the one packed next to it.
-    const nested = join('node_modules', '@industrieh', 'ui-react', 'node_modules', '@industrieh')
-    assert.ok(!existsSync(nested), 'ui-react brought its own copy of ui-styles')
+    // into another package does not accept the one packed next to it.
+    for (const name of ['ui-react', 'ui-motion']) {
+      const nested = join('node_modules', '@industrieh', name, 'node_modules', '@industrieh')
+      assert.ok(!existsSync(nested), `${name} brought its own copy of ui-styles`)
+    }
   },
 
   'every stylesheet is there, with the files it points at': () => {
@@ -114,6 +118,7 @@ const checks = {
       '@industrieh/ui-styles/heroui-native.css',
       '@industrieh/ui-styles/heroui-native.violet.css',
       '@industrieh/ui-styles/accents/violet.css',
+      '@industrieh/ui-motion/styles.css',
     ]
     const seen = new Set()
     const visit = (file) => {
@@ -132,6 +137,10 @@ const checks = {
       readFileSync(require.resolve('@industrieh/ui-react/styles.css'), 'utf8').includes(sheets[0]),
     )
     assert.ok(require('@industrieh/ui-styles/tokens.json').color.tokens.length > 0)
+  },
+
+  'the motion waits for the browser': () => {
+    assert.equal(renderToString(h(UiMotion)), '')
   },
 
   'the components render on a server, in both languages': () => {

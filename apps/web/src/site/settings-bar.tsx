@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { SHIPPED } from '../theme/shipped'
 import { ACCENT_CHOICES } from './accents'
 import { REPO } from './links'
+import { MotionSwitch } from './motion'
 import { asOptions, LOCALES, useSettings } from './settings'
 
 /** The settings of the site, side by side in the bar. */
@@ -46,6 +47,9 @@ export function SettingsPanel() {
         </Setting>
         <Setting title="Language" hint="Of the components. The site is in English.">
           <LocaleChoice />
+        </Setting>
+        <Setting title="Motion">
+          <MotionSwitch />
         </Setting>
       </Drawer>
     </>

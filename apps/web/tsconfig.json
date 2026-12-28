@@ -5,6 +5,7 @@
     "jsx": "react-jsx",
     "types": ["vite/client"],
     "paths": {
+      "@industrieh/ui-motion": ["../../packages/ui-motion/src/index.ts"],
       "@industrieh/ui-react": ["../../packages/ui-react/src/index.ts"],
       "@industrieh/ui-react/desktop": ["../../packages/ui-react/src/desktop.ts"],
       "@industrieh/ui-react/docs": ["../../packages/ui-react/src/docs.ts"]

@@ -19,7 +19,7 @@
  *    (`beta`), never under `latest`. Getting this wrong is the one mistake that
  *    cannot be undone: `npm install` would hand a beta to everyone.
  * 2. **It skips what is already online.** Republishing an existing version is a
- *    hard error on npm, so a release that only moved one of the two packages
+ *    hard error on npm, so a release that only moved one of the packages
  *    would fail halfway. Skipping makes the workflow re-runnable.
  * 3. **It refuses to publish a dirty version.** `0.0.0` means "never
  *    released" — `changeset version` has not run.

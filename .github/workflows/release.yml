@@ -31,7 +31,7 @@
 #  - **Do it right before a release that publishes this package.** A new trusted
 #    publisher expires unless a first publish goes through within 2 days. Once it
 #    has, it stays. The "Version packages" pull request says which packages the
-#    next release publishes: it is not always both.
+#    next release publishes: it is not always all of them.
 #  - Every field is case-sensitive, and npm does not check them when saving. A
 #    mistake only shows as an authentication error in the Publish step.
 #  - Renaming this file, the repository or the `npm` environment breaks the

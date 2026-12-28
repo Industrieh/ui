@@ -139,6 +139,7 @@ The same thing has the same name everywhere. See how the others say it before lo
 - Every `:hover` is in `@media (hover: hover)`\*: under a finger, it stays on what was touched. `:focus-visible` is a rule of its own.
 - The focus ring is the one of `base.css`. `outline-offset: -2px` puts it inside, for what touches an edge, scrolls, or has a neighbor.
 - **What a finger, a phone, less motion and more contrast change is in the last four files\***, `touch.css`, `phone.css`, `motion.css` and `contrast.css`, never in the file of the component.
+- **What opens, closes or changes place does not move here.** `packages/ui-motion` does it from outside, in the apps that want it: it knows a component by its classes and its `aria-` attributes\*, and changes nothing of it. A new component that opens gets its lines in its `styles.css`, and one that a class is renamed in keeps its motion only once it is renamed there too.
 - What depends on the room that is left, and not on the window, is in a `@container`. 280px parts a column from the width of a phone.
 - In a high contrast theme, what is on differs from the rest by more than its color: a thicker line, a background.
 

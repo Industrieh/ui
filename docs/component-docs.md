@@ -64,7 +64,7 @@ Then, in this order. `bun run check` fails for each step marked with a star, thr
 6. Its drawing in `pictos.tsx`\*.
 7. In `catalog.ts`, `edges: true` if it touches the edges of a phone, like a bar or a whole page.
 8. The other way round: add it to `related` and `instead` in the pages that should lead to it.
-9. Its tests in `packages/ui-react/tests`: what it writes, and what it does if it reacts to something, [each in its place](conventions.md#tests). Try it with [what an app gives it](conventions.md#what-an-app-gives-it) and [in a narrow place](conventions.md#in-a-narrow-place). Then a changeset.
+9. Its tests in `packages/ui-react/tests`: what it writes, and what it does if it reacts to something, [each in its place](conventions.md#tests). Try it with [what an app gives it](conventions.md#what-an-app-gives-it) and [in a narrow place](conventions.md#in-a-narrow-place). Then a changeset. If it opens, closes or changes the place of something, how it moves goes in `packages/ui-motion`.
 10. `bun run docs:review <file>`\*, once the page was read in the site.
 
 ## A component removed or renamed

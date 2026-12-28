@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 
 import { entries, findExample } from '../entries'
 import { AccentStyle } from '../site/accent-style'
+import { Motion } from '../site/motion'
 import { PhoneApp } from '../site/phone-app'
 import { SettingsProvider, useSettings } from '../site/settings'
 
@@ -21,6 +22,7 @@ function Screen({ screen }: { screen: string }) {
   return (
     <UiProvider locale={locale}>
       <AccentStyle />
+      <Motion />
       {/* A phone shows no scrollbar. */}
       <style>{'*{scrollbar-width:none}'}</style>
       {screen === 'app' ? <PhoneApp /> : <Alone name={screen} />}

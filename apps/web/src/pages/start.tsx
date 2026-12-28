@@ -8,6 +8,7 @@ import { START } from '../site/pages'
 import { Part } from '../site/part'
 import { rich } from '../site/rich'
 import { href } from '../site/route'
+import { MotionSample } from './motion-sample'
 
 const STYLES = `@import 'tailwindcss';
 @import '@industrieh/ui-react/styles.css';
@@ -81,6 +82,21 @@ const THEME_FILE = `@theme {
   --radius-block: 6px;
   --shadow-block: 0 2px 8px rgb(0 0 0 / 0.12);
 }`
+
+const MOTION = `import { UiMotion } from '@industrieh/ui-motion'
+import { UiProvider } from '@industrieh/ui-react'
+
+export function App() {
+  return (
+    <UiProvider locale="en-GB">
+      <UiMotion />
+      …
+    </UiProvider>
+  )
+}`
+
+const MOTION_STYLES = `@import '@industrieh/ui-react/styles.css';
+@import '@industrieh/ui-motion/styles.css';`
 
 /** violet, blue, teal, orchid or rose */
 const ACCENT_NAMES = new Intl.ListFormat('en-GB', { type: 'disjunction' }).format(ACCENTS)
@@ -199,6 +215,17 @@ export function Start({ section }: { section?: string }) {
           <a href={href({ page: 'theme' })}>theme editor</a>.
         </p>
         <CodeBlock title="app.css" code={SHIPPED_THEME} />
+      </Part>
+
+      <Part
+        id="motion"
+        title={START.motion}
+        intro="A package of its own, that nothing needs: with it, what opens, closes, is chosen or changes place moves there instead of jumping. `UiMotion` goes once in the app, and the components stay as they are. Nothing moves for a reader who asked the computer for less motion."
+      >
+        <Install packages={['@industrieh/ui-motion']} />
+        <CodeBlock title="app.css" code={MOTION_STYLES} />
+        <CodeBlock title="app.tsx" code={MOTION} />
+        <MotionSample />
       </Part>
 
       <Part

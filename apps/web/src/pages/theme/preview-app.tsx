@@ -1,3 +1,4 @@
+import { UiMotion } from '@industrieh/ui-motion'
 import {
   AppBar,
   Avatar,
@@ -61,6 +62,7 @@ export function ThemePreview() {
   return (
     <UiProvider locale={wear.locale}>
       <style>{wear.css}</style>
+      <UiMotion />
       <SampleApp />
     </UiProvider>
   )

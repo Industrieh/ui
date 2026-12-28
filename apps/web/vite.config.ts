@@ -17,6 +17,7 @@ export default defineConfig({
   resolve: {
     // The components are read from their sources, not from their last build.
     alias: [
+      { find: /^@industrieh\/ui-motion$/, replacement: source('ui-motion/src/index.ts') },
       { find: /^@industrieh\/ui-react$/, replacement: source('ui-react/src/index.ts') },
       { find: /^@industrieh\/ui-react\/desktop$/, replacement: source('ui-react/src/desktop.ts') },
       { find: /^@industrieh\/ui-react\/docs$/, replacement: source('ui-react/src/docs.ts') },

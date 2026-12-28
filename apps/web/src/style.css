@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@industrieh/ui-react/styles.css";
+@import "@industrieh/ui-motion/styles.css";
 @import "@industrieh/ui-styles/tailwind.css";
 
 /* Where a link of the site leads: a title, a part of the page. Not a control, so no ring. */

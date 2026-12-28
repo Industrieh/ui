@@ -37,6 +37,9 @@ export const SCREENS = [
   { id: 'phone', label: 'Phone' },
 ] as const
 
+/** Whether the components move, with `@industrieh/ui-motion`. */
+const MOTIONS = [{ id: 'on' }, { id: 'off' }] as const
+
 /** Choices, as a Segmented or a Select takes them. */
 export const asOptions = (choices: readonly { id: string; label: string }[]) =>
   choices.map(({ id, label }) => ({ value: id, label }))
@@ -87,12 +90,14 @@ export interface Settings {
   ownAccent: boolean
   locale: (typeof LOCALES)[number]['id']
   screen: (typeof SCREENS)[number]['id']
+  motion: (typeof MOTIONS)[number]['id']
   setTheme: (theme: Settings['theme']) => void
   /** Takes an id of the list. Any other text changes nothing, here and below. */
   setLook: (id: string) => void
   setAccent: (id: string) => void
   setLocale: (id: string) => void
   setScreen: (id: string) => void
+  setMotion: (id: string) => void
 }
 
 const DEFAULT = SHIPPED[0].id
@@ -106,6 +111,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const [accent, setAccent] = useSetting('accent', ACCENT_CHOICES)
   const [locale, setLocale] = useSetting('locale', LOCALES)
   const [screen, setScreen] = useSetting('screen', SCREENS)
+  const [motion, setMotion] = useSetting('motion', MOTIONS)
 
   useLayoutEffect(() => {
     const page = document.documentElement
@@ -121,13 +127,28 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       ownAccent: look !== DEFAULT,
       locale,
       screen,
+      motion,
       setLook,
       setTheme,
       setAccent,
       setLocale,
       setScreen,
+      setMotion,
     }),
-    [look, theme, accent, locale, screen, setLook, setTheme, setAccent, setLocale, setScreen],
+    [
+      look,
+      theme,
+      accent,
+      locale,
+      screen,
+      motion,
+      setLook,
+      setTheme,
+      setAccent,
+      setLocale,
+      setScreen,
+      setMotion,
+    ],
   )
   return <Context value={settings}>{children}</Context>
 }
