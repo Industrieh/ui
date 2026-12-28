@@ -23,7 +23,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 ### To do
 
 - [ ] When leaving the beta (`bunx changeset pre exit`), take `@beta` off the READMEs. A test asks for it.
-- [ ] Publish the first version of `ui-motion` by hand, once the "Version packages" pull request is merged: a package that npm does not know cannot have a trusted publisher. `npm login`, then `bun run release:publish`, then the command at the top of `release.yml` for this package too.
+- [ ] Publish the first version of `ui-motion` by hand, once the "Version packages" pull request is merged: a package that npm does not know cannot have a trusted publisher. `bun install`, `bun run build`, `npm login`, then `bun run release:publish`. The command at the top of `release.yml` comes later, less than two days before the next release that holds this package.
 - [ ] Try `ui-motion` in Safari and on a real phone, and tell whether the times are right once it was used for a few days: they are in its `styles.css` and in `src/times.ts`.
 - [ ] A release went through without it on 2026-12-28: delete the `NPM_TOKEN` secret of the `npm` environment, and revoke the token on npm.
 - [ ] Bring to starmap the correction of `scripts/publish.ts` made on 2026-12-24: when npm does not answer, nothing is published. With it, the one of 2026-12-26: a failed look while waiting for a package only means "not yet". In both, `distTag`, which keeps a beta away from `latest`, has no test. Two comments of its workflows, corrected here the same day, may be wrong there too.
@@ -59,6 +59,8 @@ What was done, day by day, the most recent at the top. Choices and their reasons
   - pictures of the new part, in the dark theme with the bone accent and in the light one with violet, still and in the middle of a move.
 - **Not checked:** Safari, a real phone, a screen reader, an app that is not this site. `bun run release:dry-run` was not run.
 - **Seen before the pull request:** `0.1.0-beta.4` is on npm, released by the user the same day. In the log of the run, npm took the identity of the workflow for both packages, without a token. The table and the list above follow.
+- **Merged** the same day, in #34, with a green CI before and after. The "Version packages" pull request, #35, is left to the user.
+- **claude.ai**, once merged: three files, for the commit they name and nothing else. The version of `ui-react` alone said that it was behind. The 142 other files are the ones already there, so no preview was looked at again.
 
 ## 2026-12-27
 
