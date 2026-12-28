@@ -8,6 +8,7 @@ import { Start } from './pages/start'
 import { ThemeEditor } from './pages/theme'
 import { AccentStyle } from './site/accent-style'
 import { npm, REPO } from './site/links'
+import { Motion } from './site/motion'
 import { usePage, useRoute } from './site/navigation'
 import { PAGES } from './site/pages'
 import { href, type Route } from './site/route'
@@ -19,6 +20,7 @@ const ELSEWHERE = [
   { label: 'GitHub', href: REPO },
   { label: 'ui-react on npm', href: npm('@industrieh/ui-react') },
   { label: 'ui-styles on npm', href: npm('@industrieh/ui-styles') },
+  { label: 'ui-motion on npm', href: npm('@industrieh/ui-motion') },
 ]
 
 /** The name of the browser tab: what is on the page first, the site second. */
@@ -45,6 +47,7 @@ function Site() {
   return (
     <UiProvider locale={locale}>
       <AccentStyle />
+      <Motion />
       {/* As tall as the window: under a short page, the footer goes to the bottom. */}
       <div className="flex min-h-dvh flex-col">
         <AppBar

@@ -7,8 +7,9 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | Topic                   | State                                    |
 | ----------------------- | ---------------------------------------- |
 | Guidelines              | Approved, in their clean, pastel version |
-| `ui-styles`, `ui-react` | `0.1.0-beta.3` on npm since 2026-12-26   |
-| Publishing              | Without a token, not tried here yet      |
+| `ui-styles`, `ui-react` | `0.1.0-beta.4` on npm since 2026-12-28   |
+| `ui-motion`             | First version done, not on npm yet       |
+| Publishing              | Without a token since `0.1.0-beta.4`     |
 | `main`                  | Protected: pull request and green CI     |
 | Site                    | Online, updated with each release        |
 | `ui-native`             | Not started, only its theme exists       |
@@ -22,13 +23,14 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 ### To do
 
 - [ ] When leaving the beta (`bunx changeset pre exit`), take `@beta` off the READMEs. A test asks for it.
-- [ ] Make this repository the trusted publisher of `ui-styles` **and of `ui-react`** on npm, less than two days before the release of `0.1.0-beta.4`: it holds both since the corrections asked by starmap. The command is at the top of `release.yml`.
-- [ ] Once a release went through without it, delete the `NPM_TOKEN` secret of the `npm` environment, and revoke the token on npm.
+- [ ] Publish the first version of `ui-motion` by hand, once the "Version packages" pull request is merged: a package that npm does not know cannot have a trusted publisher. `npm login`, then `bun run release:publish`, then the command at the top of `release.yml` for this package too.
+- [ ] Try `ui-motion` in Safari and on a real phone, and tell whether the times are right once it was used for a few days: they are in its `styles.css` and in `src/times.ts`.
+- [ ] A release went through without it on 2026-12-28: delete the `NPM_TOKEN` secret of the `npm` environment, and revoke the token on npm.
 - [ ] Bring to starmap the correction of `scripts/publish.ts` made on 2026-12-24: when npm does not answer, nothing is published. With it, the one of 2026-12-26: a failed look while waiting for a package only means "not yet". In both, `distTag`, which keeps a beta away from `latest`, has no test. Two comments of its workflows, corrected here the same day, may be wrong there too.
 - [ ] Node 20, the oldest one promised, gets no more fixes since April 2026: decide whether the packages still promise it when they leave the beta. It changes the ruleset of `main`, and concerns starmap.
 - [ ] Before leaving the beta, rename `ih-setting`, the line of a `Switch`, or `ih-set`, the component `Setting`: the two names mislead.
 - [ ] Decide what a `DateField` left with a part erased gives: the last whole date, as React Aria does now, or `null`, as a date field of the browser.
-- [ ] Once the corrections of 2026-12-26 are on npm, tell the user: starmap puts a `Combobox` back on its home page, and drops its copies: every component it asked for is here, with a search for its docs, `CommandPalette`, that it does not have yet. Its `index.html` then reads `ih-theme`, like this site: until then, dark or light is chosen on each of the two.
+- [ ] The corrections of 2026-12-26 are on npm since `0.1.0-beta.4`: starmap puts a `Combobox` back on its home page, and drops its copies: every component it asked for is here, with a search for its docs, `CommandPalette`, that it does not have yet. Its `index.html` then reads `ih-theme`, like this site: until then, dark or light is chosen on each of the two.
 - [ ] Move Orbit to `@industrieh/ui-react`.
 - [ ] Draw the Releases page of Orbit.
 - [ ] Try the components in a real Tauri window.
@@ -36,6 +38,27 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Decide whether the checks made in a browser (focus, contrast, size of the targets) join the CI: it means Playwright as a dependency.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
+
+## 2026-12-28
+
+### The components move, for the apps that want it
+
+- **Request:** pleasant and smooth motion for every interaction, with the right times, that an app does not have to take: an extension. First a study of the libraries, then the user chooses.
+- **Done:**
+  - the study, then a page that compares three versions of the same screen: the CSS alone, the CSS and Motion, the CSS and AutoAnimate. **The user chose the CSS and Motion**;
+  - `packages/ui-motion`, a third package: `UiMotion`, one component to put in the app, and `styles.css`. Nothing changed in `ui-react` nor in `ui-styles`: it watches what the components write in the page, and moves it from outside. What moves, and how long it takes, is in [its README](../packages/ui-motion/README.md);
+  - on the site, a part of "Get started" to install it, with everything that moves in one box, and a switch to see the site without it. The same switch is in "Display", where the bar has no room. The phones of the site and the theme editor move too;
+  - the rule on motion of the guidelines, the pages on how to write a component, the READMEs, the smoke test of the packages, a changeset;
+  - claude.ai: the two lines of the guidelines on motion. The components and their previews are the same files as before.
+- **What differs from the page that was compared:** of Motion, only the springs are used, so the package weighs about 7 kB instead of 64, compressed, for the same look. The browser plays everything else. A `Drawer` does not close with a swipe.
+- **Corrected on the way:** two rows that crossed were read one through the other; the button of a `SideNav` on a phone was taken for a choice that was on.
+- **Checked:**
+  - 20 tests, run twice, as an app online and in strict mode. Nine things were broken on purpose, one at a time: each one fails a test. Another test looks for every class that the package names in the styles of the components;
+  - `bun run check`; the packed packages installed with npm in an empty project, on Node 24; `changeset version` in a copy, which gives `0.1.0-beta.0`;
+  - the built site, in Chrome and in Firefox, each move read frame by frame: a dialog, a panel, a message, a menu, an `Accordion`, a list sorted, a row removed and put back, a card moved. In Chrome also `CommandPalette`, `SaveBar`, `Tabs`, `AppBar`, `SideNav`, a card dropped, a list sorted twice in a row, 390px wide, and without motion when the computer asks for it. The focus comes back to the button, nothing stays in the page, no error in the console;
+  - pictures of the new part, in the dark theme with the bone accent and in the light one with violet, still and in the middle of a move.
+- **Not checked:** Safari, a real phone, a screen reader, an app that is not this site. `bun run release:dry-run` was not run.
+- **Seen before the pull request:** `0.1.0-beta.4` is on npm, released by the user the same day. In the log of the run, npm took the identity of the workflow for both packages, without a token. The table and the list above follow.
 
 ## 2026-12-27
 

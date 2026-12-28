@@ -106,7 +106,8 @@ A share on every row of a list, like the health of an item, is a number with a s
 - **Focus**: a solid 2px `ink` ring, visible on every background, and whole. It goes inside an item that touches the edge of a box, as round as the box, or that is in a list that scrolls: outside, it would be cut. Inside too when another choice is right next to it, as in `Segmented` or in a calendar: outside, it would cover its outline.
 - **In progress**: `busy` on the button, with a text that says what is happening. It turns while something really runs, never as a decoration or in a demo.
 - **Disabled**: the reason is written next to it. A button that turns off when it is pressed keeps the focus, with `aria-disabled`.
-- Motion is short, `fast` and `move`, and only answers an action. It stops with `prefers-reduced-motion`.
+- **Motion** is short, and only answers an action. A color changes in `fast`, a small mark in `move`. It stops with `prefers-reduced-motion`.
+- **What opens, closes or changes place** is there at once. It moves in an app that adds `@industrieh/ui-motion`: 100 to 280 ms, longer for what is larger or comes from further, and always as fast or faster on the way out. It arrives without a bounce, and it never holds the reader back: what closes gives the page back before it is out of sight.
 
 ## Accessibility
 

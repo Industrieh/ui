@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+    // Every export carries its type: the public API never changes by accident,
+    // and tsdown writes the .d.ts files without running TypeScript.
+    "declaration": true,
+    "isolatedDeclarations": true
+  },
+  "include": ["src", "tests", "*.config.ts"]
+}

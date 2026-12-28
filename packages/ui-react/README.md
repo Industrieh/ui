@@ -79,6 +79,10 @@ import { CodeBlock, Heading, Prose, TableOfContents } from '@industrieh/ui-react
 - `Steps` numbers what to do in order, `Preview` shows something that runs with its code, and `Pager` leads to the page before and to the page after.
 - `Callout` is a note or a trap next to the text, and `PropsTable` the props of a component or the options of a function.
 
+### Motion
+
+By default, what opens is there at once. For an app where it moves, add [`@industrieh/ui-motion`](https://www.npmjs.com/package/@industrieh/ui-motion): one component to put in the app, and nothing to change in your screens.
+
 ### Your own logo
 
 `AppBar` and `WindowBar` show the Industrieh skull, which is [not free to use](#license). Give them yours with `logo`: an `<svg>` or an `<img>`, sized for you.

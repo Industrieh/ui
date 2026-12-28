@@ -1,0 +1,72 @@
+{
+  "name": "@industrieh/ui-motion",
+  "version": "0.0.0",
+  "description": "Smooth motion for the Industrieh components, for the apps that want it.",
+  "keywords": [
+    "animation",
+    "components",
+    "design-system",
+    "industrieh",
+    "motion",
+    "react",
+    "ui"
+  ],
+  "homepage": "https://github.com/Industrieh/ui/tree/main/packages/ui-motion#readme",
+  "bugs": {
+    "url": "https://github.com/Industrieh/ui/issues"
+  },
+  "license": "MIT",
+  "author": "Industrieh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Industrieh/ui.git",
+    "directory": "packages/ui-motion"
+  },
+  "files": [
+    "dist",
+    "styles.css"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./styles.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@industrieh/ui-styles": "workspace:^",
+    "motion": "^15.0.3"
+  },
+  "devDependencies": {
+    "@industrieh/ui-react": "workspace:*",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsdown": "^0.23.10",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "react": ">=19.2",
+    "react-dom": ">=19.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
