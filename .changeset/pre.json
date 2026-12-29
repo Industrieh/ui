@@ -21,7 +21,9 @@
     "glass-theme",
     "kept-focus",
     "lists-that-stay-open",
+    "neon-blade-runner",
     "new-accents",
+    "on-a-phone",
     "one-file-theme",
     "pages-of-docs",
     "room-for-words",
@@ -29,6 +31,7 @@
     "solid-components",
     "steps-to-follow",
     "tier-identity-progress",
-    "touch-height"
+    "touch-height",
+    "zen-theme"
   ]
 }
