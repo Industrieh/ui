@@ -2,7 +2,6 @@ import { Button, Drawer, Segmented, Select, Setting, ThemeSwitch } from '@indust
 import { useState } from 'react'
 
 import { SHIPPED } from '../theme/shipped'
-import { ACCENT_CHOICES } from './accents'
 import { REPO } from './links'
 import { MotionSwitch } from './motion'
 import { asOptions, LOCALES, useSettings } from './settings'
@@ -42,7 +41,7 @@ export function SettingsPanel() {
         <Setting title="Dark or light">
           <ThemeSwitch />
         </Setting>
-        <Setting title="Accent" hint={ownAccent && 'To choose one, take the default theme.'}>
+        <Setting title="Accent" hint={ownAccent && 'To choose one, take the default theme or Zen.'}>
           <AccentSelect />
         </Setting>
         <Setting title="Language" hint="Of the components. The site is in English.">
@@ -78,7 +77,7 @@ function LookSelect({ className }: { className?: string }) {
 
 /** More than four accents: a list, not a Segmented. */
 function AccentSelect({ className }: { className?: string }) {
-  const { accent, ownAccent, setAccent } = useSettings()
+  const { accent, accents, ownAccent, setAccent } = useSettings()
   return (
     <Select
       label="Accent"
@@ -87,7 +86,7 @@ function AccentSelect({ className }: { className?: string }) {
       disabled={ownAccent}
       value={ownAccent ? 'own' : accent}
       onChange={setAccent}
-      options={ownAccent ? [{ value: 'own', label: 'Own accent' }] : asOptions(ACCENT_CHOICES)}
+      options={ownAccent ? [{ value: 'own', label: 'Own accent' }] : asOptions(accents)}
     />
   )
 }

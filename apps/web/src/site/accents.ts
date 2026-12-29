@@ -3,6 +3,9 @@ import tokens from '@industrieh/ui-styles/tokens.json'
 // Not exported by the package: the site reads the list from the sources, and the CSS from the
 // build of `ui-styles`, to switch the accent on the fly. An app imports one file instead.
 import accents from '../../../../packages/ui-styles/accents.json'
+import { ACCENTED } from '../theme/accented'
+import { SHIPPED } from '../theme/shipped'
+import { readSides } from '../theme/values'
 
 const files = import.meta.glob<string>('../../../../packages/ui-styles/dist/accents/*.css', {
   query: '?inline',
@@ -13,9 +16,9 @@ const files = import.meta.glob<string>('../../../../packages/ui-styles/dist/acce
 export interface AccentChoice {
   id: string
   label: string
-  /** The main button, in each theme: data from the JSON files, not a style. */
+  /** The main button, in each theme: data from the tokens and the themes, not a style. */
   colors: { dark: string; light: string }
-  /** The CSS to add, none for the default. */
+  /** The CSS to add, none for the color of the theme itself. */
   css?: string
 }
 
@@ -25,7 +28,7 @@ if (!action) throw new Error('tokens.json has no color for the main button')
 /** The accents that an app can import: `violet`, and so on. */
 export const ACCENTS: string[] = Object.keys(accents)
 
-/** The accents of the site: bone, the default, then the ones to import. */
+/** The accents of the site: the color of the theme itself, bone by default, then the ones to import. */
 export const ACCENT_CHOICES: [AccentChoice, ...AccentChoice[]] = [
   { id: 'bone', label: 'Bone', colors: action.value },
   ...Object.entries(accents).map(([id, { dark, light }]) => ({
@@ -35,3 +38,13 @@ export const ACCENT_CHOICES: [AccentChoice, ...AccentChoice[]] = [
     css: files[`../../../../packages/ui-styles/dist/accents/${id}.css`],
   })),
 ]
+
+/** The same choices, in a theme: the first one is its own color, with its name. */
+export function accentsOf(look: string): AccentChoice[] {
+  const [first, ...others] = ACCENT_CHOICES
+  const label = ACCENTED[look]
+  const own = SHIPPED.find(({ id }) => id === look)?.values['--color-action']
+  if (label === undefined || own === undefined) return ACCENT_CHOICES
+  const { dark, light } = readSides(own)
+  return [{ ...first, label, colors: { dark, light } }, ...others]
+}

@@ -1,0 +1,107 @@
+/*
+ * Zen. For the apps where people work all day: plain surfaces, thin lines, small corners, the font
+ * of the computer, and a single color, the indigo of a Japanese dye. Dark: deep slate, not black.
+ * Light: white paper on a pale gray.
+ *
+ *   @import "tailwindcss";
+ *   @import "@industrieh/ui-react/styles.css";
+ *   @import "@industrieh/ui-styles/tailwind.css";
+ *   @import "@industrieh/ui-styles/themes/zen.css";
+ *
+ * For another color than the indigo, import one of the accents after it.
+ *
+ * light-dark(light, dark): the color of the light theme, then the one of the dark theme.
+ */
+@theme {
+  /* Surfaces and lines */
+  --color-ground: light-dark(#f4f6f8, #0f1317);
+  --color-bar: light-dark(#ffffff, #13181d);
+  --color-window: light-dark(#eaedf1, #0b0e12);
+  --color-block: light-dark(#ffffff, #161b21);
+  --color-screen: #161b21;
+  --color-head: light-dark(#f7f9fa, #1b2128);
+  --color-well: light-dark(#ffffff, #0f1317);
+  --color-hover: light-dark(#f1f5f9, #1d242c);
+  --color-above: light-dark(#ffffff, #1b2128);
+  --color-dialog: light-dark(#ffffff, #191f26);
+  --color-toast: light-dark(#ffffff, #232a33);
+  --color-tooltip: light-dark(#f7f9fa, #262e37);
+  --color-backdrop: light-dark(rgb(36 48 60 / 0.36), rgb(10 13 18 / 0.56));
+  --color-line: light-dark(#dce1e7, #28303a);
+  --color-counter: light-dark(#e6eaef, #2c353f);
+
+  /* Text */
+  --color-ink: light-dark(#222b35, #dfe5ec);
+  --color-muted: light-dark(#566270, #a9b4c0);
+
+  /* Controls and actions */
+  --color-control: light-dark(#7d8996, #7f8d9b);
+  --color-action: light-dark(#28609a, #8fbfea);
+  --color-action-hover: light-dark(#1f4f82, #a9cff1);
+  --color-on-action: light-dark(#ffffff, #0f2234);
+  --color-button: light-dark(#f7f9fa, #1f262e);
+  --color-button-hover: light-dark(#edf1f5, #28313b);
+  --color-button-line: light-dark(#cdd5dd, #36414d);
+  --color-selected: light-dark(#ffffff, #2b343f);
+  --color-accent: light-dark(#28609a, #8fbfea);
+  --color-track: light-dark(#dfe4ea, #2d3640);
+  --color-switch-off: light-dark(#7d8996, #36414d);
+  --color-switch-knob: light-dark(#ffffff, #d3dbe3);
+
+  /* States */
+  --color-ok: light-dark(#1f6b42, #8ed3a6);
+  --color-ok-ground: light-dark(#e4f4ea, #14281f);
+  --color-ok-line: light-dark(#aed8bd, #3b644b);
+  --color-ok-bar: light-dark(#2f8557, #6cbc8a);
+  --color-warn: light-dark(#6e4b00, #ebc676);
+  --color-warn-ground: light-dark(#fcf2d8, #292314);
+  --color-warn-line: light-dark(#e4cd90, #6a5a31);
+  --color-warn-bar: light-dark(#966507, #ddb45c);
+  --color-danger: light-dark(#a92c25, #f6aaa1);
+  --color-danger-ground: light-dark(#fce8e5, #2f1d1e);
+  --color-danger-line: light-dark(#ebb9b3, #774443);
+  --color-on-danger: light-dark(#ffffff, #33100d);
+
+  /* Identity: who a mark belongs to */
+  --color-identity-1: light-dark(#0076b2, #4aa8db);
+  --color-identity-2: light-dark(#687c02, #a3b54c);
+  --color-identity-3: light-dark(#943272, #cb7aac);
+  --color-identity-4: light-dark(#008a87, #35bdb6);
+  --color-identity-5: light-dark(#5a45ad, #9489d8);
+
+  /* Code: the words of a block of code */
+  --color-code-keyword: light-dark(#68449c, #cdb8f7);
+  --color-code-string: light-dark(#1d5f94, #94c9f3);
+  --color-code-name: light-dark(#00696a, #7fd4d0);
+  --color-code-property: light-dark(#863a78, #e8b1da);
+
+  /* Logo */
+  --color-logo: light-dark(#222b35, #dfe5ec);
+
+  /* Drawings: Horizon, Timeline, Tree */
+  --color-land: #1f262e;
+  --color-land-line: #4a5663;
+  --color-ray: #748291;
+  --color-ray-tip: #a3afbb;
+
+  /* Radii */
+  --radius-block: 10px;
+  --radius-notice: 8px;
+  --radius-control: 7px;
+  --radius-inner: 5px;
+  --radius-tag: 11px;
+  --radius-round: 13px;
+
+  /* Shadows: a sheet of paper on a desk */
+  --shadow-block: 0 1px 2px light-dark(rgb(34 43 53 / 0.05), rgb(0 0 0 / 0.14));
+  --shadow-above:
+    0 2px 4px light-dark(rgb(34 43 53 / 0.05), rgb(0 0 0 / 0.16)),
+    0 12px 32px light-dark(rgb(34 43 53 / 0.13), rgb(0 0 0 / 0.34));
+  --shadow-drawer: -12px 0 32px light-dark(rgb(34 43 53 / 0.1), rgb(0 0 0 / 0.28));
+  --shadow-action: 0 1px 2px light-dark(rgb(34 43 53 / 0.16), rgb(0 0 0 / 0.2));
+
+  /* Fonts: the one of the computer, that the eye already knows */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}

@@ -194,7 +194,7 @@ export function Start({ section }: { section?: string }) {
       <Part
         id="accent"
         title={START.accent}
-        intro={`It replaces bone for the main button and what is chosen: ${ACCENT_NAMES}. Import one after the styles. The colors of the states never change.`}
+        intro={`It replaces bone for the main button and what is chosen: ${ACCENT_NAMES}. Import one after the styles. It also goes over the theme Zen; Glass and Blade Runner keep their own. The colors of the states never change.`}
       >
         <CodeBlock title="app.css" code={ACCENT} />
       </Part>
@@ -215,8 +215,9 @@ export function Start({ section }: { section?: string }) {
           shows it on an app.
         </p>
         <p className="max-w-[70ch] text-muted">
-          Two themes are ready to import: Glass, clear panels on a soft light, and Blade Runner,
-          neon signs, pink and cyan, at night or at dawn. This site can wear them: “Theme”, in its
+          Three themes are ready to import: Zen, plain and quiet, in slate and indigo, for the apps
+          where people work all day; Glass, clear panels on a soft light; and Blade Runner, neon
+          signs, pink and cyan, at night or at dawn. This site can wear them: “Theme”, in its
           settings at the top. To change one, “Start from” it in the{' '}
           <a href={href({ page: 'theme' })}>theme editor</a>.
         </p>

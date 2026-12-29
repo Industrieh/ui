@@ -12,8 +12,9 @@ import {
 
 // Not exported by the package: there, `ThemeSwitch` is what uses it. The cards of the home page do too.
 import { useTheme } from '../../../../packages/ui-react/src/lib/theme'
+import { ACCENTED } from '../theme/accented'
 import { SHIPPED } from '../theme/shipped'
-import { ACCENT_CHOICES } from './accents'
+import { ACCENT_CHOICES, type AccentChoice, accentsOf } from './accents'
 import { load, save } from './storage'
 
 /** What a visitor can choose. The first choice of a list is the default. */
@@ -84,9 +85,11 @@ export interface Settings {
   look: string
   /** Its dark or its light side, as in `data-theme`. */
   theme: (typeof THEMES)[number]['id']
-  /** bone, or one of `accents.json`. Only for the default theme: see `ownAccent`. */
+  /** bone, for the color of the theme itself, or one of `accents.json`: see `ownAccent`. */
   accent: string
-  /** The theme has its own accent, which wins: the others are only sure to be read on the default. */
+  /** The accents to choose from, the one of the theme first. */
+  accents: AccentChoice[]
+  /** The theme keeps its own accent, which wins: some of the others could not be read on it. */
   ownAccent: boolean
   locale: (typeof LOCALES)[number]['id']
   screen: (typeof SCREENS)[number]['id']
@@ -124,7 +127,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       look,
       theme,
       accent,
-      ownAccent: look !== DEFAULT,
+      accents: accentsOf(look),
+      ownAccent: ACCENTED[look] === undefined,
       locale,
       screen,
       motion,

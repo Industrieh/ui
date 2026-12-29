@@ -4,6 +4,7 @@ import { join } from 'node:path'
 
 import { readLooks } from '../apps/web/scripts/looks'
 import { THEME_SCREEN } from '../apps/web/src/site/route'
+import { ACCENTED } from '../apps/web/src/theme/accented'
 import { isLow, measure, shown } from '../apps/web/src/theme/checks'
 import {
   fromOklch,
@@ -35,7 +36,7 @@ import {
   withSide,
   writeTheme,
 } from '../apps/web/src/theme/values'
-import { themeFile } from '../packages/ui-styles/scripts/themes'
+import { accents, themeFile } from '../packages/ui-styles/scripts/themes'
 
 const read = (color: string): Rgba => {
   const found = readPlain(color)
@@ -124,6 +125,23 @@ describe.each(readdirSync(THEMES))('the theme %s', (file) => {
     expect(Object.entries(values).filter(([, value]) => !isSafe(value))).toEqual([])
     expect(await decodeTheme(await encodeTheme(values))).toEqual(values)
   })
+})
+
+test('the themes that take the accents are the ones where each accent can be read', () => {
+  const themes = readdirSync(THEMES).map((file) => ({
+    id: file.replace('.css', ''),
+    values: readTheme(readFileSync(join(THEMES, file), 'utf8')).values,
+  }))
+  const readable = [{ id: 'default', values: {} }, ...themes].filter(({ values }) =>
+    Object.values(accents).every(({ dark, light }) => {
+      const colors = Object.entries(light).map(([name, color]) => [
+        `--color-${name}`,
+        `light-dark(${color}, ${Object.entries(dark).find(([other]) => other === name)?.[1]})`,
+      ])
+      return low({ ...values, ...Object.fromEntries(colors) }).length === 0
+    }),
+  )
+  expect(readable.map(({ id }) => id)).toEqual(Object.keys(ACCENTED))
 })
 
 describe('a value', () => {
