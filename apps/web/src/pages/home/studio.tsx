@@ -10,11 +10,12 @@ import {
   Switch,
   Tabs,
 } from '@industrieh/ui-react'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
-import { ACCENT_CHOICES, type AccentChoice } from '../../site/accents'
+import type { AccentChoice } from '../../site/accents'
 import { href } from '../../site/route'
 import { asOptions, LOCALES, THEMES, useSettings } from '../../site/settings'
+import { ACCENTED } from '../../theme/accented'
 import { SHIPPED } from '../../theme/shipped'
 import { Heading } from './heading'
 import { ReleasePoints } from './release-points'
@@ -22,7 +23,7 @@ import { ReleasePoints } from './release-points'
 /** The theme, its side, the accent and the language to pick, next to an app that follows them. */
 export function Studio() {
   const settings = useSettings()
-  const { look, theme, accent, ownAccent, locale } = settings
+  const { look, theme, accent, accents, ownAccent, locale } = settings
   const { setLook, setTheme, setAccent, setLocale } = settings
   return (
     <section className="flex flex-col gap-8">
@@ -37,7 +38,7 @@ export function Studio() {
             title="Theme"
             note="One file to import: the colors, the radii, the shadows and the background."
           >
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 gap-3">
               {SHIPPED.map(({ id, label }) => (
                 <Card key={id} selected={look === id} onSelect={() => setLook(id)}>
                   <Miniature look={id} theme={theme} />
@@ -66,12 +67,12 @@ export function Studio() {
             title="Accent"
             note={
               ownAccent
-                ? 'This theme has its own. The accents go with the default theme.'
+                ? 'This theme has its own. The accents go with the default theme and with Zen.'
                 : 'One file to import. It changes the main button and what is chosen; green, amber and red never move.'
             }
           >
             <div className="grid grid-cols-2 gap-3">
-              {ACCENT_CHOICES.map(({ id, label, colors }) => (
+              {accents.map(({ id, label, colors }) => (
                 <Card
                   key={id}
                   selected={!ownAccent && accent === id}
@@ -141,8 +142,11 @@ function Card({ selected, disabled, onSelect, className = 'flex-col', children }
 
 /** A small page: background, a box, two lines of text and a button. */
 function Miniature({ look, theme }: { look?: string; theme: string }) {
+  // The accent of the visitor reaches every sample. A theme that keeps its own shows its own.
+  const own = SHIPPED.find(({ id }) => id === look && !ACCENTED[id])?.values['--color-action']
   return (
     <span
+      style={own ? ({ '--ih-action': own } as CSSProperties) : undefined}
       data-look={look}
       data-theme={theme}
       aria-hidden
@@ -165,7 +169,7 @@ function Miniature({ look, theme }: { look?: string; theme: string }) {
 function Dots({ colors }: Pick<AccentChoice, 'colors'>) {
   return (
     <span className="flex gap-1" aria-hidden>
-      {/* The values of the accent, from the JSON files: they are data, not a style. */}
+      {/* The values of the accent, from the tokens and the themes: they are data, not a style. */}
       {Object.entries(colors).map(([theme, color]) => (
         <span
           key={theme}

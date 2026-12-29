@@ -94,6 +94,8 @@ The guidelines allow one accent color per app. Grays, states and shapes do not c
 
 Five accents exist: `violet`, `blue`, `teal`, `orchid` and `rose`. They are in `packages/ui-styles/accents.json`. The tests refuse an accent that is not readable.
 
+They go with the default theme and with [Zen](#an-app-with-its-own-theme), whose own color is an indigo: import the accent after the theme. Glass and Blade Runner keep their own, as some accents could not be read on them.
+
 ### An app with its own theme
 
 A theme is **one file, in plain Tailwind 4**. Paste it in your app, and import it with the styles:
@@ -115,7 +117,7 @@ A theme is **one file, in plain Tailwind 4**. Paste it in your app, and import i
 ```
 
 - **The [theme editor](https://industrieh.github.io/ui/#/theme)** of the site writes the file for you. It shows an app that wears it, in both themes and on a phone, says what is hard to read, and makes a link to share it.
-- **Two themes are ready to import**: Glass, clear panels on a soft light, and Blade Runner, neon signs, pink and cyan, at night when it is dark, at dawn when it is light. `@import '@industrieh/ui-styles/themes/glass.css';`, or `themes/blade-runner.css`, takes the place of `./theme.css`. The editor shows them, in "Start from".
+- **Three themes are ready to import**: Zen, plain and quiet, in slate and indigo, for the apps where people work all day; Glass, clear panels on a soft light; and Blade Runner, neon signs, pink and cyan, at night when it is dark, at dawn when it is light. `@import '@industrieh/ui-styles/themes/zen.css';`, `themes/glass.css` or `themes/blade-runner.css` takes the place of `./theme.css`. The editor shows them, in "Start from".
 - **To start by hand**, copy the default theme: `node_modules/@industrieh/ui-styles/dist/theme.css`, or [on the site](https://industrieh.github.io/ui/#/foundations/theme). It holds every variable, with what it is for.
 - **The list is closed**: colors, radii, shadows, the light of a title, the background of the page, the blur of what opens above it, fonts. A theme never reaches a component on its own. The spaces, the sizes and the motion stay the same in every theme. Another name does nothing to the components.
 - **`light-dark(light, dark)`** gives the color of the light theme, then the one of the dark theme. A single color is for both.

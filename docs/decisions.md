@@ -2,6 +2,34 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-30: Zen takes the accents
+
+The user asked for several accent colors in Zen. It corrects "A theme keeps its own accent" of [2026-12-26](#2026-12-26-the-site-wears-the-themes-to-import), true of Glass and Blade Runner only.
+
+**A theme takes the accents when all five can be read on it**, everywhere and on both sides. It is measured: Zen passes, Glass and Blade Runner do not. It stays all or nothing, so the list of the accents never changes from one theme to the next.
+
+**The same five accents, not a set for Zen.** An app imports two files that exist. Ruled out: accents drawn for each theme, `zen-teal` and so on, a list that grows with every theme.
+
+**An app still has one accent.** It chooses it once, for good. The color of Zen itself, the indigo, is the one it gets without importing any.
+
+## 2026-12-30: The slate of Zen is darker
+
+The user found the dark side too light, twice. The page is now about as dark as the one of GitHub. Every surface went down together, so that a box still stands out from the page. It replaces the lighter slate of [the first version](#2026-12-28-zen-the-theme-for-work), meant to tire less: do not suggest it again. Ruled out: plain black, where the shadow of a menu would no longer show.
+
+## 2026-12-28: Zen, the theme for work
+
+The user asked for a theme in the manner of GitHub, for work software, easy on the eye, that makes people want to work, and named it Zen. It replaces "Tried and not kept: GitHub" of [2026-12-26](#2026-12-26-blade-runner-2042-the-first-theme-next-to-the-default-one).
+
+**The manner of GitHub, not its colors.** Kept from it: plain surfaces, a header a shade apart in each box, 1px lines, small corners, the font of the computer, no picture behind the page. Ruled out: its own grays, blue and green, which would make each app look like GitHub, and its green main button, since green means done here.
+
+**A single color, the indigo of a Japanese dye**, for the action and for what is chosen. It is far from green, amber and red, so a state is the only other color on a screen. Blade Runner has two colors, one for each role: here the second one would be one more thing to look at.
+
+**Dark is a slate, never black, and light is not all white.** A very strong contrast between the text and the page tires over a day. The texts stay above the 4.5 that every theme must reach.
+
+**The font of the computer** is the one that the eye already reads all day, and there is nothing to load. In return, the theme does not look quite the same on Windows and on a Mac.
+
+**The shadow of a box is barely there**, enough to lift it from the page in light. No light around the button nor the title: the three tokens of Blade Runner are for that, and only a plain shadow is used here.
+
 ## 2026-12-28: Blade Runner is a neon theme
 
 The user asked for a neon and futuristic theme, from four pictures, and accepted that everything changes. It replaces the city in teal and the farm of [Blade Runner 2042](#2026-12-26-blade-runner-2042-the-first-theme-next-to-the-default-one). The name and the file stay.

@@ -16,7 +16,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | claude.ai               | Built from here, sent with each change   |
 | Accessibility           | WCAG 2.2 AA, but no screen reader yet    |
 | Code                    | Reviewed on 2026-12-27, one way to write |
-| Themes                  | One file, its editor, and two to import  |
+| Themes                  | One file, its editor, three to import    |
 | On a phone              | Edges and bars done, no real iPhone yet  |
 | Orbit                   | Mockups done, code not changed yet       |
 | Other apps              | Not started                              |
@@ -43,7 +43,39 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
 
+## 2026-12-30
+
+### Zen takes the accents
+
+- **Request:** can Zen offer several accent colors?
+- **Done:**
+  - the five accents go over Zen, as over the default theme. An app could already import one after the theme: nothing changes in the packages but what the files say. The site let nobody choose one, it does now, and calls the color of the theme "Indigo". [The decision](decisions.md#2026-12-30-zen-takes-the-accents);
+  - a test measures each accent on each theme, and compares with the list of the site, `apps/web/src/theme/accented.ts`;
+  - on the home page, in "Make it yours": the themes are on two columns, now that there are four, and the small pictures of Glass and Blade Runner keep their own color when an accent is chosen, as the themes do.
+- **Checked:** format, lint, types, build, and the tests of the repository. In Edge, at 1280px: "Make it yours" in Zen with its own color and each accent, dark and light, then in Glass and in the default theme.
+- **Not checked:** the other pages with an accent. At 390px, only teal was looked at, in dark.
+
+### Zen, darker
+
+- **Request:** the dark side of Zen a touch darker, then darker again, after the user looked at it each time.
+- **Done:** every dark surface of `themes/zen.css` goes down together, in two steps, with its lines, buttons and the backgrounds of the states. The page goes from `#1b2027` to `#161a20`, then `#0f1317`, a box from `#232a33` to `#1d232b`, then `#161b21`. The texts and the indigo do not move, nor does the light side, except the `screen` box, dark in both. [The decision](decisions.md#2026-12-30-the-slate-of-zen-is-darker).
+- **Checked:** the format, the build, and the tests of the repository, with the contrasts: none is low. In Edge, in dark: the home page at 390 and 1440px, the app of the theme editor with its `Dialog`, `Board`. In light: the app of the theme editor.
+- **Not checked:** what was not on the first day. The user approved the result.
+
 ## 2026-12-28
+
+### Zen, a theme for work
+
+- **Request:** a theme in the manner of GitHub, for work software, very easy on the eye, that makes people want to work. Its name is Zen.
+- **Done:**
+  - `themes/zen.css`: slate or white surfaces, thin lines, small corners, the font of the computer, and an indigo as the only color. No new token;
+  - the READMEs, the page Start, the smoke test of the packages, a changeset, `minor`, and [the decisions](decisions.md#2026-12-28-zen-the-theme-for-work).
+- **Checked:**
+  - the contrasts of the theme, both sides, by the tests: none is low;
+  - build, format, lint, types, and the tests of the repository and of the three packages;
+  - in Edge, dark and light: the home page at 390 and 1440px, the app of the theme editor with its `Drawer` and its `Dialog`, `Board` and `CodeBlock`.
+- **Not checked:** the smoke test of the packages, with its new line, which the CI runs. Safari, Firefox, a Mac and its font, a real phone, the pages of the components one by one.
+- **claude.ai:** nothing to send, it does not show the themes to import. `bun run design-system --status` says that it is up to date.
 
 ### Blade Runner, in neon
 
