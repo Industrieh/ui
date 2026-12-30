@@ -32,6 +32,12 @@ const LIST_KEYS: [string[], string][] = [
   [['Enter', 'Space'], 'Chooses.'],
   [['Esc'], 'Closes without choosing.'],
 ]
+/** A chart is gone along like a slider: the browser does it. */
+const CHART_KEYS: [string[], string][] = [
+  [['←', '→'], 'Reads the place before, or the one after.'],
+  [['Page Up', 'Page Down'], 'Goes further.'],
+  [['Home', 'End'], 'Reads the first place, or the last.'],
+]
 const RANGE_KEYS: [string[], string][] = [
   [['←', '→', '↑', '↓'], 'Moves by one `step`.'],
   [['Page Up', 'Page Down'], 'Moves by a larger step.'],
@@ -1402,6 +1408,155 @@ export const docs: Record<PageId, Doc> = {
       'Keep the buttons when the exact value matters: turning is not precise for everyone.',
     ],
     related: ['slider-stepper', 'horizon-figure'],
+  },
+
+  'bar-chart': {
+    about: [
+      'Bars to compare: a chance, a number of orders, a time. One of them is strong, the highest unless `highlight` says otherwise, and the others are gray. Its number is written on top. A finger, a mouse or the arrow keys read another one: the number on top changes, and a small bubble follows.',
+      'With several `series`, each one gets its identity color, and its name next to it. The bars grow as the reader gets to the chart. When the numbers change, they go from where they are to their new place.',
+    ],
+    use: [
+      'The chance of each result, a count for each day or each kind.',
+      'Two or three things side by side on the same places, with several `series`.',
+      'What a total is made of, place by place, with `stacked`.',
+    ],
+    instead: [
+      ['More than thirty places, or a date for each value', 'line-chart'],
+      ['One total, in parts', 'parts-chart'],
+      ['How far one thing is, out of a total', 'stats-progress'],
+      ['The three to nine values that a screen is there for', 'horizon-figure'],
+    ],
+    examples: [
+      {
+        file: 'curve',
+        title: 'Into a curve',
+        note: 'The same numbers, added up: the bars thin out, and a curve goes along their tops. `max` keeps the axis at 100.',
+      },
+      {
+        file: 'rows',
+        title: 'Lying down',
+        note: 'With `horizontal`, a long name has the whole width, and every number is written: there is nothing to look for.',
+      },
+      {
+        file: 'stacked',
+        title: 'One on top of the other',
+        note: 'The number of each part is on top, with its name. `target` draws what the total is compared with.',
+      },
+    ],
+    keys: CHART_KEYS,
+    accessibility: [
+      'Tab reaches the chart once. Screen readers then say each place with its numbers, as they do for a slider.',
+      'A name comes with each color. Past three `series`, two charts are easier to read than one.',
+      'The names below are the first thing to go when there is no room: the one that is read stays. When every name matters, use `horizontal`.',
+      '`caption` ends the sentence that the number starts: "21.4%", then "orders with 4 items".',
+      'Nothing moves for a reader who asked the computer for less motion.',
+    ],
+    related: ['line-chart', 'parts-chart', 'sparkline', 'stats-progress'],
+  },
+
+  'line-chart': {
+    about: [
+      'A line, or up to five, on an axis that can be one of time. The last values are written on top. A finger, a mouse or the arrow keys read any other place, with its date. The line is smooth, and never shows a peak that is not in the values.',
+      'It is drawn from left to right as the reader gets to it. Change `from` and `to`, for another period or a zoom, and it glides there. It draws fifty thousand values: only what a screen can show is drawn, and no peak is lost.',
+    ],
+    use: [
+      'Visits, a cost or a time to answer, over days or hours.',
+      'This week next to the one before, with `muted` for the one before.',
+      'A long list of measures, with a zoom.',
+    ],
+    instead: [
+      ['A few places without an order in time', 'bar-chart'],
+      ['A measure that comes every second', 'live-chart'],
+      ['Only the trend, next to a number', 'sparkline'],
+      ['The three to nine values that a screen is there for', 'horizon-figure'],
+    ],
+    examples: [
+      {
+        file: 'compare',
+        title: 'Two lines, a hole and a limit',
+        note: 'A `null` leaves a hole: nothing was measured there. `muted` is in gray, and `target` is the dashed line.',
+      },
+      {
+        file: 'many',
+        title: 'Fifty thousand values',
+        note: 'Zoom in: the line glides to the part that `from` and `to` ask for.',
+      },
+    ],
+    keys: CHART_KEYS,
+    accessibility: [
+      'Tab reaches the chart once. Screen readers then say each date with its numbers, as they do for a slider.',
+      'The axis starts at zero, so that a line twice as high means twice as much. With `fit`, it does not: say so when it can mislead.',
+      'A day alone, "2026-12-31", is the same for everyone. With an hour, a date is written in the time of the reader.',
+      'Give the same `dates` and the same `series` again when nothing changed, not new lists: with thousands of values, reading stays fast.',
+      'Nothing moves for a reader who asked the computer for less motion.',
+    ],
+    related: ['bar-chart', 'live-chart', 'sparkline', 'segmented'],
+  },
+
+  'live-chart': {
+    about: [
+      'What is measured now, and what it was in the last seconds. The line slides without a jump, even when the measures come late or in a bunch. Give it a new list of `points` with one more at each measure.',
+      'It stops by itself while it is out of sight. A button stops it for whoever wants to look: when it goes on, it is back to now.',
+    ],
+    use: ['The load of a server, the visitors of the moment, a download.'],
+    instead: [
+      ['Values that change every minute or less often', 'line-chart'],
+      ['Whether it runs, and nothing else', 'status-tag'],
+    ],
+    keys: [PRESS],
+    accessibility: [
+      'Screen readers get its name and its last number, and are not told each change: say what needs a look with a Notice.',
+      'What moves for more than five seconds has to stop on demand: the button is always there.',
+      'For a reader who asked for less motion, the line goes from one measure to the next at once.',
+      '`at` is in milliseconds, on any clock: only the time between two measures matters.',
+    ],
+    related: ['line-chart', 'status-tag', 'notice'],
+  },
+
+  'parts-chart': {
+    about: [
+      'One whole, cut in parts. The first part is the one that matters: it has the accent of the app, and the others go from a strong gray to a light one. Below, each part has its name, its share and its number.',
+      'A part under a finger or a mouse stands out, in the drawing and in the list. As a `ring`, the total is in the middle, and the number of that part takes its place. Change `variant`, and one turns into the other.',
+    ],
+    use: [
+      'The steps where something is lost, from the first to the last.',
+      'What a total is made of, in two to six parts.',
+      'States, with a `tone` for each part.',
+    ],
+    instead: [
+      ['More than six parts, or parts that are close to each other: lying bars', 'bar-chart'],
+      ['The progress of one thing', 'stats-progress'],
+    ],
+    examples: [
+      {
+        file: 'ring',
+        title: 'As a ring',
+        note: '`total` says what is counted. Each `tone` is the color of its state, always with its name.',
+      },
+    ],
+    accessibility: [
+      'Screen readers get the list, and nothing of the drawing: it says the same thing.',
+      'Two grays next to each other are close. The order of the list is the one of the drawing.',
+      '`color` is for parts that matter as much as each other, like teams. Never next to a `tone`.',
+    ],
+    related: ['bar-chart', 'stats-progress', 'identity'],
+  },
+
+  sparkline: {
+    about: [
+      'A line without an axis or a number, as small as a word. It says one thing: where the number next to it comes from. Each one has its own scale: two of them are not compared.',
+    ],
+    use: ['On a row of a list or of a table.', 'Next to a number that has a past.'],
+    instead: [
+      ['A value to read on the line', 'line-chart'],
+      ['A share out of a total, on each row', 'stats-progress'],
+    ],
+    accessibility: [
+      'Screen readers get its `label`, then the first number and the last one.',
+      'Always next to its number: the line alone says neither how much nor since when. `label` can say it.',
+      '`tone` says that going up is good or bad. Without a word next to it, leave it out.',
+    ],
+    related: ['line-chart', 'box-list', 'stats-progress'],
   },
 
   'window-bar': {

@@ -27,6 +27,6 @@ test('everyone uses the Bun of mise.toml', () => {
 
 test('the packages are tried on the oldest Node they promise', () => {
   const [oldest] = all('.github/workflows/ci.yml', /^ +node: \[(\d+)/gm)
-  for (const name of ['ui-react', 'ui-styles', 'ui-motion'])
+  for (const name of ['ui-react', 'ui-styles', 'ui-motion', 'ui-charts'])
     expect(all(`packages/${name}/package.json`, /"node": ">=(\d+)"/g)).toEqual([oldest])
 })

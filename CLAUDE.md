@@ -53,6 +53,9 @@ The packages go to npm, in public, the same way as starmap ([how a release happe
 | `packages/ui-react/src/lib/`                              | What several components need, written once  |
 | `packages/ui-react/src/index.ts`, `desktop.ts`, `docs.ts` | What is exported                            |
 | `packages/ui-motion/`                                     | How the components move, for who wants it   |
+| `packages/ui-react/src/kit.ts`                            | What the other packages take from this one  |
+| `packages/ui-charts/`                                     | The charts, drawn and moved there           |
+| `packages/ui-charts/src/core/`                            | What they compute, without a browser        |
 | `apps/web/src/examples/`, `catalog.ts`                    | One example per file, listed in the gallery |
 | `apps/web/src/docs.ts`                                    | What each page says around its props        |
 | `apps/web/src/theme/`, `pages/theme/`                     | The theme editor: its logic, then its page  |
@@ -88,7 +91,7 @@ A change is done when `bun run check` passes, the result was looked at in the ga
 - **A theme is one file of Tailwind 4**, `@theme`, with a closed list of variables. A look that a theme has to change is a token, never a rule on a component.
 - **The `--ih-` prefix is required.** Without it, `--accent` or `--muted` would change the colors of an app on HeroUI or shadcn.
 - **CSS stays in `@layer components`**, so that the Tailwind classes of an app win: the build puts every rule of `packages/ui-styles/src/` there. What a finger, a phone, less motion or more contrast changes goes in the last files of the list.
-- **How a component moves is in `packages/ui-motion`**, never in the component: an app does without it. A component that is added or changed is looked at with it and without, and gets its motion in the same change.
+- **How a component moves is in `packages/ui-motion`**, never in the component: an app does without it. A component that is added or changed is looked at with it and without, and gets its motion in the same change. The charts move by themselves: a chart that is drawn is what it is.
 - **No word written in a component**: go through `useLabels()`, in English and French. Numbers go through `useFormat()`.
 - **A callback gives the value**, never the event: `onChange(value)`, `onClose()`. Exceptions: `Button`, `Field` and `Checkbox`, which follow `<button>` and `<input>`.
 - **A desktop-only component** goes in `desktop.ts`. The package never depends on Tauri. One for a page to read, like `CodeBlock`, goes in `docs.ts`.

@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { compile } from 'tailwindcss'
 
 import { componentsCss, type CssRule, readRules } from '../scripts/components.ts'
-import { ownName, tailwind, THEME, themeFile, tokensCss } from '../scripts/themes.ts'
+import { ownName, ownValue, tailwind, THEME, themeFile, tokensCss } from '../scripts/themes.ts'
 import tokens from '../tokens.json'
 
 /** What Tailwind writes for these classes, with the style sheets of an app. */
@@ -57,11 +57,13 @@ test('without a theme of its own, an app has the same values with Tailwind and w
     ...variablesIn(plain, ':where(:root)'),
   ])
   for (const page of await Promise.all([tailwind(), `${tailwind()} ${themeFile()}`].map(themeOf))) {
-    for (const { name } of variables.filter((one) => one.name !== '--blur-above'))
+    for (const { name } of variables.filter((one) => one.value !== 'initial'))
       expect([name, page.get(ownName(name))]).toEqual([name, without.get(ownName(name))])
     // A filter made of nothing, which the browser takes for none.
     expect(page.get('--ih-blur-above')).toBe('blur(var(--ih-none))')
     expect(without.get('--ih-blur-above')).toBe('none')
+    expect(page.get('--ih-drop-shadow-chart')).toBe('drop-shadow(var(--ih-none))')
+    expect(without.get('--ih-drop-shadow-chart')).toBe('none')
   }
   expect(`${tokensCss()} ${componentsCss()}`).not.toContain('--ih-none')
 })
@@ -80,8 +82,7 @@ test('one file changes everything a theme can change, wherever it is imported', 
   for (const page of await Promise.all(
     [`${tailwind()} ${theme}`, `${theme} ${tailwind()}`].map(themeOf),
   )) {
-    for (const [name, value] of lines)
-      expect(page.get(ownName(name))).toBe(name === '--blur-above' ? `blur(${value})` : value)
+    for (const [name, value] of lines) expect(page.get(ownName(name))).toBe(ownValue(name, value))
   }
 })
 
@@ -120,7 +121,8 @@ test('a theme file is Tailwind and nothing else, and each name is there once', (
   )
   expect(
     names.filter(
-      (name) => !/^--(color|radius|(text-)?shadow|blur|font|background-image)-/.test(name!),
+      (name) =>
+        !/^--(color|radius|(text-|drop-)?shadow|blur|opacity|font|background-image)-/.test(name!),
     ),
   ).toEqual([])
   expect(readRules(themeFile()).map(({ selector }) => selector)).toEqual(['@theme'])

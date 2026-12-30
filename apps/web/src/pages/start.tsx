@@ -104,6 +104,22 @@ export function App() {
 const MOTION_STYLES = `@import '@industrieh/ui-react/styles.css';
 @import '@industrieh/ui-motion/styles.css';`
 
+const CHARTS = `import { LineChart } from '@industrieh/ui-charts'
+import { Box } from '@industrieh/ui-react'
+
+export function Visits() {
+  return (
+    <Box title="Visits">
+      <LineChart
+        area
+        label="Visits each day"
+        dates={['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31']}
+        series={[{ name: 'shop', values: [820, 910, 870, 1040] }]}
+      />
+    </Box>
+  )
+}`
+
 /** violet, blue, teal, orchid or rose */
 const ACCENT_NAMES = new Intl.ListFormat('en-GB', { type: 'disjunction' }).format(ACCENTS)
 
@@ -233,6 +249,20 @@ export function Start({ section }: { section?: string }) {
         <CodeBlock title="app.css" code={MOTION_STYLES} />
         <CodeBlock title="app.tsx" code={MOTION} />
         <MotionSample />
+      </Part>
+
+      <Part
+        id="charts"
+        title={START.charts}
+        intro="Bars, lines, live values and the parts of a whole, in a package of their own. They take the theme and the accent of the app, and their style is already with the one of the components."
+      >
+        <Install packages={['@industrieh/ui-charts']} />
+        <CodeBlock title="visits.tsx" code={CHARTS} />
+        <p className="max-w-[70ch] text-muted">
+          Each one has its page, from{' '}
+          <a href={href({ page: 'components', id: 'bar-chart' })}>BarChart</a> to{' '}
+          <a href={href({ page: 'components', id: 'sparkline' })}>Sparkline</a>.
+        </p>
       </Part>
 
       <Part

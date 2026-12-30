@@ -23,6 +23,8 @@ export const INPUTS: string[] = [
   'packages/ui-react/src',
   'packages/ui-react/styles.css',
   'packages/ui-react/package.json',
+  'packages/ui-charts/src',
+  'packages/ui-charts/package.json',
   'apps/web/src/examples',
   'apps/web/src/docs.ts',
   'apps/web/src/catalog.ts',

@@ -26,6 +26,7 @@ export const COMPONENTS: Globals = {
   '@industrieh/ui-react': NAMESPACE,
   '@industrieh/ui-react/desktop': NAMESPACE,
   '@industrieh/ui-react/docs': NAMESPACE,
+  '@industrieh/ui-charts': NAMESPACE,
 }
 
 /** Reads these imports in `window`, instead of putting a copy of them in the script. */
@@ -47,6 +48,18 @@ function fromWindow(globals: Globals): BunPlugin {
   }
 }
 
+/** Reads these imports in the sources of the repository. */
+function fromFiles(files: Record<string, string>): BunPlugin {
+  return {
+    name: 'files',
+    setup(build) {
+      build.onResolve({ filter: /^@industrieh\// }, ({ path }) =>
+        files[path] === undefined ? undefined : { path: files[path] },
+      )
+    },
+  }
+}
+
 /**
  * A file to import in a source given to `classicScript`, quoted. With forward slashes: on Windows,
  * the `\u` of `C:\Users\...\ui` would be read as an escape, and the source would not compile.
@@ -54,7 +67,11 @@ function fromWindow(globals: Globals): BunPlugin {
 export const importOf = (path: string): string => JSON.stringify(path.replaceAll('\\', '/'))
 
 /** Compiles a source into one script, that can be written inside a `<script>`. */
-export async function classicScript(source: string, globals: Globals = {}): Promise<string> {
+export async function classicScript(
+  source: string,
+  globals: Globals = {},
+  files: Record<string, string> = {},
+): Promise<string> {
   // Only in memory, as a file of the site: it imports the packages that the site has.
   const entry = join(WEB, 'entry.tsx')
   const result = await Bun.build({
@@ -64,7 +81,7 @@ export async function classicScript(source: string, globals: Globals = {}): Prom
     minify: true,
     target: 'browser',
     define: { 'process.env.NODE_ENV': '"production"' },
-    plugins: [fromWindow(globals)],
+    plugins: [fromWindow(globals), fromFiles(files)],
   })
   const [output] = result.outputs
   if (!result.success || !output) throw new AggregateError(result.logs, `Cannot build:\n${source}`)

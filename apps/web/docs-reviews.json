@@ -15,6 +15,10 @@
     "code": "7bec44c6af6b",
     "style": "6dc7a285af05"
   },
+  "bar-chart": {
+    "code": "583800d1737e",
+    "style": "a054ced983b0"
+  },
   "board": {
     "code": "db6e9c9274cf",
     "style": "d811d585cb07"
@@ -119,6 +123,10 @@
     "code": "c7a91a01e341",
     "style": "0a55fb5a0d79"
   },
+  "line-chart": {
+    "code": "c1b8dd8c6f49",
+    "style": "97b0d2b14123"
+  },
   "link": {
     "code": "bc9563f74381",
     "style": "e3b0c44298fc"
@@ -126,6 +134,10 @@
   "list": {
     "code": "fd4a5b4fcd24",
     "style": "76722f68fd02"
+  },
+  "live-chart": {
+    "code": "a1e71968ff49",
+    "style": "a054ced983b0"
   },
   "logo": {
     "code": "6e61e7ac2d97",
@@ -146,6 +158,10 @@
   "pager": {
     "code": "16c83db015b2",
     "style": "88aa404cada7"
+  },
+  "parts-chart": {
+    "code": "472f92033c46",
+    "style": "3691732a267f"
   },
   "preview": {
     "code": "158b9e971380",
@@ -202,6 +218,10 @@
   "sortable-list": {
     "code": "236c6febf827",
     "style": "da724f374284"
+  },
+  "sparkline": {
+    "code": "11631610b4b4",
+    "style": "0dac977ca8a8"
   },
   "stats": {
     "code": "de8977f63089",

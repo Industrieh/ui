@@ -12,16 +12,16 @@ test('the READMEs install the version that was published last', () => {
     : undefined
   const tag = pre?.mode === 'pre' ? `@${pre.tag}` : ''
 
-  const packages = ['ui-react', 'ui-styles', 'ui-motion'].map(
+  const packages = ['ui-react', 'ui-styles', 'ui-motion', 'ui-charts'].map(
     (name) => `packages/${name}/README.md`,
   )
   for (const path of ['README.md', ...packages]) {
     const commands = read(path).match(/^(?:bun add|npm install) @industrieh.*$/gm) ?? []
     expect(commands).toHaveLength(2)
     const names = commands.flatMap((command) => command.match(/@industrieh\/\S+/g) ?? [])
-    expect(names.map((name) => name.replace(/^@industrieh\/ui-(react|styles|motion)/, ''))).toEqual(
-      names.map(() => tag),
-    )
+    expect(
+      names.map((name) => name.replace(/^@industrieh\/ui-(react|styles|motion|charts)/, '')),
+    ).toEqual(names.map(() => tag))
   }
 })
 
@@ -30,7 +30,7 @@ test('the smoke test loads every stylesheet that an app can import', () => {
   const tried = [...read('scripts/smoke.mjs').matchAll(/'(@industrieh\/\S+\.css)'/g)].map(
     ([, name = '']) => name,
   )
-  const names = ['ui-react', 'ui-styles', 'ui-motion'].flatMap((name) => {
+  const names = ['ui-react', 'ui-styles', 'ui-motion', 'ui-charts'].flatMap((name) => {
     const { exports } = JSON.parse(read(`packages/${name}/package.json`)) as { exports: object }
     return Object.keys(exports).map((path) => `@industrieh/${name}${path.slice(1)}`)
   })

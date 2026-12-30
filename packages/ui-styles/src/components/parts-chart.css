@@ -1,0 +1,155 @@
+/* PartsChart: a bar in parts, or a ring, then the list of its parts. */
+
+/*
+ * The grays of the parts, from the strongest to the lightest. The two in the middle are far from each
+ * other: on both, a number is read, light on dark or the other way round.
+ */
+.ih-paint--gray-1 {
+  color: var(--ih-muted);
+}
+.ih-paint--gray-2 {
+  color: color-mix(in srgb, var(--ih-muted) 86%, var(--ih-track));
+}
+.ih-paint--gray-3 {
+  color: color-mix(in srgb, var(--ih-muted) 34%, var(--ih-track));
+}
+.ih-paint--gray-4 {
+  color: var(--ih-track);
+}
+
+.ih-parts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+/* From a bar, 0, to a ring, 1: `--ih-round` says how far. */
+.ih-parts__drawing {
+  position: relative;
+  height: calc(32px + 158px * var(--ih-round, 0));
+}
+.ih-parts__bar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  gap: 2px;
+  height: 32px;
+  opacity: calc(1 - 2 * var(--ih-round, 0));
+}
+/*
+ * A part. Its number is only there when it fits: on its own line otherwise, below the part, which
+ * hides it.
+ */
+.ih-parts__bar > span {
+  overflow: clip;
+  display: flex;
+  flex: 0 1 0;
+  flex-wrap: wrap;
+  min-width: 2px;
+  border-radius: min(4px, var(--ih-radius-inner));
+  background: color-mix(in srgb, currentColor var(--ih-opacity-chart), transparent);
+  transition: opacity var(--ih-fast);
+}
+.ih-parts__bar > span::before {
+  content: "";
+  width: 1px;
+  height: 32px;
+}
+.ih-parts__bar > span > span {
+  padding: 0 8px;
+  color: var(--ih-dialog);
+  font-size: 14px;
+  line-height: 32px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ih-parts__bar > :is(.ih-paint--gray-3, .ih-paint--gray-4) > span {
+  color: var(--ih-ink);
+}
+
+.ih-parts__ring {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 190px;
+  max-width: 100%;
+  margin: 0 auto;
+  opacity: calc(2 * var(--ih-round, 0) - 1);
+}
+.ih-parts__ring > svg {
+  display: block;
+  width: 100%;
+}
+.ih-parts__ring > svg > * {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: var(--ih-opacity-chart);
+  stroke-width: 20;
+  transition:
+    stroke-width var(--ih-move),
+    opacity var(--ih-fast);
+}
+.ih-parts__ring > svg > circle {
+  color: var(--ih-track);
+}
+.ih-parts__ring > svg > .ih-parts--lit {
+  stroke-width: 26;
+}
+.ih-parts__ring > div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  color: var(--ih-muted);
+  font-size: 14px;
+  line-height: 20px;
+  pointer-events: none;
+}
+.ih-parts__ring b {
+  color: var(--ih-ink);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+}
+.ih-parts__drawing .ih-parts--dim {
+  opacity: 0.35;
+}
+
+.ih-parts__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ih-parts__list > li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) fit-content(30%) fit-content(40%);
+  align-items: center;
+  gap: 0 10px;
+  min-height: 40px;
+}
+.ih-parts__list > li + li {
+  border-top: 1px solid var(--ih-line);
+}
+.ih-parts__key {
+  width: 10px;
+  height: 10px;
+  border-radius: min(3px, var(--ih-radius-inner));
+  background: currentColor;
+}
+/* The share, in gray, then the number. */
+.ih-parts__list > li > span + span {
+  color: var(--ih-muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.ih-parts__list b {
+  min-width: 40px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: normal;
+}
+.ih-parts__item--on > span:first-of-type {
+  font-weight: 500;
+}

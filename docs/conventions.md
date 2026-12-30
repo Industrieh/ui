@@ -26,6 +26,7 @@ The closest component is the model: the same names, the same order, the same kin
 | leads to other pages                | `SubNav`, `TabBar`, `SideNav`            |
 | stays in sight at an edge           | `ScreenBar`, `TabBar`, with `useRoom`    |
 | draws numbers                       | `Progress`, `Horizon`                    |
+| is a chart                          | `BarChart`, [on its own terms](#a-chart) |
 | holds a text that the app writes    | `Callout`, `Step`                        |
 
 ### What several components need
@@ -163,6 +164,24 @@ That is where reviews find the most. A component is tried 320px wide, on a phone
 - A width given by an app, `w-64`, weighs more than ours. Where a phone needs something else, `max-width` stops it.
 - **What can take the focus ends where its box does**, like a day of a `Horizon`, or the box is `overflow: clip`, like `Stats`. In an `overflow: hidden`, the browser moves all that the box holds to show it whole, and nobody can move it back.
 
+## A chart
+
+It is in `packages/ui-charts`, and written like any other component. What is its own:
+
+- **What it computes is in `src/core/`**: functions that know neither React, nor a page, nor a color. The charts of an app made with React Native will start from them. They are tested there, with numbers.
+- **What it takes from `ui-react` comes from `@industrieh/ui-react/kit`**: the words, the numbers and the dates. Its style is with the others, in `packages/ui-styles`.
+- It is an SVG, or boxes when it needs no axis, hidden from screen readers. What it says is in real text next to it, and in the range `<input>` that the keyboard moves along: the browser gives the keys.
+- **The color of a mark is its `color`**, given by an `ih-paint--…`: the drawing reads `currentColor`, and no text ever has it.
+- Its size is measured. On a server, and until it is on the page, it keeps its room and writes its numbers.
+
+| For                                              | Use                                                       |
+| ------------------------------------------------ | --------------------------------------------------------- |
+| Numbers on their way to other ones               | `useMoving`, and `useGrowing` for bars. `DRAW` for a line |
+| A chart drawn as the reader gets to it           | `useSeen`                                                 |
+| The room it has                                  | `useSize`                                                 |
+| What a finger, a mouse or the keyboard reads     | `useReading`, then `Plot`, which draws the bubble         |
+| The color of a series, how many places there are | `paintOf`, `markOf`, `placesOf`                           |
+
 ## What it owes the app
 
 - What the app gives it is on the page. All that it writes has its line in `WRITTEN`, in `content.test.tsx`, and a prop that only changes how it looks has one in `DRAWN`.
@@ -188,6 +207,7 @@ No test sees the rest, look at it in a browser: a word longer than its place, a 
 | A field in a form                                        | `forms.test.tsx`                            |
 | Where a style stops                                      | `styles.test.tsx`                           |
 | A function of `lib/`                                     | `lib.test.ts`                               |
+| A chart, and what it computes                            | `packages/ui-charts/tests/`                 |
 | A rule that holds for every style, the colors of a theme | `packages/ui-styles/tests/`                 |
 | The site, the docs, the scripts, the habits of this page | `tests/`                                    |
 

@@ -70,6 +70,8 @@
 @import "./components/progress.css";
 @import "./components/tier.css";
 @import "./components/health-bars.css";
+@import "./components/chart.css";
+@import "./components/parts-chart.css";
 @import "./components/identity.css";
 @import "./components/avatar.css";
 @import "./components/board.css";

@@ -4,7 +4,9 @@ import { join } from 'node:path'
 
 import { componentsCss, readRules } from '../packages/ui-styles/scripts/components'
 
-const COMPONENTS = join(import.meta.dirname, '../packages/ui-react/src/components')
+const COMPONENTS = ['ui-react', 'ui-charts'].map((name) =>
+  join(import.meta.dirname, '../packages', name, 'src/components'),
+)
 
 const NAMES =
   'white|black|gr[ae]y|silver|red|crimson|tomato|orange|gold|yellow|green|lime|teal|cyan|blue|navy|purple|violet|magenta|pink|brown|beige|ivory'
@@ -31,8 +33,11 @@ test('the styles write no color in full', () => {
 })
 
 test('the components write none', () => {
-  const written = readdirSync(COMPONENTS).flatMap((file) => {
-    const code = readFileSync(join(COMPONENTS, file), 'utf8').replace(/\/\*[^]*?\*\/|\/\/.*/g, '')
+  const files = COMPONENTS.flatMap((folder) =>
+    readdirSync(folder).map((name) => join(folder, name)),
+  )
+  const written = files.flatMap((file) => {
+    const code = readFileSync(file, 'utf8').replace(/\/\*[^]*?\*\/|\/\/.*/g, '')
     const strings = code.match(/'[^'\n]*'|"[^"\n]*"|`[^`]*`/g) ?? []
     return strings.filter((text) => COLOR.test(text)).map((text) => `${file}: ${text}`)
   })

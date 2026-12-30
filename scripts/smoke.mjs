@@ -18,6 +18,7 @@
  * (cd packages/ui-styles && bun pm pack --destination /tmp/packs)
  * (cd packages/ui-react && bun pm pack --destination /tmp/packs)
  * (cd packages/ui-motion && bun pm pack --destination /tmp/packs)
+ * (cd packages/ui-charts && bun pm pack --destination /tmp/packs)
  * mkdir /tmp/consumer && cd /tmp/consumer
  * npm init --yes && npm install /tmp/packs/*.tgz react react-dom
  * cp <repo>/scripts/smoke.mjs . && node smoke.mjs
@@ -31,6 +32,8 @@ import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 
+import * as charts from '@industrieh/ui-charts'
+import { axisOf } from '@industrieh/ui-charts/core'
 import { UiMotion } from '@industrieh/ui-motion'
 import * as ui from '@industrieh/ui-react'
 import * as desktop from '@industrieh/ui-react/desktop'
@@ -112,6 +115,19 @@ const page = (locale) =>
       h(ui.Explain, { text: 'For 30 days.' }, '42 euros'),
       h(ui.Progress, { busy: true, label: 'Counting' }),
       h(ui.SubNav, { label: 'Reports', items: [{ label: 'Visits', href: '/visits' }] }),
+      h(charts.BarChart, {
+        label: 'Visits by day',
+        labels: ['Mon', 'Tue'],
+        series: [{ name: 'Visits', values: [8, 31] }],
+        caption: (place) => `day ${place + 1}`,
+      }),
+      h(charts.LineChart, {
+        label: 'Visits',
+        dates: ['2026-12-30', '2026-12-31'],
+        series: [{ name: 'shop', values: [4, 5] }],
+      }),
+      h(charts.PartsChart, { label: 'Orders', parts: [{ label: 'Paid orders', value: 3 }] }),
+      h(charts.Sparkline, { label: 'Trend', values: [1, 2] }),
       h(ui.TabBar, { items: [{ label: 'Home', icon: 'home', href: '/' }] }),
       h(ui.ScreenBar, { title: 'Move a site', onClose: () => {} }),
       h(ui.StepNav, { label: 'Move a site', items: [{ label: 'Site', current: true }] }),
@@ -122,11 +138,11 @@ const page = (locale) =>
 
 const checks = {
   'the tarballs fit together': () => {
-    // npm installs a second, nested copy of `ui-styles` when the range written
+    // npm installs a second, nested copy of `ui-styles`, or of `ui-react`, when the range written
     // into another package does not accept the one packed next to it.
-    for (const name of ['ui-react', 'ui-motion']) {
+    for (const name of ['ui-react', 'ui-motion', 'ui-charts']) {
       const nested = join('node_modules', '@industrieh', name, 'node_modules', '@industrieh')
-      assert.ok(!existsSync(nested), `${name} brought its own copy of ui-styles`)
+      assert.ok(!existsSync(nested), `${name} brought its own copy of another package`)
     }
   },
 
@@ -164,6 +180,10 @@ const checks = {
     assert.ok(require('@industrieh/ui-styles/tokens.json').color.tokens.length > 0)
   },
 
+  'what the charts compute needs nothing else': () => {
+    assert.deepEqual(axisOf([0, 21]).ticks, [0, 10, 20, 30])
+  },
+
   'the motion waits for the browser': () => {
     assert.equal(renderToString(h(UiMotion)), '')
   },
@@ -175,6 +195,7 @@ const checks = {
     written.push('ih-radio', 'ih-row__button', 'ih-table', 'ih-screenbar', 'ih-stepnav', '1 of 2')
     written.push('Lint goes first', 'Move down, Lint', 'Only online', 'ih-explain', 'ih-tabbar')
     written.push('ih-progress__run', 'ih-nav--tabs')
+    written.push('<b>31</b>', 'day 2', 'Paid orders', 'Trend, from 1 to 2')
     // From `/docs`: the words of the code have their colors, which come from a dependency.
     written.push('One at a time', 'Copy deploy.ts', 'ih-code__keyword', 'ih-code__string')
     written.push('On this page', 'href="#secrets"', 'ih-inline-code', 'ih-props')
@@ -190,6 +211,7 @@ const checks = {
       'Sur cette page',
       'obligatoire',
       'page suivante',
+      'Trend, de 1',
     ]) {
       assert.ok(fr.includes(text), `"${text}" is missing from the page in French`)
     }

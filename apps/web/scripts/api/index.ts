@@ -1,5 +1,5 @@
 /**
- * Reads the props of every component in the types of `ui-react`, with their comments and their
+ * Reads the props of every component in the types of `ui-react` and `ui-charts`, with their comments and their
  * default values. The site shows them: a table of props can never drift from the code.
  */
 import { readdirSync } from 'node:fs'
@@ -11,39 +11,50 @@ import type { ComponentDoc, ShapeDoc } from '../../src/site/api'
 import { cannotRead, docOf, readSource, type Source, type Statement, textOf } from './syntax'
 import { readTypes, type TypeReader } from './types'
 
-const SRC = join(import.meta.dirname, '../../../../packages/ui-react/src')
+const PACKAGES = join(import.meta.dirname, '../../../../packages')
+
+/** The packages that have components. The name of a file is only in one of them. */
+export const SOURCES: string[] = ['ui-react/src', 'ui-charts/src'].map((path) =>
+  join(PACKAGES, path),
+)
 
 /** What an app imports, and the file behind it. */
 const ENTRIES = [
-  { from: '@industrieh/ui-react', file: 'index.ts' },
-  { from: '@industrieh/ui-react/desktop', file: 'desktop.ts' },
-  { from: '@industrieh/ui-react/docs', file: 'docs.ts' },
+  { from: '@industrieh/ui-react', file: 'ui-react/src/index.ts' },
+  { from: '@industrieh/ui-react/desktop', file: 'ui-react/src/desktop.ts' },
+  { from: '@industrieh/ui-react/docs', file: 'ui-react/src/docs.ts' },
+  { from: '@industrieh/ui-charts', file: 'ui-charts/src/index.ts' },
 ]
 
 /** Every component that the packages export, in the order of their files. */
 export function readApi(): ComponentDoc[] {
-  const folder = join(SRC, 'components')
   const files = new Map(
-    readdirSync(folder)
-      .map((name) => readSource(join(folder, name)))
+    SOURCES.map((source) => join(source, 'components'))
+      .flatMap((folder) => readdirSync(folder).map((name) => readSource(join(folder, name))))
       .map((source) => [source.name, source]),
   )
   const types = readTypes([
     ...files.values(),
-    readSource(join(SRC, 'lib/highlight.ts')),
-    readSource(join(SRC, 'lib/tone.ts')),
+    ...[
+      'ui-react/src/lib/highlight.ts',
+      'ui-react/src/lib/tone.ts',
+      'ui-charts/src/lib/series.ts',
+    ].map((path) => readSource(join(PACKAGES, path))),
   ])
 
-  return ENTRIES.flatMap(({ from, file: entry }) =>
-    exportedFiles(readSource(join(SRC, entry))).flatMap((file) => {
+  return ENTRIES.flatMap(({ from, file: entry }) => {
+    const folder = entry.replace(/[^/]+$/, 'components')
+    return exportedFiles(readSource(join(PACKAGES, entry))).flatMap((file) => {
       const source = files.get(file)
       if (!source) throw new Error(`${entry} exports ${file}, which does not exist`)
       return source.statements.flatMap((statement) => {
         const component = readComponent(statement, source, types)
-        return component ? [{ ...component, file, from }] : []
+        return component
+          ? [{ ...component, file, path: `packages/${folder}/${file}.tsx`, from }]
+          : []
       })
-    }),
-  )
+    })
+  })
 }
 
 /** The files of `components/` that an entry exports. */
@@ -62,7 +73,7 @@ export function readComponent(
   statement: Statement,
   source: Source,
   types: TypeReader,
-): Omit<ComponentDoc, 'file' | 'from'> | undefined {
+): Omit<ComponentDoc, 'file' | 'from' | 'path'> | undefined {
   const component = statement.type === 'ExportNamedDeclaration' && statement.declaration
   if (!component || component.type !== 'FunctionDeclaration' || !component.id) return undefined
   const { name } = component.id
@@ -106,7 +117,7 @@ export function apiPlugin(): Plugin {
     resolveId: (id) => (id === ID ? `\0${ID}` : undefined),
     load: (id) => (id === `\0${ID}` ? `export default ${JSON.stringify(readApi())}` : undefined),
     hotUpdate({ file, modules }) {
-      if (!file.startsWith(SRC)) return
+      if (!SOURCES.some((source) => file.startsWith(source))) return
       const api = this.environment.moduleGraph.getModuleById(`\0${ID}`)
       return api ? [...modules, api] : undefined
     },

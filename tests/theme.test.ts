@@ -37,6 +37,7 @@ import {
   writeTheme,
 } from '../apps/web/src/theme/values'
 import { accents, themeFile } from '../packages/ui-styles/scripts/themes'
+import { colorblindGap } from '../packages/ui-styles/tests/color'
 
 const read = (color: string): Rgba => {
   const found = readPlain(color)
@@ -119,6 +120,14 @@ describe.each(readdirSync(THEMES))('the theme %s', (file) => {
 
   test('passes the contrasts of the default one', () => {
     expect(low(values)).toEqual([])
+  })
+
+  // Two lines of a chart get two identity colors that follow each other.
+  test('has identity colors that a colorblind reader tells apart', () => {
+    const colors = [1, 2, 3, 4, 5].map((n) => readSides(values[`--color-identity-${n}`]!))
+    for (const [i, one] of colors.slice(1).entries())
+      for (const side of ['light', 'dark'] as const)
+        expect(colorblindGap(colors[i]![side], one[side])).toBeGreaterThanOrEqual(8)
   })
 
   test('can be shown by the editor, and sent in a link', async () => {

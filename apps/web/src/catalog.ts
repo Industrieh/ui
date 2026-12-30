@@ -12,7 +12,7 @@ interface Listing {
   name: string
   /** When to use it. */
   use: string
-  /** The files in `packages/ui-react/src/components/` whose props it lists. One page per file. */
+  /** The files in `components/`, in `ui-react` or `ui-charts`, whose props it lists. One page per file. */
   files: readonly string[]
   /** Only in `@industrieh/ui-react/desktop`. */
   desktop?: boolean
@@ -297,6 +297,41 @@ const FAMILIES = [
         files: ['timeline'],
       },
       { id: 'dial', name: 'Dial', use: 'The important setting of a screen.', files: ['dial'] },
+    ],
+  },
+  {
+    title: 'Charts',
+    entries: [
+      {
+        id: 'bar-chart',
+        name: 'BarChart',
+        use: 'Numbers to compare: the strong bar is the one that is read.',
+        files: ['bar-chart'],
+      },
+      {
+        id: 'line-chart',
+        name: 'LineChart',
+        use: 'What changes over time, over a week or fifty thousand measures.',
+        files: ['line-chart'],
+      },
+      {
+        id: 'live-chart',
+        name: 'LiveChart',
+        use: 'A measure that keeps coming, for as long as it is looked at.',
+        files: ['live-chart'],
+      },
+      {
+        id: 'parts-chart',
+        name: 'PartsChart',
+        use: 'One whole in two to six parts, as a bar or a ring.',
+        files: ['parts-chart'],
+      },
+      {
+        id: 'sparkline',
+        name: 'Sparkline',
+        use: 'Where a number comes from, in the space of a word.',
+        files: ['sparkline'],
+      },
     ],
   },
   {

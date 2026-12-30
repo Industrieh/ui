@@ -73,9 +73,7 @@ function writeTokens({ commit }: Origin, components: ComponentDoc[]): void {
       assets: ['brand'],
       docs: ['docs/guidelines.md', 'docs/method.md', 'apps/web/src/docs.ts'],
     },
-    components: Object.fromEntries(
-      components.map(({ name, file }) => [name, `packages/ui-react/src/components/${file}.tsx`]),
-    ),
+    components: Object.fromEntries(components.map(({ name, path }) => [name, path])),
     synced: new Date().toISOString().slice(0, 10),
   }
   const color = { ...tokens.color, tokens: [...tokens.color.tokens, ...accentTokens] }
@@ -115,9 +113,14 @@ window.ReactDOM = { ...DOM, ...Client }
   ]
 }
 
-/** The types of an entry of `ui-react`, as an app gets them. */
-const typesOf = (entry: string): string =>
-  readFileSync(join(ROOT, 'packages/ui-react/dist', `${entry}.d.ts`), 'utf8')
+/** What an app imports: `ui-react`, `ui-react/desktop`. */
+const ENTRIES = ['ui-react', 'ui-react/desktop', 'ui-react/docs', 'ui-charts']
+
+/** The types of an entry, as an app gets them. */
+function typesOf(entry: string): string {
+  const [folder = '', file = 'index'] = entry.split('/')
+  return readFileSync(join(ROOT, 'packages', folder, 'dist', `${file}.d.ts`), 'utf8')
+}
 
 /** Every component in one script, with its style and its types. */
 async function writeBundle(components: ComponentDoc[]): Promise<void> {
@@ -126,9 +129,15 @@ async function writeBundle(components: ComponentDoc[]): Promise<void> {
     `import * as Web from ${importOf(join(src, 'index.ts'))}
 import * as Desktop from ${importOf(join(src, 'desktop.ts'))}
 import * as Docs from ${importOf(join(src, 'docs.ts'))}
-window.${NAMESPACE} = { ...Web, ...Desktop, ...Docs }
+import * as Charts from ${importOf(join(ROOT, 'packages/ui-charts/src/index.ts'))}
+window.${NAMESPACE} = { ...Web, ...Desktop, ...Docs, ...Charts }
 `,
     REACT,
+    // The charts take these from `ui-react`: the same files, not the ones of its last build.
+    {
+      '@industrieh/ui-react': join(src, 'index.ts'),
+      '@industrieh/ui-react/kit': join(src, 'kit.ts'),
+    },
   )
   // claude.ai reads the first line: what is in the bundle.
   const header = {
@@ -139,11 +148,11 @@ window.${NAMESPACE} = { ...Web, ...Desktop, ...Docs }
   write('components/bundle.js', `/* @ds-bundle: ${JSON.stringify(header)} */\n${code}`)
   write('components/bundle.css', await bundleCss())
 
-  const others = ['desktop', 'docs'].map(
-    (entry) =>
-      `// From @industrieh/ui-react/${entry}\n${typesOf(entry).replace(/^import .*\n/gm, '')}`,
+  const [first = '', ...others] = ENTRIES
+  const types = others.map(
+    (entry) => `// From @industrieh/${entry}\n${typesOf(entry).replace(/^import .*\n/gm, '')}`,
   )
-  write('components/index.d.ts', [typesOf('index'), ...others].join('\n'))
+  write('components/index.d.ts', [typesOf(first), ...types].join('\n'))
 }
 
 /** One stylesheet, with the fonts inside: it works wherever it is loaded from. */

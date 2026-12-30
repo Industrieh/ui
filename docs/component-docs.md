@@ -30,6 +30,8 @@ bun run docs:review button toast   # these ones were read again, and are right
 | Examples and their code                                                        | `apps/web/src/examples/<page>.tsx` and `<page>.<example>.tsx` | The types are checked, not the usefulness |
 | Drawing on the overview                                                        | `apps/web/src/site/pictos.tsx`                                | No                                        |
 
+A chart has its page like the others, and its file in `packages/ui-charts/src/components/`.
+
 One page can describe several files: "Status and Tag" covers `status`, `tag`, `counter`, `kbd` and `avatar`. `files` in `catalog.ts` says which.
 
 ## A component changed

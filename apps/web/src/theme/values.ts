@@ -1,8 +1,8 @@
 /** A theme, as the editor holds it: read from a file, changed, written back. */
-import { ownName, THEME, type Theme } from '../../../../packages/ui-styles/scripts/themes'
+import { ownName, ownValue, THEME, type Theme } from '../../../../packages/ui-styles/scripts/themes'
 
 export type { Theme }
-export { ownName, THEME }
+export { ownName, ownValue, THEME }
 
 /** The two sides of a theme, in the order of `light-dark()`. */
 export const SIDES: readonly Theme[] = ['light', 'dark']
@@ -144,8 +144,7 @@ function linesOf(values: Values): string {
   return Object.entries(values)
     .filter(([, value]) => isSafe(value))
     .map(([name, value]) => {
-      const given = name.startsWith('--blur-') ? `blur(${value})` : value
-      const own = `${ownName(name)}: ${given};`
+      const own = `${ownName(name)}: ${ownValue(name, value)};`
       // The colors of Tailwind point to these. The rest has to be told to its classes too.
       return name.startsWith('--color-') ? own : `${own} ${name}: ${value};`
     })

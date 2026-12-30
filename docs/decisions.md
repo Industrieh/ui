@@ -2,6 +2,32 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-30: The charts are ours
+
+The user wants a library of charts of their own, good-looking and animated, for the phone first and for the native apps later. They answered questions, then tried a prototype, and approved all of it. It replaces "Charts wait for a package of their own", below.
+
+**No other library behind them.** Recharts, Visx or D3 bring their own look, their own size and their own way to move. What a chart computes is a few hundred lines. The user's choice: "we will make it ourselves".
+
+**What they compute knows no browser**, in `src/core`, with its own entry. It gives numbers and paths, which `react-native-svg` reads too: only the drawing is left to make for a native app. Ruled out: a canvas, faster past thousands of marks, but blurred when a page is zoomed in, out of the reach of the styles, and drawn by hand on each side. A line of fifty thousand values only draws what a screen can show, about four points for each pixel.
+
+**A package of its own, but its style is with the others.** An app without a chart does not load the code, and there is nothing to import. The tests of the styles, contrasts, tokens, a finger, hold for the charts too. The words and the formats come from `ui-react`, through `/kit`: an entry for our packages, not for an app. Ruled out: a second list of words, a second way to write a number.
+
+**One strong bar, the others gray.** The user chose it on the prototype, over bars that all have the accent. Two lines get two identity colors, `muted` makes one gray. Lines are smooth, and never go past a value.
+
+**What is read is on top, and in a small bubble.** The prototype had one or the other. The user kept the top, which a finger does not hide, and asked for the bubble with it. It never holds anything that the top does not. The name of a limit is on top too: written on the line, it hid the very peak that went past it.
+
+**They move without `ui-motion`.** The user's choice, and the exception to its rule: that package moves components from the outside, by their classes, and a line that is drawn cannot be moved that way. `still` stops a chart, and so does a reader who asked for less motion.
+
+**The keyboard goes along a range `<input>`**, which nobody sees. The browser gives the arrows, Page Up, Home, and a screen reader says each value as on a slider. Ruled out: keys of our own on the drawing, and a hidden table, long to go through.
+
+**A `LiveChart` always has its button.** What moves for more than five seconds has to stop on demand (WCAG 2.2.2). Ruled out: a prop, that an app would forget.
+
+**Two variables for the themes**, `drop-shadow-chart` and `opacity-chart`. The default theme has neither light nor transparency.
+
+**The identity colors 3 and 4 changed in Blade Runner, Glass and Zen.** They were as light as each other, and the same color for a colorblind reader: 0.8 apart at worst, where 8 is the least. In a chart, two lines get them side by side. They are now at least 8 apart in every theme, and a test keeps it.
+
+Not done, and not asked for: pies, radars, several units on one axis, a zoom with two fingers.
+
 ## 2026-12-30: What an app with many settings was missing
 
 calc40k, about to leave shadcn, sent the list of what it lacks. The user asked for all of it, but for the charts. The names and the props are ours.

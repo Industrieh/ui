@@ -16,10 +16,9 @@ import { join } from 'node:path'
 
 import { componentsCss, readRules } from '../../../packages/ui-styles/scripts/components'
 import { CATALOG } from '../src/catalog'
-import { readApi } from './api'
+import { readApi, SOURCES } from './api'
 
 const ROOT = join(import.meta.dirname, '../../..')
-const COMPONENTS = join(ROOT, 'packages/ui-react/src/components')
 const REVIEWS = join(ROOT, 'apps/web/docs-reviews.json')
 
 /** Classes that any component can carry: a change there says nothing about one of them. */
@@ -62,10 +61,12 @@ function fingerprints(): Fingerprints {
   const api = readApi()
   const exported = new Set(api.map((component) => component.file))
   const files = new Map(
-    readdirSync(COMPONENTS).map((name) => [
-      name.replace(/\.tsx?$/, ''),
-      readFileSync(join(COMPONENTS, name), 'utf8'),
-    ]),
+    SOURCES.map((source) => join(source, 'components')).flatMap((folder) =>
+      readdirSync(folder).map((name): [string, string] => [
+        name.replace(/\.tsx?$/, ''),
+        readFileSync(join(folder, name), 'utf8'),
+      ]),
+    ),
   )
   const rules = readRules(componentsCss()).map((rule) => ({
     text: JSON.stringify(rule),
@@ -87,7 +88,11 @@ function fingerprints(): Fingerprints {
     [...exported].toSorted().map((file) => {
       const code = codeOf(file)
       // Some props are written next to another component: most of the ones of Combobox, by Select.
-      const props = JSON.stringify(api.filter((component) => component.file === file))
+      const props = JSON.stringify(
+        api.filter((component) => component.file === file),
+        // Where the file is says nothing to who reads the page.
+        (key, value: unknown) => (key === 'path' ? undefined : value),
+      )
       const own = [...blocksIn(code)].filter((block) => !SHARED.has(block))
       const style = rules.filter(({ blocks }) => isAbout(blocks, own))
       return [
