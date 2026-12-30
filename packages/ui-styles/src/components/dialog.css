@@ -14,12 +14,21 @@
   display: flex;
   flex-direction: column;
 }
-.ih-dialog > .ih-box__body {
+:is(.ih-dialog, .ih-dialog__form) > .ih-box__body {
   flex: 0 1 auto;
   overflow-y: auto;
 }
-.ih-dialog > :is(.ih-box__head, .ih-box__foot) {
+:is(.ih-dialog, .ih-dialog__form) > :is(.ih-box__head, .ih-box__foot) {
   flex: none;
+}
+/* A form: its text scrolls and its buttons stay, as if it was not there. Its fields follow each other. */
+.ih-dialog__form {
+  display: contents;
+}
+.ih-dialog__form > .ih-box__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 /* The browser centers a modal dialog with margin:auto, which the reset of Tailwind sets to 0. */
 .ih-dialog:modal {

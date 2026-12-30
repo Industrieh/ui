@@ -1,11 +1,13 @@
 import * as React from 'react'
 
 import { cx } from '../lib/cx'
+import { useFold } from '../lib/fold'
 import { hasContent } from '../lib/has-content'
 import { LevelContext, useHeading } from '../lib/level'
 import { Counter } from './counter'
+import { FoldingHead, type FoldingProps } from './folding'
 
-export interface BoxProps extends Omit<React.ComponentProps<'section'>, 'title'> {
+interface BoxLook extends Omit<React.ComponentProps<'section'>, 'title'> {
   /** The header. There is none when `title` and `aside` are both missing. */
   title?: React.ReactNode
   /**
@@ -25,6 +27,8 @@ export interface BoxProps extends Omit<React.ComponentProps<'section'>, 'title'>
   footer?: React.ReactNode
 }
 
+export type BoxProps = BoxLook & FoldingProps
+
 /** The box: a thin line, a header, some content. */
 export function Box({
   title,
@@ -34,38 +38,69 @@ export function Box({
   flush,
   screen,
   footer,
+  collapsible,
+  open,
+  defaultOpen,
+  onOpenChange,
+  summary,
+  summaryTone,
   className,
   children,
   ...rest
 }: BoxProps): React.JSX.Element {
   const { Heading, inside } = useHeading({ title, level })
+  const fold = useFold({ open, defaultOpen, onOpenChange })
   const titled = hasContent(title)
-  return (
-    <section
-      {...rest}
-      {...(screen ? { 'data-theme': 'dark' } : {})}
-      className={cx('ih-box', screen && 'ih-screen', className)}
-    >
-      {(titled || hasContent(aside)) && (
-        <div className="ih-box__head">
-          {titled ? (
-            <Heading>
-              {title}
-              {hasContent(count) && <Counter>{count}</Counter>}
-            </Heading>
-          ) : (
-            // Keeps `aside` on the right.
-            <span />
-          )}
-          {hasContent(aside) && <div className="ih-box__aside">{aside}</div>}
-        </div>
-      )}
+  // Without a title, nothing would name its button.
+  const folds = collapsible && titled
+
+  const name = (
+    <>
+      {title}
+      {hasContent(count) && <Counter>{count}</Counter>}
+    </>
+  )
+  const right = hasContent(aside) && <div className="ih-box__aside">{aside}</div>
+  const content = (
+    <>
       {hasContent(children) && (
         <div className={cx('ih-box__body', flush && 'ih-box__body--flush')}>
           <LevelContext value={inside}>{children}</LevelContext>
         </div>
       )}
       {hasContent(footer) && <div className="ih-box__foot">{footer}</div>}
+    </>
+  )
+  return (
+    <section
+      {...rest}
+      {...(screen ? { 'data-theme': 'dark' } : {})}
+      className={cx('ih-box', screen && 'ih-screen', className)}
+    >
+      {folds && (
+        <FoldingHead
+          fold={fold}
+          Heading={Heading}
+          className="ih-box__head"
+          aside={right}
+          summary={summary}
+          summaryTone={summaryTone}
+        >
+          {name}
+        </FoldingHead>
+      )}
+      {!folds && (titled || hasContent(aside)) && (
+        <div className="ih-box__head">
+          {titled ? (
+            <Heading>{name}</Heading>
+          ) : (
+            // Keeps `aside` on the right.
+            <span />
+          )}
+          {right}
+        </div>
+      )}
+      {folds ? <div {...fold.body}>{content}</div> : content}
     </section>
   )
 }

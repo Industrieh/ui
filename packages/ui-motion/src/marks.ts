@@ -2,7 +2,7 @@ import { GHOST } from './ghost'
 import { GLIDE } from './times'
 
 /** What shows one choice among several, with a background or a line. */
-const ROWS = '.ih-seg, .ih-nav, .ih-side'
+const ROWS = '.ih-seg, .ih-nav, .ih-tabbar__row, .ih-side'
 const ON = ':is([aria-pressed="true"], [aria-selected="true"], [aria-current])'
 
 /** On the row while its mark is on its way: `read`, then `on`. See `styles.css`. */

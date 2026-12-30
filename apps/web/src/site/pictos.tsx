@@ -68,6 +68,27 @@ export const PICTOS: Record<PageId, ReactNode> = {
     </Drawing>
   ),
 
+  explain: (
+    <Drawing>
+      <Raised x={26} y={16} w={100} h={34} r={6} />
+      <Text x={35} y={25} w={80} tone="fill-ink" />
+      <Text x={35} y={36} w={52} tone="fill-ink" />
+      <Text x={14} y={64} w={34} />
+      <Text x={54} y={64} w={34} tone="fill-ink" />
+      <line
+        x1={54}
+        y1={73}
+        x2={88}
+        y2={73}
+        className="stroke-ink"
+        strokeDasharray="2 2"
+        {...THIN}
+      />
+      <Text x={94} y={64} w={48} />
+      <Text x={14} y={80} w={70} />
+    </Drawing>
+  ),
+
   menu: (
     <Drawing>
       <Raised x={40} y={12} w={18} h={14} r={4} />
@@ -430,6 +451,20 @@ export const PICTOS: Record<PageId, ReactNode> = {
     </Drawing>
   ),
 
+  'sortable-list': (
+    <Drawing>
+      <Panel x={16} y={8} w={128} h={84} r={8} />
+      <Rule x={16} y={36} w={128} />
+      <Rule x={16} y={64} w={128} />
+      {[20, 76].map((y) => (
+        <SortedRow key={y} y={y} />
+      ))}
+      {/* The one in hand is above the others. */}
+      <Panel x={10} y={38} w={128} h={26} r={6} fill="fill-button" stroke="stroke-control" />
+      <SortedRow x={-6} y={49} lit />
+    </Drawing>
+  ),
+
   drawer: (
     <Drawing>
       <Text x={14} y={16} w={50} tone="fill-line" />
@@ -456,6 +491,22 @@ export const PICTOS: Record<PageId, ReactNode> = {
       <Text x={50} y={56} w={24} />
       <Text x={86} y={56} w={24} />
       <rect x={10} y={67.5} width={32} height={2.5} rx={1} className="fill-accent" />
+    </Drawing>
+  ),
+
+  'tab-bar': (
+    <Drawing>
+      <Text x={14} y={14} w={96} tone="fill-line" />
+      <Text x={14} y={26} w={84} tone="fill-line" />
+      <Text x={14} y={38} w={104} tone="fill-line" />
+      <Bar y={60} h={40} />
+      <rect x={6} y={59} width={46} height={2.5} rx={1} className="fill-accent" />
+      {[29, 80, 131].map((x, i) => (
+        <g key={x}>
+          <Ring x={x} y={73} tone={i === 0 ? 'stroke-ink' : 'stroke-muted'} />
+          <Text x={x - 13} y={85} w={26} tone={i === 0 ? 'fill-ink' : undefined} />
+        </g>
+      ))}
     </Drawing>
   ),
 
@@ -871,4 +922,26 @@ export const PICTOS: Record<PageId, ReactNode> = {
       ))}
     </div>
   ),
+}
+
+/** A row of a SortableList: its handle, its name, and its two buttons. */
+function SortedRow({ x = 0, y, lit }: { x?: number; y: number; lit?: boolean }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {[-3, 2, 7].map((at) => (
+        <g key={at} className={lit ? 'fill-ink' : 'fill-muted'}>
+          <circle cx={26} cy={at} r={1} />
+          <circle cx={31} cy={at} r={1} />
+        </g>
+      ))}
+      <Text x={42} y={0} w={44} tone="fill-ink" />
+      <path
+        d="M112 6V-2M109 1l3-3 3 3M130-2V6M127 3l3 3 3-3"
+        className="fill-none stroke-muted"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        {...THIN}
+      />
+    </g>
+  )
 }

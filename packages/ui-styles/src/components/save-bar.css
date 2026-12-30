@@ -2,8 +2,8 @@
 
 .ih-savebar {
   position: sticky;
-  /* Above the home bar of a phone. */
-  bottom: max(16px, env(safe-area-inset-bottom));
+  /* Above the home bar of a phone, and above a TabBar. */
+  bottom: max(16px + var(--ih-room-tabs, 0px), env(safe-area-inset-bottom));
   z-index: 10;
   display: flex;
   flex-wrap: wrap;
@@ -32,5 +32,8 @@
 }
 /* What gets the focus stops above it, and so does a Toast: `useRoom` measures it with React. */
 :where(.ih-root:has(.ih-savebar)) {
-  --ih-room-bottom: calc(var(--ih-control-height) + 20px + max(16px, env(safe-area-inset-bottom)));
+  --ih-room-bottom: calc(
+    var(--ih-control-height) + 20px +
+      max(16px + var(--ih-room-tabs, 0px), env(safe-area-inset-bottom))
+  );
 }

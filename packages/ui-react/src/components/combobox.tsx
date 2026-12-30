@@ -11,6 +11,7 @@ import {
 import { cx } from '../lib/cx'
 import { hearBack, isGiven, keepPlace } from '../lib/focus'
 import { useLabels } from '../lib/labels'
+import { useIsOff } from '../lib/off'
 import { isIn } from '../lib/search'
 import { useFieldNote } from './field-note'
 import { Icon } from './icon'
@@ -45,6 +46,7 @@ export function Combobox({
   className,
 }: ComboboxProps): React.JSX.Element {
   const labels = useLabels()
+  const isOff = useIsOff(disabled)
   const frame = React.useRef<HTMLDivElement>(null)
   const note = useFieldNote(label, { hint, error })
   return (
@@ -54,7 +56,7 @@ export function Combobox({
       value={value}
       defaultValue={defaultValue}
       onChange={(key) => onChange?.(key === null ? null : String(key))}
-      isDisabled={disabled}
+      isDisabled={isOff}
       isInvalid={!!error}
       // It shows the error, and the app decides whether the form is sent. By default, the browser
       // refuses it as long as the error is there: an app that checks when it is sent never could.
@@ -82,12 +84,27 @@ export function Combobox({
       )}
       {/* As wide as the whole field, its button included. */}
       <Popover triggerRef={frame} className="ih-pop--combo">
-        <OptionList
-          options={options.map(toOption)}
-          renderEmptyState={() => <p className="ih-options__empty">{labels.noResult}</p>}
-        />
+        <Choices options={options} />
       </Popover>
     </ComboBox>
+  )
+}
+
+/**
+ * The list. Once something is typed, React Aria shows copies of the groups in place of the groups. A
+ * copy has something that reading on the first one throws: while an app is being written, React reads
+ * both to compare them, and the app falls. The list starts again when it goes from one to the other.
+ */
+function Choices({ options }: Pick<ComboboxProps, 'options'>) {
+  const labels = useLabels()
+  const [first] = React.useContext(ComboBoxStateContext)?.collection ?? []
+  const isCopied = first !== undefined && Object.getPrototypeOf(first) === Object.prototype
+  return (
+    <OptionList
+      key={isCopied ? 'found' : 'every'}
+      options={options.map(toOption)}
+      renderEmptyState={() => <p className="ih-options__empty">{labels.noResult}</p>}
+    />
   )
 }
 

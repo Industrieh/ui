@@ -13,6 +13,30 @@
 .ih-appbar--compact {
   --ih-aside: 0px;
 }
+/* It stays, and what scrolls goes behind it: its background is the one of what is above the page. */
+.ih-appbar--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: none;
+}
+/* On its own: a blur on the bar would keep a Drawer opened from it inside the bar. */
+.ih-appbar--sticky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ih-above);
+  -webkit-backdrop-filter: var(--ih-blur-above);
+  backdrop-filter: var(--ih-blur-above);
+}
+.ih-appbar--sticky:has(.ih-drawer, .ih-toast) {
+  z-index: 15;
+}
+/* What gets the focus stops below it: `useRoom` measures it, this is the one without React. */
+:where(.ih-root:has(.ih-appbar--sticky)) {
+  --ih-room-top: 105px;
+}
 .ih-appbar__top {
   display: flex;
   align-items: center;

@@ -24,6 +24,7 @@ import { cx } from '../lib/cx'
 import { hearBack } from '../lib/focus'
 import { useFormat } from '../lib/format'
 import { useLabels } from '../lib/labels'
+import { useIsOff } from '../lib/off'
 import { useFieldNote } from './field-note'
 import { Icon } from './icon'
 import { Popover } from './popover'
@@ -89,6 +90,7 @@ export function DateField({
   className,
 }: DateFieldProps): React.JSX.Element {
   const labels = useLabels()
+  const isOff = useIsOff(disabled)
   return (
     <DatePicker
       className={({ state }) =>
@@ -100,7 +102,7 @@ export function DateField({
       onChange={(date) => onChange?.(date ? date.toString() : null)}
       minValue={toDate(min)}
       maxValue={toDate(max)}
-      isDisabled={disabled}
+      isDisabled={isOff}
       // Without an error of the app, React Aria checks `min` and `max` by itself, and the browser does
       // not send the form. With one, the app decides, as in a Field.
       isInvalid={error ? true : undefined}

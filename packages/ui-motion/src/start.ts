@@ -1,7 +1,7 @@
 import { forgetDialogs, noteOpen, noteSize, noteTyping, showDialogsOut, showOut } from './closing'
-import { toggle } from './folds'
+import { explain, toggle } from './folds'
 import { GHOST, noteScroll } from './ghost'
-import { follow, LISTS, remember } from './lists'
+import { follow, letGo, LISTS, remember } from './lists'
 import { glide, GLIDING, stopMark, turnedOff } from './marks'
 
 /** On `<html>`: `styles.css` does nothing without it. */
@@ -86,7 +86,10 @@ function watch(): () => void {
     for (const { target } of told) if (target instanceof HTMLDialogElement) noteOpen(target)
     if (!moves) return
 
-    for (const record of moved) showOut(record)
+    for (const record of moved) {
+      showOut(record)
+      explain(record)
+    }
     if (!forced.matches) for (const [row, from] of turnedOff(told)) glide(row, from)
     for (const button of toggled(told)) toggle(button, moved)
   }
@@ -104,6 +107,14 @@ function watch(): () => void {
   document.addEventListener('scroll', noteScroll, quietly)
   document.addEventListener('input', noteTyping, quietly)
   document.addEventListener('drop', () => (dropped = performance.now()), quietly)
+  // A SortableList is not dragged by the browser.
+  const onPointerUp = () => {
+    const row = document.querySelector<HTMLElement>('.ih-sort__row--held')
+    if (!row) return
+    dropped = performance.now()
+    if (!calm.matches) letGo(row)
+  }
+  document.addEventListener('pointerup', onPointerUp, quietly)
   window.addEventListener('resize', noteSize, quietly)
   meet(page)
   page.setAttribute(ON, '')

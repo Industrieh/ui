@@ -88,7 +88,7 @@ A change is done when `bun run check` passes, the result was looked at in the ga
 - **A theme is one file of Tailwind 4**, `@theme`, with a closed list of variables. A look that a theme has to change is a token, never a rule on a component.
 - **The `--ih-` prefix is required.** Without it, `--accent` or `--muted` would change the colors of an app on HeroUI or shadcn.
 - **CSS stays in `@layer components`**, so that the Tailwind classes of an app win: the build puts every rule of `packages/ui-styles/src/` there. What a finger, a phone, less motion or more contrast changes goes in the last files of the list.
-- **How a component moves is in `packages/ui-motion`**, never in the component: an app does without it.
+- **How a component moves is in `packages/ui-motion`**, never in the component: an app does without it. A component that is added or changed is looked at with it and without, and gets its motion in the same change.
 - **No word written in a component**: go through `useLabels()`, in English and French. Numbers go through `useFormat()`.
 - **A callback gives the value**, never the event: `onChange(value)`, `onClose()`. Exceptions: `Button`, `Field` and `Checkbox`, which follow `<button>` and `<input>`.
 - **A desktop-only component** goes in `desktop.ts`. The package never depends on Tauri. One for a page to read, like `CodeBlock`, goes in `docs.ts`.

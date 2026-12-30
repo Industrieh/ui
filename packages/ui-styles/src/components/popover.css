@@ -101,3 +101,30 @@
   display: flex;
   flex: none;
 }
+
+/* The choices under a title. */
+.ih-options__group:not(:first-child) {
+  margin-top: 8px;
+}
+/* A row without a group, after one: the line of a Menu parts them. */
+.ih-options__group + .ih-option {
+  position: relative;
+  margin-top: 13px;
+}
+.ih-options__group + .ih-option::before {
+  content: "";
+  position: absolute;
+  inset: -7px -6px auto;
+  height: 1px;
+  background: var(--ih-line);
+}
+.ih-options__title {
+  padding: 6px 10px 4px;
+  color: var(--ih-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+/* The list that scrolls up to the first row of a group shows its title too. */
+.ih-options__title + * {
+  scroll-margin-top: 40px;
+}

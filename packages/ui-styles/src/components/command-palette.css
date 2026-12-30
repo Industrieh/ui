@@ -44,31 +44,6 @@
   max-height: 56dvh;
   overscroll-behavior: contain;
 }
-.ih-palette__group:not(:first-child) {
-  margin-top: 8px;
-}
-/* A row without a group, after one: the line of a Menu parts them. */
-.ih-palette__group + .ih-option {
-  position: relative;
-  margin-top: 13px;
-}
-.ih-palette__group + .ih-option::before {
-  content: "";
-  position: absolute;
-  inset: -7px -6px auto;
-  height: 1px;
-  background: var(--ih-line);
-}
-.ih-palette__title {
-  padding: 6px 10px 4px;
-  color: var(--ih-muted);
-  font-size: 14px;
-  font-weight: 500;
-}
-/* The list that scrolls up to the first row of a group shows its title too. */
-.ih-palette__title + * {
-  scroll-margin-top: 40px;
-}
 .ih-palette__text {
   display: flex;
   flex: 1;

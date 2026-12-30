@@ -95,6 +95,11 @@
       transition-timing-function: var(--ih-motion-go);
     }
 
+    /* The rows of a SortableList make room for the one in hand. */
+    :root[data-ih-motion] .ih-sort--held > .ih-sort__row:not(.ih-sort__row--held) {
+      transition: translate 200ms var(--ih-motion-come);
+    }
+
     /*
      * While the mark of what is on goes from a button to another, it is drawn once, behind them, and
      * the button that is on only has its text. While it is read, nothing is half way.

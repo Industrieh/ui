@@ -37,6 +37,7 @@ import {
   ScreenBar,
   Section,
   Setting,
+  SortableList,
   Stats,
   Switch,
   Table,
@@ -75,11 +76,21 @@ const PLACES: Record<string, (it: React.ReactNode) => React.ReactNode> = {
       {it}
     </Box>
   ),
+  'Box that opens and closes': (it) => (
+    <Box collapsible defaultOpen title={it} aside={it} summary={it} footer={it}>
+      {it}
+    </Box>
+  ),
   'Box screen': (it) => <Box screen>{it}</Box>,
   Callout: (it) => <Callout title={it}>{it}</Callout>,
   CodeBlock: (it) => <CodeBlock title={it} code="" />,
   Dialog: (it) => (
     <Dialog inline open onClose={no} title="Dialog" actions={it}>
+      {it}
+    </Dialog>
+  ),
+  'Dialog form': (it) => (
+    <Dialog inline open onClose={no} onSubmit={no} title="Dialog" actions={it}>
       {it}
     </Dialog>
   ),
@@ -102,6 +113,11 @@ const PLACES: Record<string, (it: React.ReactNode) => React.ReactNode> = {
     </Launch>
   ),
   ListRow: (it) => <ListRow title={it} tags={it} detail={it} aside={it} />,
+  'ListRow that opens': (it) => (
+    <ListRow title={it} detail={it} aside={it}>
+      {it}
+    </ListRow>
+  ),
   Notice: (it) => (
     <Notice title={it} action={it}>
       {it}
@@ -135,10 +151,18 @@ const PLACES: Record<string, (it: React.ReactNode) => React.ReactNode> = {
     </ScreenBar>
   ),
   Section: (it) => <Section title={it}>{it}</Section>,
+  'Section that opens and closes': (it) => (
+    <Section collapsible title={it} summary={it}>
+      {it}
+    </Section>
+  ),
   Setting: (it) => (
     <Setting title="Setting" hint={it}>
       {it}
     </Setting>
+  ),
+  SortableList: (it) => (
+    <SortableList label="List" onReorder={no} items={[{ id: 'a', title: 'A', detail: it }]} />
   ),
   Stats: (it) => <Stats label="Stats" items={[{ label: 'A', value: it }]} />,
   'Stats plain': (it) => (

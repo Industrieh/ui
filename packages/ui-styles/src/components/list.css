@@ -121,3 +121,35 @@
 .ih-row--plain.ih-row--compact {
   grid-template-columns: minmax(0, 1fr) fit-content(50%);
 }
+
+/* It opens below itself: an arrow at the end of the row, then what it holds, under its name. */
+.ih-row--folds {
+  grid-template-columns: 16px minmax(0, 1fr) fit-content(50%) 16px;
+}
+.ih-row--folds.ih-row--plain,
+.ih-row--folds.ih-row--plain.ih-row--compact {
+  grid-template-columns: minmax(0, 1fr) fit-content(50%) 16px;
+}
+.ih-row--folds > .ih-folding__mark {
+  grid-column: -2;
+  grid-row: 1;
+  padding-top: 4px;
+  transform-origin: 50% 12px;
+}
+.ih-row--folds.ih-row--compact > .ih-folding__mark {
+  padding-top: 0;
+  transform-origin: center;
+}
+.ih-row-place {
+  border-bottom: 1px solid var(--ih-line);
+}
+.ih-row-place:last-child,
+.ih-row-place > .ih-row {
+  border-bottom: 0;
+}
+.ih-row__content {
+  padding: 2px 16px 14px;
+}
+.ih-row:not(.ih-row--plain) + .ih-row__content {
+  padding-left: 44px;
+}

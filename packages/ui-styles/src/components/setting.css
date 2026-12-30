@@ -13,6 +13,10 @@
 .ih-set:last-child {
   border-bottom: 0;
 }
+/* The line below the row is already there. */
+.ih-set + .ih-section {
+  border-top: 0;
+}
 /*
  * A hint needs room to be read. A title alone stays on the line of its control, even in a narrow
  * panel.
@@ -30,7 +34,12 @@
   font-size: 14px;
   font-weight: 400;
 }
+/* A `<fieldset>`: what the browser gives it goes first. */
 .ih-set__control {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -47,6 +56,9 @@
 }
 .ih-set__control > .ih-field {
   flex: 1 1 0;
+}
+.ih-set--off .ih-set__text {
+  color: var(--ih-muted);
 }
 .ih-set .ih-seg button {
   flex: none;

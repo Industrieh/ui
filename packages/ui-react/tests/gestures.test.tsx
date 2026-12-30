@@ -8,12 +8,14 @@ import {
   ActionBar,
   AppBar,
   Board,
+  Box,
   Button,
   Combobox,
   DateField,
   Dial,
   Dialog,
   Drawer,
+  Field,
   Filters,
   Footer,
   Horizon,
@@ -23,13 +25,16 @@ import {
   RadioGroup,
   SaveBar,
   ScreenBar,
+  Section,
   Segmented,
   SideNav,
   Slider,
   Stats,
   StepNav,
   Stepper,
+  SubNav,
   Switch,
+  TabBar,
   Tabs,
   Toast,
   Tree,
@@ -128,6 +133,32 @@ describe('a value', () => {
       [click('Done'), null, ''],
     ],
   })
+
+  for (const [name, Part] of [
+    ['Box', Box],
+    ['Section', Section],
+    ['ListRow', ListRow],
+  ] as const)
+    holds(name, {
+      draw: ({ value, defaultValue, onChange }) => (
+        <ul>
+          <Part
+            collapsible={Part === ListRow ? undefined : true}
+            title="Advanced"
+            open={value}
+            defaultOpen={defaultValue}
+            onOpenChange={onChange}
+          >
+            Cache
+          </Part>
+        </ul>
+      ),
+      start: false,
+      steps: [
+        [click('Advanced'), true, 'Advanced'],
+        [click('Advanced'), false, ''],
+      ],
+    })
 
   holds('Segmented', {
     draw: (props) => (
@@ -276,6 +307,81 @@ const pick = (name: string) => {
 }
 
 describe('what the app is given', () => {
+  test('SubNav and TabBar: nothing more than the press', () => {
+    const onSelect = vi.fn()
+    const items = [{ label: 'Visits', onSelect }]
+    show(
+      <>
+        <SubNav label="Reports" items={items} />
+        <TabBar items={items} />
+      </>,
+    )
+    for (const page of screen.getAllByRole('button', { name: 'Visits' })) fireEvent.click(page)
+    expect(onSelect.mock.calls).toEqual([[], []])
+  })
+
+  test('Dialog: what was typed in its form, by the name of each field', () => {
+    const onSubmit = vi.fn((values: FormData) => Object.fromEntries(values))
+    const onSubmitAround = vi.fn()
+    show(
+      // An app can draw a Dialog anywhere, in one of its own forms too.
+      <div onSubmit={onSubmitAround}>
+        <Dialog
+          open
+          onClose={() => {}}
+          onSubmit={onSubmit}
+          title="Rename"
+          actions={<Button type="submit">Save</Button>}
+        >
+          <Field name="name" label="Name" defaultValue="shop" />
+        </Dialog>
+      </div>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    expect(onSubmit.mock.results).toEqual([{ type: 'return', value: { name: 'shop' } }])
+    expect(onSubmitAround).not.toHaveBeenCalled()
+  })
+
+  test('Menu: a press on what is on or off, and the value of the new choice', async () => {
+    const [onSelect, onChange] = [vi.fn(), vi.fn()]
+    const options = ['English', 'French'].map((label) => ({ value: label, label }))
+    show(
+      <Menu
+        label="Options"
+        defaultOpen
+        items={[
+          { label: 'Live', checked: true, onSelect },
+          { label: 'Language', options, value: 'English', onChange },
+        ]}
+      />,
+    )
+    fireEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Live' }))
+    expect(onSelect.mock.calls).toEqual([[]])
+    // The same one again is not a choice.
+    fireEvent.click(screen.getByRole('menuitemradio', { name: 'English' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Options', hidden: true }))
+    fireEvent.click(await screen.findByRole('menuitemradio', { name: 'French' }))
+    expect(onChange.mock.calls).toEqual([['French']])
+  })
+
+  test('Segmented and Switch: nothing, once they are off', () => {
+    const onChange = vi.fn()
+    const options = ['Shooting', 'Fight'].map((label) => ({ value: label, label }))
+    show(
+      <>
+        <Segmented label="Phase" options={options} onChange={onChange} disabled="Later" />
+        <Switch onChange={onChange} disabled="Later">
+          Charge
+        </Switch>
+      </>,
+    )
+    expect(shown()).toBe('Shooting')
+    click('Fight')()
+    fireEvent.click(screen.getByRole('switch'))
+    expect(onChange).not.toHaveBeenCalled()
+    expect(shown()).toBe('Shooting')
+  })
+
   test('Tree: the id of the object, then nothing when it was already selected', () => {
     const onSelect = vi.fn()
     const tree = (selected: string | null) => (

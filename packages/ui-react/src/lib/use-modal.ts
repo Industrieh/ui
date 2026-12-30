@@ -9,6 +9,8 @@ interface Modal {
   onClose: () => void
   /** What gets the focus once it is open. */
   first: () => Element | null | undefined
+  /** It gets it quietly: the list of a Combobox does not open with the dialog. */
+  isQuiet?: boolean
 }
 
 /**
@@ -17,9 +19,9 @@ interface Modal {
  */
 export function useModal(
   dialog: React.RefObject<HTMLDialogElement | null>,
-  { open, onClose, first }: Modal,
+  { open, onClose, first, isQuiet }: Modal,
 ): Pick<React.ComponentProps<'dialog'>, 'onFocus' | 'onCancel' | 'onClose'> {
-  const giveFirst = React.useEffectEvent(() => giveFocus(first(), true))
+  const giveFirst = React.useEffectEvent(() => giveFocus(first(), !isQuiet))
   React.useLayoutEffect(() => {
     const element = dialog.current
     if (!element || !open) return

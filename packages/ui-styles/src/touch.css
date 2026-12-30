@@ -45,6 +45,13 @@
   .ih-slider input {
     height: 44px;
   }
+  .ih-explain--icon::after {
+    inset: -10px;
+  }
+  .ih-sort__grip {
+    width: 40px;
+    margin-left: -16px;
+  }
   .ih-toc__item,
   .ih-footer__link {
     padding-block: 12px;

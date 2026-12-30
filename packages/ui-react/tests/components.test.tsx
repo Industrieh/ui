@@ -1,5 +1,5 @@
 import tokens from '@industrieh/ui-styles/tokens.json'
-import { act, fireEvent, screen, within } from '@testing-library/react'
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import * as React from 'react'
 import { expect, test, vi } from 'vitest'
@@ -26,6 +26,8 @@ import {
   Combobox,
   DateField,
   Dial,
+  Explain,
+  Field,
   Figure,
   Footer,
   Identity,
@@ -33,9 +35,15 @@ import {
   Progress,
   SaveBar,
   ScreenBar,
+  Segmented,
   Select,
+  Setting,
   SideNav,
   Slider,
+  Stepper,
+  SubNav,
+  Switch,
+  TabBar,
   Table,
   Tier,
   Timeline,
@@ -135,6 +143,108 @@ test('Combobox: filters as you type, and says when nothing matches', async () =>
   await user.clear(input)
   await user.type(input, 'zzz')
   expect(screen.getByText('No result')).toBeTruthy()
+})
+
+/** Machines in two groups, whose choices do not follow each other. */
+const MACHINES = [
+  { value: 's', label: 'Small', group: 'Shared' },
+  { value: 'h', label: 'Huge', group: 'Dedicated' },
+  { value: 'm', label: 'Medium', group: 'Shared' },
+  { value: 'x', label: 'None of these' },
+]
+/** What the list shows, group by group. */
+const listed = () =>
+  [...screen.getByRole('listbox').children].map((part) =>
+    part.matches('[role=group]')
+      ? [
+          document.getElementById(part.getAttribute('aria-labelledby')!)?.textContent,
+          ...within(part as HTMLElement)
+            .getAllByRole('option')
+            .map((option) => option.textContent),
+        ].join(': ')
+      : part.textContent,
+  )
+
+test('Select and Combobox: the choices are under the title of their group, in the order of the list', async () => {
+  const user = userEvent.setup()
+  const onChange = vi.fn()
+  show(
+    <>
+      <Select label="Plan" options={MACHINES} onChange={onChange} />
+      <Combobox label="Machine" options={MACHINES} onChange={onChange} />
+    </>,
+  )
+  const every = ['Shared: Small: Medium', 'Dedicated: Huge', 'None of these']
+  await user.click(screen.getByRole('button', { name: /Plan/ }))
+  expect(listed()).toEqual(every)
+  await user.click(screen.getByRole('option', { name: 'Huge' }))
+  const field = screen.getByRole('combobox', { name: 'Machine' })
+  await user.click(field)
+  await screen.findByRole('listbox')
+  expect(listed()).toEqual(every)
+  // A group with nothing left in it goes, and its title with it.
+  await user.type(field, 'hu')
+  expect(listed()).toEqual(['Dedicated: Huge'])
+  await user.keyboard('{ArrowDown}{Enter}')
+  expect(onChange.mock.calls).toEqual([['h'], ['h']])
+})
+
+test('Explain: opens with a press, reads its text, and gives the focus back', async () => {
+  const user = userEvent.setup()
+  show(
+    <>
+      <Explain text="29 for the plan.">42 euros</Explain>
+      <Explain label="About the budget" text="Over 30 days." />
+    </>,
+  )
+  const word = screen.getByRole('button', { name: '42 euros' })
+  await user.tab()
+  await user.keyboard('{Enter}')
+  const dialog = await screen.findByRole('dialog', { name: '42 euros' })
+  expect(document.getElementById(dialog.getAttribute('aria-describedby')!)?.textContent).toBe(
+    '29 for the plan.',
+  )
+  expect(document.activeElement).toBe(dialog)
+  await user.keyboard('{Escape}')
+  expect(screen.queryByRole('dialog')).toBeNull()
+  await waitFor(() => expect(document.activeElement).toBe(word))
+  await user.click(screen.getByRole('button', { name: 'About the budget' }))
+  expect(screen.getByRole('dialog').textContent).toContain('Over 30 days.')
+})
+
+/** Every control that goes in a Setting, each in its own. */
+const settingsOf = (disabled?: string) =>
+  [
+    <Switch key="a" bare>
+      Sync
+    </Switch>,
+    <Segmented key="b" label="View" options={[{ value: 'a', label: 'Cards' }]} />,
+    <Select key="c" label="Plan" options={['Small']} />,
+    <Combobox key="d" label="Branch" options={['main']} />,
+    <DateField key="e" label="End" />,
+    <Field key="f" label="Name" />,
+    <Stepper key="g" label="Copies" />,
+    <Slider key="h" label="Volume" />,
+  ].map((control) => (
+    <Setting key={control.key} title="Setting" disabled={disabled}>
+      {control}
+    </Setting>
+  ))
+const controlsIn = () => [
+  ...document.querySelectorAll('.ih-set__control :is(button, input:not([type=hidden]))'),
+]
+
+test('Setting: when it is off, so is its control, whatever it is', () => {
+  const { rerender } = show(settingsOf())
+  const all = controlsIn()
+  expect(all.length).toBeGreaterThan(8)
+  expect(all.filter((control) => control.matches(':disabled'))).toEqual([])
+  rerender(settingsOf('Only online'))
+  // The same ones: what was set stays.
+  expect(controlsIn()).toEqual(all)
+  expect(all.filter((control) => !control.matches(':disabled'))).toEqual([])
+  // Nor the parts of a date, which are neither.
+  expect(document.querySelector('.ih-date__part[contenteditable=true]')).toBeNull()
 })
 
 test.each([
@@ -626,6 +736,39 @@ test('CodeBlock: the keyboard reaches the code when a line is longer than it, an
   vi.unstubAllGlobals()
 })
 
+test('Table: says that there is more on its right, then that something is behind the names', () => {
+  const { look } = watchSizes()
+  show(
+    <Table label="Visits">
+      <tbody>
+        <tr>
+          <th scope="row">shop</th>
+          <td>9,340</td>
+        </tr>
+      </tbody>
+    </Table>,
+  )
+  const place = screen.getByRole('table').parentElement!
+  expect(document.querySelector('.ih-table-more')).toBeNull()
+  Object.defineProperties(place, { scrollWidth: { value: 900 }, clientWidth: { value: 300 } })
+  look()
+  const marks = () => [
+    document.querySelector('.ih-table-more--on') !== null,
+    place.classList.contains('ih-table-scroll--moved'),
+  ]
+  expect(marks()).toEqual([true, false])
+  const scrollTo = (left: number) => {
+    place.scrollLeft = left
+    fireEvent.scroll(place)
+  }
+  scrollTo(200)
+  expect(marks()).toEqual([true, true])
+  // A page zoomed in stops half a pixel before the end.
+  scrollTo(599.5)
+  expect(marks()).toEqual([false, true])
+  vi.unstubAllGlobals()
+})
+
 test('Table: the keyboard reaches it when it is wider than its place, and only then', () => {
   const { look } = watchSizes()
   show(
@@ -689,6 +832,82 @@ test('ScreenBar, ActionBar and SaveBar: say how much room they take, for what ge
   expect(watched.size).toBe(0)
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
+})
+
+/** An app with its pages at the bottom, and something to save or not. */
+const appWithTabs = (saves: boolean, items = [{ label: 'Home' }]) => (
+  <div className="ih-root">
+    {/* jsdom works out no `calc()`: the bar is where the style of `ui-styles` puts it. */}
+    <style>{`.ih-tabbar, .ih-savebar { position: sticky; bottom: 0 } .ih-savebar { bottom: 76px }`}</style>
+    {saves && (
+      <SaveBar onDiscard={() => {}} onSave={() => {}}>
+        1 change
+      </SaveBar>
+    )}
+    <TabBar items={items} />
+  </div>
+)
+
+test('SaveBar and TabBar: the one that stands on the other counts, and leaves its room when it goes', () => {
+  const { look } = watchSizes()
+  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(60)
+  const { rerender } = show(appWithTabs(true))
+  const page = document.querySelector<HTMLElement>('.ih-root')!
+  const rooms = () =>
+    ['bottom', 'tabs'].map((side) => page.style.getPropertyValue(`--ih-room-${side}`))
+  look()
+  expect(rooms()).toEqual(['136px', '60px'])
+  rerender(appWithTabs(false))
+  expect(rooms()).toEqual(['60px', '60px'])
+  // An app without a page yet.
+  rerender(appWithTabs(false, []))
+  expect(rooms()).toEqual(['', ''])
+  expect(screen.queryByRole('navigation')).toBeNull()
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
+
+/** An app whose bar stays at the top, or not. */
+const appWithBar = (sticky: boolean) => (
+  <div className="ih-root">
+    <style>{`.ih-appbar--sticky { position: sticky; top: 0 }`}</style>
+    <AppBar sticky={sticky} />
+  </div>
+)
+
+test('AppBar: only says how much room it takes when it stays at the top', () => {
+  const { look } = watchSizes()
+  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(105)
+  const { rerender } = show(appWithBar(true))
+  look()
+  const page = document.querySelector<HTMLElement>('.ih-root')!
+  expect(page.style.getPropertyValue('--ih-room-top')).toBe('105px')
+  rerender(appWithBar(false))
+  expect(page.style.getPropertyValue('--ih-room-top')).toBe('')
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
+
+test('SubNav: its pages are links, the current one says so, and none is on the page without any', () => {
+  const { rerender } = show(
+    <SubNav
+      label="Reports"
+      items={[
+        { label: 'Visits', href: '/visits', current: true },
+        { label: 'Errors', href: '/errors' },
+      ]}
+    />,
+  )
+  const nav = screen.getByRole('navigation', { name: 'Reports' })
+  const links = within(nav).getAllByRole('link')
+  expect(
+    links.map((link) => [link.getAttribute('href'), link.getAttribute('aria-current')]),
+  ).toEqual([
+    ['/visits', 'page'],
+    ['/errors', null],
+  ])
+  rerender(<SubNav label="Reports" items={[]} />)
+  expect(screen.queryByRole('navigation')).toBeNull()
 })
 
 test('Callout: is a note, whose icon says the tone, and announces nothing', () => {

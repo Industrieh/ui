@@ -1,0 +1,85 @@
+/*
+ * SortableList: rows to put in order. A handle to drag, the rank, the name with its detail, then two
+ * buttons. In a flush box, like a List.
+ */
+
+.ih-sort {
+  padding: 0;
+  margin: 0;
+  /* Not `none`: Safari would no longer say that it is a list. */
+  list-style: "";
+}
+.ih-sort__row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 52px;
+  padding: 4px 8px 4px 16px;
+  border-bottom: 1px solid var(--ih-line);
+}
+.ih-sort__row:last-child {
+  border-bottom: 0;
+}
+/* A finger on it drags the row, and no longer scrolls the page. */
+.ih-sort__grip {
+  display: grid;
+  place-items: center;
+  flex: none;
+  align-self: stretch;
+  width: 32px;
+  margin: -4px 0 -4px -12px;
+  color: var(--ih-muted);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+@media (hover: hover) {
+  .ih-sort__grip:hover {
+    color: var(--ih-ink);
+  }
+}
+.ih-sort__rank {
+  flex: none;
+  min-width: 20px;
+  color: var(--ih-muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.ih-sort__text {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 8px;
+  overflow-wrap: anywhere;
+}
+.ih-sort__title {
+  font-weight: 500;
+}
+.ih-sort__detail {
+  color: var(--ih-muted);
+  font-size: 14px;
+}
+.ih-sort__moves {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+
+/* The row in hand is above the others, which make room for it. */
+.ih-sort--held {
+  cursor: grabbing;
+  user-select: none;
+}
+.ih-sort--held .ih-sort__grip {
+  cursor: grabbing;
+}
+.ih-sort__row--held {
+  position: relative;
+  z-index: 1;
+  outline: 1px solid var(--ih-control);
+  outline-offset: -1px;
+  border-radius: calc(var(--ih-radius-block) - 1px);
+  background: var(--ih-above);
+  box-shadow: var(--ih-shadow-above);
+  -webkit-backdrop-filter: var(--ih-blur-above);
+  backdrop-filter: var(--ih-blur-above);
+}

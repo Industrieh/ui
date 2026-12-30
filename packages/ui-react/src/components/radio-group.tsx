@@ -3,6 +3,7 @@ import * as React from 'react'
 import { cx } from '../lib/cx'
 import { hasContent } from '../lib/has-content'
 import { useValue } from '../lib/use-value'
+import { Reason } from './reason'
 
 /** A choice of a RadioGroup. */
 export interface RadioOption {
@@ -128,11 +129,7 @@ function Choice({ id, group, name, checked, onChoose, disabled, ...option }: Cho
             {detail}
           </span>
         )}
-        {disabled && (
-          <span id={`${id}-reason`} className="ih-radio__detail">
-            {disabled}
-          </span>
-        )}
+        {disabled && <Reason id={`${id}-reason`}>{disabled}</Reason>}
       </span>
       {hasContent(aside) && (
         <span id={`${id}-aside`} className="ih-radio__aside">

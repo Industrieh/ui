@@ -1,30 +1,13 @@
 import * as React from 'react'
 
-import type { IconName } from '../icons'
-import { revealFocused, useCurrentInView } from '../lib/in-view'
+import { cx } from '../lib/cx'
+import { useRoom } from '../lib/in-view'
 import { useLabels } from '../lib/labels'
 import { Brand } from './brand'
-import { Counter } from './counter'
-import { Icon } from './icon'
 import { Link } from './link'
-import { LinkOrButton } from './link-or-button'
+import type { NavItem } from './nav-items'
+import { NavRow } from './nav-row'
 import { SkipLink } from './skip-link'
-
-/** A page of the app, as a tab of the bar. */
-export interface NavItem {
-  /** The name of the page. Unique in the bar. */
-  label: string
-  /** Where the tab goes. Without it, the tab is a button, and `onSelect` does the rest. */
-  href?: string
-  /** Before the name. */
-  icon?: IconName
-  /** A number after the name. Zero is not shown. */
-  count?: number
-  /** The page being shown. */
-  current?: boolean
-  /** Called on click, on top of following `href`. */
-  onSelect?: () => void
-}
 
 export interface AppBarProps {
   /** The name of the app, next to the logo. */
@@ -36,10 +19,12 @@ export interface AppBarProps {
   logo?: React.ReactNode
   /** Where the logo leads. */
   homeHref?: string
-  /** The pages of the app, as tabs below the name. */
+  /** The pages of the app, as tabs below the name. On a phone, a TabBar takes their place. */
   nav?: NavItem[]
   /** A single row, without the logo: below a WindowBar, which already has it. */
   compact?: boolean
+  /** Stays at the top of the window while the page scrolls. */
+  sticky?: boolean
   /** On the right: search, settings, the avatar. */
   children?: React.ReactNode
 }
@@ -54,39 +39,28 @@ export function AppBar({
   homeHref = '/',
   nav,
   compact,
+  sticky,
   children,
 }: AppBarProps): React.JSX.Element {
   const labels = useLabels()
-  const row = React.useRef<HTMLElement>(null)
-  useCurrentInView(row, nav?.findIndex((item) => item.current) ?? -1)
+  const bar = React.useRef<HTMLElement>(null)
+  useRoom(bar, 'top', { active: !!sticky })
 
-  const pages = nav && nav.length > 0 && (
-    <nav ref={row} className="ih-nav" aria-label={labels.main} onFocus={revealFocused}>
-      {nav.map((item) => (
-        <LinkOrButton
-          key={item.label}
-          href={item.href}
-          current={item.current}
-          onSelect={item.onSelect}
-        >
-          {item.icon && <Icon name={item.icon} />}
-          {item.label}
-          {item.count ? <Counter>{item.count}</Counter> : null}
-        </LinkOrButton>
-      ))}
-    </nav>
-  )
+  const pages = <NavRow label={labels.main} items={nav ?? []} />
   const actions = <div className="ih-appbar__actions">{children}</div>
 
   if (compact)
     return (
-      <header className="ih-appbar ih-appbar--compact">
+      <header
+        ref={bar}
+        className={cx('ih-appbar ih-appbar--compact', sticky && 'ih-appbar--sticky')}
+      >
         {pages}
         {actions}
       </header>
     )
   return (
-    <header className="ih-appbar">
+    <header ref={bar} className={cx('ih-appbar', sticky && 'ih-appbar--sticky')}>
       <SkipLink />
       <div className="ih-appbar__top">
         <Link href={homeHref} className="ih-appbar__home">

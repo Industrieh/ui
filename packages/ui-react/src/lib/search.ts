@@ -13,9 +13,15 @@ export interface Found<T> {
   item: T
 }
 
+/** What is under one title. Without a title: what has no group. */
+export interface Group<T> {
+  title: string | undefined
+  items: T[]
+}
+
 export interface Results<T> {
   /** The groups, in the order of their best item. */
-  groups: { title: string | undefined; items: Found<T>[] }[]
+  groups: Group<Found<T>>[]
   /** How many are left out. */
   more: number
 }
@@ -89,17 +95,20 @@ export function search<T extends Searchable>(items: T[], text: string): Found<T>
     .map(({ id, item }) => ({ id, item }))
 }
 
-/** The first ones, under the title of their group. */
-export function inGroups<T extends Searchable>(found: Found<T>[]): Results<T> {
-  const groups = new Map<string | undefined, Found<T>[]>()
-  for (const one of found.slice(0, MOST)) {
-    const title = one.item.group || undefined
+/** Under the title of its group, in the order of the list. A group does not have to be in one piece. */
+export function groupsOf<T>(items: T[], titleOf: (item: T) => string | undefined): Group<T>[] {
+  const groups = new Map<string | undefined, T[]>()
+  for (const item of items) {
+    const title = titleOf(item) || undefined
     const group = groups.get(title)
-    if (group) group.push(one)
-    else groups.set(title, [one])
+    if (group) group.push(item)
+    else groups.set(title, [item])
   }
-  return {
-    groups: [...groups].map(([title, items]) => ({ title, items })),
-    more: Math.max(0, found.length - MOST),
-  }
+  return [...groups].map(([title, held]) => ({ title, items: held }))
 }
+
+/** The first ones, under the title of their group. */
+export const inGroups = <T extends Searchable>(found: Found<T>[]): Results<T> => ({
+  groups: groupsOf(found.slice(0, MOST), ({ item }) => item.group),
+  more: Math.max(0, found.length - MOST),
+})

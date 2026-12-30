@@ -119,6 +119,7 @@ export const docs: Record<PageId, Doc> = {
     use: ['What a button that only has an icon does.', 'The key that does the same thing.'],
     instead: [
       ['Something the user has to know', 'notice'],
+      ['A sentence or two, on a phone too', 'explain'],
       ['Help to fill in a field: its `hint`', 'field'],
     ],
     keys: [
@@ -131,13 +132,40 @@ export const docs: Record<PageId, Doc> = {
       'The text describes the element, it does not name it: the Button keeps its `label`.',
       '`shortcut` only shows the key. The app listens for it.',
     ],
-    related: ['button', 'status-tag'],
+    related: ['explain', 'button', 'status-tag'],
+  },
+  explain: {
+    about: [
+      'A short explanation that opens with a press, with a mouse or with a finger, and closes with Escape or a press elsewhere.',
+      'What is pressed is a word or a number of the text, underlined with dots, or a small icon next to it.',
+    ],
+    use: [
+      'Why a number is not the one that was expected: a rule changed it.',
+      'What a word means, for who does not know it yet.',
+    ],
+    instead: [
+      ['What a button that only has an icon does', 'tooltip'],
+      ['What everyone has to read', 'notice'],
+      ['More than two sentences, or something to press', 'drawer'],
+      ['Help to fill in a field: its `hint`', 'field'],
+    ],
+    keys: [
+      [['Enter', 'Space'], 'Opens the explanation.'],
+      [['Esc'], 'Closes it, and goes back to the word.'],
+    ],
+    accessibility: [
+      'The focus goes to the explanation, which is read as soon as it opens, then back to what was pressed.',
+      'An icon alone needs a `label`: "About the error budget". A word is its own name, and a `label` next to it starts with this word.',
+      'Nothing essential goes in it: most people never open it.',
+    ],
+    related: ['tooltip', 'callout', 'stats-progress'],
   },
 
   menu: {
     about: [
       'A button that opens a list of actions. It opens below the button, moves to stay on screen, and closes once an action is chosen.',
       'The items are data: a `label`, an `onSelect`, and an icon, a key or a line between two groups when they help.',
+      'An item can also be on or off, with `checked`, or be a choice among a few, with its `options`. A check mark shows what is on.',
     ],
     use: [
       'The secondary actions of a row, a card or a page.',
@@ -148,6 +176,13 @@ export const docs: Record<PageId, Doc> = {
       ['A value to choose and to keep', 'select'],
       ['Every action of the app', 'command-palette'],
     ],
+    examples: [
+      {
+        file: 'checked',
+        title: 'What is on, and a choice',
+        note: 'For two or three options that are rarely changed. A press leaves the menu open for the first kind, and closes it for the second. With the keyboard, Enter closes it and Space does not. With more options, a Drawer with Setting rows says what each one does.',
+      },
+    ],
     keys: [[['Enter', 'Space', '↓'], 'Opens the menu.'], ...LIST_KEYS],
     accessibility: [
       'Without text, the button is named by `label`.',
@@ -155,8 +190,9 @@ export const docs: Record<PageId, Doc> = {
       'An action can remove the button itself, like "Delete" in a row: the Drawer or the Dialog that it was in takes the focus. In the page, give it to the next row, in an effect.',
       'What deletes comes last, after a line, with `danger`.',
       '`shortcut` only shows the key. The app listens for it.',
+      'With `checked`, an item says whether it is on. A choice is a group named by its `label`, and says which one is chosen.',
     ],
-    related: ['button', 'select', 'ui-provider'],
+    related: ['button', 'select', 'side-nav', 'ui-provider'],
   },
 
   segmented: {
@@ -182,13 +218,25 @@ export const docs: Record<PageId, Doc> = {
         title: 'In the header of a box',
         note: '`plain` removes the frame: the header already has its line.',
       },
+      {
+        file: 'icons',
+        title: 'With icons',
+        note: 'With `iconOnPhone`, a phone only shows the icons, next to a title that needs the room. Keep it for icons that everyone knows.',
+      },
+      {
+        file: 'off',
+        title: 'When it does not apply',
+        note: '`disabled` is the reason itself, and is written below. The choice that was made stays in sight, for when it applies again. In a Setting, give the reason to the Setting.',
+      },
     ],
     keys: [[['Tab'], 'Goes from one choice to the next.'], PRESS],
     accessibility: [
       'A group named by `label`, where each choice is a button that says whether it is on.',
       'The current choice has an outline, or a bolder text with `filter`: it never differs by its color alone.',
+      'With `iconOnPhone`, the word is still the name of its button: a screen reader reads it, and who dictates can say it.',
+      'Off, it is no longer reached with Tab, and the group is read with its reason.',
     ],
-    related: ['tabs', 'filters', 'select'],
+    related: ['tabs', 'filters', 'select', 'side-nav'],
   },
 
   filters: {
@@ -265,6 +313,11 @@ export const docs: Record<PageId, Doc> = {
         title: 'Held by the app',
         note: '`onChange` gives the value. A choice that is not available stays in the list, and the reason is written next to the field.',
       },
+      {
+        file: 'groups',
+        title: 'Choices in groups',
+        note: 'Give its `group` to each choice. The titles come in the order of the list.',
+      },
     ],
     keys: [
       [['Enter', 'Space', '↑', '↓'], 'Opens the list.'],
@@ -294,6 +347,11 @@ export const docs: Record<PageId, Doc> = {
         file: 'chosen',
         title: 'With a choice already',
         note: 'The list opens with every choice, on the current one. What is typed next takes the place of its name.',
+      },
+      {
+        file: 'groups',
+        title: 'Choices in groups',
+        note: 'Give its `group` to each choice. A title goes away with the last choice under it that matches.',
       },
     ],
     keys: [
@@ -401,6 +459,11 @@ export const docs: Record<PageId, Doc> = {
         title: 'Select everything',
         note: '`partial` shows a line in place of the check mark when only some of them are checked.',
       },
+      {
+        file: 'off',
+        title: 'A Switch that does not apply',
+        note: '`disabled` is the reason itself, and is written under the text. The switch stays on its side: what was chosen is not lost.',
+      },
     ],
     keys: [
       [['Space'], 'Checks the box, or turns the switch.'],
@@ -410,6 +473,7 @@ export const docs: Record<PageId, Doc> = {
       'A click on the text checks the box, or turns the switch: there is more to aim at.',
       '`hideLabel` and `bare` hide the text on screen, not from screen readers.',
       'The text says what it turns on, never "Enable" alone. When a Checkbox is disabled, it also says why: "shop#45, already closed".',
+      'A Switch that is off for a reason is read with this reason, and is no longer reached with Tab.',
     ],
     related: ['side-nav', 'save-bar', 'segmented'],
   },
@@ -580,7 +644,7 @@ export const docs: Record<PageId, Doc> = {
     ],
     accessibility: [
       'The focus does not move: the message is announced with its button, right away with `danger`.',
-      'It stays above a SaveBar and an ActionBar, whose buttons it would hide, and above the bar of the system on a phone whose screen has no border.',
+      'It stays above a SaveBar, an ActionBar and a TabBar, whose buttons it would hide, and above the bar of the system on a phone whose screen has no border.',
       'It lasts 5 seconds at least, and 20 with a button, whatever `duration` says: that is the time some people need to reach it.',
       'The countdown stops while the pointer or the focus is on it, and while the window is behind another one.',
       'Closed from the inside, it gives the focus back to where it was. So does its button, when it leaves alone.',
@@ -590,27 +654,40 @@ export const docs: Record<PageId, Doc> = {
 
   dialog: {
     about: [
-      'A question that blocks everything else until it is answered. That is a high price: it is kept for what cannot be undone.',
+      'A question that blocks everything else until it is answered. That is a high price: it is kept for what cannot be undone, and for a short form that has nothing to do with the page behind it.',
       'It is the `<dialog>` of the browser, centered above the page. The app holds `open`, and closes it in `onClose`.',
     ],
-    use: ['Deleting for good. The button repeats the verb: "Delete", not "OK".'],
+    use: [
+      'Deleting for good. The button repeats the verb: "Delete", not "OK".',
+      'One to three fields, with `onSubmit`: a name to give, an address to type.',
+    ],
     instead: [
       ['An action that can be undone', 'toast'],
-      ['The details of an item', 'drawer'],
+      ['The details of an item, or its values to change', 'drawer'],
       ['Settings to save', 'save-bar'],
+      ['A link to share: a Button that copies it, then', 'toast'],
+    ],
+    examples: [
+      {
+        file: 'form',
+        title: 'A short form',
+        note: '`onSubmit` gives what was typed, under the name of each field: `<Field name="name">`. The button that sends has `type="submit"`: Enter does the same. The app closes it, or says in the field how to fix it.',
+      },
     ],
     keys: [
       [['Tab'], 'Goes around the dialog, never to the page behind.'],
+      [['Enter'], 'In a field of a form, sends it.'],
       [['Esc'], 'Closes it, like the close button. A list opened in it closes first.'],
     ],
     accessibility: [
       'The title names the dialog, and its text is read with it. The focus goes back to what opened it: a button, a card, or the button of a Menu.',
       'When the answer removes that button, the Drawer or the Dialog that it was in takes the focus. In the page, give it to what comes next, in an effect.',
       'The safe button comes first and gets the focus: Enter pressed too fast deletes nothing.',
+      'With `onSubmit`, the first field gets the focus, and the content is not read all at once: each field says its name when the reader comes to it.',
       'A click outside does not close it: the answer is a choice.',
-      'A long text scrolls, and the buttons stay in sight.',
+      'A long text scrolls, and the buttons stay in sight. On a phone, a form opens at the top: the keyboard covers the rest.',
     ],
-    related: ['toast', 'drawer', 'button'],
+    related: ['toast', 'drawer', 'button', 'field'],
   },
 
   'save-bar': {
@@ -634,7 +711,7 @@ export const docs: Record<PageId, Doc> = {
     keys: [PRESS],
     accessibility: [
       'It is announced when it appears and when its text changes, without taking the focus. When it leaves, the focus goes back to the setting it came from.',
-      'What gets the focus stops above the bar, never under it, and so does a Toast. On a phone whose screen has no border, the bar stays above the one of the system.',
+      'What gets the focus stops above the bar, never under it, and so does a Toast. It stands above a TabBar. On a phone whose screen has no border, the bar stays above the one of the system.',
       '`busy` keeps the button readable while saving.',
       '"Cancel" and "Save changes" follow the language of the app.',
     ],
@@ -666,16 +743,19 @@ export const docs: Record<PageId, Doc> = {
     about: [
       'The **Box** is the surface of every screen: a thin line, a header, some content. A **List** of `ListRow` goes in it, one row per item, with its state on the left and a date or a value on the right.',
       '`flush` removes the inner space, so that the lines of a List or a **Table** reach the edges. **Section** splits a flush Box into parts, and **HealthBars** sums up the last days of a service in a row.',
+      'A Box and a Section open and close with `collapsible`, and so does a row with something in it. Each one is on its own: several can be open at once.',
     ],
     use: [
       'Items of the same kind to go through: List.',
       'Items to open or to pick, without leaving the screen: a List whose rows have `onSelect`.',
       'Values to compare: Table.',
+      'What most readers leave as it is, like advanced options: `collapsible`, with a `summary` that says what is inside.',
       'A dashboard screen that stays dark in both themes, with `screen`: one per page.',
     ],
     instead: [
       ['A few numbers', 'stats-progress'],
-      ['Rows that open', 'accordion'],
+      ['Rows that open one at a time', 'accordion'],
+      ['Rows to put in order', 'sortable-list'],
       ['One choice to make, then to keep', 'radio-group'],
       ['Items that move from step to step', 'board'],
     ],
@@ -684,6 +764,16 @@ export const docs: Record<PageId, Doc> = {
         file: 'press',
         title: 'Rows to press',
         note: 'With `onSelect`, the whole row opens the details of its item, and `selected` marks the one that is open. What is in `aside` still works on its own.',
+      },
+      {
+        file: 'open',
+        title: 'Rows that open',
+        note: 'What a row holds opens below it, and the others stay as they are. It takes the place of `href` and `onSelect`.',
+      },
+      {
+        file: 'fold',
+        title: 'A box that opens and closes',
+        note: 'Closed, its `summary` says what it holds, and `summaryTone` whether it needs a look. The app can hold `open`, to open the part that has an error.',
       },
       {
         file: 'parts',
@@ -703,7 +793,7 @@ export const docs: Record<PageId, Doc> = {
       {
         file: 'wide',
         title: 'A table wider than its place',
-        note: 'It scrolls sideways by itself, and nothing around it moves: in a Box, in a Drawer or in the middle of a page.',
+        note: 'It scrolls sideways by itself, and nothing around it moves. The name of each row stays in sight, as long as it is a `<th>`, and an arrow at the end of the titles says that there is more.',
       },
     ],
     accessibility: [
@@ -713,18 +803,21 @@ export const docs: Record<PageId, Doc> = {
       '`selected` is for one row at a time: screen readers say that it is the current one. To pick several, put a Checkbox in the `title` of each row.',
       'HealthBars is an image: `label` says it in one sentence. The worse the day, the shorter the bar.',
       'Too wide for its place, a Table can be reached with Tab, then scrolled with the arrow keys. Its `label` says what it is.',
+      'What opens and closes is a button that says whether it is open, inside the title of the Box or of the Section. Closed, it is read with its `summary`.',
+      'Closed, what is inside is hidden, not gone: a field keeps what was typed. When it closes from the inside, the focus goes to its title.',
     ],
-    related: ['stats-progress', 'accordion', 'empty-state', 'status-tag'],
+    related: ['stats-progress', 'accordion', 'sortable-list', 'empty-state', 'status-tag'],
   },
 
   'stats-progress': {
     about: [
-      '**Stats** puts two to six numbers of the same kind side by side, in a single box. **Progress** shows how far a total is, in one bar split by state.',
+      '**Stats** puts two to eight numbers of the same kind side by side, in a single box. **Progress** shows how far a total is, in one bar split by state.',
       'A number says how many, the bar says how much is left: they work well together.',
     ],
     use: [
       'Stats: the state of a project at a glance.',
       'Progress: a sprint, an import. Always with its number written nearby.',
+      'Progress with `busy`: a few seconds of work, when nobody knows how many.',
       'Progress with `size="small"`: a share on every row of a list or a table, like the health of an item. Horizon and Dial stay one per screen; this bar does not.',
     ],
     instead: [
@@ -748,6 +841,11 @@ export const docs: Record<PageId, Doc> = {
         note: 'On a phone, a word that does not fit next to its icon goes below it, whole. One that is longer than its place is cut in two: past fifteen letters, choose a shorter one.',
       },
       {
+        file: 'busy',
+        title: 'Without a known end',
+        note: 'With `busy`, something runs along the bar. Once it is done, `accent` is for a share that is neither good nor bad. For less than half a second of work, show nothing: a bar that blinks is worse than none.',
+      },
+      {
         file: 'rows',
         title: 'One bar on each row',
         note: 'With `size="small"`, the bars line up in a column. The bar stays gray while all is well, and takes `warn` or `danger` below a threshold the app chooses. `limit` marks how far it can go back up.',
@@ -757,21 +855,53 @@ export const docs: Record<PageId, Doc> = {
       'Stats is a list named by `label`: each number is read with its name.',
       'In a `plain` one, a color comes without its icon: screen readers get the word, "To check", and the number has to say it to the eye, 91%. When it does not, give the item its `icon`.',
       'Progress is an image: `label` says the total in words. It does not announce that it moves.',
+      'With `busy`, its `label` is read as soon as it appears. For a reader who asked for less motion, the bar stands still: write next to it what is going on.',
       'When the number next to the bar already says it all, an empty `label` keeps the bar silent: nothing is read twice.',
       'The mark of `limit` is not read: say it in `label` too.',
     ],
     related: ['horizon-figure', 'filters', 'box-list'],
   },
+  'sortable-list': {
+    about: [
+      'Rows with their rank, in an order that the reader sets: what goes first, what comes next. A row is dragged by its handle, with a mouse or a finger, or moved by its two buttons.',
+      'The app holds the order: `onReorder` gives every `id` in the new one, and the app sorts its `items`. It goes in a flush Box.',
+    ],
+    use: [
+      'Steps, priorities, columns: two to ten rows whose order changes the result.',
+      'Rows with a `title` and a `detail`. What else there is to set on a row goes in another list.',
+    ],
+    instead: [
+      ['Items that go from step to step', 'board'],
+      ['An order among a few, by date or by name', 'segmented'],
+      ['Rows to read or to open', 'box-list'],
+    ],
+    keys: [
+      [['Tab'], 'Goes from a button to the next one.'],
+      [['Enter', 'Space'], 'Moves the row by one place.'],
+      [['↑', '↓'], 'Moves it too, from either of its buttons.'],
+    ],
+    accessibility: [
+      'Dragging is never the only way: the buttons and the arrow keys do the same.',
+      'Once the app has moved the row, its new rank is said out loud, "Tests, now 2 of 4". The focus stays on its button, and the row stays in sight.',
+      'The first row cannot go up, nor the last one down. Their button keeps the focus all the same.',
+      'Under a finger, only the handle drags: anywhere else on the row, the page scrolls.',
+    ],
+    related: ['board', 'box-list', 'toast'],
+  },
 
   tabs: {
     about: [
-      'Contents of the same level that share the same place. Only the current one is in the page: what was typed in another tab is lost unless the app holds it.',
+      '**Tabs** holds contents of the same level that share the same place. Only the current one is in the page: what was typed in another tab is lost unless the app holds it.',
+      '**SubNav** looks the same, and leads to pages: each one has its address, opens in a new tab, and is one step of the Back button. The app shows the page below it.',
       'With `boxed`, the tabs are the header of a Box, for a list or a table.',
       'When they do not fit, their row scrolls and the current one stays in sight.',
     ],
-    use: ['The parts of an item: its commits, its tickets.'],
+    use: [
+      'Tabs: the parts of an item, its commits, its tickets.',
+      'SubNav: the second level of an app, under one page of its AppBar or of its TabBar.',
+    ],
     instead: [
-      ['Pages with their own address', 'app-bar'],
+      ['The pages of the app', 'app-bar'],
       ['Another view of the same content', 'segmented'],
       ['Many settings pages', 'side-nav'],
     ],
@@ -781,18 +911,24 @@ export const docs: Record<PageId, Doc> = {
         title: 'As the header of a box',
         note: 'The content has no inner space, like in a flush Box.',
       },
+      {
+        file: 'pages',
+        title: 'Pages, with SubNav',
+        note: 'Each item takes the props of a page of the AppBar: `href`, `current`, `count`.',
+      },
     ],
     keys: [
       [['←', '→'], 'Goes to the previous or the next tab, and shows it. It loops.'],
       [['Home', 'End'], 'Goes to the first or the last tab.'],
-      [['Tab'], 'Goes from the tabs to the content.'],
+      [['Tab'], 'Goes from the tabs to the content. In a SubNav, from one page to the next.'],
     ],
     accessibility: [
       'Only the current tab is reached with Tab, the arrows do the rest.',
+      'SubNav is a navigation named by its `label`, whose links say which page is the current one. The arrows do nothing there.',
       'When the tab that has the focus is removed, even from its own content, the one shown in its place takes it.',
       'The content is tied to its tab: it is read with its name. With nothing to press in it, it takes the focus itself, to be scrolled with the arrows.',
     ],
-    related: ['segmented', 'app-bar', 'accordion'],
+    related: ['segmented', 'app-bar', 'tab-bar', 'accordion'],
   },
 
   accordion: {
@@ -802,8 +938,8 @@ export const docs: Record<PageId, Doc> = {
     ],
     use: ['A short action on each item, without changing screens.'],
     instead: [
+      ['Rows that open on their own, several at once', 'box-list'],
       ['Many details, or settings', 'drawer'],
-      ['Nothing to open', 'box-list'],
     ],
     keys: [[['Tab'], 'Goes from one row to the next, and into the open one.'], PRESS],
     accessibility: [
@@ -820,7 +956,10 @@ export const docs: Record<PageId, Doc> = {
       'The app holds `open`. A single panel at a time: a new item replaces its content.',
       'On a phone, up to 600px wide, it takes the whole width.',
     ],
-    use: ['The details and the settings of a row, a card or a node.'],
+    use: [
+      'The details and the settings of a row, a card or a node.',
+      'The values of an item to change, more than three of them, while the page behind stays in sight.',
+    ],
     instead: [
       ['A question that needs an answer', 'dialog'],
       ['One action on a row', 'accordion'],
@@ -848,10 +987,11 @@ export const docs: Record<PageId, Doc> = {
       'The header of every app: the logo and the name, the pages as tabs, then the actions of the app on the right.',
       'With `compact` it is a single row without the logo, to go below a WindowBar in a desktop app.',
       'On a phone, a Field in the bar goes below the name, over the whole width, and a CommandPalette is only its icon. When the pages do not fit, their row scrolls and the current one stays in sight.',
+      'It goes away as the page scrolls, or stays at the top with `sticky`. With a TabBar after it, a phone shows the pages at the bottom, and the bar keeps the name and the actions.',
     ],
     use: ['Once, at the top of the app, above the Page.'],
     instead: [
-      ['Parts of a single page', 'tabs'],
+      ['Parts of a single page, or the pages under it', 'tabs'],
       ['A screen that takes the whole window, for one task', 'screen-bar'],
       ['The projects of a desktop app', 'window-bar'],
       ['The pages of the settings', 'side-nav'],
@@ -872,9 +1012,11 @@ export const docs: Record<PageId, Doc> = {
       'The pages are links in a navigation, and the current one says so.',
       'A page with an `href` is a link, which a middle click opens in a new tab. With a client router, give its `navigate` to UiProvider. A page without an `href` is a button: `onSelect` does the rest.',
       'With `name` next to it, the logo is decorative.',
+      'With `sticky`, what gets the focus stops below the bar, never under it. In a window less than 400px high, it goes away with the page: there would be no room left to read.',
       'On a phone whose screen has no border, its background goes under the notch, and what it holds stays below.',
     ],
     related: [
+      'tab-bar',
       'page',
       'screen-bar',
       'footer',
@@ -884,6 +1026,41 @@ export const docs: Record<PageId, Doc> = {
       'another-logo',
       'ui-provider',
     ],
+  },
+  'tab-bar': {
+    about: [
+      'The pages of an app in a bar at the bottom of the window, an icon above each name. It stays while the page scrolls: the thumb is always one press away from any page.',
+      'It goes last, after the Page, in a column as tall as the window. Give the same pages to the AppBar next to it: a computer shows them at the top, and a phone at the bottom. The app has nothing to do for that.',
+      'Up to 760px wide, the bar at the bottom wins. Without an AppBar that has pages, it is there on every screen.',
+    ],
+    use: [
+      'Three to five pages that people go back and forth between, on a phone first.',
+      'Short names, of one word: on a narrow phone, five of them share 320px.',
+    ],
+    instead: [
+      ['More than five pages', 'app-bar'],
+      ['Steps to do in order', 'step-nav'],
+      ['One thing to do next', 'action-bar'],
+      ['The pages under one of these', 'tabs'],
+    ],
+    examples: [
+      {
+        file: 'app',
+        title: 'With an AppBar, and a bar to save',
+        note: 'The same pages in both. Press a row: the SaveBar stands above the TabBar, and so would a Toast.',
+      },
+    ],
+    keys: [
+      [['Tab'], 'Goes from one page to the next.'],
+      [['Enter'], 'Goes to the page. So does the space bar, for a page without an `href`.'],
+    ],
+    accessibility: [
+      'It is a navigation, and its current page says so. On a phone, the one of the AppBar is not there: nothing is read twice.',
+      'What gets the focus stops above the bar, never under it.',
+      'On a phone whose screen has no border, it stays above the bar of the system. It needs `viewport-fit=cover` in the viewport of the page.',
+      'In a window less than 400px high, each name goes next to its icon: the bar takes less room.',
+    ],
+    related: ['app-bar', 'page', 'save-bar', 'tabs'],
   },
 
   page: {
@@ -949,6 +1126,7 @@ export const docs: Record<PageId, Doc> = {
     ],
     instead: [
       ['Changes to save or to drop', 'save-bar'],
+      ['The pages of an app', 'tab-bar'],
       ['The main action of any other screen: `action`, on the Page', 'page'],
       ['What was just done', 'toast'],
     ],
@@ -972,6 +1150,7 @@ export const docs: Record<PageId, Doc> = {
       'Under the title of a ScreenBar, so that it stays in sight.',
     ],
     instead: [
+      ['Pages to go back and forth between', 'tab-bar'],
       ['Instructions to follow with the hands', 'steps'],
       ['A number to raise or to lower', 'slider-stepper'],
       ['How far a task that runs by itself is', 'stats-progress'],
@@ -1011,6 +1190,11 @@ export const docs: Record<PageId, Doc> = {
         title: 'The pages of a guide',
         note: 'Narrow the window, or choose "Phone": the list becomes a box, and the text comes right after it.',
       },
+      {
+        file: 'off',
+        title: 'Settings that do not apply',
+        note: '`disabled`, on a Setting, is the reason itself. It is written under the title, and the control is off, whatever it is.',
+      },
     ],
     keys: [
       [['Tab'], 'Goes from one page to the next.'],
@@ -1020,6 +1204,7 @@ export const docs: Record<PageId, Doc> = {
     accessibility: [
       'SideNav is a navigation named by `label`, and the current page says so. Give `href` when the pages have an address: they become links, which a middle click opens in a new tab.',
       'The title of a Setting does not name its control: give it the same `label`, hidden with `hideLabel` or `bare`.',
+      'When a Setting is off, its control is no longer reached with Tab. A Switch and a Segmented are read with the reason.',
       'Once a page is chosen in the box, the box has the focus. An app that brings the reader to the title of the new page does it after that.',
     ],
     related: [
@@ -1283,6 +1468,7 @@ export const docs: Record<PageId, Doc> = {
     use: ['Tickets, orders, candidates: items that go through the same steps.'],
     instead: [
       ['Items without steps', 'box-list'],
+      ['One list to put in order', 'sortable-list'],
       ['Items attached to each other', 'tree'],
     ],
     keys: [
@@ -1296,7 +1482,7 @@ export const docs: Record<PageId, Doc> = {
       'Once the app has moved the card, it is said out loud, "Moved to Done", and the focus follows. On a narrow screen, the board scrolls to it.',
       'A card that someone else moves keeps the focus too, and the page stays where the reader is.',
       'Confirm a move with a Toast and its "Undo": it is easy to drop a card in the wrong place.',
-      'The order inside a column is the one of `cards`: it does not change by dragging.',
+      'The order inside a column is the one of `cards`: it does not change by dragging. For one list to put in order, take a SortableList.',
     ],
     related: ['drawer', 'toast', 'tree'],
   },

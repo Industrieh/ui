@@ -10,7 +10,7 @@ import { Link } from './link'
 export interface StatsProps {
   /** What the numbers are about, for screen readers. */
   label: string
-  /** Two to six numbers. */
+  /** Two to eight numbers. */
   items: {
     /** What is counted. */
     label: string
@@ -30,7 +30,7 @@ export interface StatsProps {
   variant?: 'framed' | 'plain'
 }
 
-/** Two to six numbers of the same kind, side by side in a single box. */
+/** Two to eight numbers of the same kind, side by side in a single box. */
 export function Stats({ label, items, variant = 'framed' }: StatsProps): React.JSX.Element {
   const plain = variant === 'plain'
   const Content = plain ? Plain : Framed

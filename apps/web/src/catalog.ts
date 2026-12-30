@@ -42,6 +42,12 @@ const FAMILIES = [
         use: 'What a button without text does, and its key. Never important information.',
         files: ['tooltip'],
       },
+      {
+        id: 'explain',
+        name: 'Explain',
+        use: 'A sentence or two about a word or a number, that open with a press.',
+        files: ['explain'],
+      },
       { id: 'menu', name: 'Menu', use: 'The secondary actions of an item.', files: ['menu'] },
       {
         id: 'segmented',
@@ -137,7 +143,12 @@ const FAMILIES = [
         use: 'Confirms an action and lets you undo it.',
         files: ['toast'],
       },
-      { id: 'dialog', name: 'Dialog', use: 'Only for a permanent deletion.', files: ['dialog'] },
+      {
+        id: 'dialog',
+        name: 'Dialog',
+        use: 'A permanent deletion, or a form of one to three fields.',
+        files: ['dialog'],
+      },
       {
         id: 'save-bar',
         name: 'SaveBar',
@@ -164,14 +175,20 @@ const FAMILIES = [
       {
         id: 'stats-progress',
         name: 'Stats and Progress',
-        use: 'Two to six numbers of the same kind. The bar always comes with a number.',
+        use: 'Two to eight numbers of the same kind. The bar always comes with a number.',
         files: ['stats', 'progress'],
       },
       {
+        id: 'sortable-list',
+        name: 'SortableList',
+        use: 'Two to ten rows to put in order: by dragging, with buttons or with the arrow keys.',
+        files: ['sortable-list'],
+      },
+      {
         id: 'tabs',
-        name: 'Tabs',
-        use: 'Contents of the same level, one visible at a time.',
-        files: ['tabs'],
+        name: 'Tabs and SubNav',
+        use: 'Contents of the same level, one visible at a time. SubNav when each has its address.',
+        files: ['tabs', 'sub-nav'],
       },
       {
         id: 'accordion',
@@ -195,6 +212,13 @@ const FAMILIES = [
         name: 'AppBar',
         use: 'The header, the same in every app: logo, name, pages, actions.',
         files: ['app-bar'],
+        edges: true,
+      },
+      {
+        id: 'tab-bar',
+        name: 'TabBar',
+        use: 'Three to five pages of an app at the bottom of a phone, under the thumb.',
+        files: ['tab-bar'],
         edges: true,
       },
       {

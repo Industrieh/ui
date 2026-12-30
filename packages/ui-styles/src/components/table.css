@@ -55,3 +55,70 @@
 .ih-table-scroll:focus-visible {
   outline-offset: -2px;
 }
+/* The names that stay would hide a part of the ring: the frame draws it above them. */
+.ih-table-frame > .ih-table-scroll:focus-visible {
+  outline: 0;
+}
+.ih-table-frame:has(> .ih-table-scroll:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  outline: 2px solid var(--ih-ink);
+  outline-offset: -2px;
+  pointer-events: none;
+}
+/* As round as the box that it touches the edges of. */
+.ih-box__body--flush > .ih-table-frame::after {
+  border-radius: calc(var(--ih-radius-block) - 1px);
+}
+
+/*
+ * When it scrolls, the name of each row stays, and the numbers go behind it. It takes several lines
+ * rather than the place of the numbers.
+ */
+.ih-table-frame {
+  position: relative;
+}
+.ih-table-scroll--wide:has(tbody th:first-child) tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  padding-right: 12px;
+  border-right: 1px solid transparent;
+  background: var(--ih-above);
+  -webkit-backdrop-filter: var(--ih-blur-above);
+  backdrop-filter: var(--ih-blur-above);
+}
+.ih-table-scroll--wide tbody th:first-child {
+  min-width: 80px;
+  padding-block: 6px;
+  white-space: normal;
+}
+.ih-table-scroll--wide:has(tbody th:first-child) thead tr > :first-child {
+  background: var(--ih-head);
+}
+/* Something is behind them. */
+.ih-table-scroll--wide.ih-table-scroll--moved:has(tbody th:first-child) tr > :first-child {
+  border-right-color: var(--ih-control);
+}
+/* At the end of the titles, an arrow: there is more on that side. */
+.ih-table-more {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 39px;
+  border-left: 1px solid var(--ih-line);
+  background: var(--ih-head);
+  color: var(--ih-ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ih-fast);
+}
+.ih-table-more--on {
+  opacity: 1;
+}

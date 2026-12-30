@@ -14,6 +14,8 @@
     .ih-input[data-disabled],
     .ih-check input:disabled,
     .ih-radio > input:disabled,
+    .ih-switch:disabled,
+    .ih-seg button[aria-pressed="true"]:disabled,
     .ih-node--dim
   ) {
     border-style: dashed;
@@ -77,6 +79,7 @@
     .ih-progress,
     .ih-progress span,
     .ih-progress__limit,
+    .ih-table-more,
     .ih-tier__marks span,
     .ih-identity__swatch,
     .ih-options__line
@@ -132,7 +135,8 @@
   .ih-option:is([data-focused], [data-hovered], [data-open]) * {
     color: HighlightText;
   }
-  .ih-nav > :not([aria-current], [aria-selected="true"]) {
+  .ih-nav > :not([aria-current], [aria-selected="true"]),
+  .ih-tabbar__row > :not([aria-current]) {
     border-color: Canvas;
   }
 
@@ -154,10 +158,22 @@
   .ih-check:has(input:disabled),
   .ih-check input:disabled,
   .ih-radio:has(> input:disabled),
-  .ih-radio > input:disabled {
+  .ih-radio > input:disabled,
+  .ih-setting:has(> .ih-switch:disabled),
+  .ih-switch:disabled {
     border-color: GrayText;
     color: GrayText;
     opacity: 1;
+  }
+
+  /* The choice that was made keeps an outline, and no longer has the color of what is on. */
+  .ih-seg button:disabled,
+  .ih-seg button:disabled * {
+    background: Canvas;
+    color: GrayText;
+  }
+  .ih-seg button[aria-pressed="true"]:disabled {
+    border-color: GrayText;
   }
 
   /* A card and a node: the selected one, then the one outside of a filter. */

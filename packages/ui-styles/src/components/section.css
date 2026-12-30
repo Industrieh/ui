@@ -9,7 +9,20 @@
 }
 .ih-section > :is(h2, h3, h4, h5, h6) {
   margin: 0 0 6px;
+}
+:is(.ih-section, .ih-section__head) > :is(h2, h3, h4, h5, h6) {
   color: var(--ih-muted);
   font-size: 14px;
   font-weight: 500;
+}
+
+/* It opens and closes: its header goes from one side to the other. */
+.ih-section--folds {
+  padding: 0;
+}
+.ih-section__head {
+  padding: 13px 16px;
+}
+.ih-section__body {
+  padding: 0 16px 14px;
 }

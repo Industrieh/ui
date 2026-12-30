@@ -1,4 +1,4 @@
-/* Progress: a single bar, one part per state. */
+/* Progress: a single bar, one part per state. Or without a value, while something runs. */
 
 .ih-progress {
   position: relative;
@@ -30,6 +30,28 @@
 }
 .ih-progress--muted {
   background: var(--ih-muted);
+}
+.ih-progress--accent {
+  background: var(--ih-accent);
+}
+/*
+ * Nobody knows when it ends: a part goes from one side to the other. In the middle when it stands
+ * still, for less motion: from the left, it would be read as a value.
+ */
+.ih-progress__run {
+  position: absolute;
+  inset: 0 30%;
+  border-radius: inherit;
+  background: var(--ih-accent);
+  animation: ih-progress-run 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes ih-progress-run {
+  from {
+    transform: translateX(-176%);
+  }
+  to {
+    transform: translateX(176%);
+  }
 }
 .ih-progress__limit {
   position: absolute;

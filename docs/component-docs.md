@@ -44,6 +44,7 @@ Start from the difference (`git diff main -- packages/ui-react/src/components/<f
 | A prop renamed or removed               | The comments of the other props, `docs.ts`, the examples. Then a `minor` changeset with the steps to follow.                |
 | The keyboard or the focus               | `keys` and `accessibility`. **Try the keys in the browser**, do not deduce them from the code.                              |
 | A role, a label, a live region          | `accessibility`.                                                                                                            |
+| What opens, closes, moves or is on      | `packages/ui-motion`: its lists of classes, its test and its README. Look at it slowed down, with motion and without.       |
 | The style                               | Sentences about size, place or color, the drawing if the shape changed, both themes, and the phone.                         |
 | When to use it                          | `use` in `catalog.ts`, `use` and `instead` in `docs.ts`, `docs/guidelines.md`, and the pages that link here with `instead`. |
 | Only the inside, with the same behavior | Read the page once all the same: that is when a mistake shows.                                                              |
@@ -64,7 +65,7 @@ Then, in this order. `bun run check` fails for each step marked with a star, thr
 6. Its drawing in `pictos.tsx`\*.
 7. In `catalog.ts`, `edges: true` if it touches the edges of a phone, like a bar or a whole page.
 8. The other way round: add it to `related` and `instead` in the pages that should lead to it.
-9. Its tests in `packages/ui-react/tests`: what it writes, and what it does if it reacts to something, [each in its place](conventions.md#tests). Try it with [what an app gives it](conventions.md#what-an-app-gives-it) and [in a narrow place](conventions.md#in-a-narrow-place). Then a changeset. If it opens, closes or changes the place of something, how it moves goes in `packages/ui-motion`.
+9. Its tests in `packages/ui-react/tests`: what it writes, and what it does if it reacts to something, [each in its place](conventions.md#tests). Try it with [what an app gives it](conventions.md#what-an-app-gives-it) and [in a narrow place](conventions.md#in-a-narrow-place). Then a changeset. If it opens, closes, changes the place of something or shows what is on, how it moves goes in `packages/ui-motion`, with a test and a line in its README.
 10. `bun run docs:review <file>`\*, once the page was read in the site.
 
 ## A component removed or renamed
