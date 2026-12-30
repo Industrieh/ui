@@ -1,4 +1,4 @@
-import { Table } from '@industrieh/ui-react'
+import { Box, Table } from '@industrieh/ui-react'
 
 const MONTHS = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const SITES = [
@@ -9,7 +9,7 @@ const SITES = [
 
 export default function WideTableExample() {
   return (
-    <div className="max-w-[320px]">
+    <Box title="Visits per month" flush className="max-w-[340px]">
       <Table label="Visits per month">
         <thead>
           <tr>
@@ -34,6 +34,6 @@ export default function WideTableExample() {
           ))}
         </tbody>
       </Table>
-    </div>
+    </Box>
   )
 }

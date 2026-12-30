@@ -52,3 +52,18 @@
   left: 18px;
   background: var(--ih-on-action);
 }
+
+/* Off for a reason, which is written under its text. Its side still says what was chosen. */
+.ih-setting:has(> .ih-switch:disabled) {
+  color: var(--ih-muted);
+  cursor: not-allowed;
+}
+.ih-switch:disabled {
+  border-color: var(--ih-line);
+  background: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.ih-switch:disabled span {
+  background: var(--ih-muted);
+}

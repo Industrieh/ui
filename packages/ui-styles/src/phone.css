@@ -23,6 +23,9 @@
   .ih-palette__list {
     max-height: 45dvh;
   }
+  .ih-dialog:has(> .ih-dialog__form):modal {
+    margin-top: max(12px, env(safe-area-inset-top));
+  }
 
   .ih-page {
     padding: 16px max(12px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom))
@@ -84,6 +87,12 @@
     grid-column: 2;
     text-align: left;
   }
+  .ih-row--folds:not(.ih-row--compact, .ih-row--plain) {
+    grid-template-columns: 16px minmax(0, 1fr) 16px;
+  }
+  .ih-row:not(.ih-row--plain) + .ih-row__content {
+    padding-left: 16px;
+  }
 
   .ih-stats:not(.ih-stats--plain) > li > * {
     padding: 12px;
@@ -96,8 +105,27 @@
   /* The bar has two rows there. */
   :where(.ih-root:has(.ih-savebar)) {
     --ih-room-bottom: calc(
-      var(--ih-control-height) + 62px + max(16px, env(safe-area-inset-bottom))
+      var(--ih-control-height) + 62px +
+        max(16px + var(--ih-room-tabs, 0px), env(safe-area-inset-bottom))
     );
+  }
+
+  /* With the same pages in both, a phone has them at the bottom, under the thumb. */
+  .ih-appbar:has(~ .ih-tabbar) > .ih-nav {
+    display: none;
+  }
+  .ih-appbar:has(> .ih-nav) ~ .ih-tabbar {
+    display: block;
+  }
+
+  /* No room for two words: the icon says it to the eye, and the word to screen readers. */
+  .ih-seg--icons > button > .ih-icon + .ih-seg__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .ih-launch__text {
@@ -125,7 +153,16 @@
  * at the bottom, there would be no room left between them. The first one goes with the page.
  */
 @media (max-height: 400px) {
-  .ih-screenbar {
+  :is(.ih-screenbar, .ih-appbar--sticky) {
     position: relative;
+  }
+  /* The name goes next to its icon: a bar half as tall. */
+  .ih-tabbar__row > :is(a, button) {
+    flex-direction: row;
+    gap: 6px;
+    min-height: 44px;
+  }
+  .ih-tabbar .ih-counter {
+    position: static;
   }
 }

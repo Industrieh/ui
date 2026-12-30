@@ -59,28 +59,55 @@ export function useScrolls(box: React.RefObject<HTMLElement | null>): boolean {
   return scrolls
 }
 
+type Side = 'top' | 'bottom'
+
+/** The bars at each edge of a page: a SaveBar can stand on a TabBar. */
+const bars = new WeakMap<HTMLElement, Record<Side, Set<HTMLElement>>>()
+
+/** Up to where the bars of a side go: the one that goes the furthest hides the most. */
+function tellRoom(page: HTMLElement, side: Side): void {
+  const rooms = [...(bars.get(page)?.[side] ?? [])].map((bar) => {
+    const { position, [side]: away } = getComputedStyle(bar)
+    // In a low window, a ScreenBar goes with the page: it hides nothing.
+    return position === 'sticky' ? bar.offsetHeight + Number.parseFloat(away) : 0
+  })
+  const name = `--ih-room-${side}`
+  if (rooms.length > 0) page.style.setProperty(name, `${Math.max(...rooms)}px`)
+  else page.style.removeProperty(name)
+}
+
+/** What a TabBar takes alone: a SaveBar stops above it. */
+const TABS = '--ih-room-tabs'
+
 /**
  * For a bar that stays in sight while the page scrolls: tells the page how much room it takes on this
  * side, so that what gets the focus stops next to it, never under it, and a Toast above it. Only the
- * browser knows: a text can take two lines, and the app writes what it wants in a ScreenBar.
+ * browser knows: a text can take two lines, and the app writes what it wants in a ScreenBar. `holds`:
+ * another bar can stand on this one.
  */
-export function useRoom(bar: React.RefObject<HTMLElement | null>, side: 'top' | 'bottom'): void {
+export function useRoom(
+  bar: React.RefObject<HTMLElement | null>,
+  side: Side,
+  { active = true, holds = false }: { active?: boolean; holds?: boolean } = {},
+): void {
   React.useEffect(() => {
     const { current: element } = bar
     const page = element?.closest<HTMLElement>('.ih-root')
-    if (!element || !page || typeof ResizeObserver === 'undefined') return
+    if (!active || !element || !page || typeof ResizeObserver === 'undefined') return
     // Until then, and without React, `components/*.css` gives the one of a bar of one row.
-    const name = `--ih-room-${side}`
+    const known = bars.get(page) ?? { top: new Set(), bottom: new Set() }
+    bars.set(page, known)
+    known[side].add(element)
     const watch = new ResizeObserver(() => {
-      const { position, [side]: away } = getComputedStyle(element)
-      // In a low window, a ScreenBar goes with the page: it hides nothing.
-      const room = position === 'sticky' ? element.offsetHeight + Number.parseFloat(away) : 0
-      page.style.setProperty(name, `${room}px`)
+      if (holds) page.style.setProperty(TABS, `${element.offsetHeight}px`)
+      tellRoom(page, side)
     })
     watch.observe(element)
     return () => {
       watch.disconnect()
-      page.style.removeProperty(name)
+      known[side].delete(element)
+      if (holds) page.style.removeProperty(TABS)
+      tellRoom(page, side)
     }
-  }, [bar, side])
+  }, [bar, side, active, holds])
 }

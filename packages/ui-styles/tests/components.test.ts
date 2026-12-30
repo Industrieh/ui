@@ -365,11 +365,11 @@ test('what gets the focus stops next to a bar that stays in sight, and so does a
   // Without React, each bar gives its room itself.
   const bars = rules.filter((rule) => valueOf(rule, 'position') === 'sticky').flatMap(classesOf)
   const rooms = rules.filter(({ selector }) => selector.startsWith(':where(.ih-root:has('))
-  for (const bar of bars.filter((name) => name !== '.ih-toc')) {
+  const atTop = new Set(['.ih-screenbar', '.ih-appbar--sticky'])
+  // The parts of a page to read, and the names of a table, hide nothing of the page.
+  for (const bar of bars.filter((name) => !/^\.ih-(toc$|table)/.test(name))) {
     const room = rooms.find(({ selector }) => selector.includes(bar))
-    expect([bar, room?.declarations[0]?.[0]]).toEqual([
-      bar,
-      `--ih-room-${bar === '.ih-screenbar' ? 'top' : 'bottom'}`,
-    ])
+    const given = room?.declarations.map(([name]) => name)
+    expect([bar, ...(given ?? [])]).toContain(`--ih-room-${atTop.has(bar) ? 'top' : 'bottom'}`)
   }
 })

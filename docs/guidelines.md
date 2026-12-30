@@ -28,6 +28,7 @@ When something is not covered here, pick the plainest option.
 - A button is never green: green says it is done, not that it is to be done.
 - A color always comes with a word or an icon.
 - `logo-eye` stays in the logo. It is not for errors or notifications.
+- A share that is neither good nor bad, a part of a whole, takes the accent of the app: `Progress` with `tone: 'accent'`.
 - A state with nothing to report, like waiting, paused or on the way, stays gray: `muted`, or `info` for what is moving, each with its own icon. Never amber: `warn` asks for a look.
 - Never hard-code a color in an app. To change a shade, edit `packages/ui-styles/tokens.json`.
 - An app does not write an `--ih-` variable: it imports an accent, or loads [a theme](#a-theme-of-its-own). A need of its own gets its own variables, with its own prefix (`--orbit-…`), built on the `--ih-` ones, and is told here first: often it belongs in this repository.
@@ -104,8 +105,8 @@ A share on every row of a list, like the health of an item, is a number with a s
 - **On**: what is chosen or turned on has an outline, `control` or `action`, on top of its background. Two grounds side by side are too close for many eyes: a background alone never tells a choice.
 - **Hover**: the background changes slightly, nothing moves or grows. It is a comfort: a finger and a keyboard never see it.
 - **Focus**: a solid 2px `ink` ring, visible on every background, and whole. It goes inside an item that touches the edge of a box, as round as the box, or that is in a list that scrolls: outside, it would be cut. Inside too when another choice is right next to it, as in `Segmented` or in a calendar: outside, it would cover its outline.
-- **In progress**: `busy` on the button, with a text that says what is happening. It turns while something really runs, never as a decoration or in a demo.
-- **Disabled**: the reason is written next to it. A button that turns off when it is pressed keeps the focus, with `aria-disabled`.
+- **In progress**: `busy` on the button, or on a `Progress` when the work is not behind a button, with a text that says what is happening. It turns while something really runs, never as a decoration or in a demo.
+- **Disabled**: the reason is written next to it. `Segmented`, `Switch`, `RadioGroup` and `Setting` ask for it: `disabled` is the reason itself. What does not apply now stays in sight, with the choice that was made: a setting that comes and goes is looked for. A button that turns off when it is pressed keeps the focus, with `aria-disabled`.
 - **Motion** is short, and only answers an action. A color changes in `fast`, a small mark in `move`. It stops with `prefers-reduced-motion`.
 - **What opens, closes or changes place** is there at once. It moves in an app that adds `@industrieh/ui-motion`: 100 to 280 ms, longer for what is larger or comes from further, and always as fast or faster on the way out. It arrives without a bounce, and it never holds the reader back: what closes gives the page back before it is out of sight.
 
@@ -116,7 +117,7 @@ Every component follows WCAG 2.2, level AA, and a new one has to. The tests run 
 - **Contrast**: 4.5:1 for a text, 3:1 for what you must see to use a control or to read a bar: the outline of a field (`control`), the mark of what is on, each part of a `Progress`. `line` and `button-line` only separate things: nothing is told by them alone.
 - **Color never comes alone.** A word, an icon, a height or a count says the same thing. When the icon is all there is, its `label` says it: "To check".
 - **Keyboard**: Tab reaches everything, in the order of the page. The focus is never lost: what closes gives it back, and what covers it closes with Escape. A key pressed with Ctrl, Alt or Cmd is left to the browser: Alt and an arrow go back to the page before.
-- **Pointer**: 24px to aim at, 44px for a finger. What is dragged can also be moved without dragging, with the arrow keys and from a menu.
+- **Pointer**: 24px to aim at, 44px for a finger. What is dragged can also be moved without dragging, with the arrow keys, and from a menu or with buttons.
 - **Said out loud**: what appears far from where the reader is, like an error, a toast or a save bar, is announced, without moving the focus. A name starts with the words on the screen.
 - **Time**: a message with a button stays 20 seconds at least. It waits while the pointer or the focus is on it, and for whoever is in another window. Better: it stays until it is closed.
 - **Zoom**: a page read at 400% is a page of 320px. What a computer shows is on a phone too, laid out in another way, or one tap away. A wide table, a board or a tree scrolls inside its box. What the keyboard reaches there is shown whole, and a row of tabs shows its current one.
@@ -128,8 +129,13 @@ To check a screen: go through it with Tab only, then at 320px wide, then in shad
 
 ## Undo rather than confirm
 
+A window that blocks the page has a high price. Most of the time, one of these does without it.
+
 - Sorting, moving, renaming: do it right away, then a `Toast` offers "Undo".
 - Deleting for good: a `Dialog`, whose button repeats the verb.
+- One to three fields that have nothing to do with the page behind, a name to give: a `Dialog` with `onSubmit`, whose button says what it does. The first field has the focus, and Enter sends.
+- The values of an item, or more than three fields: a `Drawer`, where the page stays in sight.
+- A link to share: a `Button` that copies it, then a `Toast`. No window.
 - Settings that go together: a `SaveBar` on the first change. A single setting applies right away.
 
 ## Voice
@@ -147,10 +153,14 @@ No emoji and no exclamation marks. Each app chooses its own language. In French,
 1. `AppBar`, then `Page` with a title and at most one main action.
 2. A `Notice` when something needs attention, only one.
 3. The main information first, then the details. What you look at on the left, what you set on the right.
-4. A series of items: `List`. A row that opens something, or that is picked, is pressed whole: `onSelect`, with `selected` for the current one. Values to compare: `Table`. One choice to make among a few that have to be compared: `RadioGroup`.
+4. A series of items: `List`. A row that opens something, or that is picked, is pressed whole: `onSelect`, with `selected` for the current one. Rows whose order the reader sets: `SortableList`. Values to compare: `Table`, whose rows start with a `<th>`: on a phone, the names stay while the numbers scroll. One choice to make among a few that have to be compared: `RadioGroup`.
 5. Plan the empty, loading and failed screens, and the phone.
 
-The numbers of one item, two to six of them, go on one line in its box or below its name: `Stats` with `variant="plain"`. The ones of the whole page have a box of their own.
+What most readers leave as it is, or already know, goes in a `Box` or a `Section` that opens and closes, `collapsible`. Closed, its `summary` says what it holds, so that nobody has to open it to know: "3 machines, 24 cores". It takes a tone only when something is wrong inside. What everyone comes for is never closed.
+
+Why a number is what it is goes in an `Explain`, on the number itself. A `Tooltip` is only for what a button does: a finger never sees it.
+
+The numbers of one item, two to eight of them, go on one line in its box or below its name: `Stats` with `variant="plain"`. The ones of the whole page have a box of their own.
 
 The pages of the settings, more than three of them: a `SideNav` on the left. On a phone it is a box that shows the current page, and opens on the others.
 
@@ -162,6 +172,9 @@ Numbers to compare in a table line up on the right: `ih-number`, on the title of
 
 ### On a phone
 
+- **Three to five pages that people go back and forth between** go in a `TabBar`, at the bottom, under the thumb. The `AppBar` has the same ones for a computer, and only keeps the name and the actions on a phone. Two bars that stay in sight are enough: `sticky` on the `AppBar` is for an app whose actions are needed all along. The pages under one of them are a `SubNav`, below the title.
+- A screen for one task, with its `ScreenBar`, has no `TabBar`: the way out is the arrow or the cross.
+- A choice whose words have no room next to a title shows its icons, `iconOnPhone`: only for icons that everyone in the app has already seen with their word.
 - **A task that takes the whole screen** has no `AppBar`: a `ScreenBar` at the top, with the way out and the name of the screen, then the `Page`, then an `ActionBar` at the bottom, with where the reader is and the one thing to do next. The three are in a column as tall as the window, `min-height: 100dvh`.
 - The way back is an arrow on the left. A cross, on the right, leaves the whole task. A screen rarely has both.
 - **Three to five steps** go in a `StepNav`, under the title of the `ScreenBar`. A step that is done can be opened again. Two steps need no list: the title says where the reader is.

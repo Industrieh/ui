@@ -1,0 +1,90 @@
+/*
+ * The header of a Box or of a Section that opens and closes, and the arrow of what does, a row of a
+ * List too. After them: it dresses them again.
+ */
+
+.ih-folding {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* The arrow stays at the end of the first line. What is on the right goes below without room for it. */
+  padding-right: 44px;
+  transition: background-color var(--ih-fast);
+}
+/* It has the look of the title alone, and covers the header, which shows the focus in its place. */
+.ih-folding__button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.ih-folding__button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.ih-folding__button:focus-visible {
+  outline: 0;
+}
+.ih-folding:has(> * > .ih-folding__button:focus-visible) {
+  outline: 2px solid var(--ih-ink);
+  outline-offset: -2px;
+  border-radius: calc(var(--ih-radius-block) - 1px);
+}
+@media (hover: hover) {
+  .ih-folding:hover {
+    background: var(--ih-button-hover);
+  }
+}
+/* Closed, there is nothing below the line. */
+.ih-box__head:has(+ [hidden]) {
+  border-bottom: 0;
+}
+
+/* What can be pressed on the right is above the button that covers the header. */
+.ih-folding
+  > .ih-box__aside:has(:is(a, button, label, input, select, summary, textarea, [tabindex])) {
+  position: relative;
+}
+.ih-folding__mark {
+  color: var(--ih-muted);
+  transition: transform var(--ih-move);
+}
+.ih-folding > .ih-folding__mark {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+:is(
+    .ih-folding:has(> * > .ih-folding__button[aria-expanded="true"]),
+    .ih-row:has(.ih-row__button[aria-expanded="true"])
+  )
+  > .ih-folding__mark {
+  transform: rotate(180deg);
+}
+.ih-folding__summary {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.ih-folding__summary[hidden] {
+  display: none;
+}
+/* In the middle of the first line. */
+.ih-folding__summary > .ih-icon {
+  flex: none;
+  margin-top: 2px;
+}
+.ih-box__head > .ih-folding__summary {
+  padding-bottom: 7px;
+}

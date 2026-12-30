@@ -8,6 +8,7 @@ import {
 } from 'react-aria-components'
 
 import { cx } from '../lib/cx'
+import { useIsOff } from '../lib/off'
 import { Icon } from './icon'
 import { type Option, OptionList, toOption } from './option'
 import { Popover } from './popover'
@@ -48,6 +49,7 @@ export function Select({
   name,
   className,
 }: SelectProps): React.JSX.Element {
+  const isOff = useIsOff(disabled)
   const list = options.map(toOption)
   return (
     <AriaSelect
@@ -60,7 +62,7 @@ export function Select({
         if (key !== null) onChange?.(String(key))
       }}
       placeholder={placeholder}
-      isDisabled={disabled}
+      isDisabled={isOff}
     >
       {!hideLabel && <Label className="ih-field__label">{label}</Label>}
       <AriaButton className="ih-input ih-input--button">
@@ -71,7 +73,7 @@ export function Select({
       <Popover className="ih-pop--field">
         <OptionList options={list} />
       </Popover>
-      {name && <FormValue name={name} disabled={disabled} />}
+      {name && <FormValue name={name} disabled={isOff} />}
     </AriaSelect>
   )
 }

@@ -2,8 +2,10 @@ import { copyOf, GHOST, removeAfter } from './ghost'
 import { COME, GO, SLIDE } from './times'
 
 /** What holds things that change place. */
-export const LISTS = '.ih-list, .ih-board'
-const ITEMS = '.ih-list > .ih-row, .ih-card-place'
+export const LISTS = '.ih-list, .ih-board, .ih-sort'
+const ITEMS = '.ih-list > :is(.ih-row, .ih-row-place), .ih-card-place, .ih-sort__row'
+/** The ones whose rows follow each other, on a ground of their own. */
+const ROWS = '.ih-list, .ih-sort'
 
 /** Past that, a list is only drawn again: nobody follows two hundred rows. */
 const MOST = 200
@@ -100,6 +102,8 @@ export function follow(list: HTMLElement, isDropped: boolean): void {
   seen.set(list, now)
   // It has just come, or it is about something else.
   if (!before || ![...now.spots.keys()].some((key) => before.spots.has(key))) return
+  // The reader has carried a row there, and the others have already made room for it.
+  if (isDropped && list.matches('.ih-sort')) return
 
   const ground = groundOf(list)
   for (const [key, spot] of now.spots) {
@@ -109,7 +113,7 @@ export function follow(list: HTMLElement, isDropped: boolean): void {
       spot.element.animate({ backgroundColor: [ground, ground] }, SLIDE.duration)
   }
   for (const [key, spot] of before.spots) if (!now.spots.has(key)) go(list, spot)
-  if (list.matches('.ih-list')) grow(list, from ?? now.height, now.height)
+  if (list.matches(ROWS)) grow(list, from ?? now.height, now.height)
 }
 
 /**
@@ -117,7 +121,7 @@ export function follow(list: HTMLElement, isDropped: boolean): void {
  * one through the other. A card has its own.
  */
 function groundOf(list: HTMLElement): string | undefined {
-  if (!list.matches('.ih-list')) return undefined
+  if (!list.matches(ROWS)) return undefined
   for (let box: Element | null = list; box; box = box.parentElement) {
     const { backgroundColor } = getComputedStyle(box)
     if (backgroundColor === 'rgba(0, 0, 0, 0)') continue
@@ -176,6 +180,20 @@ function slide(element: HTMLElement, x: number, y: number, since = 0): void {
     )
   }
   played.finished.then(end, end)
+}
+
+/** The row in hand is let go: it goes from there to its place, the new one or the one that it had. */
+export function letGo(row: HTMLElement): void {
+  const from = row.getBoundingClientRect().top
+  // React has moved it by then, and the browser has not drawn it yet.
+  requestAnimationFrame(() => {
+    const far = from - row.getBoundingClientRect().top
+    if (!row.isConnected || Math.abs(far) < 1) return
+    slide(row, 0, far)
+    const list = row.closest<HTMLElement>(LISTS)
+    const ground = list && groundOf(list)
+    if (ground) row.animate({ backgroundColor: [ground, ground] }, SLIDE.duration)
+  })
 }
 
 function come(element: HTMLElement): void {

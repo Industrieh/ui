@@ -9,6 +9,7 @@ import {
   Menu,
   Segmented,
   Setting,
+  SortableList,
   Toast,
 } from '@industrieh/ui-react'
 import { useState } from 'react'
@@ -43,6 +44,7 @@ export function MotionSample({ short }: { short?: boolean }) {
   const [asked, setAsked] = useState<Project | null>(null)
   const [isDrawerOpen, setDrawerOpen] = useState(false)
   const [removed, setRemoved] = useState<string | null>(null)
+  const [steps, setSteps] = useState(['Lint', 'Tests', 'Build'])
 
   const remove = (name: string) => {
     setProjects(projects.filter((project) => project.name !== name))
@@ -105,6 +107,21 @@ export function MotionSample({ short }: { short?: boolean }) {
                 content: 'Faster: it is no longer of interest.',
               },
             ]}
+          />
+        </Box>
+      )}
+      {!short && (
+        <Box
+          collapsible
+          flush
+          level={3}
+          title="Order of the steps"
+          summary={`${steps.join(', then ')}. Open it to change that.`}
+        >
+          <SortableList
+            label="Order of the steps"
+            items={steps.map((step) => ({ id: step, title: step }))}
+            onReorder={setSteps}
           />
         </Box>
       )}

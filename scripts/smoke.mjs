@@ -95,6 +95,24 @@ const page = (locale) =>
           }),
         ),
       ),
+      h(
+        ui.Box,
+        { collapsible: true, title: 'Order', summary: 'Lint goes first', summaryTone: 'warn' },
+        h(ui.SortableList, {
+          label: 'Order of the steps',
+          items: ['Lint', 'Tests'].map((title) => ({ id: title, title })),
+          onReorder: () => {},
+        }),
+      ),
+      h(
+        ui.Setting,
+        { title: 'Sync', disabled: 'Only online' },
+        h(ui.Switch, { bare: true }, 'Sync'),
+      ),
+      h(ui.Explain, { text: 'For 30 days.' }, '42 euros'),
+      h(ui.Progress, { busy: true, label: 'Counting' }),
+      h(ui.SubNav, { label: 'Reports', items: [{ label: 'Visits', href: '/visits' }] }),
+      h(ui.TabBar, { items: [{ label: 'Home', icon: 'home', href: '/' }] }),
       h(ui.ScreenBar, { title: 'Move a site', onClose: () => {} }),
       h(ui.StepNav, { label: 'Move a site', items: [{ label: 'Site', current: true }] }),
       h(ui.ActionBar, { onBack: () => {}, action: h(ui.Button, null, 'Next') }, '1 of 2'),
@@ -155,6 +173,8 @@ const checks = {
     const written = ['ih-btn--primary', 'Create', '12,480', 'Close shop']
     written.push('Search the docs', 'Ctrl K', 'Dark or light', 'ih-fold__button', 'MIT license')
     written.push('ih-radio', 'ih-row__button', 'ih-table', 'ih-screenbar', 'ih-stepnav', '1 of 2')
+    written.push('Lint goes first', 'Move down, Lint', 'Only online', 'ih-explain', 'ih-tabbar')
+    written.push('ih-progress__run', 'ih-nav--tabs')
     // From `/docs`: the words of the code have their colors, which come from a dependency.
     written.push('One at a time', 'Copy deploy.ts', 'ih-code__keyword', 'ih-code__string')
     written.push('On this page', 'href="#secrets"', 'ih-inline-code', 'ih-props')
@@ -166,6 +186,7 @@ const checks = {
     for (const text of [
       'Fermer shop',
       'Sombre ou clair',
+      'Descendre, Lint',
       'Sur cette page',
       'obligatoire',
       'page suivante',

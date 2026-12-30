@@ -60,9 +60,9 @@ function unsaid(): string[] {
   })
 }
 
-/** Without bullets, a list is no longer one in Safari, and axe says nothing. Steps has some, empty. */
+/** Without bullets, a list is no longer one in Safari, and axe says nothing. These two have some, empty. */
 const forgottenLists = () =>
-  [...document.querySelectorAll(':is(ul, ol)[class*="ih-"]:not([role], .ih-steps)')].map(
+  [...document.querySelectorAll(':is(ul, ol)[class*="ih-"]:not([role], .ih-steps, .ih-sort)')].map(
     (list) => list.className,
   )
 

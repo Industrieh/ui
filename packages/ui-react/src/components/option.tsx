@@ -1,8 +1,15 @@
 import * as React from 'react'
-import { ListBox, type ListBoxProps, ListBoxItem } from 'react-aria-components'
+import {
+  Header,
+  ListBox,
+  ListBoxItem,
+  type ListBoxProps,
+  ListBoxSection,
+} from 'react-aria-components'
 
 import type { IconName } from '../icons'
 import { cx } from '../lib/cx'
+import { groupsOf } from '../lib/search'
 import type { Tone } from '../lib/tone'
 import { Icon } from './icon'
 
@@ -16,6 +23,11 @@ export interface Option {
   icon?: IconName
   /** The color of the icon. */
   tone?: Tone
+  /**
+   * The title it goes under, in the list. The groups are in the order of their first choice, and the
+   * choices of a group do not have to follow each other.
+   */
+  group?: string
   /** Shown in gray, cannot be chosen. */
   disabled?: boolean
 }
@@ -35,25 +47,30 @@ interface OptionListProps {
 export function OptionList({ options, renderEmptyState }: OptionListProps): React.JSX.Element {
   return (
     <ListBox className="ih-options" renderEmptyState={renderEmptyState}>
-      {options.map(({ value, label, icon, tone, disabled }) => (
-        <ListBoxItem
-          key={value}
-          id={value}
-          textValue={label}
-          isDisabled={disabled}
-          className="ih-option"
-        >
-          {icon && (
-            <span className={cx('ih-option__icon', tone && `ih-${tone}`)}>
-              <Icon name={icon} />
-            </span>
-          )}
-          <span className="ih-option__text">{label}</span>
-          <span className="ih-option__check">
-            <Icon name="check" size={14} />
-          </span>
-        </ListBoxItem>
-      ))}
+      {groupsOf(options, ({ group }) => group).map(({ title, items }) =>
+        title ? (
+          <ListBoxSection key={title} id={`group ${title}`} className="ih-options__group">
+            <Header className="ih-options__title">{title}</Header>
+            {items.map(toRow)}
+          </ListBoxSection>
+        ) : (
+          items.map(toRow)
+        ),
+      )}
     </ListBox>
   )
 }
+
+const toRow = ({ value, label, icon, tone, disabled }: Option) => (
+  <ListBoxItem key={value} id={value} textValue={label} isDisabled={disabled} className="ih-option">
+    {icon && (
+      <span className={cx('ih-option__icon', tone && `ih-${tone}`)}>
+        <Icon name={icon} />
+      </span>
+    )}
+    <span className="ih-option__text">{label}</span>
+    <span className="ih-option__check">
+      <Icon name="check" size={14} />
+    </span>
+  </ListBoxItem>
+)

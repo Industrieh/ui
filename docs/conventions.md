@@ -15,14 +15,16 @@ The closest component is the model: the same names, the same order, the same kin
 | ----------------------------------- | ---------------------------------------- |
 | names a state, a kind or a key      | `Status`, `Tag`, `Kbd`                   |
 | shows things of the same kind       | `ListRow`, `Accordion`                   |
+| puts things in order                | `SortableList`, or `Board` by step       |
+| opens and closes in its place       | `Box`, with `useFold`                    |
 | chooses between a few things        | `Segmented`, `Filters`, `RadioGroup`     |
 | is a field                          | `Field`, or `Select` when a list opens   |
 | sets a number                       | `Slider`, `Stepper`                      |
-| opens from a button                 | `Menu`, with `Popover`                   |
+| opens from a button                 | `Menu` or `Explain`, with `Popover`      |
 | blocks the page                     | `Dialog`, with `useModal`                |
 | comes above the page, or next to it | `Toast`, `Drawer`, with `useReturnFocus` |
-| leads to other pages                | `SideNav`, with `Fold`                   |
-| stays in sight at an edge           | `ScreenBar`, `ActionBar`, with `useRoom` |
+| leads to other pages                | `SubNav`, `TabBar`, `SideNav`            |
+| stays in sight at an edge           | `ScreenBar`, `TabBar`, with `useRoom`    |
 | draws numbers                       | `Progress`, `Horizon`                    |
 | holds a text that the app writes    | `Callout`, `Step`                        |
 
@@ -33,6 +35,8 @@ It is in `packages/ui-react/src/lib/`, written and tested once. **What a second 
 | For                                              | Use                                                                 |
 | ------------------------------------------------ | ------------------------------------------------------------------- |
 | A value that the app holds, or not               | `useValue`, `useNumber` between two bounds                          |
+| What opens and closes in its place               | `useFold`: closed, it stays in the page, hidden                     |
+| A control that is off, for a reason              | `useOff`, which hears its `Setting` too, and `useIsOff` for a field |
 | An element around a content that can be left out | `hasContent`: `n > 0 && n` gives `false`, a data `null`             |
 | The classes of an element                        | `cx`                                                                |
 | The color and the icon of an item, and their say | `lookOf`, `toneIcon`, `useToneLabel`                                |
@@ -41,7 +45,7 @@ It is in `packages/ui-react/src/lib/`, written and tested once. **What a second 
 | A place in a range, a step                       | `shareOf`, `clamp`, `snap`, `tidy` for 0.1 + 0.2                    |
 | A drawing: a circle, a line, a short number      | `onCircle`, `angleOf`, `line`, `short`                              |
 | A key that closes, a key that is not ours        | `closeOnEscape`, `isShortcut`                                       |
-| What appears and has to be said                  | `useAnnounce`, `useAnnounceContent`                                 |
+| What appears and has to be said                  | `useAnnounce`, `useAnnounceContent`, `announce` once it is done     |
 | A `<dialog>` that blocks the page                | `useModal`                                                          |
 | A key of the whole page                          | `topDialog`: what is behind a dialog does not answer                |
 | What opens from something that is above the page | `AboveContext`, and `keepTheme`: dark, from a `Box screen`          |
@@ -64,7 +68,7 @@ It is in `packages/ui-react/src/lib/`, written and tested once. **What a second 
 | The words of a code, each with its kind          | `highlight`, `languageOf` for the name of a file                    |
 | What answers a typed text                        | `search`, the best first, then `inGroups`; `isIn` for a single text |
 
-`Link` goes through the router of the app: it is in place of every bare `<a>`\*. Next to it, in `components/`, some parts are not exported: `LinkOrButton`; `BackButton`, the way back of a bar; `Popover`, for whatever opens from a button; `Fold`, for a navigation that is a list in a column and a box to open elsewhere; `Anchor`, for a title that is the link to its place; `useFieldNote`, for what a field says below itself.
+`Link` goes through the router of the app: it is in place of every bare `<a>`\*. Next to it, in `components/`, some parts are not exported: `LinkOrButton`; `BackButton`, the way back of a bar; `Popover`, for whatever opens from a button; `Fold`, for a navigation that is a list in a column and a box to open elsewhere; `FoldingHead` and `FoldingMark`, for a part that opens and closes; `NavRow` and `NavItems`, for the pages of a navigation; `Reason`, for why a control is off; `Anchor`, for a title that is the link to its place; `useFieldNote`, for what a field says below itself.
 
 ## A file
 
@@ -89,12 +93,12 @@ The same thing has the same name everywhere. See how the others say it before lo
 | `value`, `defaultValue`, `onChange` | A choice, held by the app or by the component                                                      |
 | `selected`, `onSelect`              | What was pressed, most often to show its details. Without `href`, a button                         |
 | `onBack`, `backHref`, `backLabel`   | The way back to the screen before                                                                  |
-| `open`, `onClose`                   | What the app opens. `onOpenChange` for what also opens by itself                                   |
+| `open`, `onClose`                   | What the app opens. `onOpenChange` for what also opens by itself, at first with `defaultOpen`      |
 | `tone`, `icon`                      | The state, and the kind. An `icon` replaces the one of the `tone`                                  |
 | `detail`, `aside`, `footer`         | A second line in gray, what is on the right, what is below                                         |
 | `action`                            | The one thing to do about it                                                                       |
 | `hint`, `error`                     | Below a field. The error replaces the hint, and is read as soon as it appears                      |
-| `busy`, `disabled`                  | Something runs. It cannot be used, and the reason is written next to it: in a list, it is the text |
+| `busy`, `disabled`                  | Something runs. It cannot be used: where the component has a place for it, it is the reason itself |
 | `size`, `variant`                   | A few words. Never a number of pixels, except for an `Icon` and a `Logo`                           |
 | `href`                              | Makes it a link                                                                                    |
 | `className`                         | For an app that has a width to set: its comment says on what                                       |
@@ -143,9 +147,9 @@ The same thing has the same name everywhere. See how the others say it before lo
 - Every `:hover` is in `@media (hover: hover)`\*: under a finger, it stays on what was touched. `:focus-visible` is a rule of its own.
 - The focus ring is the one of `base.css`. `outline-offset: -2px` puts it inside, for what touches an edge, scrolls, or has a neighbor.
 - **What a finger, a phone, less motion and more contrast change is in the last four files\***, `touch.css`, `phone.css`, `motion.css` and `contrast.css`, never in the file of the component.
-- **What opens, closes or changes place does not move here.** `packages/ui-motion` does it from outside, in the apps that want it: it knows a component by its classes and its `aria-` attributes\*, and changes nothing of it. A new component that opens gets its lines in its `styles.css`, and one that a class is renamed in keeps its motion only once it is renamed there too.
+- **What opens, closes or changes place does not move here.** `packages/ui-motion` does it from outside, in the apps that want it: it knows a component by its classes and its `aria-` attributes\*, and changes nothing of it. A new component that opens, closes, moves something or shows what is on gets its part there, in the same change, and one that a class is renamed in keeps its motion only once it is renamed there too. **It is looked at with this package and without**: the site has it on, and a browser can slow it down ten times.
 - **What touches an edge of the window stays away from the notch and from the home bar**\*: `max(12px, env(safe-area-inset-left))`, on each side that it touches, in `phone.css` too. Its background goes up to the edge.
-- **A bar that is `sticky` says how much room it takes**\*, in `--ih-room-top` or `--ih-room-bottom`: a value for one row in its file, for an app without React, and `useRoom` measures the rest. The `scroll-margin` of what gets the focus reads them, and so does what comes above the page at that edge.
+- **A bar that is `sticky` says how much room it takes**\*, in `--ih-room-top` or `--ih-room-bottom`: a value for one row in its file, for an app without React, and `useRoom` measures the rest. The `scroll-margin` of what gets the focus reads them, and so does what comes above the page at that edge. Two bars can be at the same edge: the one that goes the furthest counts, and a `SaveBar` stands on a `TabBar`.
 - What depends on the room that is left, and not on the window, is in a `@container`. 280px parts a column from the width of a phone.
 - In a high contrast theme, what is on differs from the rest by more than its color: a thicker line, a background.
 

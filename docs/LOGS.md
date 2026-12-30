@@ -7,8 +7,8 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | Topic                   | State                                    |
 | ----------------------- | ---------------------------------------- |
 | Guidelines              | Approved, in their clean, pastel version |
-| `ui-styles`, `ui-react` | `0.1.0-beta.4` on npm since 2026-12-28   |
-| `ui-motion`             | `0.1.0-beta.0` on npm since 2026-12-28   |
+| `ui-styles`, `ui-react` | `0.1.0-beta.5` on npm since 2026-12-29   |
+| `ui-motion`             | `0.1.0-beta.1` on npm since 2026-12-29   |
 | Publishing              | Without a token since `0.1.0-beta.4`     |
 | `main`                  | Protected: pull request and green CI     |
 | Site                    | Online, updated with each release        |
@@ -19,6 +19,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | Themes                  | One file, its editor, three to import    |
 | On a phone              | Edges and bars done, no real iPhone yet  |
 | Orbit                   | Mockups done, code not changed yet       |
+| calc40k                 | What it asked for is here, not on npm    |
 | Other apps              | Not started                              |
 
 ### To do
@@ -41,9 +42,35 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Go through the site with a screen reader, VoiceOver and NVDA, then in Safari and in Firefox.
 - [ ] Decide whether the checks made in a browser (focus, contrast, size of the targets) join the CI: it means Playwright as a dependency.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
+- [ ] A package of charts, like `ui-motion`: bars, a line, their colors, and one bar in several neutral shades. calc40k keeps Recharts until then, with our colors.
+- [ ] Tell React Aria that the groups of a `ComboBox` break an app while it is being written, with React 19.2 or newer. Once it is corrected there, `Choices`, in `combobox.tsx`, can go.
+- [ ] On a real phone: a row of a `SortableList` dragged by a finger, the `TabBar` above the home bar, a form in a `Dialog` above the keyboard.
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
 
 ## 2026-12-30
+
+### What calc40k asked for, but for its charts
+
+- **Request:** the list of what calc40k needs to leave shadcn, seven parts that block it, seven more that matter and a few small ones. The charts wait: they will be a package of their own, like Motion. Then, while the work was going on: every component that is added or changed has to have its motion, for the apps that take `ui-motion`.
+- **Done:**
+  - four components: `TabBar`, `SortableList`, `Explain` and `SubNav`, each with its page or its part of one, its examples and its tests;
+  - `Box`, `Section` and `ListRow` open and close; groups in `Select` and `Combobox`; a reason in `disabled` for `Segmented`, `Switch` and `Setting`; icons in `Segmented`, alone on a phone; a form in `Dialog`; the names of a wide `Table` stay; `accent` and `busy` for `Progress`; what is on in a `Menu`; `sticky` for `AppBar`; eight numbers in `Stats`; eleven icons;
+  - `ui-motion` follows all of it: what opens, the rows that change place or are dragged, the mark of the two new navigations, the reason of a control that is off;
+  - the guidelines, [conventions.md](conventions.md), the home sample of "Get started", the smoke test of the packages, two changesets, `minor`, and [the decisions](decisions.md#2026-12-30-what-an-app-with-many-settings-was-missing).
+- **Not taken from the list:** the bar with three parts, for the steps of an attack, that waits for the charts. The language and "Calculate automatically" can go in a `Menu` now, but the guidelines send them to a `Drawer` past two or three options.
+- **Corrected on the way:**
+  - a `Combobox` with groups broke an app while it was being written, as soon as a search began. The tests now run with what React measures in a browser: it fails without the correction;
+  - a row of a `SortableList` could not be dropped at the last place. A test found it;
+  - two bars at the same edge gave their room one over the other;
+  - a line was drawn twice between a `Setting` and a `Section`.
+- **Checked:**
+  - build, format, lint, types, and every test, twice for the components. The packed packages, installed with npm in an empty project on Node 22, and rendered there without a browser;
+  - in Chromium: the new examples at 390px, dark and light, and at 1100px, with bone and with violet, then a page made for this, like one of calc40k, in French, at 320, 390 and 1100px, in the three themes to import, with more contrast and in the colors of the system. Nothing wider than its page;
+  - with the keyboard, on that page: Tab and Shift+Tab through a hundred stops at three sizes, nothing under a bar; the rows moved with the arrows; a form filled and sent, with a `Combobox` in it;
+  - a row dragged with a mouse and with a simulated finger;
+  - the motion, slowed down ten times, picture by picture: what opens and closes, the rows, the drag, the mark, the reasons, the form;
+  - the 106 examples of before, at 390px in dark and at 1280px in light, compared with the last commit: the same, but for the wide table, which is meant to change.
+- **Not checked:** a real phone, so neither the touch of a finger nor the keyboard over a form. Safari and Firefox. A screen reader. calc40k itself.
 
 ### Zen takes the accents
 

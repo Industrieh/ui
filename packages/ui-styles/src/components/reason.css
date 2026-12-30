@@ -1,0 +1,9 @@
+/* Why a control is off: next to a Switch, below a Segmented, under the title of a Setting. */
+
+.ih-reason {
+  display: block;
+  color: var(--ih-muted);
+  font-size: 14px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}

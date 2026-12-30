@@ -2,6 +2,40 @@
 
 What was chosen, what was ruled out, and why. A decision is never rewritten: a new one replaces it, with its date. The most recent is at the top.
 
+## 2026-12-30: What an app with many settings was missing
+
+calc40k, about to leave shadcn, sent the list of what it lacks. The user asked for all of it, but for the charts. The names and the props are ours.
+
+**Charts wait for a package of their own**, like `ui-motion`: the user's choice. Until then, calc40k keeps its own. A bar in several neutral shades, for the steps of an attack, is one of these drawings: `Progress` only gets one tone that is no state, `accent`. Ruled out: three shades of gray, which cannot stand 3:1 apart from each other and from the empty part of the bar.
+
+**Every component that is added or changed gets its motion in the same change.** The user asked for it: an app that takes `ui-motion` should not find one that jumps. It is in [conventions.md](conventions.md) and in `CLAUDE.md`.
+
+**What opens on its own is a `Box`, a `Section` or a `ListRow`**, with the same three props. `Accordion` stays for one row at a time. Ruled out: `multiple` on `Accordion`, whose `value` would be a text or a list; `<details>`, whose title loses its level.
+
+**Closed, what it holds stays in the page, hidden.** An `Accordion` takes it away. Here it is often a form: a setting that goes back to its start because its box was closed would be a trap.
+
+**The reason is the prop**, `disabled="Only in the fight phase"`, as in `RadioGroup`. A boolean would let it be forgotten. `Select`, `Combobox`, `Field` and `Button` keep theirs, a boolean: a `Setting` around them says the reason and turns them off. It does it with a `<fieldset>`: the browser knows how, for any control. Such a control leaves the way of Tab, as one of `RadioGroup` does. Ruled out: `aria-disabled`, which would keep a dozen stops that do nothing on a page of settings.
+
+**`TabBar` and `AppBar` take the same pages, and the style shows one of them.** An app does not ask for the width of the window, and a server that draws the page does not know it. Ruled out: a prop on `AppBar` that sends its pages to the bottom, since the bar at the bottom comes last in the page and in the order of Tab.
+
+**Two bars can be at the same edge.** Each one told its room in the same variable, and the last one to speak won. The one that goes the furthest counts now, and a `SaveBar` reads the room of the `TabBar` alone to stand on it.
+
+**`SubNav` is a component, not `href` on `Tabs`.** Tabs and links do not have the same role, nor the same keys: the arrows change a tab, and do nothing on a link. It is the row of `AppBar`, on its own.
+
+**`SortableList` follows the pointer by itself**, where `Board` leaves it to the browser. On a phone, the browser starts to drag after a long press, or never. Only the handle drags, so that a finger elsewhere scrolls the page. The keyboard has nothing of its own to learn: two buttons, and the arrows on them. Ruled out: the handle as a third button; the drag and drop of React Aria, where the keyboard has a mode to enter and to leave.
+
+**A form in a `Dialog`, for one to three fields.** The rule was "only for a permanent deletion", and naming something had no place. More fields, or the values of an item, stay in a `Drawer`. It is `onSubmit` on `Dialog`, not another component: the same window, whose role, first focus and Enter change. It gives a `FormData`, so that an app does not have to hold each field.
+
+**`Explain`, next to `Tooltip`.** One is pressed, the other is hovered, and only the first exists for a finger. Ruled out: a `Tooltip` that also opens with a press, on a button that already does something else.
+
+**A wide `Table` keeps its names in sight**, by itself, as soon as each row starts with a `<th>`. Ruled out: one block per row on a phone, as in `PropsTable`. The numbers of two weapons would no longer be one above the other, and comparing them is what a table is for.
+
+**The icons of games are in the set.** Swords and dice serve three of our apps. Ruled out: letting an app give its own drawing. Every `icon` of every component would have to take it, and the set would lose its single hand. A component about one game still has no place here.
+
+**The check mark of a `Menu` is for two or three options.** More of them go in a `Drawer`, with `Setting` rows that say what each one does.
+
+**The choices of a `Combobox` start again when a search begins.** React Aria copies its groups to filter them, and React reads both, original and copy, to measure what changed, while an app is being written. Reading the original throws, and the app fell. A test now runs with these measures on, for every component.
+
 ## 2026-12-30: Zen takes the accents
 
 The user asked for several accent colors in Zen. It corrects "A theme keeps its own accent" of [2026-12-26](#2026-12-26-the-site-wears-the-themes-to-import), true of Glass and Blade Runner only.

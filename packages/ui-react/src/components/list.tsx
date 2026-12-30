@@ -2,8 +2,10 @@ import * as React from 'react'
 
 import type { IconName } from '../icons'
 import { cx } from '../lib/cx'
+import { type Fold, useFold } from '../lib/fold'
 import { hasContent } from '../lib/has-content'
 import { toneIcon, type Tone, useToneLabel } from '../lib/tone'
+import { FoldingMark } from './folding'
 import { Icon } from './icon'
 import { LinkOrButton } from './link-or-button'
 
@@ -34,6 +36,17 @@ export interface ListRowProps extends Omit<React.ComponentProps<'li'>, 'title' |
   detail?: React.ReactNode
   /** On the right: a date, a value, a button or a Stepper, which can still be pressed on its own. */
   aside?: React.ReactNode
+  /**
+   * What opens below the row when it is pressed, on its own: several rows can be open at once. It takes
+   * the place of `href` and `onSelect`. It stays in the page while the row is closed.
+   */
+  children?: React.ReactNode
+  /** The row is open, when the app holds it. Without it, the component keeps its own. */
+  open?: boolean
+  /** Open at first, when the component keeps the state itself. */
+  defaultOpen?: boolean
+  /** Whether the row opens, or closes. */
+  onOpenChange?: (open: boolean) => void
 }
 
 /** A row: state, title, tags, detail, then a date or a value on the right. */
@@ -48,34 +61,34 @@ export function ListRow({
   tags,
   detail,
   aside,
+  children,
+  open,
+  defaultOpen,
+  onOpenChange,
   className,
   ...rest
 }: ListRowProps): React.JSX.Element {
-  const toneLabel = useToneLabel()
-  const mark = icon ?? (tone && toneIcon[tone])
+  const fold = useFold({ open, defaultOpen, onOpenChange })
+  const folds = hasContent(children)
   const current = selected ? 'true' : undefined
-  return (
-    <li
-      // Unless its title can be pressed: a screen reader says it there, with the focus.
-      aria-current={href || onSelect ? undefined : current}
-      {...rest}
-      className={cx(
-        'ih-row',
-        !hasContent(detail) && 'ih-row--compact',
-        !mark && 'ih-row--plain',
-        selected && 'ih-row--on',
-        className,
-      )}
-    >
-      {mark && (
-        <span className={cx('ih-row__icon', tone && `ih-${tone}`)}>
-          <Icon name={mark} label={iconLabel ?? toneLabel(tone)} />
-        </span>
-      )}
+  // Unless its title can be pressed: a screen reader says it there, with the focus.
+  const shared: React.ComponentProps<'li'> = {
+    'aria-current': href || onSelect || folds ? undefined : current,
+    ...rest,
+  }
+  const look = cx(
+    'ih-row',
+    !hasContent(detail) && 'ih-row--compact',
+    !icon && !tone && 'ih-row--plain',
+    selected && 'ih-row--on',
+  )
+  const content = (
+    <>
+      <Mark tone={tone} icon={icon} iconLabel={iconLabel} />
       <div>
         <div className="ih-row__title">
           <span className="ih-row__name">
-            <Name href={href} onSelect={onSelect} current={current}>
+            <Name href={href} onSelect={onSelect} current={current} fold={folds && fold}>
               {title}
             </Name>
           </span>
@@ -84,16 +97,53 @@ export function ListRow({
         {hasContent(detail) && <div className="ih-row__detail">{detail}</div>}
       </div>
       {hasContent(aside) && <span className="ih-row__aside">{aside}</span>}
+    </>
+  )
+  if (!folds)
+    return (
+      <li {...shared} className={cx(look, className)}>
+        {content}
+      </li>
+    )
+  return (
+    <li {...shared} className={cx('ih-row-place', className)}>
+      <div className={cx(look, 'ih-row--folds')}>
+        {content}
+        <FoldingMark />
+      </div>
+      <div {...fold.body} className="ih-row__content">
+        {children}
+      </div>
     </li>
+  )
+}
+
+/** Its state, or its kind. */
+function Mark({ tone, icon, iconLabel }: Pick<ListRowProps, 'tone' | 'icon' | 'iconLabel'>) {
+  const toneLabel = useToneLabel()
+  const name = icon ?? (tone && toneIcon[tone])
+  if (!name) return null
+  return (
+    <span className={cx('ih-row__icon', tone && `ih-${tone}`)}>
+      <Icon name={name} label={iconLabel ?? toneLabel(tone)} />
+    </span>
   )
 }
 
 interface NameProps extends Pick<ListRowProps, 'href' | 'onSelect' | 'children'> {
   current: 'true' | undefined
+  /** When it opens what is below the row. */
+  fold: Fold | false
 }
 
 /** The title of a row: what is pressed, when something is. Its style covers the whole row with it. */
-function Name({ href, onSelect, current, children }: NameProps) {
+function Name({ href, onSelect, current, fold, children }: NameProps) {
+  if (fold)
+    return (
+      <button type="button" {...fold.button} className="ih-row__button" aria-current={current}>
+        {children}
+      </button>
+    )
   if (!href && !onSelect) return children
   return (
     <LinkOrButton

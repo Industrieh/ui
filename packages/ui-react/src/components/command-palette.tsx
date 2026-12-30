@@ -212,8 +212,8 @@ function Panel({ label, items, onSearch, busy, onClose, ref }: PanelProps) {
         >
           {groups.map(({ title, items: rows }) =>
             title ? (
-              <ListBoxSection key={title} id={`group ${title}`} className="ih-palette__group">
-                <Header className="ih-palette__title">{title}</Header>
+              <ListBoxSection key={title} id={`group ${title}`} className="ih-options__group">
+                <Header className="ih-options__title">{title}</Header>
                 {rows.map((row) => (
                   <Row key={idOf(row)} id={idOf(row)} item={row.item} onChoose={choose} />
                 ))}

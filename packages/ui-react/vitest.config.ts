@@ -18,7 +18,7 @@ const config: ViteUserConfig = defineConfig({
     // Vitest empties the style sheets: some tests read a size there.
     css: true,
     include: ['tests/**/*.test.{ts,tsx}'],
-    setupFiles: ['tests/setup.ts'],
+    setupFiles: ['tests/tools.ts', 'tests/setup.ts'],
     // Twice: as an app runs online, then in strict mode, as most apps run while they are written.
     // React then plays every effect twice, and what an effect forgets to undo shows.
     projects: [

@@ -1,0 +1,60 @@
+/* Explain: a word of the text to press, or an icon in it, then a sentence or two above the page. */
+
+.ih-explain {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: min(2px, var(--ih-radius-inner));
+  background: none;
+  text-align: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+/* A short word is easier to press than it looks. */
+.ih-explain::after {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
+}
+.ih-explain[aria-expanded="true"] {
+  text-decoration-style: solid;
+}
+@media (hover: hover) {
+  .ih-explain:hover {
+    text-decoration-style: solid;
+  }
+}
+
+/* As tall as its line: a text with an icon in it keeps its lines as far apart. */
+.ih-explain--icon {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-block: -2px;
+  border-radius: var(--ih-radius-inner);
+  color: var(--ih-muted);
+  text-decoration: none;
+  vertical-align: middle;
+}
+@media (hover: hover) {
+  .ih-explain--icon:hover {
+    color: var(--ih-ink);
+  }
+}
+.ih-explain--icon[aria-expanded="true"] {
+  color: var(--ih-ink);
+}
+
+.ih-pop--text {
+  width: max-content;
+  min-width: 0;
+  max-width: min(320px, calc(100% - 24px));
+  padding: 0;
+}
+/* Nothing to press in it, so no ring. */
+.ih-explain__text {
+  padding: 10px 14px;
+  outline: 0;
+  overflow-wrap: anywhere;
+}

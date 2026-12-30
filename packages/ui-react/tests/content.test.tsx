@@ -35,6 +35,7 @@ import {
   Dialog,
   Drawer,
   EmptyState,
+  Explain,
   Field,
   Figure,
   Filters,
@@ -61,11 +62,14 @@ import {
   Setting,
   SideNav,
   Slider,
+  SortableList,
   Stats,
   Status,
   StepNav,
   Stepper,
+  SubNav,
   Switch,
+  TabBar,
   Table,
   Tabs,
   Tag,
@@ -185,6 +189,23 @@ const WRITTEN: Written[] = [
     ),
     written: 'title count aside children footer',
   },
+  {
+    // The style, or the browser, hides either the summary or the rest.
+    name: 'Box, that opens and closes',
+    component: (
+      <Box
+        collapsible
+        title="title"
+        count="count"
+        summary="summary"
+        summaryTone="warn"
+        aside="aside"
+      >
+        children
+      </Box>
+    ),
+    written: 'title count aside * * summary children',
+  },
   { name: 'Button', component: <Button icon="plus">children</Button>, written: '* children' },
   {
     name: 'Button, a link',
@@ -259,6 +280,22 @@ const WRITTEN: Written[] = [
     written: 'title * children actions',
   },
   {
+    name: 'Dialog, a form',
+    component: (
+      <Dialog
+        inline
+        open
+        onClose={no}
+        onSubmit={no}
+        title="title"
+        actions={<Button type="submit">actions</Button>}
+      >
+        children
+      </Dialog>
+    ),
+    written: 'title * children actions',
+  },
+  {
     name: 'Drawer',
     component: (
       <Drawer inline open onClose={no} title="title" footer="footer">
@@ -275,6 +312,12 @@ const WRITTEN: Written[] = [
       </EmptyState>
     ),
     written: 'title children action',
+  },
+  { name: 'Explain', component: <Explain label="label" text="closed" />, written: '*' },
+  {
+    name: 'Explain, on a word',
+    component: <Explain text="closed">children</Explain>,
+    written: 'children',
   },
   {
     name: 'Field',
@@ -336,6 +379,15 @@ const WRITTEN: Written[] = [
     name: 'ListRow',
     component: <ListRow icon="branch" title="title" tags="tags" detail="detail" aside="aside" />,
     written: '* title tags detail aside',
+  },
+  {
+    name: 'ListRow, that opens',
+    component: (
+      <ListRow title="title" detail="detail" aside="aside">
+        children
+      </ListRow>
+    ),
+    written: 'title detail aside * children',
   },
   {
     name: 'ListRow, a button',
@@ -473,9 +525,29 @@ const WRITTEN: Written[] = [
     written: 'title children',
   },
   {
+    name: 'Section, that opens and closes',
+    component: (
+      <Section collapsible title="title" summary="summary">
+        children
+      </Section>
+    ),
+    written: 'title * summary children',
+  },
+  {
     name: 'Segmented',
     component: <Segmented label="label" options={[{ value: 'a', label: 'option', count: 3 }]} />,
     written: 'option 3',
+  },
+  {
+    name: 'Segmented, that is off',
+    component: (
+      <Segmented
+        label="label"
+        disabled="disabled"
+        options={[{ value: 'a', label: 'option', icon: 'chart' }]}
+      />
+    ),
+    written: '* option disabled',
   },
   {
     name: 'Select',
@@ -502,6 +574,50 @@ const WRITTEN: Written[] = [
       </Setting>
     ),
     written: 'title hint children',
+  },
+  {
+    name: 'Setting, that is off',
+    component: (
+      <Setting title="title" hint="hint" disabled="disabled">
+        children
+      </Setting>
+    ),
+    written: 'title hint disabled children',
+  },
+  {
+    name: 'SortableList',
+    component: (
+      <SortableList
+        label="label"
+        onReorder={no}
+        items={[
+          { id: 'a', title: 'title', detail: 'detail' },
+          { id: 'b', title: 'other' },
+        ]}
+      />
+    ),
+    written: '* 1 title detail * * * 2 other * *',
+  },
+  {
+    // There is nothing to put in order.
+    name: 'SortableList of one row',
+    component: <SortableList label="label" onReorder={no} items={[{ id: 'a', title: 'title' }]} />,
+    written: '1 title',
+  },
+  {
+    name: 'SubNav',
+    component: <SubNav label="label" items={[{ label: 'page', count: 3, href: '/' }]} />,
+    written: 'page 3',
+  },
+  {
+    name: 'Switch, that is off',
+    component: <Switch disabled="disabled">children</Switch>,
+    written: 'children disabled',
+  },
+  {
+    name: 'TabBar',
+    component: <TabBar items={[{ label: 'page', icon: 'home', count: 3, href: '/' }]} />,
+    written: '* page 3',
   },
   {
     name: 'SideNav',
@@ -714,6 +830,31 @@ interface Drawn {
 
 /** What a prop changes without a word. */
 const DRAWN: Drawn[] = [
+  {
+    adds: '.ih-appbar--sticky',
+    component: <AppBar sticky />,
+    without: <AppBar />,
+  },
+  {
+    adds: '.ih-folding__summary.ih-warn > .ih-icon',
+    component: <Box collapsible title="x" summary="x" summaryTone="warn" />,
+    without: <Box collapsible title="x" summary="x" />,
+  },
+  {
+    adds: '.ih-seg--icons',
+    component: <Segmented label="x" iconOnPhone options={[]} />,
+    without: <Segmented label="x" options={[]} />,
+  },
+  {
+    adds: '.ih-progress--accent',
+    component: <Progress label="x" total={1} parts={[{ value: 1, tone: 'accent' }]} />,
+    without: <Progress label="x" total={1} parts={[{ value: 1, tone: 'muted' }]} />,
+  },
+  {
+    adds: '.ih-progress > .ih-progress__run',
+    component: <Progress label="x" busy />,
+    without: <Progress label="x" total={1} parts={[]} />,
+  },
   {
     adds: '.ih-palette .ih-spin',
     component: <CommandPalette label="x" open busy items={[]} />,
@@ -1091,6 +1232,38 @@ test('Menu: its list writes what it is given, and says what cannot be undone', (
   expect(read(menu)).toBe('Open * Delete ⌫')
   expect([...menu.querySelectorAll('.ih-danger')].map(read)).toEqual(['* Delete ⌫'])
   expect([...menu.querySelectorAll('kbd')].map(read)).toEqual(['⌫'])
+})
+
+test('Menu: what is on has a check mark, and a choice has its title', () => {
+  show(
+    <Menu
+      label="Options"
+      defaultOpen
+      items={[
+        { label: 'Live', checked: true },
+        { label: 'Sound', checked: false },
+        {
+          label: 'Language',
+          value: 'fr',
+          onChange: no,
+          options: [
+            { value: 'en', label: 'English', icon: 'file' },
+            { value: 'fr', label: 'French' },
+          ],
+        },
+      ]}
+    />,
+  )
+  // The style only shows the check mark of what is on.
+  expect(read(screen.getByRole('menu'))).toBe('Live * Sound * Language * English * French *')
+  const states = ['menuitemcheckbox', 'menuitemradio'].map((role) =>
+    screen.getAllByRole(role).map((item) => item.getAttribute('aria-checked')),
+  )
+  expect(states).toEqual([
+    ['true', 'false'],
+    ['false', 'true'],
+  ])
+  expect(screen.getByRole('group', { name: 'Language' })).toBeTruthy()
 })
 
 test('Board: the menu of a card has every column, and the arrows that do the same', async () => {

@@ -9,6 +9,7 @@
     transition: none !important;
   }
   .ih-spin,
+  .ih-progress__run,
   .ih-launch__moon--busy {
     animation: none;
   }

@@ -1,17 +1,23 @@
 import {
   Accordion,
   Board,
+  Box,
   Button,
   Dialog,
   Drawer,
   Field,
   List,
   ListRow,
+  Section,
   Segmented,
+  Setting,
   SideNav,
+  SortableList,
+  Switch,
+  TabBar,
   Toast,
 } from '@industrieh/ui-react'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import * as React from 'react'
 import { renderToString } from 'react-dom/server'
@@ -271,6 +277,112 @@ test('the list of a SideNav closes before it goes, out of reach', async () => {
   expect(running()).toEqual([])
 })
 
+test.each([
+  [
+    'a Box',
+    <Box key="a" collapsible title="Build">
+      Every branch
+    </Box>,
+  ],
+  [
+    'a Section',
+    <Section key="a" collapsible title="Build">
+      Every branch
+    </Section>,
+  ],
+  [
+    'a row of a List',
+    <ListRow key="a" title="Build">
+      Every branch
+    </ListRow>,
+  ],
+])('%s unfolds, then closes before it is hidden, out of reach', async (_, what) => {
+  render(
+    <>
+      <UiMotion />
+      <ul>{what}</ul>
+    </>,
+  )
+  const button = screen.getByRole('button', { name: 'Build' })
+  const body = document.getElementById(button.getAttribute('aria-controls')!)!
+  /** What plays on it: comparing the elements themselves would go through the whole page. */
+  const heights = () =>
+    running().map(({ element, frames }) =>
+      element === body
+        ? (frames as Record<string, unknown>[]).map(({ height }) => String(height)).join(' to ')
+        : 'something else',
+    )
+  await userEvent.click(button)
+  expect(heights()).toEqual([`0px to ${HEIGHT}px`])
+
+  // Closed on its way: it starts from the height that it had reached.
+  await userEvent.click(button)
+  expect(heights()).toEqual([`${HEIGHT / 2}px to 0px`])
+  expect([body.hidden, body.inert, body.style.display]).toEqual([true, true, 'block'])
+  await finish()
+  expect([body.hidden, body.inert, body.style.display]).toEqual([true, false, ''])
+  // Nothing was copied: what it holds is still the same.
+  expect(ghost()).toBeNull()
+})
+
+test('the summary of a Box leaves as the box opens, and comes back as it closes', async () => {
+  render(
+    <>
+      <UiMotion />
+      <Box collapsible title="Build" summary="2 steps">
+        Every branch
+      </Box>
+    </>,
+  )
+  const summary = document.querySelector<HTMLElement>('.ih-folding__summary')!
+  const heights = () =>
+    running()
+      .filter(({ element }) => element === summary)
+      .flatMap(({ frames }) => (frames as Record<string, unknown>[]).map(({ height }) => height))
+  await userEvent.click(screen.getByRole('button', { name: 'Build' }))
+  expect(heights()).toEqual([`${HEIGHT}px`, '0px'])
+  await finish()
+  await userEvent.click(screen.getByRole('button', { name: 'Build' }))
+  expect(heights()).toEqual(['0px', `${HEIGHT}px`])
+  await finish()
+})
+
+const Plan = ({ reason }: { reason?: string }) => (
+  <>
+    <UiMotion />
+    <Setting title="Backups" disabled={reason}>
+      <Switch bare>Backups</Switch>
+    </Setting>
+    <Segmented label="Every" disabled={reason} options={[{ value: 'day', label: 'day' }]} />
+  </>
+)
+
+test('the reason of a control that is off makes room for itself, then gives it back', async () => {
+  const { rerender } = render(<Plan />)
+  rerender(<Plan reason="Online only" />)
+  await settle()
+  expect(running()).toHaveLength(2)
+  for (const { element, frames } of running()) {
+    expect(element.textContent).toBe('Online only')
+    expect(frames).toMatchObject([{ height: '0px' }, { height: `${HEIGHT}px` }])
+  }
+  await finish()
+  rerender(<Plan />)
+  await settle()
+  // The one of the Setting. The other one is gone with what was around it, and leaves its room.
+  expect(document.querySelectorAll('[data-ih-ghost]')).toHaveLength(1)
+  expect([ghost()?.textContent, ghost()?.id]).toEqual(['Online only', ''])
+  const group = screen.getByRole('group', { name: 'Every' })
+  expect(group.children).toHaveLength(1)
+  expect(
+    running()
+      .filter(({ element }) => element === group)
+      .map(({ frames }) => frames),
+  ).toEqual([{ marginBottom: ['25px', '0px'] }])
+  await finish()
+  expect(ghost()).toBeNull()
+})
+
 const Period = () => (
   <Segmented
     label="Period"
@@ -302,6 +414,65 @@ test('the mark of a Segmented goes to what is chosen, then the button draws it a
   await finish()
   expect(ghost()).toBeNull()
   expect(group.hasAttribute('data-ih-gliding')).toBe(false)
+})
+
+const Pages = ({ current }: { current: string }) => (
+  <>
+    <UiMotion />
+    <TabBar items={['Home', 'Tickets'].map((label) => ({ label, current: label === current }))} />
+  </>
+)
+
+test('the mark of a TabBar goes to the page that is open', async () => {
+  const { rerender } = render(<Pages current="Home" />)
+  rerender(<Pages current="Tickets" />)
+  await settle()
+  expect(ghost()?.parentElement).toBe(document.querySelector('.ih-tabbar__row'))
+  expect(played.map(({ frames }) => frames)).toEqual([{ left: [`${-WIDTH}px`, '0px'] }])
+  await finish()
+  expect(ghost()).toBeNull()
+})
+
+function Order({ onAsk }: { onAsk?: () => void }) {
+  const [ids, setIds] = React.useState(['Lint', 'Types', 'Tests'])
+  return (
+    <>
+      <UiMotion />
+      <SortableList
+        label="Order"
+        items={ids.map((id) => ({ id, title: id }))}
+        onReorder={onAsk ?? setIds}
+      />
+    </>
+  )
+}
+
+test('the rows of a SortableList change places with its buttons', async () => {
+  render(<Order />)
+  await settle()
+  await userEvent.click(screen.getByRole('button', { name: 'Move down, Lint' }))
+  await settle()
+  expect(slides()).toEqual([
+    ['1Types', `0px ${HEIGHT}px`],
+    ['2Lint', `0px ${-HEIGHT}px`],
+  ])
+  await finish()
+})
+
+test('a row that was dragged goes from the hand to its place, and nothing else moves', async () => {
+  render(<Order />)
+  await settle()
+  const list = document.querySelector('.ih-sort')!
+  const [grip] = document.querySelectorAll('.ih-sort__grip')
+  const row = grip!.parentElement!
+  // Here, every row is at the same place on the screen: only the one in hand is told apart.
+  row.getBoundingClientRect = () => new DOMRect(0, row.matches('[class*="--held"]') ? 30 : 0, 0, 40)
+  fireEvent.pointerDown(grip!, { button: 0, clientY: 0 })
+  expect(list.className).toContain('ih-sort--held')
+  fireEvent.pointerUp(grip!)
+  await new Promise((done) => requestAnimationFrame(done))
+  expect(slides()).toEqual([['1Lint', '0px 30px']])
+  await finish()
 })
 
 const Rows = ({ names }: { names: string[] }) => (

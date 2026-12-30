@@ -21,7 +21,7 @@
     color var(--ih-fast);
 }
 @media (hover: hover) {
-  .ih-seg button:hover {
+  .ih-seg button:where(:enabled):hover {
     color: var(--ih-ink);
   }
 }
@@ -30,9 +30,22 @@
   background: var(--ih-selected);
   color: var(--ih-ink);
 }
+/* Off, the choice that was made keeps its outline, and nothing else stands out. */
+.ih-seg button:disabled {
+  background: none;
+  color: var(--ih-muted);
+  cursor: not-allowed;
+}
 /* Side by side: outside, the ring would cover the outline of the next one. */
 .ih-seg button:focus-visible {
   outline-offset: -2px;
+}
+/* An icon, then the word. */
+.ih-seg button:has(> .ih-icon) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 .ih-seg__n {
   margin-left: 3px;
@@ -62,11 +75,20 @@
   font-size: 15px;
 }
 @media (hover: hover) {
-  .ih-seg--filter button:hover {
+  .ih-seg--filter button:where(:enabled):hover {
     background: var(--ih-button-hover);
   }
 }
 .ih-seg--filter button[aria-pressed="true"] {
   background: none;
   font-weight: 600;
+}
+
+/* Off, its reason is below. */
+.ih-seg-off {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
 }

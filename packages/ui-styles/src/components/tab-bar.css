@@ -1,0 +1,92 @@
+/*
+ * TabBar: the pages of an app at the bottom of a phone. Like an ActionBar, it stays in sight, and what
+ * scrolls goes behind it.
+ */
+
+.ih-tabbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  /* At the bottom of the window under a short page, when the app is a column as tall as the window. */
+  margin-top: auto;
+  /* Above the bar of the system, at the bottom of a phone. */
+  padding: 0 max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom)
+    max(4px, env(safe-area-inset-left));
+  border-top: 1px solid var(--ih-line);
+}
+.ih-tabbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ih-above);
+  -webkit-backdrop-filter: var(--ih-blur-above);
+  backdrop-filter: var(--ih-blur-above);
+}
+/* On its line: the mark of the current page is there. */
+.ih-tabbar__row {
+  display: flex;
+  justify-content: center;
+  margin-top: -1px;
+}
+/* The names share the width: a short one leaves its room to a long one, and five fit in 320px. */
+.ih-tabbar__row > :is(a, button) {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  max-width: 168px;
+  min-height: 56px;
+  padding: 5px 3px 6px;
+  border: 0;
+  border-top: 2px solid transparent;
+  background: none;
+  color: var(--ih-muted);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition:
+    color var(--ih-fast),
+    border-color var(--ih-fast);
+}
+@media (hover: hover) {
+  .ih-tabbar__row > :is(a, button):hover {
+    color: var(--ih-ink);
+  }
+}
+.ih-tabbar__row > [aria-current] {
+  border-color: var(--ih-accent);
+  color: var(--ih-ink);
+}
+.ih-tabbar__row > :focus-visible {
+  outline-offset: -4px;
+}
+/* On the corner of the icon. */
+.ih-tabbar .ih-counter {
+  position: absolute;
+  top: 3px;
+  left: calc(50% + 4px);
+}
+
+/* On a computer, the AppBar above has the pages: `phone.css` shows one or the other. */
+.ih-appbar:has(> .ih-nav) ~ .ih-tabbar {
+  display: none;
+}
+/*
+ * What gets the focus stops above it, and so do a Toast and a SaveBar: `useRoom` measures it with
+ * React.
+ */
+:where(.ih-root:has(.ih-tabbar)) {
+  --ih-room-tabs: calc(57px + env(safe-area-inset-bottom));
+  --ih-room-bottom: var(--ih-room-tabs);
+}
+/* What opens from it goes over the other bars. */
+.ih-tabbar:has(.ih-drawer, .ih-toast) {
+  z-index: 15;
+}

@@ -101,7 +101,9 @@ export function install(): void {
       return WIDTH
     },
     offsetTop() {
-      return this.matches('.ih-row, .ih-card-place') ? inFlow(this) * HEIGHT : 0
+      return this.matches('.ih-row, .ih-card-place, .ih-sort__row, .ih-row-place')
+        ? inFlow(this) * HEIGHT
+        : 0
     },
     offsetLeft() {
       return this.matches('.ih-board__col') ? inFlow(this) * WIDTH : 0
