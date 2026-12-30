@@ -43,7 +43,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Go through the site with a screen reader, VoiceOver and NVDA, then in Safari and in Firefox.
 - [ ] Decide whether the checks made in a browser (focus, contrast, size of the targets) join the CI: it means Playwright as a dependency.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
-- [ ] Publish the first version of `ui-charts` by hand: npm asks for a package to exist before it trusts a repository. Then make this repository its trusted publisher, less than two days before the next release that holds it. Both are at the top of `release.yml`. Before that, a release stops at `ui-charts`, once the other packages are out.
+- [ ] Publish the first version of `ui-charts` by hand: npm asks for a package to exist before it trusts a repository. Then make this repository its trusted publisher, less than two days before the next release that holds it. Both are at the top of `release.yml`. Before that, a release stops at `ui-charts`: `ui-styles` and `ui-react` are out, `ui-motion` and the site are not.
 - [ ] calc40k leaves Recharts for `ui-charts`, once it is on npm.
 - [ ] The charts on a real phone: a finger along a line, the speed of a long one, a `LiveChart` left on for a while. Then in Safari and in Firefox, and with a screen reader.
 - [ ] Tell React Aria that the groups of a `ComboBox` break an app while it is being written, with React 19.2 or newer. Once it is corrected there, `Choices`, in `combobox.tsx`, can go.
