@@ -21,6 +21,7 @@ const ELSEWHERE = [
   { label: 'ui-react on npm', href: npm('@industrieh/ui-react') },
   { label: 'ui-styles on npm', href: npm('@industrieh/ui-styles') },
   { label: 'ui-motion on npm', href: npm('@industrieh/ui-motion') },
+  { label: 'ui-charts on npm', href: npm('@industrieh/ui-charts') },
 ]
 
 /** The name of the browser tab: what is on the page first, the site second. */

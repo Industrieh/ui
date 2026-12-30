@@ -62,8 +62,8 @@
   /* Identity: who a mark belongs to */
   --color-identity-1: light-dark(#005a92, #5cb6ea);
   --color-identity-2: light-dark(#4e5e00, #b0c458);
-  --color-identity-3: light-dark(#8a2a68, #e08cc0);
-  --color-identity-4: light-dark(#006361, #3acbc3);
+  --color-identity-3: light-dark(#7a195a, #d380b3);
+  --color-identity-4: light-dark(#1c726f, #47d5cd);
   --color-identity-5: light-dark(#5440a6, #afa2f2);
 
   /* Code: the words of a block of code */
@@ -133,4 +133,5 @@
       light-dark(#dfe4eb, #0a0b0e) 100%
     );
   --blur-above: 28px;
+  --opacity-chart: 82%;
 }

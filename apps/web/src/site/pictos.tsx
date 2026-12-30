@@ -36,6 +36,9 @@ const ICONS: IconName[] = [
   'shape-diamond',
 ]
 
+/** The line of a LineChart. */
+const CURVE = 'M18 68C30 60 34 46 48 50S70 66 84 54S108 30 120 36S134 30 142 26'
+
 /** A small drawing of each component, for the overview. Its parts are in `picto-parts.tsx`. */
 export const PICTOS: Record<PageId, ReactNode> = {
   button: (
@@ -705,6 +708,77 @@ export const PICTOS: Record<PageId, ReactNode> = {
       ))}
       <Text x={70} y={42} w={20} h={12} tone="fill-ink" />
       <Text x={74} y={58} w={12} />
+    </Drawing>
+  ),
+
+  'bar-chart': (
+    <Drawing>
+      <Rule x={18} y={82} w={124} />
+      {[14, 30, 48, 58, 40, 24, 12].map((h, i) => (
+        <path
+          key={i}
+          d={`M${24 + i * 17} 82v${2 - h}a2 2 0 0 1 2 -2h7a2 2 0 0 1 2 2v${h - 2}z`}
+          className={i === 3 ? 'fill-accent' : 'fill-control'}
+        />
+      ))}
+    </Drawing>
+  ),
+
+  'line-chart': (
+    <Drawing>
+      <Rule x={18} y={82} w={124} />
+      <Rule x={18} y={52} w={124} />
+      <Rule x={18} y={22} w={124} />
+      <path d={`${CURVE}V82H18Z`} className="fill-accent" fillOpacity={0.14} />
+      <path d={CURVE} className="fill-none stroke-accent" strokeWidth={2} strokeLinecap="round" />
+      <circle cx={142} cy={26} r={4} className="fill-accent stroke-block" strokeWidth={2} />
+    </Drawing>
+  ),
+
+  'live-chart': (
+    <Drawing>
+      <Text x={18} y={18} w={26} h={7} tone="fill-ink" />
+      <Btn x={106} y={14} w={36} />
+      <Rule x={18} y={82} w={124} />
+      <path
+        d="M18 66l14-10 12 6 14-22 13 12 14-6 13 14 14-20 14 8"
+        className="fill-none stroke-accent"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx={126} cy={48} r={4} className="fill-accent stroke-block" strokeWidth={2} />
+    </Drawing>
+  ),
+
+  'parts-chart': (
+    <Drawing>
+      <rect x={18} y={24} width={44} height={16} rx={3} className="fill-accent" />
+      <rect x={64} y={24} width={34} height={16} rx={3} className="fill-muted" />
+      <rect x={100} y={24} width={42} height={16} rx={3} className="fill-track" />
+      {(['fill-accent', 'fill-muted', 'fill-track'] as const).map((tone, i) => (
+        <g key={tone}>
+          <rect x={18} y={52 + i * 13} width={6} height={6} rx={2} className={tone} />
+          <Text x={30} y={53 + i * 13} w={34 + ((i * 17) % 23)} />
+          <Text x={128} y={53 + i * 13} w={14} tone="fill-ink" />
+        </g>
+      ))}
+    </Drawing>
+  ),
+
+  sparkline: (
+    <Drawing>
+      <Panel x={14} y={30} w={132} h={40} />
+      <Text x={24} y={42} w={36} tone="fill-ink" />
+      <Text x={24} y={54} w={50} />
+      <path
+        d="M92 58l9-5 8 3 10-10 8 3 9-9"
+        className="fill-none stroke-accent"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx={136} cy={40} r={2.5} className="fill-accent" />
     </Drawing>
   ),
 

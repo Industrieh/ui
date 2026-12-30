@@ -101,6 +101,30 @@
   .ih-identity__swatch {
     outline: 1px solid CanvasText;
   }
+  /* A chart: the text next to its marks keeps the color of the system. */
+  :is(
+    .ih-chart__plot > svg,
+    .ih-chart__key,
+    .ih-chart__lying,
+    .ih-sparkline,
+    .ih-parts__drawing,
+    .ih-parts__key
+  ) {
+    forced-color-adjust: none;
+  }
+  /* The bars that are not read are outlines, and the numbers of the parts are only in the list. */
+  .ih-chart__bar.ih-paint--rest {
+    fill-opacity: 0;
+    stroke: currentColor;
+  }
+  .ih-chart__lying.ih-paint--rest {
+    background: none;
+    outline: 1px solid currentColor;
+    outline-offset: -1px;
+  }
+  .ih-parts__bar > span > span {
+    display: none;
+  }
 
   /* What is on, among several: a transparent border is painted there, so the others lose theirs. */
   :is(.ih-seg button, .ih-filter button):not([aria-pressed="true"]),

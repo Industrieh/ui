@@ -205,7 +205,7 @@ test('the corners, the shadows and the fonts follow the theme', () => {
 
 test('every variable in use exists', () => {
   // A component gives them on its element: they depend on its props.
-  const given = ['--ih-filled', '--ih-columns', '--ih-letters', '--ih-x', '--ih-y']
+  const given = ['--ih-filled', '--ih-columns', '--ih-letters', '--ih-round', '--ih-x', '--ih-y']
   const defined = new Set([
     ...given,
     ...[...tokens, ...rules].flatMap((rule) => rule.declarations.map(([name]) => name)),

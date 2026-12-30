@@ -17,7 +17,7 @@ const filesOf = (folder: string) =>
   }))
 
 const page = read('docs/conventions.md')
-const sources = filesOf('packages/ui-react/src')
+const sources = [...filesOf('packages/ui-react/src'), ...filesOf('packages/ui-charts/src')]
 const components = sources.filter(({ file }) => /^components\/.*\.tsx$/.test(file))
 const api = readApi()
 
@@ -93,6 +93,8 @@ test('an example only imports the packages: what is shown is what an app writes'
     [...code.matchAll(/^import .* from '([^']+)'$/gm)].map(([, from]) => ({ file, from: from! })),
   )
   expect(imports).not.toEqual([])
-  const others = imports.filter(({ from }) => !/^(react|@industrieh\/ui-react(\/\w+)?)$/.test(from))
+  const others = imports.filter(
+    ({ from }) => !/^(react|@industrieh\/ui-react(\/\w+)?|@industrieh\/ui-charts)$/.test(from),
+  )
   expect(others).toEqual([])
 })

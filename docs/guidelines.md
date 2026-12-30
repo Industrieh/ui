@@ -83,6 +83,19 @@ A level among a few, in order, like the grades C, B, A, S, is a **count of marks
 
 A share on every row of a list, like the health of an item, is a number with a small bar (`Progress` with `size="small"`). The bar stays gray while all is well and only takes `warn` or `danger` below a threshold. A ceiling it cannot go past is a mark on the bar (`limit`). `Horizon` and `Dial` stay one per screen.
 
+## Charts
+
+A chart answers one question, and its title asks it. When the answer is a single number, write the number: `Figure`, `Stats`.
+
+- **One strong color.** The bar that is read has the `accent`, the others are gray. Two things that matter as much as each other get two identity colors, in order. What is only there to compare with is gray, `muted`.
+- **Never a rainbow**: past three series, make two charts. Green, amber and red still mean a state, in a chart too.
+- **The number is written**, on top, where a finger does not hide it. The bubble says the same thing next to the point: nothing is only in the bubble.
+- **The axis starts at zero.** When it does not, the box says so.
+- **One axis.** Two things that are not counted in the same unit are two charts, one below the other.
+- `BarChart` for places or kinds, lying down when their names are long. `LineChart` for time. `PartsChart` for a whole, `ring` when the total matters most. `Sparkline` next to a number. `Horizon` stays the drawing of the main number of a screen: once, in a `Box` with `screen`.
+- **A chart moves by itself**: it is drawn as the reader gets to it, in 1.1 s at most, then its values go to their new place. It is the one exception to motion that only answers an action, because the way a line goes is what it says. A `LiveChart` has a button that stops it.
+- No gradient and no light in the default theme. A theme can add one, `drop-shadow-chart`, or let the page show through the bars, `opacity-chart`.
+
 ## Text
 
 - **Barlow** everywhere, in three weights: 400 for reading, 500 for buttons and labels, 600 for titles.
@@ -107,7 +120,7 @@ A share on every row of a list, like the health of an item, is a number with a s
 - **Focus**: a solid 2px `ink` ring, visible on every background, and whole. It goes inside an item that touches the edge of a box, as round as the box, or that is in a list that scrolls: outside, it would be cut. Inside too when another choice is right next to it, as in `Segmented` or in a calendar: outside, it would cover its outline.
 - **In progress**: `busy` on the button, or on a `Progress` when the work is not behind a button, with a text that says what is happening. It turns while something really runs, never as a decoration or in a demo.
 - **Disabled**: the reason is written next to it. `Segmented`, `Switch`, `RadioGroup` and `Setting` ask for it: `disabled` is the reason itself. What does not apply now stays in sight, with the choice that was made: a setting that comes and goes is looked for. A button that turns off when it is pressed keeps the focus, with `aria-disabled`.
-- **Motion** is short, and only answers an action. A color changes in `fast`, a small mark in `move`. It stops with `prefers-reduced-motion`.
+- **Motion** is short, and only answers an action, but for the [charts](#charts). A color changes in `fast`, a small mark in `move`. It stops with `prefers-reduced-motion`.
 - **What opens, closes or changes place** is there at once. It moves in an app that adds `@industrieh/ui-motion`: 100 to 280 ms, longer for what is larger or comes from further, and always as fast or faster on the way out. It arrives without a bounce, and it never holds the reader back: what closes gives the page back before it is out of sight.
 
 ## Accessibility

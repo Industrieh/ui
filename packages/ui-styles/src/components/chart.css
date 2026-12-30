@@ -1,0 +1,331 @@
+/*
+ * The charts of `@industrieh/ui-charts`. A mark takes its color from `ih-paint--…`, as `color`: what is
+ * drawn, and its light, read `currentColor`. No text has the color of a mark.
+ */
+
+.ih-paint--accent {
+  color: var(--ih-accent);
+}
+.ih-paint--muted {
+  color: var(--ih-muted);
+}
+/* Next to the one that is read. */
+.ih-paint--rest {
+  color: var(--ih-control);
+}
+.ih-paint--1 {
+  color: var(--ih-identity-1);
+}
+.ih-paint--2 {
+  color: var(--ih-identity-2);
+}
+.ih-paint--3 {
+  color: var(--ih-identity-3);
+}
+.ih-paint--4 {
+  color: var(--ih-identity-4);
+}
+.ih-paint--5 {
+  color: var(--ih-identity-5);
+}
+.ih-paint--ok {
+  color: var(--ih-ok-bar);
+}
+.ih-paint--warn {
+  color: var(--ih-warn-bar);
+}
+.ih-paint--danger {
+  color: var(--ih-danger);
+}
+
+.ih-chart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+/* What is read. It keeps its height: the chart below never moves. */
+.ih-chart__top {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: var(--ih-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+/* As many columns whatever the numbers are: a longer one does not send the next to another line. */
+.ih-chart__values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, max-content));
+  gap: 0 14px;
+}
+.ih-chart__values > span {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+}
+.ih-chart__values b {
+  color: var(--ih-ink);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+.ih-chart__caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+/* A live one, with its button on the right. */
+.ih-chart__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.ih-chart__head > .ih-chart__top {
+  flex: 1 1 120px;
+}
+
+.ih-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+  color: var(--ih-muted);
+  font-size: 14px;
+  line-height: 20px;
+  list-style: none;
+}
+.ih-chart__key {
+  display: inline-block;
+  width: 12px;
+  height: 4px;
+  margin-right: 6px;
+  border-radius: min(2px, var(--ih-radius-inner));
+  background: currentColor;
+  vertical-align: middle;
+}
+.ih-chart__key--target {
+  width: 13px;
+  height: 2px;
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--ih-muted) 0 5px, transparent 5px 8px);
+}
+
+/* The drawing. A finger goes along it, and still scrolls the page up and down. */
+.ih-chart__plot {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--ih-radius-inner);
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+}
+.ih-chart__plot--small {
+  height: 140px;
+}
+.ih-chart__plot--medium {
+  height: 220px;
+}
+.ih-chart__plot--large {
+  height: 300px;
+}
+.ih-chart__plot--live {
+  cursor: default;
+}
+.ih-chart__plot:has(> input:focus-visible) {
+  outline: 2px solid var(--ih-ink);
+  outline-offset: 4px;
+}
+.ih-chart__plot > svg {
+  position: absolute;
+  display: block;
+  overflow: visible;
+}
+
+.ih-chart__grid line {
+  stroke: var(--ih-line);
+}
+.ih-chart__plot text {
+  fill: var(--ih-muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.ih-chart__plot .ih-chart__name--on {
+  fill: var(--ih-ink);
+  font-weight: 600;
+}
+.ih-chart__bar {
+  fill: currentColor;
+  fill-opacity: var(--ih-opacity-chart);
+  transition:
+    color var(--ih-fast),
+    opacity var(--ih-fast);
+}
+.ih-chart__bar--dim {
+  opacity: 0.35;
+}
+.ih-chart__bar--on {
+  filter: var(--ih-drop-shadow-chart);
+}
+.ih-chart__area {
+  fill: currentColor;
+  fill-opacity: 0.14;
+}
+.ih-chart__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: var(--ih-drop-shadow-chart);
+}
+.ih-chart__line--thin {
+  stroke-width: 1;
+  filter: none;
+}
+/* A dot has a ring in the color of what is behind it: it is seen where two lines cross. */
+.ih-chart__dot {
+  fill: currentColor;
+  stroke: var(--ih-dialog);
+  stroke-width: 2;
+}
+.ih-chart__speck {
+  fill: currentColor;
+}
+.ih-chart__cross {
+  stroke: var(--ih-control);
+}
+.ih-chart__target {
+  stroke: var(--ih-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+/*
+ * The bubble, next to what is read: `--ih-x` and `--ih-y` say where. It goes from one side of its point
+ * to the other along the chart, and so never leaves it.
+ */
+.ih-chart__bubble {
+  position: absolute;
+  z-index: 1;
+  left: var(--ih-x);
+  top: var(--ih-y);
+  display: grid;
+  translate: calc(var(--ih-x) * -1) -100%;
+  width: max-content;
+  max-width: 240px;
+  padding: 6px 12px;
+  border: 1px solid var(--ih-button-line);
+  border-radius: var(--ih-radius-control);
+  background: var(--ih-tooltip);
+  box-shadow: var(--ih-shadow-above);
+  backdrop-filter: var(--ih-blur-above);
+  color: var(--ih-muted);
+  font-size: 14px;
+  line-height: 20px;
+  pointer-events: none;
+}
+.ih-chart__bubble--after {
+  translate: 16px 0;
+}
+.ih-chart__bubble--before {
+  translate: calc(-100% - 16px) 0;
+}
+.ih-chart__bubble > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ih-chart__bubble > span:first-child:empty {
+  display: none;
+}
+.ih-chart__bubble b {
+  color: var(--ih-ink);
+  font-weight: 600;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The bars that lie down: a name, then a bar and its number for each series. */
+.ih-chart__rows {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ih-chart__rows > li {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.ih-chart__rows > li > span:first-child {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+/* `--ih-letters`: the longest number, which stands after the longest bar. */
+.ih-chart__track {
+  position: relative;
+  height: 16px;
+  margin-right: calc(var(--ih-letters, 1) * 8.5px + 10px);
+}
+.ih-chart__rows b {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+.ih-chart__track > b {
+  position: absolute;
+  top: -2px;
+  margin-left: 8px;
+}
+/* The parts of a pile, then their numbers: next to it, or below when it is narrow. */
+.ih-chart__pile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+}
+.ih-chart__pile > .ih-chart__track {
+  flex: 1 1 200px;
+  margin: 0;
+}
+.ih-chart__parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+.ih-chart__parts b + b {
+  color: var(--ih-muted);
+}
+.ih-chart__lying {
+  position: absolute;
+  inset-block: 0;
+  background: color-mix(in srgb, currentColor var(--ih-opacity-chart), transparent);
+}
+/* A gap in the color of the box, before the next part. */
+.ih-chart__lying:not(.ih-chart__lying--end) {
+  border-right: 2px solid transparent;
+  background-clip: padding-box;
+}
+.ih-chart__lying--end {
+  border-radius: 0 min(4px, var(--ih-radius-inner)) min(4px, var(--ih-radius-inner)) 0;
+}
+
+/* Sparkline: a line in the space of a word. */
+.ih-sparkline {
+  flex: none;
+  display: inline-block;
+  overflow: visible;
+  vertical-align: middle;
+}

@@ -8,8 +8,10 @@ const config: ViteUserConfig = defineConfig({
   // The examples of the site import the package: here, they get its sources, not its last build.
   resolve: {
     alias: {
+      '@industrieh/ui-charts': join(import.meta.dirname, '../ui-charts/src/index.ts'),
       '@industrieh/ui-react/desktop': src('desktop.ts'),
       '@industrieh/ui-react/docs': src('docs.ts'),
+      '@industrieh/ui-react/kit': src('kit.ts'),
       '@industrieh/ui-react': src('index.ts'),
     },
   },

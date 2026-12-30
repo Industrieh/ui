@@ -16,6 +16,7 @@
     "apps/web": {
       "name": "@industrieh/gallery",
       "dependencies": {
+        "@industrieh/ui-charts": "workspace:*",
         "@industrieh/ui-motion": "workspace:*",
         "@industrieh/ui-react": "workspace:*",
         "@industrieh/ui-styles": "workspace:*",
@@ -29,6 +30,29 @@
         "@vitejs/plugin-react": "^6.3.1",
         "tailwindcss": "^4.3.5",
         "vite": "^8.4.4",
+      },
+    },
+    "packages/ui-charts": {
+      "name": "@industrieh/ui-charts",
+      "version": "0.0.0",
+      "dependencies": {
+        "@industrieh/ui-react": "workspace:^",
+      },
+      "devDependencies": {
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.15",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "jsdom": "^31.3.0",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "tsdown": "^0.23.10",
+        "vite": "^8.4.4",
+        "vitest": "^5.1.2",
+      },
+      "peerDependencies": {
+        "react": ">=19.2",
+        "react-dom": ">=19.2",
       },
     },
     "packages/ui-motion": {
@@ -137,6 +161,8 @@
     "@exodus/bytes": ["@exodus/bytes@1.16.0", "", { "peerDependencies": { "@noble/hashes": "^1.8.0 || ^2.0.0" }, "optionalPeers": ["@noble/hashes"] }, "sha512-IcpW84uEn3N7ETtNZMlxKhfl6Pec8rUNGOTBtWbK1FKhJxIFAptZyVrvVRVBimAJxJCgc3PxepxkdWWG4DVzfA=="],
 
     "@industrieh/gallery": ["@industrieh/gallery@workspace:apps/web"],
+
+    "@industrieh/ui-charts": ["@industrieh/ui-charts@workspace:packages/ui-charts"],
 
     "@industrieh/ui-motion": ["@industrieh/ui-motion@workspace:packages/ui-motion"],
 

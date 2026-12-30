@@ -1,4 +1,4 @@
-/** What `scripts/api/` reads in the types of `ui-react`, for the tables of props. */
+/** What `scripts/api/` reads in the types of `ui-react` and `ui-charts`, for the tables of props. */
 export interface PropDoc {
   name: string
   type: string
@@ -17,8 +17,10 @@ export interface ShapeDoc {
 
 export interface ComponentDoc {
   name: string
-  /** Its file in `packages/ui-react/src/components/`, without the extension. */
+  /** Its file in the `components/` of its package, without the extension. */
   file: string
+  /** The same file, from the top of the repository. */
+  path: string
   /** The import path. */
   from: string
   description: string

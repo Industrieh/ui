@@ -16,6 +16,7 @@ export const START = {
   accent: 'An accent for your app',
   theme: 'A theme of your own',
   motion: 'Motion, for the apps that want it',
+  charts: 'Charts',
   desktop: 'Desktop apps',
   docs: 'A page to read',
   logo: 'Your own logo',

@@ -161,8 +161,14 @@ export function tokensCss(): string {
     ({ family, file, weight }) =>
       `@font-face { font-family: "${family}"; src: url("./${file}") format("woff2"); font-weight: ${weight}; font-display: swap; }`,
   )
-  // No blur without a theme that asks for one. It is a filter here, and a length in a theme file.
-  const constants = { ...SIZES, 'blur-above': 'none', 'font-sans': sans, 'font-mono': mono }
+  // None of them without a theme that asks for one. They are filters here, not in a theme file.
+  const constants = {
+    ...SIZES,
+    'blur-above': 'none',
+    'drop-shadow-chart': 'none',
+    'font-sans': sans,
+    'font-mono': mono,
+  }
   return `${GENERATED}
 ${fonts.join('\n')}
 /* Without data-theme on <html>, the app follows the computer's setting. */
@@ -231,6 +237,18 @@ const colorsNamed = (names: RegExp): Token[] =>
   tokens.color.tokens
     .filter(({ name }) => names.test(name))
     .map(({ name, value, usage }) => ({ name: `color-${name}`, value: lightDark(value), usage }))
+
+/** The variables that a component uses as a filter, and the filter: a theme only gives what is inside. */
+const FILTERS: [start: string, filter: string][] = [
+  ['--blur-', 'blur'],
+  ['--drop-shadow-', 'drop-shadow'],
+]
+
+/** What a component reads for a value of a theme file: `blur(24px)` for `24px`. */
+export function ownValue(name: string, value: string): string {
+  const [, filter] = FILTERS.find(([start]) => name.startsWith(start)) ?? []
+  return filter ? `${filter}(${value})` : value
+}
 
 /** Everything a theme file can change, and nothing else can: the list is closed. */
 export const THEME: ThemeGroup[] = [
@@ -309,9 +327,7 @@ ${print(colors.map(({ name }) => [name, `var(${ownName(name)})`]))}
 ${print(
   others.map((one) => [
     ownName(one.name),
-    one.name.startsWith('--blur-')
-      ? `blur(${given({ ...one, value: 'var(--ih-none)' })})`
-      : given(one),
+    ownValue(one.name, given(one.value === 'initial' ? { ...one, value: 'var(--ih-none)' } : one)),
   ]),
 )}
 }

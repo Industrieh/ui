@@ -30,16 +30,13 @@ function Table({ label, props }: { label: string; props: PropDoc[] }) {
 
 /** The props of one component, then the objects they are made of. */
 export function Props({ component }: { component: ComponentDoc }) {
-  const { name, file, description, props, attributes, shapes } = component
+  const { name, file, path, description, props, attributes, shapes } = component
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
         <div className="flex items-baseline justify-between gap-4">
           <h3 className="font-semibold">{name}</h3>
-          <a
-            className="text-sm text-muted underline hover:text-ink"
-            href={source(`packages/ui-react/src/components/${file}.tsx`)}
-          >
+          <a className="text-sm text-muted underline hover:text-ink" href={source(path)}>
             {file}.tsx
           </a>
         </div>

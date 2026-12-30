@@ -62,8 +62,8 @@
   /* Identity: who a mark belongs to */
   --color-identity-1: light-dark(#0a5f96, #3fb4ff);
   --color-identity-2: light-dark(#56640a, #c9ea45);
-  --color-identity-3: light-dark(#93207c, #ff7ae0);
-  --color-identity-4: light-dark(#00666b, #2be3da);
+  --color-identity-3: light-dark(#93207c, #f874d9);
+  --color-identity-4: light-dark(#004e52, #32e6dd);
   --color-identity-5: light-dark(#5636b0, #b49bff);
 
   /* Code: the words of a block of code */
@@ -126,6 +126,7 @@
       transparent 100%
     );
   --blur-above: 16px;
+  --drop-shadow-chart: 0 0 9px currentColor;
 
   /* Fonts */
   --font-sans: "Bahnschrift", "DIN Alternate", "Barlow", sans-serif;

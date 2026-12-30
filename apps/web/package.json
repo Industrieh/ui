@@ -8,6 +8,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@industrieh/ui-charts": "workspace:*",
     "@industrieh/ui-motion": "workspace:*",
     "@industrieh/ui-react": "workspace:*",
     "@industrieh/ui-styles": "workspace:*",

@@ -65,8 +65,8 @@
   /* Identity: who a mark belongs to */
   --color-identity-1: light-dark(#0076b2, #4aa8db);
   --color-identity-2: light-dark(#687c02, #a3b54c);
-  --color-identity-3: light-dark(#943272, #cb7aac);
-  --color-identity-4: light-dark(#008a87, #35bdb6);
+  --color-identity-3: light-dark(#943272, #c171a3);
+  --color-identity-4: light-dark(#008a87, #3ec3bc);
   --color-identity-5: light-dark(#5a45ad, #9489d8);
 
   /* Code: the words of a block of code */

@@ -13,7 +13,7 @@ import {
   type Theme,
   tokensCss,
 } from '../scripts/themes.ts'
-import { contrast, hueGap } from './color.ts'
+import { colorblindGap, contrast, hueGap } from './color.ts'
 
 const THEMES: Theme[] = ['dark', 'light']
 const ACCENTS = [undefined, ...Object.keys(accents)]
@@ -154,6 +154,13 @@ describe.each(THEMES)('identity colors, %s theme', (theme) => {
   test.each(MEANING)('none is close to %s', (meaning) => {
     for (const name of IDENTITY)
       expect(hueGap(colorIn(colors, name), colorIn(colors, meaning))).toBeGreaterThanOrEqual(30)
+  })
+
+  // In a chart, two lines get two colors that follow each other.
+  test('two that follow each other are told apart by a colorblind reader', () => {
+    const list = IDENTITY.map((name) => colorIn(colors, name))
+    for (const [i, one] of list.slice(1).entries())
+      expect(colorblindGap(list[i]!, one)).toBeGreaterThanOrEqual(8)
   })
 
   test('no two have the same hue', () => {

@@ -43,6 +43,10 @@
       "types": "./dist/docs.d.ts",
       "default": "./dist/docs.js"
     },
+    "./kit": {
+      "types": "./dist/kit.d.ts",
+      "default": "./dist/kit.js"
+    },
     "./styles.css": "./styles.css"
   },
   "publishConfig": {

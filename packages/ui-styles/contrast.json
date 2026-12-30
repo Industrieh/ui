@@ -25,7 +25,9 @@
       { "fronts": ["ink", "warn"], "grounds": ["warn-ground"] },
       { "fronts": ["ink", "danger"], "grounds": ["danger-ground"] },
       { "fronts": ["ink"], "grounds": ["counter"] },
-      { "fronts": ["accent"], "grounds": ["bar", "block", "head"] },
+      { "fronts": ["accent"], "grounds": ["bar", "block", "head", "dialog"] },
+      { "fronts": ["ok-bar", "warn-bar"], "grounds": ["dialog"] },
+      { "fronts": ["ink"], "grounds": ["track"] },
       { "fronts": ["on-action"], "grounds": ["action", "action-hover"] },
       { "fronts": ["on-danger"], "grounds": ["danger"] },
       {

@@ -50,6 +50,10 @@ const TITLES: Ready = {
   Glow: '0 0 26px color-mix(in srgb, var(--color-accent) 60%, transparent)',
 }
 
+const CHARTS: Ready = {
+  Glow: '0 0 8px currentColor',
+}
+
 const FONTS: Record<string, Ready> = {
   '--font-sans': {
     System: 'system-ui, sans-serif',
@@ -81,6 +85,8 @@ function lights(values: Values): Ready {
 
 const MOST_ROUND = 32
 const MOST_BLUR = 40
+/** Below, a bar is hard to see. */
+const LEAST_SOLID = 50
 
 /** `open`: the variable to show first, by name. */
 export function ShapesTab({ theme, open }: { theme: ThemeState; open: string | null }) {
@@ -134,6 +140,25 @@ export function ShapesTab({ theme, open }: { theme: ThemeState; open: string | n
             max={MOST_BLUR}
             value={blur}
             onChange={(value) => setOne('--blur-above', value === 0 ? '' : `${value}px`)}
+          />
+        </Shape>
+        <Written
+          theme={theme}
+          name="--drop-shadow-chart"
+          usage="Around the lines of a chart and the bar that is read: a light."
+          ready={CHARTS}
+        />
+        <Shape
+          theme={theme}
+          name="--opacity-chart"
+          usage="How solid the bars and the parts of a chart are."
+        >
+          <Slider
+            label="opacity-chart"
+            unit="%"
+            min={LEAST_SOLID}
+            value={Number.parseFloat(valueOf(values, '--opacity-chart')) || 100}
+            onChange={(value) => setOne('--opacity-chart', value === 100 ? '' : `${value}%`)}
           />
         </Shape>
       </Group>

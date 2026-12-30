@@ -9,6 +9,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 | Guidelines              | Approved, in their clean, pastel version |
 | `ui-styles`, `ui-react` | `0.1.0-beta.5` on npm since 2026-12-29   |
 | `ui-motion`             | `0.1.0-beta.1` on npm since 2026-12-29   |
+| `ui-charts`             | First version ready, not on npm          |
 | Publishing              | Without a token since `0.1.0-beta.4`     |
 | `main`                  | Protected: pull request and green CI     |
 | Site                    | Online, updated with each release        |
@@ -42,12 +43,35 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Go through the site with a screen reader, VoiceOver and NVDA, then in Safari and in Firefox.
 - [ ] Decide whether the checks made in a browser (focus, contrast, size of the targets) join the CI: it means Playwright as a dependency.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
-- [ ] A package of charts, like `ui-motion`: bars, a line, their colors, and one bar in several neutral shades. calc40k keeps Recharts until then, with our colors.
+- [ ] Publish the first version of `ui-charts` by hand: npm asks for a package to exist before it trusts a repository. Then make this repository its trusted publisher, less than two days before the next release that holds it. Both are at the top of `release.yml`. Before that, a release stops at `ui-charts`, once the other packages are out.
+- [ ] calc40k leaves Recharts for `ui-charts`, once it is on npm.
+- [ ] The charts on a real phone: a finger along a line, the speed of a long one, a `LiveChart` left on for a while. Then in Safari and in Firefox, and with a screen reader.
 - [ ] Tell React Aria that the groups of a `ComboBox` break an app while it is being written, with React 19.2 or newer. Once it is corrected there, `Choices`, in `combobox.tsx`, can go.
 - [ ] On a real phone: a row of a `SortableList` dragged by a finger, the `TabBar` above the home bar, a form in a `Dialog` above the keyboard.
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
 
 ## 2026-12-30
+
+### Charts of our own
+
+- **Request:** nothing is published for now. A library of charts, made here, with the most useful ones: good-looking, animated, right on a phone, and thought for the native apps to come. The user answered four questions: bars, lines and areas, a whole in parts, tiny lines; sharp, with the theme deciding; an arrival, then values that glide; for games, for time, for live data and for thousands of points. Then, on a prototype: all of it as it is, with a small bubble on top of the reading above the chart.
+- **Done:**
+  - `@industrieh/ui-charts`, a new package: `BarChart`, `LineChart`, `LiveChart`, `PartsChart` and `Sparkline`. What they compute is in `src/core`, without React and without a browser, with an entry of its own;
+  - `@industrieh/ui-react/kit`, for the words and the formats that our packages share;
+  - two variables for the themes, `drop-shadow-chart` and `opacity-chart`, with their place in the theme editor;
+  - the family "Charts" on the site, five pages and twelve examples, a part of "Get started", and a part of the guidelines and of [conventions.md](conventions.md);
+  - the smoke test of the packages, two changesets, `minor`, and [the decisions](decisions.md#2026-12-30-the-charts-are-ours).
+- **Corrected on the way:**
+  - the identity colors 3 and 4 were the same for a colorblind reader in Glass, in Blade Runner and in the dark side of Zen. A test now measures every theme;
+  - next to the prototype: the name of a limit hid the line under it, dates were missing below a chart on a phone, and a long number could push the chart down while it was read.
+- **Checked:**
+  - build, format, lint, types, and every test, twice for the charts and the components;
+  - the packed packages, installed with npm in an empty project on Node 22, and rendered there without a browser;
+  - in Chromium: the twelve examples at 320, 390 and 1280px, dark and light, with bone and with violet, in Glass, with more contrast and in the colors of the system. Some of them in Blade Runner. Nothing wider than its page;
+  - a mouse, a simulated finger, and the keys on a `LineChart`: arrows, Page Down, Home, End;
+  - the two new settings of the theme editor, where the usual light was said to be wrong: corrected;
+  - the motion, picture by picture: bars into a curve, another period, a zoom in fifty thousand values, lying bars that grow, a live line.
+- **Not checked:** a real phone, Safari, Firefox, a screen reader. The theme editor beyond its two new settings. The previews on claude.ai, after they were sent. calc40k itself.
 
 ### What calc40k asked for, but for its charts
 

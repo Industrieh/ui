@@ -1,6 +1,6 @@
 /** What only a browser can say of a value: whether CSS reads it, and the color it gives. */
 import { type ReadColor, readPlain, type Rgba } from './color'
-import { isSafe, resolve, SIDES, type Values } from './values'
+import { isSafe, ownValue, resolve, SIDES, type Values } from './values'
 
 const known = new Map<string, Rgba | null>()
 let pixel: CanvasRenderingContext2D | null | undefined
@@ -40,6 +40,8 @@ const KINDS: [start: string, property: string, name: string][] = [
   ['--shadow-', 'box-shadow', 'a shadow'],
   ['--background-image-', 'background-image', 'a gradient'],
   ['--blur-', 'filter', 'a length'],
+  ['--drop-shadow-', 'filter', 'a light'],
+  ['--opacity-', 'opacity', 'a share'],
   ['--font-', 'font-family', 'a list of fonts'],
 ]
 
@@ -49,11 +51,12 @@ export function wrongWith(values: Values, name: string, value: string): string |
   if (/\burl\(/i.test(value)) return 'is an image: it stays in the file, but the preview has none'
   if (!isSafe(value)) return 'holds signs that a value cannot have'
   const [, property, kind] = KINDS.find(([start]) => name.startsWith(start)) ?? []
-  if (property === undefined) return null
+  // No blur and no light are both written this way, in the default theme.
+  if (property === undefined || (property === 'filter' && value === 'initial')) return null
   const holds = SIDES.every((theme) => {
     const seen = resolve(values, value, theme)
     if (/\bvar\(/i.test(seen)) return false
-    return CSS.supports(property, property === 'filter' ? `blur(${seen})` : seen)
+    return CSS.supports(property, ownValue(name, seen))
   })
   return holds ? null : `is not ${kind}`
 }
