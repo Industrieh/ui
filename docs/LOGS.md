@@ -70,7 +70,8 @@ What was done, day by day, the most recent at the top. Choices and their reasons
   - a row dragged with a mouse and with a simulated finger;
   - the motion, slowed down ten times, picture by picture: what opens and closes, the rows, the drag, the mark, the reasons, the form;
   - the 106 examples of before, at 390px in dark and at 1280px in light, compared with the last commit: the same, but for the wide table, which is meant to change.
-- **Not checked:** a real phone, so neither the touch of a finger nor the keyboard over a form. Safari and Firefox. A screen reader. calc40k itself.
+- **Not checked:** a real phone, so neither the touch of a finger nor the keyboard over a form. Safari and Firefox. A screen reader. calc40k itself. The previews on claude.ai, after they were sent.
+- **claude.ai:** 56 files sent, with the four new components, the guidelines and every page that changed. The previews of twelve components were looked at before, in both themes.
 
 ### Zen takes the accents
 
