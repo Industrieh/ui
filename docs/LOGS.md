@@ -59,7 +59,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
   - `@industrieh/ui-charts`, a new package: `BarChart`, `LineChart`, `LiveChart`, `PartsChart` and `Sparkline`. What they compute is in `src/core`, without React and without a browser, with an entry of its own;
   - `@industrieh/ui-react/kit`, for the words and the formats that our packages share;
   - two variables for the themes, `drop-shadow-chart` and `opacity-chart`, with their place in the theme editor;
-  - the family "Charts" on the site, five pages and twelve examples, a part of "Get started", and a part of the guidelines and of [conventions.md](conventions.md);
+  - the family "Charts" on the site, five pages and eleven examples, a part of "Get started", and a part of the guidelines and of [conventions.md](conventions.md);
   - the smoke test of the packages, two changesets, `minor`, and [the decisions](decisions.md#2026-12-30-the-charts-are-ours).
 - **Corrected on the way:**
   - the identity colors 3 and 4 were the same for a colorblind reader in Glass, in Blade Runner and in the dark side of Zen. A test now measures every theme;
@@ -67,7 +67,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - **Checked:**
   - build, format, lint, types, and every test, twice for the charts and the components;
   - the packed packages, installed with npm in an empty project on Node 22, and rendered there without a browser;
-  - in Chromium: the twelve examples at 320, 390 and 1280px, dark and light, with bone and with violet, in Glass, with more contrast and in the colors of the system. Some of them in Blade Runner. Nothing wider than its page;
+  - in Chromium: the eleven examples at 1280px in dark and at 390px in light, then at 320px with violet, in Glass, with more contrast in light, and in the colors of the system. Some of them in Blade Runner. Nothing wider than its page;
   - a mouse, a simulated finger, and the keys on a `LineChart`: arrows, Page Down, Home, End;
   - the two new settings of the theme editor, where the usual light was said to be wrong: corrected;
   - the motion, picture by picture: bars into a curve, another period, a zoom in fifty thousand values, lying bars that grow, a live line.
