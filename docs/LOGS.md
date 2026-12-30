@@ -72,6 +72,7 @@ What was done, day by day, the most recent at the top. Choices and their reasons
   - the two new settings of the theme editor, where the usual light was said to be wrong: corrected;
   - the motion, picture by picture: bars into a curve, another period, a zoom in fifty thousand values, lying bars that grow, a live line.
 - **Not checked:** a real phone, Safari, Firefox, a screen reader. The theme editor beyond its two new settings. The previews on claude.ai, after they were sent. calc40k itself.
+- **claude.ai:** 16 files sent: the five charts, the guidelines, the two new variables and the styles. The previews of the charts were looked at before, in both themes.
 
 ### What calc40k asked for, but for its charts
 
