@@ -1,6 +1,6 @@
 {
   "name": "@industrieh/ui-charts",
-  "version": "0.0.0",
+  "version": "0.1.0-beta.0",
   "description": "Animated charts for the Industrieh apps: bars, lines, live values, parts of a whole.",
   "keywords": [
     "animation",

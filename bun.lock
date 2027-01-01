@@ -34,7 +34,7 @@
     },
     "packages/ui-charts": {
       "name": "@industrieh/ui-charts",
-      "version": "0.0.0",
+      "version": "0.1.0-beta.0",
       "dependencies": {
         "@industrieh/ui-react": "workspace:^",
       },
@@ -57,7 +57,7 @@
     },
     "packages/ui-motion": {
       "name": "@industrieh/ui-motion",
-      "version": "0.1.0-beta.1",
+      "version": "0.1.0-beta.2",
       "dependencies": {
         "@industrieh/ui-styles": "workspace:^",
         "motion": "^15.0.3",
@@ -82,7 +82,7 @@
     },
     "packages/ui-react": {
       "name": "@industrieh/ui-react",
-      "version": "0.1.0-beta.5",
+      "version": "0.1.0-beta.6",
       "dependencies": {
         "@industrieh/ui-styles": "workspace:^",
         "@internationalized/date": "^3.12.4",
@@ -109,7 +109,7 @@
     },
     "packages/ui-styles": {
       "name": "@industrieh/ui-styles",
-      "version": "0.1.0-beta.5",
+      "version": "0.1.0-beta.6",
       "devDependencies": {
         "@types/bun": "^1.4.5",
         "@types/node": "^26.2.0",
