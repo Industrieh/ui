@@ -43,12 +43,21 @@ What was done, day by day, the most recent at the top. Choices and their reasons
 - [ ] Go through the site with a screen reader, VoiceOver and NVDA, then in Safari and in Firefox.
 - [ ] Decide whether the checks made in a browser (focus, contrast, size of the targets) join the CI: it means Playwright as a dependency.
 - [ ] Create `ui-native` with WargameApp. Its components then replace the "Phone" view of the site. HeroUI buttons keep their pill shape there: to be settled then.
+- [ ] With `ui-native`: take `packages/ui-charts/src/core` out into a small package of its own. It imports nothing, not even React, but it ships in `ui-charts`: an app made with React Native that installs it would also download `ui-react`, for nothing. `ui-charts` then takes it from there.
 - [ ] Publish the first version of `ui-charts` by hand: npm asks for a package to exist before it trusts a repository. Then make this repository its trusted publisher, less than two days before the next release that holds it. Both are at the top of `release.yml`. Before that, a release stops at `ui-charts`: `ui-styles` and `ui-react` are out, `ui-motion` and the site are not.
 - [ ] calc40k leaves Recharts for `ui-charts`, once it is on npm.
 - [ ] The charts on a real phone: a finger along a line, the speed of a long one, a `LiveChart` left on for a while. Then in Safari and in Firefox, and with a screen reader.
 - [ ] Tell React Aria that the groups of a `ComboBox` break an app while it is being written, with React 19.2 or newer. Once it is corrected there, `Choices`, in `combobox.tsx`, can go.
 - [ ] On a real phone: a row of a `SortableList` dragged by a finger, the `TabBar` above the home bar, a form in a `Dialog` above the keyboard.
 - [ ] Decide whether the version in `packages/ui-react/package.json` counts in the fingerprint of the design system: each release says that claude.ai is behind, when nothing changed.
+
+## 2027-01-01
+
+### The charts of the native apps, for later
+
+- **Request:** whether `ui-charts` has dependencies, then to write down what the answer showed, so that nobody forgets it.
+- **Done:** a line in "To do". `ui-charts` depends on `@industrieh/ui-react`, and on React: no library of charts, nor of motion. Its `core` imports nothing, and only its package ties it to the rest. To be taken out when `ui-native` begins, not before: until then, nobody needs it alone.
+- **Checked:** the tests of the repository and the format. Nothing changes in the packages: no changeset.
 
 ## 2026-12-30
 
